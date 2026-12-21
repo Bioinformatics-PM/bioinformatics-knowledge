@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 412" width="760" height="412" font-family="Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">Paired-end reads: the two ends of one library fragment, read on opposite strands</title>
+<desc id="d">A library fragment is drawn as two antiparallel strands: an insert flanked by adapters. Read 1 starts at the left end of the insert on the top strand and points right; read 2 starts at the right end of the insert on the bottom strand and points left. In panel A the insert is longer than the two reads together, leaving an unread gap called the inner distance. In panel B the insert is shorter than the two reads together, so the reads overlap in the middle.</desc>
+<defs>
+<marker id="ar-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+<marker id="ar-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+</defs>
+<rect x="1" y="1" width="758" height="410" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="24" y="32" font-size="17" font-weight="bold" fill="#1f2937">Paired-end reads: two ends of one fragment, read on opposite strands</text>
+<!-- Panel A -->
+<text x="24" y="62" font-size="13" font-weight="bold" fill="#1f2937">A. Insert longer than the two reads: an unread gap (inner distance)</text>
+<rect x="70" y="98" width="70" height="12" fill="#fde68a" stroke="#b45309"/>
+<rect x="140" y="98" width="480" height="12" fill="#dbeafe" stroke="#64748b"/>
+<rect x="620" y="98" width="70" height="12" fill="#fde68a" stroke="#b45309"/>
+<rect x="70" y="114" width="70" height="12" fill="#fde68a" stroke="#b45309"/>
+<rect x="140" y="114" width="480" height="12" fill="#dbeafe" stroke="#64748b"/>
+<rect x="620" y="114" width="70" height="12" fill="#fde68a" stroke="#b45309"/>
+<text x="50" y="109" font-size="12" fill="#1f2937">5'</text>
+<text x="696" y="109" font-size="12" fill="#1f2937">3'</text>
+<text x="50" y="125" font-size="12" fill="#1f2937">3'</text>
+<text x="696" y="125" font-size="12" fill="#1f2937">5'</text>
+<text x="105" y="145" font-size="12" fill="#92400e" text-anchor="middle">adapter</text>
+<text x="655" y="145" font-size="12" fill="#92400e" text-anchor="middle">adapter</text>
+<line x1="140" y1="84" x2="330" y2="84" stroke="#2563eb" stroke-width="4" marker-end="url(#ar-blue)"/>
+<text x="140" y="76" font-size="13" fill="#1d4ed8">read 1 (top strand, 5' to 3')</text>
+<line x1="620" y1="140" x2="430" y2="140" stroke="#dc2626" stroke-width="4" marker-end="url(#ar-red)"/>
+<text x="620" y="163" font-size="13" fill="#b91c1c" text-anchor="end">read 2 (bottom strand, 5' to 3')</text>
+<path d="M336 172 v8 h88 v-8" fill="none" stroke="#475569" stroke-width="1.5"/>
+<text x="380" y="196" font-size="12" fill="#1f2937" text-anchor="middle">inner distance</text>
+<path d="M140 206 v8 h480 v-8" fill="none" stroke="#475569" stroke-width="1.5"/>
+<text x="380" y="230" font-size="12" fill="#1f2937" text-anchor="middle">insert size = read 1 + inner distance + read 2</text>
+<!-- Panel B -->
+<text x="24" y="266" font-size="13" font-weight="bold" fill="#1f2937">B. Insert shorter than the two reads together: the reads overlap</text>
+<rect x="70" y="302" width="70" height="12" fill="#fde68a" stroke="#b45309"/>
+<rect x="140" y="302" width="290" height="12" fill="#dbeafe" stroke="#64748b"/>
+<rect x="430" y="302" width="70" height="12" fill="#fde68a" stroke="#b45309"/>
+<rect x="70" y="318" width="70" height="12" fill="#fde68a" stroke="#b45309"/>
+<rect x="140" y="318" width="290" height="12" fill="#dbeafe" stroke="#64748b"/>
+<rect x="430" y="318" width="70" height="12" fill="#fde68a" stroke="#b45309"/>
+<line x1="140" y1="288" x2="330" y2="288" stroke="#2563eb" stroke-width="4" marker-end="url(#ar-blue)"/>
+<text x="140" y="280" font-size="13" fill="#1d4ed8">read 1</text>
+<line x1="430" y1="344" x2="240" y2="344" stroke="#dc2626" stroke-width="4" marker-end="url(#ar-red)"/>
+<text x="430" y="364" font-size="13" fill="#b91c1c" text-anchor="end">read 2</text>
+<path d="M240 372 v8 h96 v-8" fill="none" stroke="#475569" stroke-width="1.5"/>
+<text x="288" y="394" font-size="12" fill="#1f2937" text-anchor="middle">overlap</text>
+<text x="530" y="300" font-size="12" fill="#1f2937">Overlap = read 1 + read 2 - insert.</text>
+<text x="530" y="318" font-size="12" fill="#1f2937">Past the insert, a read runs</text>
+<text x="530" y="336" font-size="12" fill="#1f2937">into the adapter: trim it.</text>
+</svg>
