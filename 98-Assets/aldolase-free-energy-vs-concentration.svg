@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" font-family="Helvetica, Arial, sans-serif" font-size="14">
+  <rect x="0" y="0" width="760" height="470" rx="16" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="380" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f2937">Aldolase: ΔG of F1,6BP → DHAP + G3P when all three are at concentration c</text>
+  <text x="380" y="52" text-anchor="middle" font-size="13" fill="#475569">ΔG = ΔG°′ + RT ln([DHAP][G3P]/[F1,6BP]) = 23.8 + RT ln(c / 1 M) kJ/mol, 37 °C</text>
+  <rect x="100" y="80" width="600" height="180.0" fill="#fef3c7"/>
+  <rect x="100" y="260.0" width="600" height="120.0" fill="#dcfce7"/>
+  <text x="690" y="158.0" text-anchor="end" font-size="13" fill="#92400e">ΔG &gt; 0: condensation (gluconeogenesis direction) favoured</text>
+  <text x="690" y="368" text-anchor="end" font-size="13" fill="#166534">ΔG &lt; 0: cleavage (glycolysis direction) favoured</text>
+  <line x1="95" y1="380.0" x2="100" y2="380.0" stroke="#475569"/>
+  <text x="91" y="384.0" text-anchor="end" font-size="12" fill="#475569">-20</text>
+  <line x1="95" y1="320.0" x2="100" y2="320.0" stroke="#475569"/>
+  <text x="91" y="324.0" text-anchor="end" font-size="12" fill="#475569">-10</text>
+  <line x1="95" y1="260.0" x2="100" y2="260.0" stroke="#475569"/>
+  <text x="91" y="264.0" text-anchor="end" font-size="12" fill="#475569">0</text>
+  <line x1="95" y1="200.0" x2="100" y2="200.0" stroke="#475569"/>
+  <text x="91" y="204.0" text-anchor="end" font-size="12" fill="#475569">10</text>
+  <line x1="95" y1="140.0" x2="100" y2="140.0" stroke="#475569"/>
+  <text x="91" y="144.0" text-anchor="end" font-size="12" fill="#475569">20</text>
+  <line x1="95" y1="80.0" x2="100" y2="80.0" stroke="#475569"/>
+  <text x="91" y="84.0" text-anchor="end" font-size="12" fill="#475569">30</text>
+  <line x1="100.0" y1="380" x2="100.0" y2="385" stroke="#475569"/>
+  <text x="100.0" y="400" text-anchor="middle" font-size="12" fill="#475569">0.1 µM</text>
+  <line x1="220.0" y1="380" x2="220.0" y2="385" stroke="#475569"/>
+  <text x="220.0" y="400" text-anchor="middle" font-size="12" fill="#475569">1 µM</text>
+  <line x1="340.0" y1="380" x2="340.0" y2="385" stroke="#475569"/>
+  <text x="340.0" y="400" text-anchor="middle" font-size="12" fill="#475569">10 µM</text>
+  <line x1="460.0" y1="380" x2="460.0" y2="385" stroke="#475569"/>
+  <text x="460.0" y="400" text-anchor="middle" font-size="12" fill="#475569">0.1 mM</text>
+  <line x1="580.0" y1="380" x2="580.0" y2="385" stroke="#475569"/>
+  <text x="580.0" y="400" text-anchor="middle" font-size="12" fill="#475569">1 mM</text>
+  <line x1="700.0" y1="380" x2="700.0" y2="385" stroke="#475569"/>
+  <text x="700.0" y="400" text-anchor="middle" font-size="12" fill="#475569">10 mM</text>
+  <rect x="100" y="80" width="600" height="300" fill="none" stroke="#475569" stroke-width="1.5"/>
+  <line x1="100" y1="260.0" x2="700" y2="260.0" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="100" y1="117.2" x2="700" y2="117.2" stroke="#64748b" stroke-width="2" stroke-dasharray="7,5"/>
+  <text x="112.0" y="109.2" font-size="12" fill="#334155">a 1 → 1 reaction with the same ΔG°′ = +23.8 kJ/mol does not move with c</text>
+  <line x1="100.0" y1="366.6" x2="700.0" y2="188.4" stroke="#2563eb" stroke-width="3"/>
+  <circle cx="459.0" cy="260.0" r="6" fill="#93c5fd" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="471.0" y="282.0" font-size="13" fill="#1f2937">c ≈ 0.1 mM: ΔG = 0</text>
+  <text x="682.0" y="181.8" text-anchor="end" font-size="13" fill="#1d4ed8">1 → 2 cleavage: slope RT ln 10 = 5.9 kJ/mol per decade</text>
+  <text x="380" y="424" text-anchor="middle" font-size="13" fill="#1f2937">common concentration c of F1,6BP, DHAP and G3P (log scale)</text>
+  <text x="30" y="230" text-anchor="middle" font-size="13" fill="#1f2937" transform="rotate(-90 30 230)">ΔG (kJ/mol)</text>
+</svg>
