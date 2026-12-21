@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" width="720" height="440" font-family="Helvetica, Arial, sans-serif">
+  <title>Saturation: observed differences lag behind substitutions</title>
+  <rect x="2" y="2" width="716" height="436" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="360.0" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#1f2937">Saturation: observed differences lag behind substitutions</text>
+  <text x="360.0" y="54" text-anchor="middle" font-size="13" fill="#475569">Two sequences separated by d substitutions per site (Jukes-Cantor model)</text>
+  <line x1="90" y1="360.0" x2="680" y2="360.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="82" y="364.0" text-anchor="end" font-size="12" fill="#475569">0.00</text>
+  <line x1="90" y1="290.0" x2="680" y2="290.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="82" y="294.0" text-anchor="end" font-size="12" fill="#475569">0.25</text>
+  <line x1="90" y1="220.0" x2="680" y2="220.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="82" y="224.0" text-anchor="end" font-size="12" fill="#475569">0.50</text>
+  <line x1="90" y1="150.0" x2="680" y2="150.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="82" y="154.0" text-anchor="end" font-size="12" fill="#475569">0.75</text>
+  <line x1="90" y1="80.0" x2="680" y2="80.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="82" y="84.0" text-anchor="end" font-size="12" fill="#475569">1.00</text>
+  <line x1="90.0" y1="360" x2="90.0" y2="365" stroke="#64748b" stroke-width="1.5"/>
+  <text x="90.0" y="380" text-anchor="middle" font-size="12" fill="#475569">0</text>
+  <line x1="208.0" y1="360" x2="208.0" y2="365" stroke="#64748b" stroke-width="1.5"/>
+  <text x="208.0" y="380" text-anchor="middle" font-size="12" fill="#475569">0.5</text>
+  <line x1="326.0" y1="360" x2="326.0" y2="365" stroke="#64748b" stroke-width="1.5"/>
+  <text x="326.0" y="380" text-anchor="middle" font-size="12" fill="#475569">1</text>
+  <line x1="444.0" y1="360" x2="444.0" y2="365" stroke="#64748b" stroke-width="1.5"/>
+  <text x="444.0" y="380" text-anchor="middle" font-size="12" fill="#475569">1.5</text>
+  <line x1="562.0" y1="360" x2="562.0" y2="365" stroke="#64748b" stroke-width="1.5"/>
+  <text x="562.0" y="380" text-anchor="middle" font-size="12" fill="#475569">2</text>
+  <line x1="680.0" y1="360" x2="680.0" y2="365" stroke="#64748b" stroke-width="1.5"/>
+  <text x="680.0" y="380" text-anchor="middle" font-size="12" fill="#475569">2.5</text>
+  <line x1="90" y1="360" x2="680" y2="360" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="90" y1="360" x2="90" y2="80" stroke="#64748b" stroke-width="1.5"/>
+  <text x="385.0" y="400" text-anchor="middle" font-size="13" fill="#1f2937">true distance d (substitutions per site)</text>
+  <text x="44" y="220.0" text-anchor="middle" font-size="13" fill="#1f2937" transform="rotate(-90 44 220.0)">observed proportion p of differing sites</text>
+  <path d="M90.0,360.0 L326.0,80.0" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="274.1" y="102.4" text-anchor="end" font-size="12" fill="#475569">p = d (every substitution visible)</text>
+  <path d="M90.0,150.0 L680.0,150.0" fill="none" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <text x="675.3" y="142.0" text-anchor="end" font-size="12" fill="#b91c1c">p = 3/4: random sequences</text>
+  <path d="M90.0,360.0 L92.4,357.2 L94.7,354.5 L97.1,351.8 L99.4,349.1 L101.8,346.5 L104.2,343.9 L106.5,341.3 L108.9,338.8 L111.2,336.3 L113.6,333.8 L116.0,331.4 L118.3,329.0 L120.7,326.6 L123.0,324.2 L125.4,321.9 L127.8,319.7 L130.1,317.4 L132.5,315.2 L134.8,313.0 L137.2,310.8 L139.6,308.7 L141.9,306.6 L144.3,304.5 L146.6,302.5 L149.0,300.5 L151.4,298.5 L153.7,296.5 L156.1,294.6 L158.4,292.7 L160.8,290.8 L163.2,288.9 L165.5,287.1 L167.9,285.2 L170.2,283.5 L172.6,281.7 L175.0,279.9 L177.3,278.2 L179.7,276.5 L182.0,274.8 L184.4,273.2 L186.8,271.6 L189.1,270.0 L191.5,268.4 L193.8,266.8 L196.2,265.3 L198.6,263.7 L200.9,262.2 L203.3,260.7 L205.6,259.3 L208.0,257.8 L210.4,256.4 L212.7,255.0 L215.1,253.6 L217.4,252.2 L219.8,250.9 L222.2,249.5 L224.5,248.2 L226.9,246.9 L229.2,245.6 L231.6,244.4 L234.0,243.1 L236.3,241.9 L238.7,240.7 L241.0,239.5 L243.4,238.3 L245.8,237.1 L248.1,236.0 L250.5,234.8 L252.8,233.7 L255.2,232.6 L257.6,231.5 L259.9,230.4 L262.3,229.3 L264.6,228.3 L267.0,227.3 L269.4,226.2 L271.7,225.2 L274.1,224.2 L276.4,223.2 L278.8,222.3 L281.2,221.3 L283.5,220.4 L285.9,219.4 L288.2,218.5 L290.6,217.6 L293.0,216.7 L295.3,215.8 L297.7,215.0 L300.0,214.1 L302.4,213.3 L304.8,212.4 L307.1,211.6 L309.5,210.8 L311.8,210.0 L314.2,209.2 L316.6,208.4 L318.9,207.6 L321.3,206.9 L323.6,206.1 L326.0,205.4 L328.4,204.6 L330.7,203.9 L333.1,203.2 L335.4,202.5 L337.8,201.8 L340.2,201.1 L342.5,200.4 L344.9,199.8 L347.2,199.1 L349.6,198.4 L352.0,197.8 L354.3,197.2 L356.7,196.5 L359.0,195.9 L361.4,195.3 L363.8,194.7 L366.1,194.1 L368.5,193.5 L370.8,193.0 L373.2,192.4 L375.6,191.8 L377.9,191.3 L380.3,190.7 L382.6,190.2 L385.0,189.7 L387.4,189.1 L389.7,188.6 L392.1,188.1 L394.4,187.6 L396.8,187.1 L399.2,186.6 L401.5,186.1 L403.9,185.7 L406.2,185.2 L408.6,184.7 L411.0,184.3 L413.3,183.8 L415.7,183.4 L418.0,182.9 L420.4,182.5 L422.8,182.0 L425.1,181.6 L427.5,181.2 L429.8,180.8 L432.2,180.4 L434.6,180.0 L436.9,179.6 L439.3,179.2 L441.6,178.8 L444.0,178.4 L446.4,178.0 L448.7,177.7 L451.1,177.3 L453.4,176.9 L455.8,176.6 L458.2,176.2 L460.5,175.9 L462.9,175.5 L465.2,175.2 L467.6,174.9 L470.0,174.5 L472.3,174.2 L474.7,173.9 L477.0,173.6 L479.4,173.3 L481.8,173.0 L484.1,172.7 L486.5,172.4 L488.8,172.1 L491.2,171.8 L493.6,171.5 L495.9,171.2 L498.3,170.9 L500.6,170.6 L503.0,170.4 L505.4,170.1 L507.7,169.8 L510.1,169.6 L512.4,169.3 L514.8,169.1 L517.2,168.8 L519.5,168.5 L521.9,168.3 L524.2,168.1 L526.6,167.8 L529.0,167.6 L531.3,167.4 L533.7,167.1 L536.0,166.9 L538.4,166.7 L540.8,166.5 L543.1,166.2 L545.5,166.0 L547.8,165.8 L550.2,165.6 L552.6,165.4 L554.9,165.2 L557.3,165.0 L559.6,164.8 L562.0,164.6 L564.4,164.4 L566.7,164.2 L569.1,164.0 L571.4,163.8 L573.8,163.7 L576.2,163.5 L578.5,163.3 L580.9,163.1 L583.2,162.9 L585.6,162.8 L588.0,162.6 L590.3,162.4 L592.7,162.3 L595.0,162.1 L597.4,161.9 L599.8,161.8 L602.1,161.6 L604.5,161.5 L606.8,161.3 L609.2,161.2 L611.6,161.0 L613.9,160.9 L616.3,160.7 L618.6,160.6 L621.0,160.5 L623.4,160.3 L625.7,160.2 L628.1,160.0 L630.4,159.9 L632.8,159.8 L635.2,159.7 L637.5,159.5 L639.9,159.4 L642.2,159.3 L644.6,159.2 L647.0,159.0 L649.3,158.9 L651.7,158.8 L654.0,158.7 L656.4,158.6 L658.8,158.4 L661.1,158.3 L663.5,158.2 L665.8,158.1 L668.2,158.0 L670.6,157.9 L672.9,157.8 L675.3,157.7 L677.6,157.6 L680.0,157.5" fill="none" stroke="#2563eb" stroke-width="3"/>
+  <text x="455.8" y="206.0" font-size="13" font-weight="bold" fill="#1d4ed8">p = 3/4 (1 - exp(-4d/3))</text>
+  <circle cx="113.6" cy="334.3" r="5" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
+  <circle cx="149.0" cy="300.1" r="5" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
+  <circle cx="208.0" cy="259.5" r="5" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
+  <circle cx="267.0" cy="229.3" r="5" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
+  <circle cx="326.0" cy="203.9" r="5" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
+  <circle cx="444.0" cy="176.2" r="5" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
+  <circle cx="562.0" cy="167.0" r="5" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
+  <circle cx="455.8" cy="234.0" r="5" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
+  <text x="467.8" y="238.0" font-size="12" fill="#475569">simulated, 3,000 sites</text>
+  <text x="455.8" y="267.6" font-size="12" fill="#1f2937">Correction: d = -3/4 ln(1 - 4p/3)</text>
+</svg>
