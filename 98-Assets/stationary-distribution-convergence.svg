@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" width="760" height="380" font-family="Helvetica, Arial, sans-serif">
+<rect x="1" y="1" width="758" height="378" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="380" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f2937">Convergence to the stationary distribution, and its failure for a periodic chain</text>
+<text x="220.0" y="58" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f2937">Mutation-biased DNA model</text>
+<line x1="80" y1="300" x2="360" y2="300" stroke="#64748b"/>
+<line x1="80" y1="70" x2="80" y2="300" stroke="#64748b"/>
+<line x1="76" y1="300.0" x2="80" y2="300.0" stroke="#64748b"/>
+<text x="73" y="304.0" text-anchor="end" font-size="12" fill="#1f2937">0</text>
+<line x1="76" y1="242.5" x2="80" y2="242.5" stroke="#64748b"/>
+<text x="73" y="246.5" text-anchor="end" font-size="12" fill="#1f2937">0.25</text>
+<line x1="76" y1="185.0" x2="80" y2="185.0" stroke="#64748b"/>
+<text x="73" y="189.0" text-anchor="end" font-size="12" fill="#1f2937">0.5</text>
+<line x1="76" y1="127.5" x2="80" y2="127.5" stroke="#64748b"/>
+<text x="73" y="131.5" text-anchor="end" font-size="12" fill="#1f2937">0.75</text>
+<line x1="76" y1="70.0" x2="80" y2="70.0" stroke="#64748b"/>
+<text x="73" y="74.0" text-anchor="end" font-size="12" fill="#1f2937">1</text>
+<line x1="80.0" y1="300" x2="80.0" y2="304" stroke="#64748b"/>
+<text x="80.0" y="318" text-anchor="middle" font-size="12" fill="#1f2937">0</text>
+<line x1="150.0" y1="300" x2="150.0" y2="304" stroke="#64748b"/>
+<text x="150.0" y="318" text-anchor="middle" font-size="12" fill="#1f2937">15</text>
+<line x1="220.0" y1="300" x2="220.0" y2="304" stroke="#64748b"/>
+<text x="220.0" y="318" text-anchor="middle" font-size="12" fill="#1f2937">30</text>
+<line x1="290.0" y1="300" x2="290.0" y2="304" stroke="#64748b"/>
+<text x="290.0" y="318" text-anchor="middle" font-size="12" fill="#1f2937">45</text>
+<line x1="360.0" y1="300" x2="360.0" y2="304" stroke="#64748b"/>
+<text x="360.0" y="318" text-anchor="middle" font-size="12" fill="#1f2937">60</text>
+<text x="220.0" y="336" text-anchor="middle" font-size="13" fill="#1f2937">step n</text>
+<text x="38" y="185.0" text-anchor="middle" font-size="13" fill="#1f2937" transform="rotate(-90 38 185.0)">GC fraction</text>
+<line x1="80" y1="216.4" x2="360" y2="216.4" stroke="#475569" stroke-dasharray="6 4"/>
+<text x="356" y="232.4" text-anchor="end" font-size="12" fill="#1f2937">GC* = u/(u+v) = 0.364</text>
+<polyline points="80.0,93.0 84.7,106.6 89.3,118.6 94.0,129.4 98.7,139.0 103.3,147.5 108.0,155.1 112.7,161.8 117.3,167.8 122.0,173.1 126.7,177.9 131.3,182.1 136.0,185.9 140.7,189.2 145.3,192.2 150.0,194.9 154.7,197.2 159.3,199.3 164.0,201.2 168.7,202.9 173.3,204.4 178.0,205.7 182.7,206.9 187.3,207.9 192.0,208.8 196.7,209.7 201.3,210.4 206.0,211.1 210.7,211.6 215.3,212.2 220.0,212.6 224.7,213.0 229.3,213.4 234.0,213.7 238.7,214.0 243.3,214.3 248.0,214.5 252.7,214.7 257.3,214.9 262.0,215.1 266.7,215.2 271.3,215.3 276.0,215.4 280.7,215.5 285.3,215.6 290.0,215.7 294.7,215.8 299.3,215.8 304.0,215.9 308.7,216.0 313.3,216.0 318.0,216.0 322.7,216.1 327.3,216.1 332.0,216.1 336.7,216.2 341.3,216.2 346.0,216.2 350.7,216.2 355.3,216.2 360.0,216.3" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+<line x1="30" y1="348" x2="46" y2="348" stroke="#2563eb" stroke-width="2.5"/>
+<text x="50" y="352" font-size="12" fill="#1f2937">GC-rich start</text>
+<polyline points="80.0,185.0 84.7,188.4 89.3,191.5 94.0,194.3 98.7,196.7 103.3,198.8 108.0,200.8 112.7,202.5 117.3,204.0 122.0,205.4 126.7,206.6 131.3,207.7 136.0,208.6 140.7,209.5 145.3,210.2 150.0,210.9 154.7,211.5 159.3,212.0 164.0,212.5 168.7,212.9 173.3,213.3 178.0,213.6 182.7,213.9 187.3,214.2 192.0,214.5 196.7,214.7 201.3,214.8 206.0,215.0 210.7,215.2 215.3,215.3 220.0,215.4 224.7,215.5 229.3,215.6 234.0,215.7 238.7,215.8 243.3,215.8 248.0,215.9 252.7,215.9 257.3,216.0 262.0,216.0 266.7,216.1 271.3,216.1 276.0,216.1 280.7,216.2 285.3,216.2 290.0,216.2 294.7,216.2 299.3,216.2 304.0,216.2 308.7,216.3 313.3,216.3 318.0,216.3 322.7,216.3 327.3,216.3 332.0,216.3 336.7,216.3 341.3,216.3 346.0,216.3 350.7,216.3 355.3,216.3 360.0,216.3" fill="none" stroke="#059669" stroke-width="2.5"/>
+<line x1="130" y1="348" x2="146" y2="348" stroke="#059669" stroke-width="2.5"/>
+<text x="150" y="352" font-size="12" fill="#1f2937">balanced start</text>
+<polyline points="80.0,277.0 84.7,270.3 89.3,264.4 94.0,259.1 98.7,254.4 103.3,250.2 108.0,246.5 112.7,243.2 117.3,240.2 122.0,237.6 126.7,235.3 131.3,233.2 136.0,231.3 140.7,229.7 145.3,228.2 150.0,226.9 154.7,225.8 159.3,224.7 164.0,223.8 168.7,223.0 173.3,222.3 178.0,221.6 182.7,221.0 187.3,220.5 192.0,220.1 196.7,219.7 201.3,219.3 206.0,219.0 210.7,218.7 215.3,218.4 220.0,218.2 224.7,218.0 229.3,217.8 234.0,217.7 238.7,217.5 243.3,217.4 248.0,217.3 252.7,217.2 257.3,217.1 262.0,217.0 266.7,216.9 271.3,216.9 276.0,216.8 280.7,216.8 285.3,216.7 290.0,216.7 294.7,216.6 299.3,216.6 304.0,216.6 308.7,216.6 313.3,216.5 318.0,216.5 322.7,216.5 327.3,216.5 332.0,216.5 336.7,216.5 341.3,216.5 346.0,216.4 350.7,216.4 355.3,216.4 360.0,216.4" fill="none" stroke="#d97706" stroke-width="2.5"/>
+<line x1="230" y1="348" x2="246" y2="348" stroke="#d97706" stroke-width="2.5"/>
+<text x="250" y="352" font-size="12" fill="#1f2937">AT-rich start</text>
+<text x="600.0" y="58" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f2937">Two-state chains</text>
+<line x1="460" y1="300" x2="740" y2="300" stroke="#64748b"/>
+<line x1="460" y1="70" x2="460" y2="300" stroke="#64748b"/>
+<line x1="456" y1="300.0" x2="460" y2="300.0" stroke="#64748b"/>
+<text x="453" y="304.0" text-anchor="end" font-size="12" fill="#1f2937">0</text>
+<line x1="456" y1="185.0" x2="460" y2="185.0" stroke="#64748b"/>
+<text x="453" y="189.0" text-anchor="end" font-size="12" fill="#1f2937">0.5</text>
+<line x1="456" y1="70.0" x2="460" y2="70.0" stroke="#64748b"/>
+<text x="453" y="74.0" text-anchor="end" font-size="12" fill="#1f2937">1</text>
+<line x1="460.0" y1="300" x2="460.0" y2="304" stroke="#64748b"/>
+<text x="460.0" y="318" text-anchor="middle" font-size="12" fill="#1f2937">0</text>
+<line x1="530.0" y1="300" x2="530.0" y2="304" stroke="#64748b"/>
+<text x="530.0" y="318" text-anchor="middle" font-size="12" fill="#1f2937">5</text>
+<line x1="600.0" y1="300" x2="600.0" y2="304" stroke="#64748b"/>
+<text x="600.0" y="318" text-anchor="middle" font-size="12" fill="#1f2937">10</text>
+<line x1="670.0" y1="300" x2="670.0" y2="304" stroke="#64748b"/>
+<text x="670.0" y="318" text-anchor="middle" font-size="12" fill="#1f2937">15</text>
+<line x1="740.0" y1="300" x2="740.0" y2="304" stroke="#64748b"/>
+<text x="740.0" y="318" text-anchor="middle" font-size="12" fill="#1f2937">20</text>
+<text x="600.0" y="336" text-anchor="middle" font-size="13" fill="#1f2937">step n</text>
+<text x="418" y="185.0" text-anchor="middle" font-size="13" fill="#1f2937" transform="rotate(-90 418 185.0)">P(in state 1 | start in 1)</text>
+<line x1="460" y1="185.0" x2="740" y2="185.0" stroke="#475569" stroke-dasharray="6 4"/>
+<polyline points="460.0,70.0 474.0,277.0 488.0,111.4 502.0,243.9 516.0,137.9 530.0,222.7 544.0,154.9 558.0,209.1 572.0,165.7 586.0,200.4 600.0,172.7 614.0,194.9 628.0,177.1 642.0,191.3 656.0,179.9 670.0,189.0 684.0,181.8 698.0,187.6 712.0,182.9 726.0,186.7 740.0,183.7" fill="none" stroke="#7c3aed" stroke-width="2"/>
+<circle cx="460.0" cy="70.0" r="4" fill="#fca5a5" stroke="#dc2626"/>
+<circle cx="474.0" cy="300.0" r="4" fill="#fca5a5" stroke="#dc2626"/>
+<circle cx="488.0" cy="70.0" r="4" fill="#fca5a5" stroke="#dc2626"/>
+<circle cx="502.0" cy="300.0" r="4" fill="#fca5a5" stroke="#dc2626"/>
+<circle cx="516.0" cy="70.0" r="4" fill="#fca5a5" stroke="#dc2626"/>
+<circle cx="530.0" cy="300.0" r="4" fill="#fca5a5" stroke="#dc2626"/>
+<circle cx="544.0" cy="70.0" r="4" fill="#fca5a5" stroke="#dc2626"/>
+<circle cx="558.0" cy="300.0" r="4" fill="#fca5a5" stroke="#dc2626"/>
+<circle cx="572.0" cy="70.0" r="4" fill="#fca5a5" stroke="#dc2626"/>
+<circle cx="586.0" cy="300.0" r="4" fill="#fca5a5" stroke="#dc2626"/>
+<circle cx="600.0" cy="70.0" r="4" fill="#fca5a5" stroke="#dc2626"/>
+<circle cx="614.0" cy="300.0" r="4" fill="#fca5a5" stroke="#dc2626"/>
+<circle cx="628.0" cy="70.0" r="4" fill="#fca5a5" stroke="#dc2626"/>
+<circle cx="642.0" cy="300.0" r="4" fill="#fca5a5" stroke="#dc2626"/>
+<circle cx="656.0" cy="70.0" r="4" fill="#fca5a5" stroke="#dc2626"/>
+<circle cx="670.0" cy="300.0" r="4" fill="#fca5a5" stroke="#dc2626"/>
+<circle cx="684.0" cy="70.0" r="4" fill="#fca5a5" stroke="#dc2626"/>
+<circle cx="698.0" cy="300.0" r="4" fill="#fca5a5" stroke="#dc2626"/>
+<circle cx="712.0" cy="70.0" r="4" fill="#fca5a5" stroke="#dc2626"/>
+<circle cx="726.0" cy="300.0" r="4" fill="#fca5a5" stroke="#dc2626"/>
+<circle cx="740.0" cy="70.0" r="4" fill="#fca5a5" stroke="#dc2626"/>
+<circle cx="470" cy="348" r="4" fill="#fca5a5" stroke="#dc2626"/><text x="480" y="352" font-size="12" fill="#1f2937">periodic: P = [[0, 1], [1, 0]], no limit</text>
+<line x1="464" y1="366" x2="476" y2="366" stroke="#7c3aed" stroke-width="2"/><text x="480" y="370" font-size="12" fill="#1f2937">aperiodic: P = [[0.1, 0.9], [0.9, 0.1]], limit 1/2</text>
+<text x="30" y="370" font-size="12" fill="#1f2937">Same limit; the gap shrinks by 1 - u - v = 0.89 per step.</text>
+</svg>
