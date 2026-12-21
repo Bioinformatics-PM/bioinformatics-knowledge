@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 500" width="780" height="500" font-family="Helvetica, Arial, sans-serif">
+<rect x="4" y="4" width="772" height="492" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="390" y="32" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f2937">Structure of the main transposable element families (not to scale)</text>
+<text x="390" y="53" text-anchor="middle" font-size="13" fill="#374151">Grey line: host DNA. TSD: target-site duplication created when the element inserted.</text>
+<text x="22" y="92" font-size="14" font-weight="bold" fill="#1f2937">DNA transposon</text>
+<text x="22" y="111" font-size="12.5" fill="#374151">e.g. Ac (maize), P element</text>
+<line x1="200" y1="93" x2="768" y2="93" stroke="#9ca3af" stroke-width="4"/>
+<rect x="214" y="80" width="36" height="26" rx="3" fill="#e5e7eb" stroke="#64748b" stroke-width="1"/>
+<text x="232.0" y="97" text-anchor="middle" font-size="12" fill="#1f2937">TSD</text>
+<rect x="250" y="80" width="54" height="26" rx="3" fill="#c7d2fe" stroke="#64748b" stroke-width="1"/>
+<text x="277.0" y="97" text-anchor="middle" font-size="12" fill="#1f2937">TIR</text>
+<polygon points="300,93.0 291,87.0 291,99.0" fill="#475569"/>
+<rect x="304" y="80" width="372" height="26" rx="3" fill="#bfdbfe" stroke="#64748b" stroke-width="1"/>
+<text x="490.0" y="97" text-anchor="middle" font-size="12" fill="#1f2937">transposase gene</text>
+<rect x="676" y="80" width="54" height="26" rx="3" fill="#c7d2fe" stroke="#64748b" stroke-width="1"/>
+<text x="703.0" y="97" text-anchor="middle" font-size="12" fill="#1f2937">TIR</text>
+<polygon points="680,93.0 689,87.0 689,99.0" fill="#475569"/>
+<rect x="730" y="80" width="36" height="26" rx="3" fill="#e5e7eb" stroke="#64748b" stroke-width="1"/>
+<text x="748.0" y="97" text-anchor="middle" font-size="12" fill="#1f2937">TSD</text>
+<text x="214" y="126" font-size="12.5" fill="#374151">cut and paste: the transposase binds the inverted repeats (TIR) at both ends and moves the element</text>
+<text x="22" y="192" font-size="14" font-weight="bold" fill="#1f2937">LTR retrotransposon</text>
+<text x="22" y="211" font-size="12.5" fill="#374151">e.g. Ty1 (yeast), copia (fly)</text>
+<line x1="200" y1="193" x2="768" y2="193" stroke="#9ca3af" stroke-width="4"/>
+<rect x="214" y="180" width="36" height="26" rx="3" fill="#e5e7eb" stroke="#64748b" stroke-width="1"/>
+<text x="232.0" y="197" text-anchor="middle" font-size="12" fill="#1f2937">TSD</text>
+<rect x="250" y="180" width="80" height="26" rx="3" fill="#fbcfe8" stroke="#64748b" stroke-width="1"/>
+<text x="290.0" y="197" text-anchor="middle" font-size="12" fill="#1f2937">LTR</text>
+<polygon points="326,193.0 317,187.0 317,199.0" fill="#475569"/>
+<rect x="330" y="180" width="320" height="26" rx="3" fill="#fde68a" stroke="#64748b" stroke-width="1"/>
+<text x="490.0" y="197" text-anchor="middle" font-size="12" fill="#1f2937">reverse transcriptase, integrase</text>
+<rect x="650" y="180" width="80" height="26" rx="3" fill="#fbcfe8" stroke="#64748b" stroke-width="1"/>
+<text x="690.0" y="197" text-anchor="middle" font-size="12" fill="#1f2937">LTR</text>
+<polygon points="726,193.0 717,187.0 717,199.0" fill="#475569"/>
+<rect x="730" y="180" width="36" height="26" rx="3" fill="#e5e7eb" stroke="#64748b" stroke-width="1"/>
+<text x="748.0" y="197" text-anchor="middle" font-size="12" fill="#1f2937">TSD</text>
+<text x="214" y="226" font-size="12.5" fill="#374151">copy and paste through RNA, like a retrovirus: long terminal repeats (LTR) in the same orientation</text>
+<text x="22" y="292" font-size="14" font-weight="bold" fill="#1f2937">LINE (L1)</text>
+<text x="22" y="311" font-size="12.5" fill="#374151">about 6 kb when full length</text>
+<line x1="200" y1="293" x2="768" y2="293" stroke="#9ca3af" stroke-width="4"/>
+<rect x="214" y="280" width="36" height="26" rx="3" fill="#e5e7eb" stroke="#64748b" stroke-width="1"/>
+<text x="232.0" y="297" text-anchor="middle" font-size="12" fill="#1f2937">TSD</text>
+<rect x="250" y="280" width="56" height="26" rx="3" fill="#e9d5ff" stroke="#64748b" stroke-width="1"/>
+<text x="278.0" y="297" text-anchor="middle" font-size="12" fill="#1f2937">5′ UTR</text>
+<rect x="306" y="280" width="90" height="26" rx="3" fill="#bbf7d0" stroke="#64748b" stroke-width="1"/>
+<text x="351.0" y="297" text-anchor="middle" font-size="12" fill="#1f2937">ORF1</text>
+<rect x="396" y="280" width="224" height="26" rx="3" fill="#86efac" stroke="#64748b" stroke-width="1"/>
+<text x="508.0" y="297" text-anchor="middle" font-size="12" fill="#1f2937">ORF2: endonuclease, RT</text>
+<rect x="620" y="280" width="52" height="26" rx="3" fill="#e9d5ff" stroke="#64748b" stroke-width="1"/>
+<text x="646.0" y="297" text-anchor="middle" font-size="12" fill="#1f2937">3′ UTR</text>
+<rect x="672" y="280" width="58" height="26" rx="3" fill="#fed7aa" stroke="#64748b" stroke-width="1"/>
+<text x="701.0" y="297" text-anchor="middle" font-size="12" fill="#1f2937">AAAA</text>
+<rect x="730" y="280" width="36" height="26" rx="3" fill="#e5e7eb" stroke="#64748b" stroke-width="1"/>
+<text x="748.0" y="297" text-anchor="middle" font-size="12" fill="#1f2937">TSD</text>
+<text x="214" y="326" font-size="12.5" fill="#374151">copy and paste through RNA; most genomic copies are 5′-truncated and immobile</text>
+<text x="22" y="392" font-size="14" font-weight="bold" fill="#1f2937">SINE (Alu)</text>
+<text x="22" y="411" font-size="12.5" fill="#374151">about 300 bp, non-autonomous</text>
+<line x1="200" y1="393" x2="520" y2="393" stroke="#9ca3af" stroke-width="4"/>
+<rect x="214" y="380" width="36" height="26" rx="3" fill="#e5e7eb" stroke="#64748b" stroke-width="1"/>
+<text x="232.0" y="397" text-anchor="middle" font-size="12" fill="#1f2937">TSD</text>
+<rect x="250" y="380" width="150" height="26" rx="3" fill="#fef08a" stroke="#64748b" stroke-width="1"/>
+<text x="325.0" y="397" text-anchor="middle" font-size="12" fill="#1f2937">Alu: no protein gene</text>
+<rect x="400" y="380" width="50" height="26" rx="3" fill="#fed7aa" stroke="#64748b" stroke-width="1"/>
+<text x="425.0" y="397" text-anchor="middle" font-size="12" fill="#1f2937">AAAA</text>
+<rect x="450" y="380" width="36" height="26" rx="3" fill="#e5e7eb" stroke="#64748b" stroke-width="1"/>
+<text x="468.0" y="397" text-anchor="middle" font-size="12" fill="#1f2937">TSD</text>
+<text x="540" y="397" font-size="12.5" fill="#374151">moved by the proteins of L1</text>
+<text x="214" y="426" font-size="12.5" fill="#374151">copy and paste through RNA, using the reverse transcriptase made by LINE elements</text>
+<text x="390" y="466" text-anchor="middle" font-size="12" fill="#374151">Arrowheads give orientation: TIRs point at each other (inverted repeats), LTRs point the same way (direct repeats).</text>
+<text x="390" y="484" text-anchor="middle" font-size="12" fill="#374151">RT: reverse transcriptase. AAAA: A-rich 3′ end. Box lengths are schematic.</text>
+</svg>

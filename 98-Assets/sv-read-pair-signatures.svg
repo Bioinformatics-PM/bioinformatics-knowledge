@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 684" width="780" height="684" font-family="Helvetica, Arial, sans-serif">
+<rect x="4" y="4" width="772" height="676" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="390" y="32" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f2937">Short-read signatures of structural variants</text>
+<text x="390" y="53" text-anchor="middle" font-size="13" fill="#374151">Read pairs from the sample, drawn where they map on the reference (arrow = strand). A, B, C: reference segments.</text>
+<text x="22" y="98" font-size="14" font-weight="bold" fill="#1f2937">Concordant pair</text>
+<text x="22" y="117" font-size="12.5" fill="#374151">sample = reference</text>
+<text x="22" y="136" font-size="12.5" fill="#374151">→ ← facing, span ≈ fragment</text>
+<line x1="300" y1="116" x2="342" y2="116" stroke="#334155" stroke-width="3"/>
+<polygon points="350,116 340,110 340,122" fill="#334155"/>
+<line x1="418" y1="116" x2="460" y2="116" stroke="#334155" stroke-width="3"/>
+<polygon points="410,116 420,110 420,122" fill="#334155"/>
+<path d="M 350 110 Q 380.0 94 410 110" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
+<rect x="250" y="130" width="200" height="16" fill="#bfdbfe" stroke="#64748b" stroke-width="1"/>
+<text x="350.0" y="142.5" text-anchor="middle" font-size="12" fill="#1f2937">A</text>
+<rect x="450" y="130" width="140" height="16" fill="#bbf7d0" stroke="#64748b" stroke-width="1"/>
+<text x="520.0" y="142.5" text-anchor="middle" font-size="12" fill="#1f2937">B</text>
+<rect x="590" y="130" width="170" height="16" fill="#fde68a" stroke="#64748b" stroke-width="1"/>
+<text x="675.0" y="142.5" text-anchor="middle" font-size="12" fill="#1f2937">C</text>
+<text x="250" y="172" font-size="12" fill="#475569">depth</text>
+<polyline points="296,168 450,168 760,168" fill="none" stroke="#7c3aed" stroke-width="2"/>
+<text x="22" y="212" font-size="14" font-weight="bold" fill="#1f2937">Deletion of B</text>
+<text x="22" y="231" font-size="12.5" fill="#374151">sample: A C</text>
+<text x="22" y="250" font-size="12.5" fill="#374151">→ ←, span = fragment + |B|</text>
+<text x="22" y="269" font-size="12.5" fill="#374151">split read; depth drops</text>
+<line x1="385" y1="224" x2="427" y2="224" stroke="#334155" stroke-width="3"/>
+<polygon points="435,224 425,218 425,230" fill="#334155"/>
+<line x1="618" y1="224" x2="660" y2="224" stroke="#334155" stroke-width="3"/>
+<polygon points="610,224 620,218 620,230" fill="#334155"/>
+<path d="M 435 218 Q 522.5 202 610 218" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
+<text x="522.5" y="204" text-anchor="middle" font-size="12" fill="#475569">span too long</text>
+<line x1="405" y1="236" x2="442" y2="236" stroke="#334155" stroke-width="3"/>
+<polygon points="450,236 440,230 440,242" fill="#334155"/>
+<line x1="590" y1="236" x2="617" y2="236" stroke="#334155" stroke-width="3"/>
+<polygon points="625,236 615,230 615,242" fill="#334155"/>
+<line x1="450" y1="236" x2="590" y2="236" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="2,3"/>
+<text x="398" y="240" text-anchor="end" font-size="12" fill="#475569">split read</text>
+<rect x="250" y="244" width="200" height="16" fill="#bfdbfe" stroke="#64748b" stroke-width="1"/>
+<text x="350.0" y="256.5" text-anchor="middle" font-size="12" fill="#1f2937">A</text>
+<rect x="450" y="244" width="140" height="16" fill="#bbf7d0" stroke="#64748b" stroke-width="1"/>
+<text x="520.0" y="256.5" text-anchor="middle" font-size="12" fill="#1f2937">B</text>
+<rect x="590" y="244" width="170" height="16" fill="#fde68a" stroke="#64748b" stroke-width="1"/>
+<text x="675.0" y="256.5" text-anchor="middle" font-size="12" fill="#1f2937">C</text>
+<text x="250" y="286" font-size="12" fill="#475569">depth</text>
+<polyline points="296,282 450,282 450,291 590,291 590,282 760,282" fill="none" stroke="#7c3aed" stroke-width="2"/>
+<text x="22" y="326" font-size="14" font-weight="bold" fill="#1f2937">Tandem duplication of B</text>
+<text x="22" y="345" font-size="12.5" fill="#374151">sample: A B B C</text>
+<text x="22" y="364" font-size="12.5" fill="#374151">← → (outward-facing)</text>
+<text x="22" y="383" font-size="12.5" fill="#374151">depth rises</text>
+<line x1="470" y1="344" x2="512" y2="344" stroke="#334155" stroke-width="3"/>
+<polygon points="462,344 472,338 472,350" fill="#334155"/>
+<line x1="528" y1="344" x2="570" y2="344" stroke="#334155" stroke-width="3"/>
+<polygon points="578,344 568,338 568,350" fill="#334155"/>
+<path d="M 512 338 Q 520.0 322 528 338" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
+<text x="680" y="348" text-anchor="middle" font-size="12" fill="#475569">pair spans the B|B junction</text>
+<rect x="250" y="358" width="200" height="16" fill="#bfdbfe" stroke="#64748b" stroke-width="1"/>
+<text x="350.0" y="370.5" text-anchor="middle" font-size="12" fill="#1f2937">A</text>
+<rect x="450" y="358" width="140" height="16" fill="#bbf7d0" stroke="#64748b" stroke-width="1"/>
+<text x="520.0" y="370.5" text-anchor="middle" font-size="12" fill="#1f2937">B</text>
+<rect x="590" y="358" width="170" height="16" fill="#fde68a" stroke="#64748b" stroke-width="1"/>
+<text x="675.0" y="370.5" text-anchor="middle" font-size="12" fill="#1f2937">C</text>
+<text x="250" y="400" font-size="12" fill="#475569">depth</text>
+<polyline points="296,396 450,396 450,387 590,387 590,396 760,396" fill="none" stroke="#7c3aed" stroke-width="2"/>
+<text x="22" y="440" font-size="14" font-weight="bold" fill="#1f2937">Inversion of B</text>
+<text x="22" y="459" font-size="12.5" fill="#374151">sample: A B′ C (B′ = reverse</text>
+<text x="22" y="478" font-size="12.5" fill="#374151">complement of B)</text>
+<text x="22" y="497" font-size="12.5" fill="#374151">→ → and ← ←, depth unchanged</text>
+<line x1="390" y1="448" x2="432" y2="448" stroke="#334155" stroke-width="3"/>
+<polygon points="440,448 430,442 430,454" fill="#334155"/>
+<line x1="532" y1="448" x2="574" y2="448" stroke="#334155" stroke-width="3"/>
+<polygon points="582,448 572,442 572,454" fill="#334155"/>
+<path d="M 440 442 Q 486.0 426 532 442" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
+<text x="486.0" y="428" text-anchor="middle" font-size="12" fill="#475569">breakpoint A|B′</text>
+<line x1="468" y1="464" x2="510" y2="464" stroke="#334155" stroke-width="3"/>
+<polygon points="460,464 470,458 470,470" fill="#334155"/>
+<line x1="613" y1="464" x2="655" y2="464" stroke="#334155" stroke-width="3"/>
+<polygon points="605,464 615,458 615,470" fill="#334155"/>
+<line x1="510" y1="464" x2="605" y2="464" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
+<text x="705" y="468" text-anchor="middle" font-size="12" fill="#475569">breakpoint B′|C</text>
+<rect x="250" y="472" width="200" height="16" fill="#bfdbfe" stroke="#64748b" stroke-width="1"/>
+<text x="350.0" y="484.5" text-anchor="middle" font-size="12" fill="#1f2937">A</text>
+<rect x="450" y="472" width="140" height="16" fill="#bbf7d0" stroke="#64748b" stroke-width="1"/>
+<text x="520.0" y="484.5" text-anchor="middle" font-size="12" fill="#1f2937">B</text>
+<rect x="590" y="472" width="170" height="16" fill="#fde68a" stroke="#64748b" stroke-width="1"/>
+<text x="675.0" y="484.5" text-anchor="middle" font-size="12" fill="#1f2937">C</text>
+<text x="250" y="514" font-size="12" fill="#475569">depth</text>
+<polyline points="296,510 450,510 760,510" fill="none" stroke="#7c3aed" stroke-width="2"/>
+<text x="22" y="554" font-size="14" font-weight="bold" fill="#1f2937">Translocation</text>
+<text x="22" y="573" font-size="12.5" fill="#374151">sample: chr1 segment joined</text>
+<text x="22" y="592" font-size="12.5" fill="#374151">to chr5</text>
+<text x="22" y="611" font-size="12.5" fill="#374151">mates on two chromosomes</text>
+<rect x="250" y="586" width="250" height="16" fill="#bfdbfe" stroke="#64748b" stroke-width="1"/>
+<text x="375.0" y="598.5" text-anchor="middle" font-size="12" fill="#1f2937">chr1</text>
+<rect x="560" y="586" width="200" height="16" fill="#fbcfe8" stroke="#64748b" stroke-width="1"/>
+<text x="660.0" y="598.5" text-anchor="middle" font-size="12" fill="#1f2937">chr5</text>
+<line x1="425" y1="568" x2="467" y2="568" stroke="#334155" stroke-width="3"/>
+<polygon points="475,568 465,562 465,574" fill="#334155"/>
+<line x1="598" y1="568" x2="640" y2="568" stroke="#334155" stroke-width="3"/>
+<polygon points="590,568 600,562 600,574" fill="#334155"/>
+<path d="M 475 562 Q 532.5 546 590 562" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
+<text x="532.5" y="548" text-anchor="middle" font-size="12" fill="#475569">different chromosomes</text>
+<text x="250" y="628" font-size="12" fill="#475569">depth unchanged if balanced (reciprocal)</text>
+<text x="390" y="650" text-anchor="middle" font-size="12" fill="#374151">Not to scale. Depth traces: heterozygous events in a diploid genome.</text>
+<text x="390" y="668" text-anchor="middle" font-size="12" fill="#374151">A novel insertion longer than the fragment leaves pairs with one mate unmapped.</text>
+</svg>
