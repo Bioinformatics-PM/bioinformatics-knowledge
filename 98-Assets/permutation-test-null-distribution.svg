@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" width="760" height="440" font-family="Helvetica, Arial, sans-serif">
+<rect x="1" y="1" width="758" height="438" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="380.0" y="32" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f2937">Exact permutation null distribution: 5 control vs 5 treated samples</text>
+<line x1="80" y1="360" x2="730" y2="360" stroke="#64748b" stroke-width="1.5"/>
+<line x1="80" y1="360" x2="80" y2="60" stroke="#64748b" stroke-width="1.5"/>
+<rect x="81.0" y="339.9" width="13.5" height="20.1" fill="#fca5a5" stroke="#475569" stroke-width="0.6"/>
+<rect x="96.5" y="339.9" width="13.5" height="20.1" fill="#fca5a5" stroke="#475569" stroke-width="0.6"/>
+<rect x="112.0" y="339.9" width="13.5" height="20.1" fill="#93c5fd" stroke="#475569" stroke-width="0.6"/>
+<rect x="127.4" y="319.9" width="13.5" height="40.1" fill="#93c5fd" stroke="#475569" stroke-width="0.6"/>
+<rect x="142.9" y="339.9" width="13.5" height="20.1" fill="#93c5fd" stroke="#475569" stroke-width="0.6"/>
+<rect x="158.4" y="299.8" width="13.5" height="60.2" fill="#93c5fd" stroke="#475569" stroke-width="0.6"/>
+<rect x="173.9" y="299.8" width="13.5" height="60.2" fill="#93c5fd" stroke="#475569" stroke-width="0.6"/>
+<rect x="189.3" y="299.8" width="13.5" height="60.2" fill="#93c5fd" stroke="#475569" stroke-width="0.6"/>
+<rect x="204.8" y="259.7" width="13.5" height="100.3" fill="#93c5fd" stroke="#475569" stroke-width="0.6"/>
+<rect x="220.3" y="279.7" width="13.5" height="80.3" fill="#93c5fd" stroke="#475569" stroke-width="0.6"/>
+<rect x="235.8" y="219.5" width="13.5" height="140.5" fill="#93c5fd" stroke="#475569" stroke-width="0.6"/>
+<rect x="251.2" y="239.6" width="13.5" height="120.4" fill="#93c5fd" stroke="#475569" stroke-width="0.6"/>
+<rect x="266.7" y="219.5" width="13.5" height="140.5" fill="#93c5fd" stroke="#475569" stroke-width="0.6"/>
+<rect x="282.2" y="159.3" width="13.5" height="200.7" fill="#93c5fd" stroke="#475569" stroke-width="0.6"/>
+<rect x="297.7" y="219.5" width="13.5" height="140.5" fill="#93c5fd" stroke="#475569" stroke-width="0.6"/>
+<rect x="313.1" y="139.3" width="13.5" height="220.7" fill="#93c5fd" stroke="#475569" stroke-width="0.6"/>
+<rect x="328.6" y="139.3" width="13.5" height="220.7" fill="#93c5fd" stroke="#475569" stroke-width="0.6"/>
+<rect x="344.1" y="179.4" width="13.5" height="180.6" fill="#93c5fd" stroke="#475569" stroke-width="0.6"/>
+<rect x="359.6" y="99.1" width="13.5" height="260.9" fill="#93c5fd" stroke="#475569" stroke-width="0.6"/>
+<rect x="375.0" y="179.4" width="13.5" height="180.6" fill="#93c5fd" stroke="#475569" stroke-width="0.6"/>
+<rect x="390.5" y="119.2" width="13.5" height="240.8" fill="#93c5fd" stroke="#475569" stroke-width="0.6"/>
+<rect x="406.0" y="119.2" width="13.5" height="240.8" fill="#93c5fd" stroke="#475569" stroke-width="0.6"/>
+<rect x="421.5" y="179.4" width="13.5" height="180.6" fill="#93c5fd" stroke="#475569" stroke-width="0.6"/>
+<rect x="437.0" y="99.1" width="13.5" height="260.9" fill="#93c5fd" stroke="#475569" stroke-width="0.6"/>
+<rect x="452.4" y="179.4" width="13.5" height="180.6" fill="#93c5fd" stroke="#475569" stroke-width="0.6"/>
+<rect x="467.9" y="139.3" width="13.5" height="220.7" fill="#93c5fd" stroke="#475569" stroke-width="0.6"/>
+<rect x="483.4" y="139.3" width="13.5" height="220.7" fill="#93c5fd" stroke="#475569" stroke-width="0.6"/>
+<rect x="498.9" y="219.5" width="13.5" height="140.5" fill="#93c5fd" stroke="#475569" stroke-width="0.6"/>
+<rect x="514.3" y="159.3" width="13.5" height="200.7" fill="#93c5fd" stroke="#475569" stroke-width="0.6"/>
+<rect x="529.8" y="219.5" width="13.5" height="140.5" fill="#93c5fd" stroke="#475569" stroke-width="0.6"/>
+<rect x="545.3" y="239.6" width="13.5" height="120.4" fill="#93c5fd" stroke="#475569" stroke-width="0.6"/>
+<rect x="560.8" y="219.5" width="13.5" height="140.5" fill="#93c5fd" stroke="#475569" stroke-width="0.6"/>
+<rect x="576.2" y="279.7" width="13.5" height="80.3" fill="#93c5fd" stroke="#475569" stroke-width="0.6"/>
+<rect x="591.7" y="259.7" width="13.5" height="100.3" fill="#93c5fd" stroke="#475569" stroke-width="0.6"/>
+<rect x="607.2" y="299.8" width="13.5" height="60.2" fill="#93c5fd" stroke="#475569" stroke-width="0.6"/>
+<rect x="622.7" y="299.8" width="13.5" height="60.2" fill="#93c5fd" stroke="#475569" stroke-width="0.6"/>
+<rect x="638.1" y="299.8" width="13.5" height="60.2" fill="#93c5fd" stroke="#475569" stroke-width="0.6"/>
+<rect x="653.6" y="339.9" width="13.5" height="20.1" fill="#93c5fd" stroke="#475569" stroke-width="0.6"/>
+<rect x="669.1" y="319.9" width="13.5" height="40.1" fill="#93c5fd" stroke="#475569" stroke-width="0.6"/>
+<rect x="684.6" y="339.9" width="13.5" height="20.1" fill="#93c5fd" stroke="#475569" stroke-width="0.6"/>
+<rect x="700.0" y="339.9" width="13.5" height="20.1" fill="#fca5a5" stroke="#475569" stroke-width="0.6"/>
+<rect x="715.5" y="339.9" width="13.5" height="20.1" fill="#fca5a5" stroke="#475569" stroke-width="0.6"/>
+<line x1="75" y1="360.0" x2="80" y2="360.0" stroke="#64748b"/><text x="71" y="364.0" text-anchor="end" font-size="12" fill="#1f2937">0</text>
+<line x1="75" y1="159.3" x2="80" y2="159.3" stroke="#64748b"/><text x="71" y="163.3" text-anchor="end" font-size="12" fill="#1f2937">10</text>
+<line x1="95.5" y1="360" x2="95.5" y2="365" stroke="#64748b"/><text x="95.5" y="380" text-anchor="middle" font-size="12" fill="#1f2937">-0.8</text>
+<line x1="250.2" y1="360" x2="250.2" y2="365" stroke="#64748b"/><text x="250.2" y="380" text-anchor="middle" font-size="12" fill="#1f2937">-0.4</text>
+<line x1="405.0" y1="360" x2="405.0" y2="365" stroke="#64748b"/><text x="405.0" y="380" text-anchor="middle" font-size="12" fill="#1f2937">0</text>
+<line x1="559.8" y1="360" x2="559.8" y2="365" stroke="#64748b"/><text x="559.8" y="380" text-anchor="middle" font-size="12" fill="#1f2937">0.4</text>
+<line x1="714.5" y1="360" x2="714.5" y2="365" stroke="#64748b"/><text x="714.5" y="380" text-anchor="middle" font-size="12" fill="#1f2937">0.8</text>
+<line x1="706.8" y1="360" x2="706.8" y2="68" stroke="#b91c1c" stroke-width="2.2" stroke-dasharray="6 4"/><text x="706.8" y="62" text-anchor="middle" font-size="12" fill="#1f2937">observed +0.78</text>
+<line x1="103.2" y1="360" x2="103.2" y2="68" stroke="#b91c1c" stroke-width="2.2" stroke-dasharray="6 4"/><text x="103.2" y="62" text-anchor="middle" font-size="12" fill="#1f2937">mirror -0.78</text>
+<text x="405.0" y="405" text-anchor="middle" font-size="13" fill="#1f2937">difference of means (treated - control, log2 units) over all relabelings</text>
+<text x="22" y="210.0" text-anchor="middle" font-size="13" fill="#1f2937" transform="rotate(-90 22 210.0)">number of relabelings (of 252)</text>
+<text x="720" y="428" text-anchor="end" font-size="12" fill="#1f2937">red bars: |difference| at least 0.78, 4 relabelings, exact p = 4/252 = 0.016 (invented data)</text>
+</svg>
