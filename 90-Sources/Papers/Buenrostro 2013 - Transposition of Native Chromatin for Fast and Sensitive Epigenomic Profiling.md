@@ -39,7 +39,7 @@ Citation: Buenrostro JD, Giresi PG, Zaba LC, Chang HY, Greenleaf WJ. "Transposit
 | Principle | Tn5 integrates adaptors into accessible chromatin; steric hindrance in less accessible chromatin makes insertion less likely | [[Chromatin]] |
 | Readouts | Open chromatin, DNA-binding proteins, individual nucleosomes and chromatin compaction at nucleotide resolution | [[Chromatin]], [[Transcription Factor]] |
 
-Cited in [[Chromatin]].
+Cited in [[Chromatin]] and [[Enhancer]].
 
 ## How to use it
 
