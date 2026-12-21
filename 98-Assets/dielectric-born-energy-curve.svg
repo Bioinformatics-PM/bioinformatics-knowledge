@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" font-family="Helvetica, Arial, sans-serif">
+<rect x="2" y="2" width="716" height="416" rx="14" fill="#f8fafc" stroke="#94a3b8"/>
+<text x="360" y="32" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f2937">Born self-energy of a unit charge (radius 0.2 nm) versus dielectric constant</text>
+<line x1="90" y1="330.0" x2="660" y2="330.0" stroke="#cbd5e1" stroke-width="1"/>
+<text x="82" y="334.0" text-anchor="end" font-size="13" fill="#1f2937">0</text>
+<line x1="90" y1="243.3" x2="660" y2="243.3" stroke="#cbd5e1" stroke-width="1"/>
+<text x="82" y="247.3" text-anchor="end" font-size="13" fill="#1f2937">50</text>
+<line x1="90" y1="156.7" x2="660" y2="156.7" stroke="#cbd5e1" stroke-width="1"/>
+<text x="82" y="160.7" text-anchor="end" font-size="13" fill="#1f2937">100</text>
+<line x1="90" y1="70.0" x2="660" y2="70.0" stroke="#cbd5e1" stroke-width="1"/>
+<text x="82" y="74.0" text-anchor="end" font-size="13" fill="#1f2937">150</text>
+<line x1="90.0" y1="330" x2="90.0" y2="336" stroke="#64748b"/>
+<text x="90.0" y="352" text-anchor="middle" font-size="13" fill="#1f2937">1</text>
+<line x1="175.8" y1="330" x2="175.8" y2="336" stroke="#64748b"/>
+<text x="175.8" y="352" text-anchor="middle" font-size="13" fill="#1f2937">2</text>
+<line x1="289.2" y1="330" x2="289.2" y2="336" stroke="#64748b"/>
+<text x="289.2" y="352" text-anchor="middle" font-size="13" fill="#1f2937">5</text>
+<line x1="375.0" y1="330" x2="375.0" y2="336" stroke="#64748b"/>
+<text x="375.0" y="352" text-anchor="middle" font-size="13" fill="#1f2937">10</text>
+<line x1="460.8" y1="330" x2="460.8" y2="336" stroke="#64748b"/>
+<text x="460.8" y="352" text-anchor="middle" font-size="13" fill="#1f2937">20</text>
+<line x1="574.2" y1="330" x2="574.2" y2="336" stroke="#64748b"/>
+<text x="574.2" y="352" text-anchor="middle" font-size="13" fill="#1f2937">50</text>
+<line x1="660.0" y1="330" x2="660.0" y2="336" stroke="#64748b"/>
+<text x="660.0" y="352" text-anchor="middle" font-size="13" fill="#1f2937">100</text>
+<line x1="90" y1="330" x2="660" y2="330" stroke="#64748b" stroke-width="1.5"/>
+<line x1="90" y1="330" x2="90" y2="70" stroke="#64748b" stroke-width="1.5"/>
+<text x="375.0" y="374" text-anchor="middle" font-size="14" fill="#1f2937">dielectric constant of the medium, εr (log scale)</text>
+<text x="30" y="200.0" text-anchor="middle" font-size="14" fill="#1f2937" transform="rotate(-90 30 200.0)">self-energy U (kBT at 25 °C)</text>
+<polyline points="90.0,87.1 101.4,108.5 112.8,128.0 124.2,145.8 135.6,162.0 147.0,176.8 158.4,190.3 169.8,202.5 181.2,213.8 192.6,224.0 204.0,233.3 215.4,241.8 226.8,249.6 238.2,256.7 249.6,263.1 261.0,269.0 272.4,274.4 283.8,279.3 295.2,283.7 306.6,287.8 318.0,291.5 329.4,294.9 340.8,298.0 352.2,300.8 363.6,303.4 375.0,305.7 386.4,307.9 397.8,309.8 409.2,311.6 420.6,313.2 432.0,314.7 443.4,316.0 454.8,317.3 466.2,318.4 477.6,319.4 489.0,320.3 500.4,321.2 511.8,322.0 523.2,322.7 534.6,323.3 546.0,323.9 557.4,324.4 568.8,324.9 580.2,325.4 591.6,325.8 603.0,326.2 614.4,326.5 625.8,326.8 637.2,327.1 648.6,327.3 660.0,327.6" fill="none" stroke="#2563eb" stroke-width="3"/>
+<text x="117.6" y="86.0" font-size="13" fill="#1e40af">U = 140 kBT / εr</text>
+<circle cx="175.8" cy="208.6" r="6" fill="#f59e0b" stroke="#1f2937" stroke-width="1"/>
+<text x="187.8" y="198.6" text-anchor="start" font-size="13" fill="#1f2937">bilayer core, εr ≈ 2: 70 kBT</text>
+<circle cx="261.6" cy="269.3" r="6" fill="#dc2626" stroke="#1f2937" stroke-width="1"/>
+<text x="273.6" y="257.3" text-anchor="start" font-size="13" fill="#1f2937">protein interior, εr = 4 (assumed): 35 kBT</text>
+<circle cx="632.4" cy="327.0" r="6" fill="#16a34a" stroke="#1f2937" stroke-width="1"/>
+<text x="624.4" y="313.0" text-anchor="end" font-size="13" fill="#1f2937">water, εr ≈ 80: 1.75 kBT</text>
+<line x1="261.6" y1="327.0" x2="632.4" y2="327.0" stroke="#16a34a" stroke-dasharray="5 4"/>
+<line x1="235.6" y1="327.0" x2="235.6" y2="273.3" stroke="#7c3aed" stroke-width="2" marker-end="url(#arr)"/>
+<text x="229.6" y="303.1" text-anchor="end" font-size="13" fill="#5b21b6">burying: +33 kBT</text>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker></defs>
+<text x="360" y="404" text-anchor="middle" font-size="12" fill="#475569">Born model, uniform media; radius and protein εr are illustrative assumptions (see note).</text>
+</svg>
