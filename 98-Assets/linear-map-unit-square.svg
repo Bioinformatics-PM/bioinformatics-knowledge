@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 420" width="780" height="420">
+<defs>
+<marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker>
+<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+<marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+<marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+</defs>
+<rect x="1" y="1" width="778" height="418" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="390.0" y="30.0" font-family="Helvetica, Arial, sans-serif" font-size="17" text-anchor="middle" fill="#1f2937" font-weight="bold" font-style="normal">A linear map is fixed by the images of the basis vectors</text>
+<text x="390.0" y="52.0" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#475569" font-weight="normal" font-style="normal">A = [2 1; 0 1]: its columns are A e₁ = (2, 0) and A e₂ = (1, 1)</text>
+<rect x="20" y="66" width="300" height="290" rx="10" fill="#eef2f7" stroke="#cbd5e1"/>
+<clipPath id="clip0"><rect x="28" y="100" width="284" height="248"/></clipPath><g clip-path="url(#clip0)">
+<line x1="50.0" y1="326.0" x2="50.0" y2="118.0" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<line x1="50.0" y1="326.0" x2="258.0" y2="326.0" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<line x1="102.0" y1="326.0" x2="102.0" y2="118.0" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<line x1="50.0" y1="274.0" x2="258.0" y2="274.0" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<line x1="154.0" y1="326.0" x2="154.0" y2="118.0" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<line x1="50.0" y1="222.0" x2="258.0" y2="222.0" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<line x1="206.0" y1="326.0" x2="206.0" y2="118.0" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<line x1="50.0" y1="170.0" x2="258.0" y2="170.0" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<line x1="258.0" y1="326.0" x2="258.0" y2="118.0" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<line x1="50.0" y1="118.0" x2="258.0" y2="118.0" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+</g>
+<line x1="60.4" y1="274.0" x2="247.6" y2="274.0" stroke="#94a3b8" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="102.0" y1="315.6" x2="102.0" y2="128.4" stroke="#94a3b8" stroke-width="1.2" stroke-linecap="round"/>
+<polygon points="102.0,274.0 154.0,274.0 154.0,222.0 102.0,222.0" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.4" fill-opacity="0.8"/>
+<line x1="102.0" y1="274.0" x2="154.0" y2="274.0" stroke="#2563eb" stroke-width="2.6" marker-end="url(#ab)" stroke-linecap="round"/>
+<line x1="102.0" y1="274.0" x2="102.0" y2="222.0" stroke="#ea580c" stroke-width="2.6" marker-end="url(#ao)" stroke-linecap="round"/>
+<line x1="102.0" y1="274.0" x2="154.0" y2="170.0" stroke="#7c3aed" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#ap)" stroke-linecap="round"/>
+<text x="160.0" y="292.0" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#1d4ed8" font-weight="bold" font-style="normal">e₁</text>
+<text x="88.0" y="226.0" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#c2410c" font-weight="bold" font-style="normal">e₂</text>
+<text x="162.0" y="164.0" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="start" fill="#6d28d9" font-weight="bold" font-style="normal">x = (1, 2)</text>
+<text x="170.0" y="88.0" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#1f2937" font-weight="bold" font-style="normal">Input: standard grid, unit square</text>
+<text x="136.3" y="263.4" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#1f2937" font-weight="normal" font-style="normal">area 1</text>
+<rect x="340" y="66" width="420" height="290" rx="10" fill="#eef2f7" stroke="#cbd5e1"/>
+<clipPath id="clip1"><rect x="348" y="100" width="404" height="248"/></clipPath><g clip-path="url(#clip1)">
+<line x1="396.0" y1="300.0" x2="546.8" y2="149.2" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<line x1="370.0" y1="274.0" x2="671.6" y2="274.0" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<line x1="500.0" y1="300.0" x2="650.8" y2="149.2" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<line x1="422.0" y1="222.0" x2="723.6" y2="222.0" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<line x1="604.0" y1="300.0" x2="754.8" y2="149.2" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<line x1="474.0" y1="170.0" x2="775.6" y2="170.0" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+</g>
+<line x1="380.4" y1="274.0" x2="671.6" y2="274.0" stroke="#94a3b8" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="422.0" y1="315.6" x2="422.0" y2="128.4" stroke="#94a3b8" stroke-width="1.2" stroke-linecap="round"/>
+<polygon points="422.0,274.0 526.0,274.0 578.0,222.0 474.0,222.0" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.4" fill-opacity="0.8"/>
+<line x1="422.0" y1="274.0" x2="526.0" y2="274.0" stroke="#2563eb" stroke-width="2.6" marker-end="url(#ab)" stroke-linecap="round"/>
+<line x1="422.0" y1="274.0" x2="474.0" y2="222.0" stroke="#ea580c" stroke-width="2.6" marker-end="url(#ao)" stroke-linecap="round"/>
+<line x1="422.0" y1="274.0" x2="630.0" y2="170.0" stroke="#7c3aed" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#ap)" stroke-linecap="round"/>
+<text x="530.0" y="292.0" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#1d4ed8" font-weight="bold" font-style="normal">A e₁</text>
+<text x="448.0" y="222.0" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#c2410c" font-weight="bold" font-style="normal">A e₂</text>
+<text x="624.0" y="160.0" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="end" fill="#6d28d9" font-weight="bold" font-style="normal">A x = (4, 2) = 1·A e₁ + 2·A e₂</text>
+<text x="550.0" y="88.0" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#1f2937" font-weight="bold" font-style="normal">Output: grid lines stay straight and parallel</text>
+<text x="562.4" y="258.2" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#1f2937" font-weight="normal" font-style="normal">area 2 = |det A|</text>
+<text x="390.0" y="395.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#475569" font-weight="normal" font-style="normal">Linearity keeps 0 fixed and maps lines to lines; the parallelogram is spanned by the columns of A.</text>
+</svg>
