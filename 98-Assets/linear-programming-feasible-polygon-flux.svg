@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 560" font-family="Helvetica, Arial, sans-serif">
+<rect x="1" y="1" width="738" height="558" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="370.0" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#1f2937">A linear program read geometrically: the optimum is a vertex</text>
+<text x="370.0" y="54" text-anchor="middle" font-size="13" fill="#1f2937">Toy flux model (invented): maximize ATP = 2 v_f + 5 v_r, glucose v_f + v_r ≤ 10, oxygen 2 v_r ≤ 12, v ≥ 0</text>
+<rect x="80" y="80" width="400" height="400" fill="#ffffff" stroke="#94a3b8"/>
+<text x="80.0" y="498" text-anchor="middle" font-size="12" fill="#1f2937">0</text>
+<text x="72" y="484.0" text-anchor="end" font-size="12" fill="#1f2937">0</text>
+<text x="146.7" y="498" text-anchor="middle" font-size="12" fill="#1f2937">2</text>
+<text x="72" y="417.3" text-anchor="end" font-size="12" fill="#1f2937">2</text>
+<text x="213.3" y="498" text-anchor="middle" font-size="12" fill="#1f2937">4</text>
+<text x="72" y="350.7" text-anchor="end" font-size="12" fill="#1f2937">4</text>
+<text x="280.0" y="498" text-anchor="middle" font-size="12" fill="#1f2937">6</text>
+<text x="72" y="284.0" text-anchor="end" font-size="12" fill="#1f2937">6</text>
+<text x="346.7" y="498" text-anchor="middle" font-size="12" fill="#1f2937">8</text>
+<text x="72" y="217.3" text-anchor="end" font-size="12" fill="#1f2937">8</text>
+<text x="413.3" y="498" text-anchor="middle" font-size="12" fill="#1f2937">10</text>
+<text x="72" y="150.7" text-anchor="end" font-size="12" fill="#1f2937">10</text>
+<text x="480.0" y="498" text-anchor="middle" font-size="12" fill="#1f2937">12</text>
+<text x="72" y="84.0" text-anchor="end" font-size="12" fill="#1f2937">12</text>
+<text x="280.0" y="520" text-anchor="middle" font-size="13" fill="#1f2937">v_f = fermentation flux</text>
+<text x="30" y="280.0" text-anchor="middle" font-size="13" fill="#1f2937" transform="rotate(-90 30 280.0)">v_r = respiration flux</text>
+<polygon points="80.0,480.0 413.3,480.0 213.3,280.0 80.0,280.0" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="166.7" y="400.0" font-size="13" font-weight="bold" fill="#166534">feasible set</text>
+<line x1="80.0" y1="146.7" x2="413.3" y2="480.0" stroke="#d97706" stroke-width="2.2"/>
+<text x="310.0" y="346.7" font-size="12.5" fill="#b45309" stroke="#ffffff" stroke-width="4" paint-order="stroke">glucose: v_f + v_r = 10</text>
+<line x1="80.0" y1="280.0" x2="480.0" y2="280.0" stroke="#7c3aed" stroke-width="2.2"/>
+<text x="353.3" y="272.0" font-size="12.5" fill="#6d28d9" stroke="#ffffff" stroke-width="4" paint-order="stroke">oxygen: v_r = 6</text>
+<line x1="80.0" y1="346.7" x2="413.3" y2="480.0" stroke="#2563eb" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="86.0" y="340.7" font-size="12" fill="#1d4ed8" stroke="#ffffff" stroke-width="3" paint-order="stroke">z = 20</text>
+<line x1="80.0" y1="280.0" x2="480.0" y2="440.0" stroke="#2563eb" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="86.0" y="274.0" font-size="12" fill="#1d4ed8" stroke="#ffffff" stroke-width="3" paint-order="stroke">z = 30</text>
+<line x1="80.0" y1="226.7" x2="480.0" y2="386.7" stroke="#2563eb" stroke-width="2.4" stroke-dasharray=""/>
+<text x="86.0" y="220.7" font-size="12" fill="#1d4ed8" stroke="#ffffff" stroke-width="3" paint-order="stroke">z = 38</text>
+<line x1="80.0" y1="146.7" x2="480.0" y2="306.7" stroke="#2563eb" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="86.0" y="140.7" font-size="12" fill="#1d4ed8" stroke="#ffffff" stroke-width="3" paint-order="stroke">z = 50</text>
+<defs><marker id="ah" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#1d4ed8"/></marker></defs>
+<line x1="296.7" y1="213.3" x2="323.3" y2="146.7" stroke="#1d4ed8" stroke-width="2.4" marker-end="url(#ah)"/>
+<text x="330.0" y="143.3" font-size="12.5" fill="#1d4ed8">c = (2, 5)</text>
+<circle cx="80.0" cy="480.0" r="4.5" fill="#374151" stroke="#1f2937"/>
+<circle cx="413.3" cy="480.0" r="4.5" fill="#374151" stroke="#1f2937"/>
+<circle cx="213.3" cy="280.0" r="7" fill="#059669" stroke="#1f2937"/>
+<circle cx="80.0" cy="280.0" r="4.5" fill="#374151" stroke="#1f2937"/>
+<text x="500" y="100" font-size="13" fill="#1f2937" font-weight="normal">Blue lines: iso-objective lines</text>
+<text x="500" y="120" font-size="13" fill="#1f2937" font-weight="normal">2 v_f + 5 v_r = z. Slide the line in</text>
+<text x="500" y="140" font-size="13" fill="#1f2937" font-weight="normal">the direction of c (arrow) until it</text>
+<text x="500" y="160" font-size="13" fill="#1f2937" font-weight="normal">last touches the feasible set: at</text>
+<text x="500" y="180" font-size="13" fill="#1f2937" font-weight="normal">vertex (4, 6).</text>
+<text x="500" y="200" font-size="13" fill="#1f2937" font-weight="normal"></text>
+<text x="500" y="220" font-size="13" fill="#1f2937" font-weight="normal">Vertices and objective:</text>
+<text x="500" y="240" font-size="13" fill="#1f2937" font-weight="normal">(0, 0) z = 0</text>
+<text x="500" y="260" font-size="13" fill="#1f2937" font-weight="normal">(10, 0) z = 20</text>
+<text x="500" y="280" font-size="13" fill="#1f2937" font-weight="normal">(0, 6) z = 30</text>
+<text x="500" y="300" font-size="13" fill="#1f2937" font-weight="bold">(4, 6) z = 38  optimum</text>
+<text x="500" y="320" font-size="13" fill="#1f2937" font-weight="normal"></text>
+<text x="500" y="340" font-size="13" fill="#1f2937" font-weight="normal">Both uptake constraints are</text>
+<text x="500" y="360" font-size="13" fill="#1f2937" font-weight="normal">active at the optimum: oxygen</text>
+<text x="500" y="380" font-size="13" fill="#1f2937" font-weight="normal">limits respiration, the rest of</text>
+<text x="500" y="400" font-size="13" fill="#1f2937" font-weight="normal">the glucose is fermented.</text>
+</svg>
