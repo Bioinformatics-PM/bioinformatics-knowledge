@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 460" width="780" height="460">
+<rect x="2" y="2" width="776" height="456" rx="16" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="390" y="32" text-anchor="middle" font-size="18" font-weight="bold" font-family="Helvetica, Arial, sans-serif" fill="#1f2937">Confocal microscopy: the pinhole keeps only light from the focal plane</text>
+<rect x="150" y="62" width="100" height="30" rx="6" fill="#e9d5ff" stroke="#7c3aed"/>
+<text x="200" y="82" text-anchor="middle" font-size="13" font-family="Helvetica, Arial, sans-serif" fill="#1f2937">detector (PMT)</text>
+<line x1="95" y1="120" x2="193" y2="120" stroke="#475569" stroke-width="5"/>
+<line x1="207" y1="120" x2="305" y2="120" stroke="#475569" stroke-width="5"/>
+<text x="312" y="116" font-size="13" font-family="Helvetica, Arial, sans-serif" fill="#1f2937">pinhole, in a plane</text>
+<text x="312" y="131" font-size="13" font-family="Helvetica, Arial, sans-serif" fill="#1f2937">conjugate to the focus</text>
+<ellipse cx="200" cy="200" rx="78" ry="11" fill="#bfdbfe" stroke="#2563eb"/>
+<text x="285" y="204" font-size="13" font-family="Helvetica, Arial, sans-serif" fill="#1f2937">tube lens</text>
+<line x1="160" y1="300" x2="240" y2="240" stroke="#0891b2" stroke-width="4"/>
+<text x="250" y="232" font-size="13" font-family="Helvetica, Arial, sans-serif" fill="#1f2937">dichroic mirror</text>
+<line x1="345" y1="270" x2="200" y2="270" stroke="#2563eb" stroke-width="3" stroke-dasharray="2,0"/>
+<polygon points="210,265 200,270 210,275" fill="#2563eb"/>
+<text x="300" y="262" font-size="13" font-family="Helvetica, Arial, sans-serif" fill="#1f2937">laser</text>
+<ellipse cx="200" cy="345" rx="78" ry="11" fill="#bfdbfe" stroke="#2563eb"/>
+<text x="285" y="349" font-size="13" font-family="Helvetica, Arial, sans-serif" fill="#1f2937">objective</text>
+<rect x="90" y="388" width="220" height="50" rx="4" fill="#fef3c7" stroke="#d97706"/>
+<line x1="95" y1="400" x2="305" y2="400" stroke="#16a34a" stroke-width="1.2" stroke-dasharray="4,3"/>
+<line x1="95" y1="428" x2="305" y2="428" stroke="#ea580c" stroke-width="1.2" stroke-dasharray="4,3"/>
+<text x="18" y="404" font-size="12" font-family="Helvetica, Arial, sans-serif" fill="#1f2937">focal plane</text>
+<text x="18" y="432" font-size="12" font-family="Helvetica, Arial, sans-serif" fill="#1f2937">out of focus</text>
+<text x="200" y="452" text-anchor="middle" font-size="12" font-family="Helvetica, Arial, sans-serif" fill="#1f2937">specimen</text>
+<polyline points="200.0,400.0 140.0,345.0 140.0,200.0 200.0,120.0 175.0,92.0" fill="none" stroke="#16a34a" stroke-width="2.2"/>
+<polyline points="200.0,400.0 260.0,345.0 260.0,200.0 200.0,120.0 225.0,92.0" fill="none" stroke="#16a34a" stroke-width="2.2"/>
+<polyline points="200.0,428.0 148.0,345.0 162.0,200.0 200.0,152.0 226.0,122.0" fill="none" stroke="#ea580c" stroke-width="2" stroke-dasharray="6,4"/>
+<polyline points="200.0,428.0 252.0,345.0 238.0,200.0 200.0,152.0 174.0,122.0" fill="none" stroke="#ea580c" stroke-width="2" stroke-dasharray="6,4"/>
+<path d="M169,111 l10,10 M179,111 l-10,10" stroke="#b91c1c" stroke-width="2.2"/>
+<path d="M221,111 l10,10 M231,111 l-10,10" stroke="#b91c1c" stroke-width="2.2"/>
+<circle cx="200" cy="400" r="4" fill="#16a34a"/><circle cx="200" cy="428" r="4" fill="#ea580c"/>
+<text x="602" y="78" text-anchor="middle" font-size="14" font-weight="bold" font-family="Helvetica, Arial, sans-serif" fill="#1f2937">Signal from a thin fluorescent plane</text>
+<text x="602" y="96" text-anchor="middle" font-size="12" font-family="Helvetica, Arial, sans-serif" fill="#1f2937">Gaussian-beam model, point pinhole</text>
+<line x1="455" y1="380" x2="750" y2="380" stroke="#475569" stroke-width="1.5"/>
+<line x1="455" y1="380" x2="455" y2="110" stroke="#475569" stroke-width="1.5"/>
+<line x1="455.0" y1="380" x2="455.0" y2="385" stroke="#475569"/>
+<text x="455.0" y="400" text-anchor="middle" font-size="12" font-family="Helvetica, Arial, sans-serif" fill="#1f2937">-6</text>
+<line x1="504.2" y1="380" x2="504.2" y2="385" stroke="#475569"/>
+<text x="504.2" y="400" text-anchor="middle" font-size="12" font-family="Helvetica, Arial, sans-serif" fill="#1f2937">-4</text>
+<line x1="553.3" y1="380" x2="553.3" y2="385" stroke="#475569"/>
+<text x="553.3" y="400" text-anchor="middle" font-size="12" font-family="Helvetica, Arial, sans-serif" fill="#1f2937">-2</text>
+<line x1="602.5" y1="380" x2="602.5" y2="385" stroke="#475569"/>
+<text x="602.5" y="400" text-anchor="middle" font-size="12" font-family="Helvetica, Arial, sans-serif" fill="#1f2937">0</text>
+<line x1="651.7" y1="380" x2="651.7" y2="385" stroke="#475569"/>
+<text x="651.7" y="400" text-anchor="middle" font-size="12" font-family="Helvetica, Arial, sans-serif" fill="#1f2937">2</text>
+<line x1="700.8" y1="380" x2="700.8" y2="385" stroke="#475569"/>
+<text x="700.8" y="400" text-anchor="middle" font-size="12" font-family="Helvetica, Arial, sans-serif" fill="#1f2937">4</text>
+<line x1="750.0" y1="380" x2="750.0" y2="385" stroke="#475569"/>
+<text x="750.0" y="400" text-anchor="middle" font-size="12" font-family="Helvetica, Arial, sans-serif" fill="#1f2937">6</text>
+<line x1="450" y1="380.0" x2="455" y2="380.0" stroke="#475569"/>
+<text x="446" y="384.0" text-anchor="end" font-size="12" font-family="Helvetica, Arial, sans-serif" fill="#1f2937">0</text>
+<line x1="450" y1="262.6" x2="455" y2="262.6" stroke="#475569"/>
+<text x="446" y="266.6" text-anchor="end" font-size="12" font-family="Helvetica, Arial, sans-serif" fill="#1f2937">0.5</text>
+<line x1="450" y1="145.2" x2="455" y2="145.2" stroke="#475569"/>
+<text x="446" y="149.2" text-anchor="end" font-size="12" font-family="Helvetica, Arial, sans-serif" fill="#1f2937">1</text>
+<text x="602" y="420" text-anchor="middle" font-size="13" font-family="Helvetica, Arial, sans-serif" fill="#1f2937">defocus z of the plane (units of the Rayleigh range zR)</text>
+<text x="418" y="245" text-anchor="middle" font-size="13" transform="rotate(-90 418 245)" font-family="Helvetica, Arial, sans-serif" fill="#1f2937">signal (focus = 1)</text>
+<line x1="455.0" y1="145.2" x2="750.0" y2="145.2" stroke="#2563eb" stroke-width="2.5"/>
+<polyline points="455.0,373.7 456.2,373.6 457.5,373.4 458.7,373.3 459.9,373.2 461.1,373.1 462.4,373.0 463.6,372.9 464.8,372.7 466.1,372.6 467.3,372.5 468.5,372.4 469.8,372.2 471.0,372.1 472.2,371.9 473.4,371.8 474.7,371.6 475.9,371.5 477.1,371.3 478.4,371.1 479.6,371.0 480.8,370.8 482.0,370.6 483.3,370.4 484.5,370.2 485.7,370.0 487.0,369.8 488.2,369.6 489.4,369.4 490.6,369.2 491.9,369.0 493.1,368.7 494.3,368.5 495.6,368.2 496.8,368.0 498.0,367.7 499.2,367.4 500.5,367.1 501.7,366.8 502.9,366.5 504.2,366.2 505.4,365.9 506.6,365.5 507.9,365.2 509.1,364.8 510.3,364.4 511.5,364.0 512.8,363.6 514.0,363.2 515.2,362.7 516.5,362.3 517.7,361.8 518.9,361.3 520.1,360.8 521.4,360.3 522.6,359.7 523.8,359.1 525.1,358.5 526.3,357.9 527.5,357.2 528.8,356.5 530.0,355.8 531.2,355.0 532.4,354.3 533.7,353.4 534.9,352.6 536.1,351.7 537.4,350.7 538.6,349.7 539.8,348.7 541.0,347.6 542.3,346.5 543.5,345.3 544.7,344.0 546.0,342.7 547.2,341.3 548.4,339.8 549.6,338.2 550.9,336.6 552.1,334.9 553.3,333.0 554.6,331.1 555.8,329.1 557.0,326.9 558.2,324.6 559.5,322.2 560.7,319.6 561.9,316.9 563.2,314.0 564.4,311.0 565.6,307.8 566.9,304.3 568.1,300.7 569.3,296.8 570.5,292.7 571.8,288.4 573.0,283.8 574.2,278.9 575.5,273.8 576.7,268.3 577.9,262.6 579.1,256.6 580.4,250.3 581.6,243.7 582.8,236.8 584.1,229.7 585.3,222.4 586.5,215.0 587.8,207.4 589.0,199.7 590.2,192.2 591.4,184.8 592.7,177.6 593.9,170.8 595.1,164.6 596.4,159.0 597.6,154.2 598.8,150.4 600.0,147.5 601.3,145.8 602.5,145.2 603.7,145.8 605.0,147.5 606.2,150.4 607.4,154.2 608.6,159.0 609.9,164.6 611.1,170.8 612.3,177.6 613.6,184.8 614.8,192.2 616.0,199.7 617.2,207.4 618.5,215.0 619.7,222.4 620.9,229.7 622.2,236.8 623.4,243.7 624.6,250.3 625.9,256.6 627.1,262.6 628.3,268.3 629.5,273.8 630.8,278.9 632.0,283.8 633.2,288.4 634.5,292.7 635.7,296.8 636.9,300.7 638.1,304.3 639.4,307.8 640.6,311.0 641.8,314.0 643.1,316.9 644.3,319.6 645.5,322.2 646.8,324.6 648.0,326.9 649.2,329.1 650.4,331.1 651.7,333.0 652.9,334.9 654.1,336.6 655.4,338.2 656.6,339.8 657.8,341.3 659.0,342.7 660.3,344.0 661.5,345.3 662.7,346.5 664.0,347.6 665.2,348.7 666.4,349.7 667.6,350.7 668.9,351.7 670.1,352.6 671.3,353.4 672.6,354.3 673.8,355.0 675.0,355.8 676.2,356.5 677.5,357.2 678.7,357.9 679.9,358.5 681.2,359.1 682.4,359.7 683.6,360.3 684.9,360.8 686.1,361.3 687.3,361.8 688.5,362.3 689.8,362.7 691.0,363.2 692.2,363.6 693.5,364.0 694.7,364.4 695.9,364.8 697.1,365.2 698.4,365.5 699.6,365.9 700.8,366.2 702.1,366.5 703.3,366.8 704.5,367.1 705.8,367.4 707.0,367.7 708.2,368.0 709.4,368.2 710.7,368.5 711.9,368.7 713.1,369.0 714.4,369.2 715.6,369.4 716.8,369.6 718.0,369.8 719.3,370.0 720.5,370.2 721.7,370.4 723.0,370.6 724.2,370.8 725.4,371.0 726.6,371.1 727.9,371.3 729.1,371.5 730.3,371.6 731.6,371.8 732.8,371.9 734.0,372.1 735.2,372.2 736.5,372.4 737.7,372.5 738.9,372.6 740.2,372.7 741.4,372.9 742.6,373.0 743.9,373.1 745.1,373.2 746.3,373.3 747.5,373.4 748.8,373.6 750.0,373.7" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+<line x1="577.9" y1="262.6" x2="627.1" y2="262.6" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="635.1" y="266.6" font-size="12" font-family="Helvetica, Arial, sans-serif" fill="#1f2937">FWHM = 2 zR</text>
+<text x="659.0" y="137.2" font-size="12" font-family="Helvetica, Arial, sans-serif" fill="#1f2937">widefield: constant</text>
+<text x="651.7" y="328.3" font-size="12" font-family="Helvetica, Arial, sans-serif" fill="#1f2937">confocal: 1/(1 + z²)</text>
+</svg>
