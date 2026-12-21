@@ -35,8 +35,9 @@ Philosophy of science is easy to caricature. The encyclopedia gives authoritativ
 | Same entry, responses | Survey of attempts to answer or dissolve the problem | [[Inductive Reasoning]], [[Falsifiability]] |
 | "Abduction" (Igor Douven) | Abduction as inference to the best explanation, its forms and criticisms | [[Abductive Reasoning]] |
 | "Simplicity" | Simplicity and parsimony as theoretical virtues, Ockham's razor | [[Occam's Razor]] |
+| "Simpson's Paradox" | Reversal of an association when data are pooled across groups, and its causal reading | [[Simpson's Paradox]] |
 
-Cited in [[Inductive Reasoning]], [[Abductive Reasoning]] and [[Occam's Razor]].
+Cited in [[Inductive Reasoning]], [[Abductive Reasoning]], [[Occam's Razor]] and [[Simpson's Paradox]].
 
 ## How to use it
 
