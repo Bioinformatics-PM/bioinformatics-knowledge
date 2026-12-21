@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="Helvetica, Arial, sans-serif">
+<rect x="2" y="2" width="756" height="326" rx="16" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="380" y="34" text-anchor="middle" font-size="18" font-weight="bold" fill="#1f2937">16S rRNA gene: conserved backbone, nine variable regions</text>
+<text x="380" y="56" text-anchor="middle" font-size="13" fill="#475569">schematic, about 1,500 nt; region boundaries approximate (E. coli numbering, definitions vary)</text>
+<rect x="50" y="110" width="660" height="34" rx="4" fill="#cbd5e1" stroke="#64748b" stroke-width="1.2"/>
+<rect x="79.6" y="110" width="12.9" height="34" fill="#fbcfe8" stroke="#be185d" stroke-width="1"/>
+<text x="86.0" y="100" text-anchor="middle" font-size="13" font-weight="bold" fill="#9d174d">V1</text>
+<rect x="108.7" y="110" width="45.0" height="34" fill="#fbcfe8" stroke="#be185d" stroke-width="1"/>
+<text x="131.2" y="100" text-anchor="middle" font-size="13" font-weight="bold" fill="#9d174d">V2</text>
+<rect x="235.6" y="110" width="27.4" height="34" fill="#fbcfe8" stroke="#be185d" stroke-width="1"/>
+<text x="249.3" y="100" text-anchor="middle" font-size="13" font-weight="bold" fill="#9d174d">V3</text>
+<rect x="296.9" y="110" width="45.4" height="34" fill="#fbcfe8" stroke="#be185d" stroke-width="1"/>
+<text x="319.6" y="100" text-anchor="middle" font-size="13" font-weight="bold" fill="#9d174d">V4</text>
+<rect x="402.3" y="110" width="24.4" height="34" fill="#fbcfe8" stroke="#be185d" stroke-width="1"/>
+<text x="414.5" y="100" text-anchor="middle" font-size="13" font-weight="bold" fill="#9d174d">V5</text>
+<rect x="472.6" y="110" width="24.4" height="34" fill="#fbcfe8" stroke="#be185d" stroke-width="1"/>
+<text x="484.8" y="100" text-anchor="middle" font-size="13" font-weight="bold" fill="#9d174d">V6</text>
+<rect x="528.7" y="110" width="24.0" height="34" fill="#fbcfe8" stroke="#be185d" stroke-width="1"/>
+<text x="540.7" y="100" text-anchor="middle" font-size="13" font-weight="bold" fill="#9d174d">V7</text>
+<rect x="582.7" y="110" width="21.9" height="34" fill="#fbcfe8" stroke="#be185d" stroke-width="1"/>
+<text x="593.6" y="100" text-anchor="middle" font-size="13" font-weight="bold" fill="#9d174d">V8</text>
+<rect x="665.0" y="110" width="12.9" height="34" fill="#fbcfe8" stroke="#be185d" stroke-width="1"/>
+<text x="671.4" y="100" text-anchor="middle" font-size="13" font-weight="bold" fill="#9d174d">V9</text>
+<line x1="50.0" y1="148" x2="50.0" y2="156" stroke="#64748b" stroke-width="1.2"/>
+<text x="50.0" y="171" text-anchor="middle" font-size="12" fill="#1f2937">0</text>
+<line x1="264.3" y1="148" x2="264.3" y2="156" stroke="#64748b" stroke-width="1.2"/>
+<text x="264.3" y="171" text-anchor="middle" font-size="12" fill="#1f2937">500</text>
+<line x1="478.6" y1="148" x2="478.6" y2="156" stroke="#64748b" stroke-width="1.2"/>
+<text x="478.6" y="171" text-anchor="middle" font-size="12" fill="#1f2937">1000</text>
+<line x1="692.9" y1="148" x2="692.9" y2="156" stroke="#64748b" stroke-width="1.2"/>
+<text x="692.9" y="171" text-anchor="middle" font-size="12" fill="#1f2937">1500</text>
+<text x="714" y="171" font-size="12" fill="#1f2937">nt</text>
+<polygon points="270.7,196 284.4,196 292.4,202 284.4,208 270.7,208" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1"/>
+<polygon points="395.4,196 381.3,196 373.3,202 381.3,208 395.4,208" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1"/>
+<text x="264.7" y="206" text-anchor="end" font-size="12" fill="#1f2937">forward primer</text>
+<text x="401.4" y="206" font-size="12" fill="#1f2937">reverse primer</text>
+<line x1="270.7" y1="222" x2="395.4" y2="222" stroke="#1d4ed8" stroke-width="2"/>
+<line x1="270.7" y1="216" x2="270.7" y2="228" stroke="#1d4ed8" stroke-width="2"/>
+<line x1="395.4" y1="216" x2="395.4" y2="228" stroke="#1d4ed8" stroke-width="2"/>
+<text x="333.1" y="242" text-anchor="middle" font-size="12" fill="#1f2937">short-read amplicon (here V4)</text>
+<line x1="50" y1="262" x2="710" y2="262" stroke="#047857" stroke-width="2"/>
+<line x1="50" y1="256" x2="50" y2="268" stroke="#047857" stroke-width="2"/>
+<line x1="710" y1="256" x2="710" y2="268" stroke="#047857" stroke-width="2"/>
+<text x="380" y="282" text-anchor="middle" font-size="12" fill="#1f2937">long-read amplicon: whole gene, V1 to V9</text>
+<rect x="120" y="298" width="18" height="14" fill="#cbd5e1" stroke="#64748b"/>
+<text x="144" y="310" font-size="12" fill="#1f2937">conserved: primer sites, anchors the alignment</text>
+<rect x="440" y="298" width="18" height="14" fill="#fbcfe8" stroke="#be185d"/>
+<text x="464" y="310" font-size="12" fill="#1f2937">variable: distinguishes taxa</text>
+</svg>
