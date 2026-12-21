@@ -33,8 +33,10 @@ Philosophy of science is easy to caricature. The encyclopedia gives authoritativ
 |---|---|---|
 | "The Problem of Induction" (Leah Henderson), Hume's problem | The problem originates in David Hume's *A Treatise of Human Nature* (1739), Book 1, part iii, section 6: the challenge is to find the foundation, the "logic" or "process of argument", of inferences from observed to unobserved cases, and Hume argues that no such argument can be given without circularity | [[Inductive Reasoning]] |
 | Same entry, responses | Survey of attempts to answer or dissolve the problem | [[Inductive Reasoning]], [[Falsifiability]] |
+| "Abduction" (Igor Douven) | Abduction as inference to the best explanation, its forms and criticisms | [[Abductive Reasoning]] |
+| "Simplicity" | Simplicity and parsimony as theoretical virtues, Ockham's razor | [[Occam's Razor]] |
 
-Cited in [[Inductive Reasoning]].
+Cited in [[Inductive Reasoning]], [[Abductive Reasoning]] and [[Occam's Razor]].
 
 ## How to use it
 
