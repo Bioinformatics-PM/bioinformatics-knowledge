@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 470" width="780" height="470" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<rect x="1" y="1" width="778" height="468" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="24" y="34" font-size="17" font-weight="bold" fill="#1f2937">A de Bruijn graph as adjacency lists and as CSR (toy GATTACAGATTC, k = 3)</text>
+<text x="24" y="58" font-size="13" fill="#1f2937">vertices = 2-mers (id in grey), one edge per 3-mer occurrence: 8 vertices, m = 10 edges</text>
+<line x1="218.9" y1="139.1" x2="277.0" y2="167.1" stroke="#475569" stroke-width="3.2" marker-end="url(#arr)"/>
+<text x="254.9" y="138.7" font-size="13" font-weight="bold" fill="#b45309" text-anchor="middle">×2</text>
+<line x1="302.4" y1="197.5" x2="316.7" y2="260.4" stroke="#475569" stroke-width="3.2" marker-end="url(#arr)"/>
+<text x="325.2" y="225.4" font-size="13" font-weight="bold" fill="#b45309" text-anchor="middle">×2</text>
+<line x1="308.8" y1="299.2" x2="268.6" y2="349.6" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+<line x1="233.2" y1="367.6" x2="168.8" y2="367.6" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+<line x1="132.7" y1="351.2" x2="92.5" y2="300.8" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+<line x1="82.8" y1="262.3" x2="97.2" y2="199.5" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+<line x1="121.2" y1="168.0" x2="179.3" y2="140.0" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+<line x1="327.5" y1="303.1" x2="345.9" y2="369.8" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+<circle cx="200.0" cy="130.0" r="21" fill="#fde68a" stroke="#64748b" stroke-width="1.5"/>
+<text x="200.0" y="135.0" font-size="14" font-weight="bold" fill="#1f2937" text-anchor="middle">GA</text>
+<text x="226.0" y="114.0" font-size="12" fill="#64748b" text-anchor="middle">0</text>
+<circle cx="297.7" cy="177.1" r="21" fill="#bfdbfe" stroke="#64748b" stroke-width="1.5"/>
+<text x="297.7" y="182.1" font-size="14" font-weight="bold" fill="#1f2937" text-anchor="middle">AT</text>
+<text x="323.7" y="161.1" font-size="12" fill="#64748b" text-anchor="middle">1</text>
+<circle cx="321.9" cy="282.8" r="21" fill="#bfdbfe" stroke="#64748b" stroke-width="1.5"/>
+<text x="321.9" y="287.8" font-size="14" font-weight="bold" fill="#1f2937" text-anchor="middle">TT</text>
+<text x="347.9" y="266.8" font-size="12" fill="#64748b" text-anchor="middle">2</text>
+<circle cx="254.2" cy="367.6" r="21" fill="#bfdbfe" stroke="#64748b" stroke-width="1.5"/>
+<text x="254.2" y="372.6" font-size="14" font-weight="bold" fill="#1f2937" text-anchor="middle">TA</text>
+<text x="280.2" y="351.6" font-size="12" fill="#64748b" text-anchor="middle">3</text>
+<circle cx="145.8" cy="367.6" r="21" fill="#bfdbfe" stroke="#64748b" stroke-width="1.5"/>
+<text x="145.8" y="372.6" font-size="14" font-weight="bold" fill="#1f2937" text-anchor="middle">AC</text>
+<text x="119.8" y="351.6" font-size="12" fill="#64748b" text-anchor="middle">4</text>
+<circle cx="78.1" cy="282.8" r="21" fill="#bfdbfe" stroke="#64748b" stroke-width="1.5"/>
+<text x="78.1" y="287.8" font-size="14" font-weight="bold" fill="#1f2937" text-anchor="middle">CA</text>
+<text x="52.1" y="266.8" font-size="12" fill="#64748b" text-anchor="middle">5</text>
+<circle cx="102.3" cy="177.1" r="21" fill="#bfdbfe" stroke="#64748b" stroke-width="1.5"/>
+<text x="102.3" y="182.1" font-size="14" font-weight="bold" fill="#1f2937" text-anchor="middle">AG</text>
+<text x="76.3" y="161.1" font-size="12" fill="#64748b" text-anchor="middle">6</text>
+<circle cx="352.0" cy="392.0" r="21" fill="#fde68a" stroke="#64748b" stroke-width="1.5"/>
+<text x="352.0" y="397.0" font-size="14" font-weight="bold" fill="#1f2937" text-anchor="middle">TC</text>
+<text x="378.0" y="376.0" font-size="12" fill="#64748b" text-anchor="middle">7</text>
+<text x="200" y="260" font-size="12" fill="#1f2937" text-anchor="middle">cycle = repeat GATT</text>
+<text x="24" y="448" font-size="12" fill="#1f2937">yellow: start (out − in = 1) and end (in − out = 1) of the Eulerian path</text>
+<text x="420" y="92" font-size="14" font-weight="bold" fill="#1f2937">Adjacency lists (multiset rows)</text>
+<text x="420" y="116" font-size="13" fill="#1f2937" font-family="Menlo, Consolas, monospace">0 GA: 1 1</text>
+<text x="420" y="135" font-size="13" fill="#1f2937" font-family="Menlo, Consolas, monospace">1 AT: 2 2</text>
+<text x="420" y="154" font-size="13" fill="#1f2937" font-family="Menlo, Consolas, monospace">2 TT: 3 7</text>
+<text x="420" y="173" font-size="13" fill="#1f2937" font-family="Menlo, Consolas, monospace">3 TA: 4</text>
+<text x="580" y="116" font-size="13" fill="#1f2937" font-family="Menlo, Consolas, monospace">4 AC: 5</text>
+<text x="580" y="135" font-size="13" fill="#1f2937" font-family="Menlo, Consolas, monospace">5 CA: 6</text>
+<text x="580" y="154" font-size="13" fill="#1f2937" font-family="Menlo, Consolas, monospace">6 AG: 0</text>
+<text x="580" y="173" font-size="13" fill="#1f2937" font-family="Menlo, Consolas, monospace">7 TC: (empty)</text>
+<text x="420" y="210" font-size="14" font-weight="bold" fill="#1f2937">indptr (n + 1 = 9 entries)</text>
+<rect x="420" y="232" width="30" height="28" fill="#e2e8f0" stroke="#64748b"/>
+<text x="435.0" y="251" font-size="14" fill="#1f2937" text-anchor="middle">0</text>
+<text x="435.0" y="227" font-size="12" fill="#64748b" text-anchor="middle">0</text>
+<rect x="450" y="232" width="30" height="28" fill="#e2e8f0" stroke="#64748b"/>
+<text x="465.0" y="251" font-size="14" fill="#1f2937" text-anchor="middle">2</text>
+<text x="465.0" y="227" font-size="12" fill="#64748b" text-anchor="middle">1</text>
+<rect x="480" y="232" width="30" height="28" fill="#e2e8f0" stroke="#64748b"/>
+<text x="495.0" y="251" font-size="14" fill="#1f2937" text-anchor="middle">4</text>
+<text x="495.0" y="227" font-size="12" fill="#64748b" text-anchor="middle">2</text>
+<rect x="510" y="232" width="30" height="28" fill="#e2e8f0" stroke="#64748b"/>
+<text x="525.0" y="251" font-size="14" fill="#1f2937" text-anchor="middle">6</text>
+<text x="525.0" y="227" font-size="12" fill="#64748b" text-anchor="middle">3</text>
+<rect x="540" y="232" width="30" height="28" fill="#e2e8f0" stroke="#64748b"/>
+<text x="555.0" y="251" font-size="14" fill="#1f2937" text-anchor="middle">7</text>
+<text x="555.0" y="227" font-size="12" fill="#64748b" text-anchor="middle">4</text>
+<rect x="570" y="232" width="30" height="28" fill="#e2e8f0" stroke="#64748b"/>
+<text x="585.0" y="251" font-size="14" fill="#1f2937" text-anchor="middle">8</text>
+<text x="585.0" y="227" font-size="12" fill="#64748b" text-anchor="middle">5</text>
+<rect x="600" y="232" width="30" height="28" fill="#e2e8f0" stroke="#64748b"/>
+<text x="615.0" y="251" font-size="14" fill="#1f2937" text-anchor="middle">9</text>
+<text x="615.0" y="227" font-size="12" fill="#64748b" text-anchor="middle">6</text>
+<rect x="630" y="232" width="30" height="28" fill="#e2e8f0" stroke="#64748b"/>
+<text x="645.0" y="251" font-size="14" fill="#1f2937" text-anchor="middle">10</text>
+<text x="645.0" y="227" font-size="12" fill="#64748b" text-anchor="middle">7</text>
+<rect x="660" y="232" width="30" height="28" fill="#e2e8f0" stroke="#64748b"/>
+<text x="675.0" y="251" font-size="14" fill="#1f2937" text-anchor="middle">10</text>
+<text x="675.0" y="227" font-size="12" fill="#64748b" text-anchor="middle">8</text>
+<text x="420" y="300" font-size="14" font-weight="bold" fill="#1f2937">indices (m = 10 entries)</text>
+<rect x="420" y="322" width="30" height="28" fill="#bbf7d0" stroke="#64748b"/>
+<text x="435.0" y="341" font-size="14" fill="#1f2937" text-anchor="middle">1</text>
+<text x="435.0" y="317" font-size="12" fill="#64748b" text-anchor="middle">0</text>
+<rect x="450" y="322" width="30" height="28" fill="#bbf7d0" stroke="#64748b"/>
+<text x="465.0" y="341" font-size="14" fill="#1f2937" text-anchor="middle">1</text>
+<text x="465.0" y="317" font-size="12" fill="#64748b" text-anchor="middle">1</text>
+<rect x="480" y="322" width="30" height="28" fill="#fbcfe8" stroke="#64748b"/>
+<text x="495.0" y="341" font-size="14" fill="#1f2937" text-anchor="middle">2</text>
+<text x="495.0" y="317" font-size="12" fill="#64748b" text-anchor="middle">2</text>
+<rect x="510" y="322" width="30" height="28" fill="#fbcfe8" stroke="#64748b"/>
+<text x="525.0" y="341" font-size="14" fill="#1f2937" text-anchor="middle">2</text>
+<text x="525.0" y="317" font-size="12" fill="#64748b" text-anchor="middle">3</text>
+<rect x="540" y="322" width="30" height="28" fill="#bbf7d0" stroke="#64748b"/>
+<text x="555.0" y="341" font-size="14" fill="#1f2937" text-anchor="middle">3</text>
+<text x="555.0" y="317" font-size="12" fill="#64748b" text-anchor="middle">4</text>
+<rect x="570" y="322" width="30" height="28" fill="#bbf7d0" stroke="#64748b"/>
+<text x="585.0" y="341" font-size="14" fill="#1f2937" text-anchor="middle">7</text>
+<text x="585.0" y="317" font-size="12" fill="#64748b" text-anchor="middle">5</text>
+<rect x="600" y="322" width="30" height="28" fill="#fbcfe8" stroke="#64748b"/>
+<text x="615.0" y="341" font-size="14" fill="#1f2937" text-anchor="middle">4</text>
+<text x="615.0" y="317" font-size="12" fill="#64748b" text-anchor="middle">6</text>
+<rect x="630" y="322" width="30" height="28" fill="#bbf7d0" stroke="#64748b"/>
+<text x="645.0" y="341" font-size="14" fill="#1f2937" text-anchor="middle">5</text>
+<text x="645.0" y="317" font-size="12" fill="#64748b" text-anchor="middle">7</text>
+<rect x="660" y="322" width="30" height="28" fill="#fbcfe8" stroke="#64748b"/>
+<text x="675.0" y="341" font-size="14" fill="#1f2937" text-anchor="middle">6</text>
+<text x="675.0" y="317" font-size="12" fill="#64748b" text-anchor="middle">8</text>
+<rect x="690" y="322" width="30" height="28" fill="#bbf7d0" stroke="#64748b"/>
+<text x="705.0" y="341" font-size="14" fill="#1f2937" text-anchor="middle">0</text>
+<text x="705.0" y="317" font-size="12" fill="#64748b" text-anchor="middle">9</text>
+<path d="M423,358 v6 H477 v-6" fill="none" stroke="#475569" stroke-width="1.3"/>
+<text x="450.0" y="380" font-size="12" fill="#1f2937" text-anchor="middle">row 0</text>
+<path d="M483,358 v6 H537 v-6" fill="none" stroke="#475569" stroke-width="1.3"/>
+<text x="510.0" y="380" font-size="12" fill="#1f2937" text-anchor="middle">row 1</text>
+<path d="M543,358 v6 H597 v-6" fill="none" stroke="#475569" stroke-width="1.3"/>
+<text x="570.0" y="380" font-size="12" fill="#1f2937" text-anchor="middle">row 2</text>
+<path d="M603,358 v6 H627 v-6" fill="none" stroke="#475569" stroke-width="1.3"/>
+<text x="615.0" y="380" font-size="12" fill="#1f2937" text-anchor="middle">3</text>
+<path d="M633,358 v6 H657 v-6" fill="none" stroke="#475569" stroke-width="1.3"/>
+<text x="645.0" y="380" font-size="12" fill="#1f2937" text-anchor="middle">4</text>
+<path d="M663,358 v6 H687 v-6" fill="none" stroke="#475569" stroke-width="1.3"/>
+<text x="675.0" y="380" font-size="12" fill="#1f2937" text-anchor="middle">5</text>
+<path d="M693,358 v6 H717 v-6" fill="none" stroke="#475569" stroke-width="1.3"/>
+<text x="705.0" y="380" font-size="12" fill="#1f2937" text-anchor="middle">6</text>
+<text x="420" y="408" font-size="13" fill="#1f2937">out-neighbours of u = indices[indptr[u] : indptr[u + 1]]</text>
+<text x="420" y="428" font-size="13" fill="#1f2937">row 7 (TC) is empty: indptr[7] = indptr[8] = 10</text>
+<text x="420" y="448" font-size="13" fill="#1f2937">memory: (n + 1) + m integers, versus n² = 64 matrix cells</text>
+</svg>
