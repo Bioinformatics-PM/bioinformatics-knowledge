@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" width="760" height="420" font-family="Helvetica, Arial, sans-serif">
+<rect x="0" y="0" width="760" height="420" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="380" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#1f2937">Same 12 cultures, same 4 processing days: two allocations</text>
+<text x="190" y="66" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f2937">Completely randomized</text>
+<text x="190" y="86" text-anchor="middle" font-size="12" fill="#475569">12 units shuffled over all 12 slots</text>
+<rect x="35" y="100" width="72" height="200" rx="8" fill="#e2e8f0" stroke="#94a3b8"/>
+<text x="71" y="120" text-anchor="middle" font-size="13" fill="#1f2937">day 1</text>
+<rect x="41" y="132" width="60" height="44" rx="6" fill="#bbf7d0" stroke="#16a34a"/>
+<text x="71" y="159" text-anchor="middle" font-size="13" fill="#1f2937">drugB</text>
+<rect x="41" y="186" width="60" height="44" rx="6" fill="#bbf7d0" stroke="#16a34a"/>
+<text x="71" y="213" text-anchor="middle" font-size="13" fill="#1f2937">drugB</text>
+<rect x="41" y="240" width="60" height="44" rx="6" fill="#bfdbfe" stroke="#3b82f6"/>
+<text x="71" y="267" text-anchor="middle" font-size="13" fill="#1f2937">ctrl</text>
+<rect x="115" y="100" width="72" height="200" rx="8" fill="#e2e8f0" stroke="#94a3b8"/>
+<text x="151" y="120" text-anchor="middle" font-size="13" fill="#1f2937">day 2</text>
+<rect x="121" y="132" width="60" height="44" rx="6" fill="#fde68a" stroke="#d97706"/>
+<text x="151" y="159" text-anchor="middle" font-size="13" fill="#1f2937">drugA</text>
+<rect x="121" y="186" width="60" height="44" rx="6" fill="#fde68a" stroke="#d97706"/>
+<text x="151" y="213" text-anchor="middle" font-size="13" fill="#1f2937">drugA</text>
+<rect x="121" y="240" width="60" height="44" rx="6" fill="#fde68a" stroke="#d97706"/>
+<text x="151" y="267" text-anchor="middle" font-size="13" fill="#1f2937">drugA</text>
+<rect x="195" y="100" width="72" height="200" rx="8" fill="#e2e8f0" stroke="#94a3b8"/>
+<text x="231" y="120" text-anchor="middle" font-size="13" fill="#1f2937">day 3</text>
+<rect x="201" y="132" width="60" height="44" rx="6" fill="#bbf7d0" stroke="#16a34a"/>
+<text x="231" y="159" text-anchor="middle" font-size="13" fill="#1f2937">drugB</text>
+<rect x="201" y="186" width="60" height="44" rx="6" fill="#bfdbfe" stroke="#3b82f6"/>
+<text x="231" y="213" text-anchor="middle" font-size="13" fill="#1f2937">ctrl</text>
+<rect x="201" y="240" width="60" height="44" rx="6" fill="#fde68a" stroke="#d97706"/>
+<text x="231" y="267" text-anchor="middle" font-size="13" fill="#1f2937">drugA</text>
+<rect x="275" y="100" width="72" height="200" rx="8" fill="#e2e8f0" stroke="#94a3b8"/>
+<text x="311" y="120" text-anchor="middle" font-size="13" fill="#1f2937">day 4</text>
+<rect x="281" y="132" width="60" height="44" rx="6" fill="#bbf7d0" stroke="#16a34a"/>
+<text x="311" y="159" text-anchor="middle" font-size="13" fill="#1f2937">drugB</text>
+<rect x="281" y="186" width="60" height="44" rx="6" fill="#bfdbfe" stroke="#3b82f6"/>
+<text x="311" y="213" text-anchor="middle" font-size="13" fill="#1f2937">ctrl</text>
+<rect x="281" y="240" width="60" height="44" rx="6" fill="#bfdbfe" stroke="#3b82f6"/>
+<text x="311" y="267" text-anchor="middle" font-size="13" fill="#1f2937">ctrl</text>
+<text x="190" y="326" text-anchor="middle" font-size="13" fill="#1f2937">3 of the 4 drugA cultures fall on day 2:</text>
+<text x="190" y="346" text-anchor="middle" font-size="13" fill="#1f2937">drugA is partly confounded with that day</text>
+<text x="570" y="66" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f2937">Randomized complete blocks</text>
+<text x="570" y="86" text-anchor="middle" font-size="12" fill="#475569">each day = one block, order shuffled within it</text>
+<rect x="415" y="100" width="72" height="200" rx="8" fill="#e2e8f0" stroke="#94a3b8"/>
+<text x="451" y="120" text-anchor="middle" font-size="13" fill="#1f2937">day 1</text>
+<rect x="421" y="132" width="60" height="44" rx="6" fill="#fde68a" stroke="#d97706"/>
+<text x="451" y="159" text-anchor="middle" font-size="13" fill="#1f2937">drugA</text>
+<rect x="421" y="186" width="60" height="44" rx="6" fill="#bbf7d0" stroke="#16a34a"/>
+<text x="451" y="213" text-anchor="middle" font-size="13" fill="#1f2937">drugB</text>
+<rect x="421" y="240" width="60" height="44" rx="6" fill="#bfdbfe" stroke="#3b82f6"/>
+<text x="451" y="267" text-anchor="middle" font-size="13" fill="#1f2937">ctrl</text>
+<rect x="495" y="100" width="72" height="200" rx="8" fill="#e2e8f0" stroke="#94a3b8"/>
+<text x="531" y="120" text-anchor="middle" font-size="13" fill="#1f2937">day 2</text>
+<rect x="501" y="132" width="60" height="44" rx="6" fill="#bbf7d0" stroke="#16a34a"/>
+<text x="531" y="159" text-anchor="middle" font-size="13" fill="#1f2937">drugB</text>
+<rect x="501" y="186" width="60" height="44" rx="6" fill="#fde68a" stroke="#d97706"/>
+<text x="531" y="213" text-anchor="middle" font-size="13" fill="#1f2937">drugA</text>
+<rect x="501" y="240" width="60" height="44" rx="6" fill="#bfdbfe" stroke="#3b82f6"/>
+<text x="531" y="267" text-anchor="middle" font-size="13" fill="#1f2937">ctrl</text>
+<rect x="575" y="100" width="72" height="200" rx="8" fill="#e2e8f0" stroke="#94a3b8"/>
+<text x="611" y="120" text-anchor="middle" font-size="13" fill="#1f2937">day 3</text>
+<rect x="581" y="132" width="60" height="44" rx="6" fill="#bbf7d0" stroke="#16a34a"/>
+<text x="611" y="159" text-anchor="middle" font-size="13" fill="#1f2937">drugB</text>
+<rect x="581" y="186" width="60" height="44" rx="6" fill="#fde68a" stroke="#d97706"/>
+<text x="611" y="213" text-anchor="middle" font-size="13" fill="#1f2937">drugA</text>
+<rect x="581" y="240" width="60" height="44" rx="6" fill="#bfdbfe" stroke="#3b82f6"/>
+<text x="611" y="267" text-anchor="middle" font-size="13" fill="#1f2937">ctrl</text>
+<rect x="655" y="100" width="72" height="200" rx="8" fill="#e2e8f0" stroke="#94a3b8"/>
+<text x="691" y="120" text-anchor="middle" font-size="13" fill="#1f2937">day 4</text>
+<rect x="661" y="132" width="60" height="44" rx="6" fill="#bbf7d0" stroke="#16a34a"/>
+<text x="691" y="159" text-anchor="middle" font-size="13" fill="#1f2937">drugB</text>
+<rect x="661" y="186" width="60" height="44" rx="6" fill="#bfdbfe" stroke="#3b82f6"/>
+<text x="691" y="213" text-anchor="middle" font-size="13" fill="#1f2937">ctrl</text>
+<rect x="661" y="240" width="60" height="44" rx="6" fill="#fde68a" stroke="#d97706"/>
+<text x="691" y="267" text-anchor="middle" font-size="13" fill="#1f2937">drugA</text>
+<text x="570" y="326" text-anchor="middle" font-size="13" fill="#1f2937">every day holds each treatment once:</text>
+<text x="570" y="346" text-anchor="middle" font-size="13" fill="#1f2937">day effects cancel in treatment differences</text>
+<line x1="380" y1="60" x2="380" y2="352" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+<rect x="190" y="372" width="26" height="18" rx="4" fill="#bfdbfe" stroke="#3b82f6"/>
+<text x="224" y="386" font-size="13" fill="#1f2937">ctrl</text>
+<rect x="320" y="372" width="26" height="18" rx="4" fill="#fde68a" stroke="#d97706"/>
+<text x="354" y="386" font-size="13" fill="#1f2937">drugA</text>
+<rect x="450" y="372" width="26" height="18" rx="4" fill="#bbf7d0" stroke="#16a34a"/>
+<text x="484" y="386" font-size="13" fill="#1f2937">drugB</text>
+<text x="380" y="410" text-anchor="middle" font-size="12" fill="#475569">Layouts drawn by the code of this note (Python random, seed 2); invented experiment</text>
+</svg>
