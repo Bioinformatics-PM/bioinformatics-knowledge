@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 500" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="780" height="500" rx="14" fill="#f8fafc"/>
+  <text x="390" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#1f2937">Virtual pages, page tables and physical frames</text>
+  <text x="390" y="50" text-anchor="middle" font-size="13" fill="#475569">each process sees its own address space; the kernel maps its pages to frames, files or nothing yet</text>
+
+  <!-- process A -->
+  <text x="95" y="82" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f2937">process A</text>
+  <rect x="40" y="92" width="110" height="34" fill="#fde68a" stroke="#64748b"/><text x="95" y="114" text-anchor="middle" font-size="12" fill="#1f2937">stack</text>
+  <rect x="40" y="126" width="110" height="34" fill="#f1f5f9" stroke="#64748b" stroke-dasharray="4 3"/><text x="95" y="148" text-anchor="middle" font-size="12" fill="#1f2937">unused (no page)</text>
+  <rect x="40" y="160" width="110" height="34" fill="#bbf7d0" stroke="#64748b"/><text x="95" y="182" text-anchor="middle" font-size="12" fill="#1f2937">mapped file</text>
+  <rect x="40" y="194" width="110" height="34" fill="#bfdbfe" stroke="#64748b"/><text x="95" y="216" text-anchor="middle" font-size="12" fill="#1f2937">heap (touched)</text>
+  <rect x="40" y="228" width="110" height="34" fill="#e0e7ff" stroke="#64748b"/><text x="95" y="250" text-anchor="middle" font-size="12" fill="#1f2937">heap, untouched</text>
+  <rect x="40" y="262" width="110" height="34" fill="#fbcfe8" stroke="#64748b"/><text x="95" y="284" text-anchor="middle" font-size="12" fill="#1f2937">libc.so code</text>
+  <text x="95" y="316" text-anchor="middle" font-size="12" fill="#475569">virtual addresses</text>
+
+  <!-- process B -->
+  <text x="95" y="352" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f2937">process B</text>
+  <rect x="40" y="362" width="110" height="34" fill="#bfdbfe" stroke="#64748b"/><text x="95" y="384" text-anchor="middle" font-size="12" fill="#1f2937">heap</text>
+  <rect x="40" y="396" width="110" height="34" fill="#fbcfe8" stroke="#64748b"/><text x="95" y="418" text-anchor="middle" font-size="12" fill="#1f2937">libc.so code</text>
+
+  <!-- page tables -->
+  <rect x="245" y="92" width="130" height="204" rx="8" fill="#ede9fe" stroke="#64748b"/>
+  <text x="310" y="180" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f2937">page table A</text>
+  <text x="310" y="200" text-anchor="middle" font-size="12" fill="#1f2937">virtual page</text>
+  <text x="310" y="216" text-anchor="middle" font-size="12" fill="#1f2937">→ frame or "absent"</text>
+  <rect x="245" y="362" width="130" height="68" rx="8" fill="#ede9fe" stroke="#64748b"/>
+  <text x="310" y="400" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f2937">page table B</text>
+
+  <!-- physical memory -->
+  <text x="545" y="82" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f2937">physical RAM (frames)</text>
+  <rect x="480" y="92" width="130" height="30" fill="#fde68a" stroke="#64748b"/><text x="545" y="112" text-anchor="middle" font-size="12" fill="#1f2937">A stack</text>
+  <rect x="480" y="122" width="130" height="30" fill="#bfdbfe" stroke="#64748b"/><text x="545" y="142" text-anchor="middle" font-size="12" fill="#1f2937">A heap</text>
+  <rect x="480" y="152" width="130" height="30" fill="#bbf7d0" stroke="#64748b"/><text x="545" y="172" text-anchor="middle" font-size="12" fill="#1f2937">page cache: genome</text>
+  <rect x="480" y="182" width="130" height="30" fill="#fbcfe8" stroke="#64748b"/><text x="545" y="202" text-anchor="middle" font-size="12" fill="#1f2937">libc code (shared)</text>
+  <rect x="480" y="212" width="130" height="30" fill="#bfdbfe" stroke="#64748b"/><text x="545" y="232" text-anchor="middle" font-size="12" fill="#1f2937">B heap</text>
+  <rect x="480" y="242" width="130" height="30" fill="#f1f5f9" stroke="#64748b"/><text x="545" y="262" text-anchor="middle" font-size="12" fill="#1f2937">free</text>
+
+  <!-- storage -->
+  <rect x="650" y="140" width="110" height="56" rx="8" fill="#d1fae5" stroke="#64748b"/>
+  <text x="705" y="164" text-anchor="middle" font-size="12" fill="#1f2937">genome file</text>
+  <text x="705" y="182" text-anchor="middle" font-size="12" fill="#1f2937">on disk</text>
+  <rect x="650" y="300" width="110" height="56" rx="8" fill="#fee2e2" stroke="#64748b"/>
+  <text x="705" y="324" text-anchor="middle" font-size="12" fill="#1f2937">swap area</text>
+  <text x="705" y="342" text-anchor="middle" font-size="12" fill="#1f2937">(none here)</text>
+
+  <!-- arrows: virtual -> page table -->
+  <line x1="150" y1="109" x2="243" y2="120" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="150" y1="177" x2="243" y2="170" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="150" y1="211" x2="243" y2="230" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="150" y1="279" x2="243" y2="270" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="150" y1="379" x2="243" y2="385" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="150" y1="413" x2="243" y2="415" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr)"/>
+  <!-- page table -> frames -->
+  <line x1="375" y1="115" x2="478" y2="107" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="375" y1="230" x2="478" y2="137" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="375" y1="170" x2="478" y2="167" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="375" y1="270" x2="478" y2="197" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="375" y1="415" x2="478" y2="200" stroke="#db2777" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="375" y1="385" x2="478" y2="227" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr)"/>
+  <!-- file backing -->
+  <line x1="648" y1="168" x2="612" y2="167" stroke="#059669" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arr)"/>
+  <line x1="612" y1="227" x2="648" y2="315" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#arr)"/>
+  <text x="640" y="268" font-size="11" fill="#1f2937">evicted anonymous</text>
+  <text x="640" y="282" font-size="11" fill="#1f2937">pages would go here</text>
+
+  <!-- legend -->
+  <text x="40" y="462" font-size="13" fill="#1f2937">Never-touched heap has no frame yet: the first write causes a page fault, and the kernel then allocates a frame.</text>
+  <text x="40" y="482" font-size="13" fill="#1f2937">A file-backed page is read from the file on its first access; a code page of a shared library is one frame used by both.</text>
+</svg>
