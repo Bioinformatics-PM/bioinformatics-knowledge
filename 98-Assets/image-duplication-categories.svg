@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" width="760" height="420" font-family="Helvetica, Arial, sans-serif">
+<rect x="4" y="4" width="752" height="412" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="380" y="34" font-size="18" font-weight="bold" fill="#1f2937" text-anchor="middle">Inappropriate image duplication: three categories</text>
+<text x="380" y="56" font-size="13" font-weight="normal" fill="#374151" text-anchor="middle">Matching dashed outlines mark the same pixels appearing twice.</text>
+<text x="135.0" y="92" font-size="15" font-weight="bold" fill="#1f2937" text-anchor="middle">I. Simple duplication</text>
+<text x="380.0" y="92" font-size="15" font-weight="bold" fill="#1f2937" text-anchor="middle">II. With repositioning</text>
+<text x="625.0" y="92" font-size="15" font-weight="bold" fill="#1f2937" text-anchor="middle">III. With alteration</text>
+<rect x="30" y="110" width="210" height="70" rx="4" fill="#e5e7eb" stroke="#9ca3af" stroke-width="1.5"/>
+<rect x="35" y="128" width="25" height="9" rx="3" fill="#4b5563" fill-opacity="0.9"/>
+<rect x="70" y="140" width="25" height="9" rx="3" fill="#4b5563" fill-opacity="0.55"/>
+<rect x="105" y="134" width="25" height="9" rx="3" fill="#4b5563" fill-opacity="0.8"/>
+<rect x="140" y="150" width="25" height="9" rx="3" fill="#4b5563" fill-opacity="0.45"/>
+<rect x="175" y="130" width="25" height="9" rx="3" fill="#4b5563" fill-opacity="0.95"/>
+<rect x="210" y="144" width="25" height="9" rx="3" fill="#4b5563" fill-opacity="0.7"/>
+<rect x="27" y="107" width="216" height="76" rx="5" fill="none" stroke="#d97706" stroke-width="2.5" stroke-dasharray="6 4"/>
+<rect x="30" y="215" width="210" height="70" rx="4" fill="#e5e7eb" stroke="#9ca3af" stroke-width="1.5"/>
+<rect x="35" y="233" width="25" height="9" rx="3" fill="#4b5563" fill-opacity="0.9"/>
+<rect x="70" y="245" width="25" height="9" rx="3" fill="#4b5563" fill-opacity="0.55"/>
+<rect x="105" y="239" width="25" height="9" rx="3" fill="#4b5563" fill-opacity="0.8"/>
+<rect x="140" y="255" width="25" height="9" rx="3" fill="#4b5563" fill-opacity="0.45"/>
+<rect x="175" y="235" width="25" height="9" rx="3" fill="#4b5563" fill-opacity="0.95"/>
+<rect x="210" y="249" width="25" height="9" rx="3" fill="#4b5563" fill-opacity="0.7"/>
+<rect x="27" y="212" width="216" height="76" rx="5" fill="none" stroke="#d97706" stroke-width="2.5" stroke-dasharray="6 4"/>
+<text x="135.0" y="199" font-size="12" font-weight="normal" fill="#374151" text-anchor="middle">Fig. 1B: wild type</text>
+<text x="135.0" y="304" font-size="12" font-weight="normal" fill="#374151" text-anchor="middle">Fig. 4C: knockout</text>
+<rect x="275" y="110" width="210" height="70" rx="4" fill="#e5e7eb" stroke="#9ca3af" stroke-width="1.5"/>
+<rect x="280" y="128" width="25" height="9" rx="3" fill="#4b5563" fill-opacity="0.9"/>
+<rect x="315" y="140" width="25" height="9" rx="3" fill="#4b5563" fill-opacity="0.55"/>
+<rect x="350" y="134" width="25" height="9" rx="3" fill="#4b5563" fill-opacity="0.8"/>
+<rect x="385" y="150" width="25" height="9" rx="3" fill="#4b5563" fill-opacity="0.45"/>
+<rect x="420" y="130" width="25" height="9" rx="3" fill="#4b5563" fill-opacity="0.95"/>
+<rect x="455" y="144" width="25" height="9" rx="3" fill="#4b5563" fill-opacity="0.7"/>
+<rect x="343" y="107" width="144" height="76" rx="5" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="6 4"/>
+<rect x="275" y="215" width="210" height="70" rx="4" fill="#e5e7eb" stroke="#9ca3af" stroke-width="1.5"/>
+<rect x="280" y="239" width="25" height="9" rx="3" fill="#4b5563" fill-opacity="0.8"/>
+<rect x="315" y="255" width="25" height="9" rx="3" fill="#4b5563" fill-opacity="0.45"/>
+<rect x="350" y="235" width="25" height="9" rx="3" fill="#4b5563" fill-opacity="0.95"/>
+<rect x="385" y="249" width="25" height="9" rx="3" fill="#4b5563" fill-opacity="0.7"/>
+<rect x="420" y="243" width="25" height="9" rx="3" fill="#4b5563" fill-opacity="0.6"/>
+<rect x="455" y="237" width="25" height="9" rx="3" fill="#4b5563" fill-opacity="0.85"/>
+<rect x="273" y="212" width="144" height="76" rx="5" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="6 4"/>
+<text x="380.0" y="199" font-size="12" font-weight="normal" fill="#374151" text-anchor="middle">Fig. 2A: day 0</text>
+<text x="380.0" y="304" font-size="12" font-weight="normal" fill="#374151" text-anchor="middle">Fig. 2B: day 7</text>
+<rect x="520" y="110" width="210" height="70" rx="4" fill="#e5e7eb" stroke="#9ca3af" stroke-width="1.5"/>
+<rect x="525" y="128" width="25" height="9" rx="3" fill="#4b5563" fill-opacity="0.9"/>
+<rect x="560" y="140" width="25" height="9" rx="3" fill="#4b5563" fill-opacity="0.55"/>
+<rect x="595" y="134" width="25" height="9" rx="3" fill="#4b5563" fill-opacity="0.8"/>
+<rect x="665" y="140" width="25" height="9" rx="3" fill="#4b5563" fill-opacity="0.55"/>
+<rect x="700" y="144" width="25" height="9" rx="3" fill="#4b5563" fill-opacity="0.7"/>
+<rect x="557" y="137" width="31" height="15" rx="5" fill="none" stroke="#db2777" stroke-width="2.5" stroke-dasharray="6 4"/>
+<rect x="662" y="137" width="31" height="15" rx="5" fill="none" stroke="#db2777" stroke-width="2.5" stroke-dasharray="6 4"/>
+<rect x="520" y="215" width="210" height="70" rx="4" fill="#9ca3af" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="525" y="233" width="25" height="9" rx="3" fill="#1f2937" fill-opacity="0.9"/>
+<rect x="560" y="245" width="25" height="9" rx="3" fill="#1f2937" fill-opacity="0.55"/>
+<rect x="595" y="239" width="25" height="9" rx="3" fill="#1f2937" fill-opacity="0.8"/>
+<rect x="665" y="245" width="25" height="9" rx="3" fill="#1f2937" fill-opacity="0.55"/>
+<rect x="700" y="249" width="25" height="9" rx="3" fill="#1f2937" fill-opacity="0.7"/>
+<rect x="626" y="241" width="33" height="26" fill="#e5e7eb"/>
+<rect x="624" y="239" width="37" height="30" rx="5" fill="none" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray="6 4"/>
+<rect x="557" y="242" width="31" height="15" rx="5" fill="none" stroke="#db2777" stroke-width="2.5" stroke-dasharray="6 4"/>
+<rect x="662" y="242" width="31" height="15" rx="5" fill="none" stroke="#db2777" stroke-width="2.5" stroke-dasharray="6 4"/>
+<text x="625.0" y="199" font-size="12" font-weight="normal" fill="#374151" text-anchor="middle">Fig. 3: as published</text>
+<text x="625.0" y="304" font-size="12" font-weight="normal" fill="#374151" text-anchor="middle">Same panel, contrast enhanced</text>
+<text x="135.0" y="334" font-size="13" font-weight="normal" fill="#374151" text-anchor="middle">One panel shown for two different</text>
+<text x="135.0" y="351" font-size="13" font-weight="normal" fill="#374151" text-anchor="middle">experiments. Can result from a</text>
+<text x="135.0" y="368" font-size="13" font-weight="normal" fill="#374151" text-anchor="middle">file mix-up, but must be checked.</text>
+<text x="380.0" y="334" font-size="13" font-weight="normal" fill="#374151" text-anchor="middle">Overlapping regions reused after a</text>
+<text x="380.0" y="351" font-size="13" font-weight="normal" fill="#374151" text-anchor="middle">shift; rotation, mirroring or</text>
+<text x="380.0" y="368" font-size="13" font-weight="normal" fill="#374151" text-anchor="middle">rescaling hide the reuse further.</text>
+<text x="625.0" y="334" font-size="13" font-weight="normal" fill="#374151" text-anchor="middle">A band stamped inside the panel</text>
+<text x="625.0" y="351" font-size="13" font-weight="normal" fill="#374151" text-anchor="middle">(pink) and one erased by a patch</text>
+<text x="625.0" y="368" font-size="13" font-weight="normal" fill="#374151" text-anchor="middle">(violet) that contrast reveals.</text>
+<text x="380" y="400" font-size="12" font-weight="normal" fill="#4b5563" text-anchor="middle">Schematic with invented panels; categories as defined by Bik, Casadevall and Fang (2016, mBio).</text>
+</svg>
