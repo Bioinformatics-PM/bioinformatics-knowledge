@@ -36,8 +36,9 @@ Philosophy of science is easy to caricature. The encyclopedia gives authoritativ
 | "Abduction" (Igor Douven) | Abduction as inference to the best explanation, its forms and criticisms | [[Abductive Reasoning]] |
 | "Simplicity" | Simplicity and parsimony as theoretical virtues, Ockham's razor | [[Occam's Razor]] |
 | "Simpson's Paradox" | Reversal of an association when data are pooled across groups, and its causal reading | [[Simpson's Paradox]] |
+| "Models in Science" (Roman Frigg and Stephan Hartmann) | Kinds of models (scale, analogical, idealized, computational) and idealization as deliberate simplification or distortion | [[Scientific Model]] |
 
-Cited in [[Inductive Reasoning]], [[Abductive Reasoning]], [[Occam's Razor]] and [[Simpson's Paradox]].
+Cited in [[Inductive Reasoning]], [[Abductive Reasoning]], [[Occam's Razor]], [[Simpson's Paradox]] and [[Scientific Model]].
 
 ## How to use it
 
