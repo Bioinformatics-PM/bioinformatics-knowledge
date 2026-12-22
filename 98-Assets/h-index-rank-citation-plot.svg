@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500" width="760" height="500" font-family="Helvetica, Arial, sans-serif">
+<rect x="4" y="4" width="752" height="492" rx="16" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="380" y="36" text-anchor="middle" font-size="18" font-weight="bold" fill="#1f2937">The h-index: papers ranked by citations (invented data)</text>
+<rect x="90" y="348" width="312" height="72" fill="#fde68a" fill-opacity="0.55" stroke="#d97706" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="96" y="120" width="40" height="300" fill="#93c5fd" fill-opacity="0.85" stroke="#2563eb" stroke-width="1.2"/>
+<text x="116.0" y="114" text-anchor="middle" font-size="13" fill="#1f2937">25</text>
+<text x="116.0" y="440" text-anchor="middle" font-size="13" fill="#1f2937">1</text>
+<rect x="148" y="204" width="40" height="216" fill="#93c5fd" fill-opacity="0.85" stroke="#2563eb" stroke-width="1.2"/>
+<text x="168.0" y="198" text-anchor="middle" font-size="13" fill="#1f2937">18</text>
+<text x="168.0" y="440" text-anchor="middle" font-size="13" fill="#1f2937">2</text>
+<rect x="200" y="276" width="40" height="144" fill="#93c5fd" fill-opacity="0.85" stroke="#2563eb" stroke-width="1.2"/>
+<text x="220.0" y="270" text-anchor="middle" font-size="13" fill="#1f2937">12</text>
+<text x="220.0" y="440" text-anchor="middle" font-size="13" fill="#1f2937">3</text>
+<rect x="252" y="312" width="40" height="108" fill="#93c5fd" fill-opacity="0.85" stroke="#2563eb" stroke-width="1.2"/>
+<text x="272.0" y="306" text-anchor="middle" font-size="13" fill="#1f2937">9</text>
+<text x="272.0" y="440" text-anchor="middle" font-size="13" fill="#1f2937">4</text>
+<rect x="304" y="336" width="40" height="84" fill="#93c5fd" fill-opacity="0.85" stroke="#2563eb" stroke-width="1.2"/>
+<text x="324.0" y="330" text-anchor="middle" font-size="13" fill="#1f2937">7</text>
+<text x="324.0" y="440" text-anchor="middle" font-size="13" fill="#1f2937">5</text>
+<rect x="356" y="348" width="40" height="72" fill="#93c5fd" fill-opacity="0.85" stroke="#2563eb" stroke-width="1.2"/>
+<text x="376.0" y="342" text-anchor="middle" font-size="13" fill="#1f2937">6</text>
+<text x="376.0" y="440" text-anchor="middle" font-size="13" fill="#1f2937">6</text>
+<rect x="408" y="372" width="40" height="48" fill="#d1d5db" fill-opacity="0.85" stroke="#6b7280" stroke-width="1.2"/>
+<text x="428.0" y="366" text-anchor="middle" font-size="13" fill="#1f2937">4</text>
+<text x="428.0" y="440" text-anchor="middle" font-size="13" fill="#1f2937">7</text>
+<rect x="460" y="384" width="40" height="36" fill="#d1d5db" fill-opacity="0.85" stroke="#6b7280" stroke-width="1.2"/>
+<text x="480.0" y="378" text-anchor="middle" font-size="13" fill="#1f2937">3</text>
+<text x="480.0" y="440" text-anchor="middle" font-size="13" fill="#1f2937">8</text>
+<rect x="512" y="396" width="40" height="24" fill="#d1d5db" fill-opacity="0.85" stroke="#6b7280" stroke-width="1.2"/>
+<text x="532.0" y="390" text-anchor="middle" font-size="13" fill="#1f2937">2</text>
+<text x="532.0" y="440" text-anchor="middle" font-size="13" fill="#1f2937">9</text>
+<rect x="564" y="408" width="40" height="12" fill="#d1d5db" fill-opacity="0.85" stroke="#6b7280" stroke-width="1.2"/>
+<text x="584.0" y="402" text-anchor="middle" font-size="13" fill="#1f2937">1</text>
+<text x="584.0" y="440" text-anchor="middle" font-size="13" fill="#1f2937">10</text>
+<rect x="616" y="420" width="40" height="0" fill="#d1d5db" fill-opacity="0.85" stroke="#6b7280" stroke-width="1.2"/>
+<text x="636.0" y="414" text-anchor="middle" font-size="13" fill="#1f2937">0</text>
+<text x="636.0" y="440" text-anchor="middle" font-size="13" fill="#1f2937">11</text>
+<line x1="90" y1="420" x2="672" y2="420" stroke="#4b5563" stroke-width="1.5"/>
+<line x1="90" y1="420" x2="90" y2="96" stroke="#4b5563" stroke-width="1.5"/>
+<line x1="85" y1="420" x2="90" y2="420" stroke="#4b5563"/>
+<text x="81" y="424" text-anchor="end" font-size="12" fill="#1f2937">0</text>
+<line x1="85" y1="360" x2="90" y2="360" stroke="#4b5563"/>
+<text x="81" y="364" text-anchor="end" font-size="12" fill="#1f2937">5</text>
+<line x1="85" y1="300" x2="90" y2="300" stroke="#4b5563"/>
+<text x="81" y="304" text-anchor="end" font-size="12" fill="#1f2937">10</text>
+<line x1="85" y1="240" x2="90" y2="240" stroke="#4b5563"/>
+<text x="81" y="244" text-anchor="end" font-size="12" fill="#1f2937">15</text>
+<line x1="85" y1="180" x2="90" y2="180" stroke="#4b5563"/>
+<text x="81" y="184" text-anchor="end" font-size="12" fill="#1f2937">20</text>
+<line x1="85" y1="120" x2="90" y2="120" stroke="#4b5563"/>
+<text x="81" y="124" text-anchor="end" font-size="12" fill="#1f2937">25</text>
+<text x="376.0" y="464" text-anchor="middle" font-size="14" fill="#1f2937">rank r (most cited first)</text>
+<text x="34" y="258.0" text-anchor="middle" font-size="14" fill="#1f2937" transform="rotate(-90 34 258.0)">citations c(r)</text>
+<line x1="90" y1="420" x2="662" y2="288" stroke="#dc2626" stroke-width="2"/>
+<text x="658" y="278" text-anchor="end" font-size="14" fill="#b91c1c">line c = r</text>
+<rect x="430" y="72" width="16" height="14" fill="#93c5fd" stroke="#2563eb"/>
+<text x="454" y="84" font-size="13" fill="#1f2937">c(r) ≥ r: counts toward h</text>
+<rect x="430" y="96" width="16" height="14" fill="#d1d5db" stroke="#6b7280"/>
+<text x="454" y="108" font-size="13" fill="#1f2937">c(r) &lt; r</text>
+<rect x="430" y="120" width="16" height="14" fill="#fde68a" stroke="#d97706" stroke-dasharray="4 3"/>
+<text x="454" y="132" font-size="13" fill="#1f2937">h × h square: 6 papers with ≥ 6 citations</text>
+<text x="430" y="164" font-size="15" font-weight="bold" fill="#1f2937">h = 6</text>
+<text x="430" y="184" font-size="13" fill="#1f2937">the last rank where the bar reaches the line</text>
+</svg>
