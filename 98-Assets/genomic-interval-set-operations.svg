@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 390" font-family="Helvetica, Arial, sans-serif" font-size="13">
+  <rect x="2" y="2" width="736" height="386" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="370" y="28" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f2937">Interval set operations on one chromosome (invented intervals)</text>
+  <!-- axis: x = 160 + 0.55 * bp -->
+  <line x1="160" y1="56" x2="710" y2="56" stroke="#64748b"/>
+  <g fill="#1f2937" font-size="12" text-anchor="middle">
+    <line x1="160" y1="52" x2="160" y2="60" stroke="#64748b"/><text x="160" y="48">0</text>
+    <line x1="215" y1="52" x2="215" y2="60" stroke="#64748b"/><text x="215" y="48">100</text>
+    <line x1="270" y1="52" x2="270" y2="60" stroke="#64748b"/><text x="270" y="48">200</text>
+    <line x1="325" y1="52" x2="325" y2="60" stroke="#64748b"/><text x="325" y="48">300</text>
+    <line x1="380" y1="52" x2="380" y2="60" stroke="#64748b"/><text x="380" y="48">400</text>
+    <line x1="435" y1="52" x2="435" y2="60" stroke="#64748b"/><text x="435" y="48">500</text>
+    <line x1="490" y1="52" x2="490" y2="60" stroke="#64748b"/><text x="490" y="48">600</text>
+    <line x1="545" y1="52" x2="545" y2="60" stroke="#64748b"/><text x="545" y="48">700</text>
+    <line x1="600" y1="52" x2="600" y2="60" stroke="#64748b"/><text x="600" y="48">800</text>
+    <line x1="655" y1="52" x2="655" y2="60" stroke="#64748b"/><text x="655" y="48">900</text>
+    <line x1="710" y1="52" x2="710" y2="60" stroke="#64748b"/><text x="710" y="48">1000</text>
+  </g>
+  <!-- guides at interval boundaries -->
+  <g stroke="#94a3b8" stroke-dasharray="3 4" stroke-width="1">
+    <line x1="215" y1="62" x2="215" y2="342"/>
+    <line x1="242.5" y1="62" x2="242.5" y2="342"/>
+    <line x1="314" y1="62" x2="314" y2="342"/>
+    <line x1="325" y1="62" x2="325" y2="342"/>
+    <line x1="490" y1="62" x2="490" y2="342"/>
+    <line x1="517.5" y1="62" x2="517.5" y2="342"/>
+    <line x1="545" y1="62" x2="545" y2="342"/>
+  </g>
+  <!-- row labels -->
+  <g fill="#1f2937" font-size="13">
+    <text x="18" y="94">A (peaks)</text>
+    <text x="18" y="135">B (genes)</text>
+    <text x="18" y="170">merge(A)</text>
+    <text x="18" y="205">A ∩ B</text>
+    <text x="18" y="240">A − B</text>
+    <text x="18" y="275">complement(A)</text>
+    <text x="18" y="320">depth(A)</text>
+  </g>
+  <!-- A -->
+  <g fill="#bfdbfe" stroke="#3b82f6">
+    <rect x="215" y="74" width="82.5" height="12" rx="3"/>
+    <rect x="270" y="92" width="55" height="12" rx="3"/>
+    <rect x="490" y="83" width="55" height="12" rx="3"/>
+  </g>
+  <g fill="#1f2937" font-size="12"><text x="219" y="71">p1</text><text x="329" y="103">p2</text><text x="549" y="94">p3</text></g>
+  <!-- B -->
+  <g fill="#fed7aa" stroke="#f97316">
+    <rect x="160" y="124" width="82.5" height="12" rx="3"/>
+    <rect x="314" y="124" width="203.5" height="12" rx="3"/>
+  </g>
+  <g fill="#1f2937" font-size="12"><text x="164" y="120">g1</text><text x="340" y="120">g2</text></g>
+  <!-- merge(A) -->
+  <g fill="#c7d2fe" stroke="#6366f1">
+    <rect x="215" y="159" width="110" height="12" rx="3"/>
+    <rect x="490" y="159" width="55" height="12" rx="3"/>
+  </g>
+  <!-- intersect -->
+  <g fill="#bbf7d0" stroke="#16a34a">
+    <rect x="215" y="194" width="27.5" height="12" rx="3"/>
+    <rect x="314" y="194" width="11" height="12" rx="2"/>
+    <rect x="490" y="194" width="27.5" height="12" rx="3"/>
+  </g>
+  <!-- subtract -->
+  <g fill="#fecaca" stroke="#dc2626">
+    <rect x="242.5" y="229" width="71.5" height="12" rx="3"/>
+    <rect x="517.5" y="229" width="27.5" height="12" rx="3"/>
+  </g>
+  <!-- complement -->
+  <g fill="#e5e7eb" stroke="#6b7280">
+    <rect x="160" y="264" width="55" height="12" rx="3"/>
+    <rect x="325" y="264" width="165" height="12" rx="3"/>
+    <rect x="545" y="264" width="165" height="12" rx="3"/>
+  </g>
+  <!-- depth step function: baseline 334, 14 px per unit -->
+  <path d="M160,334 H215 V320 H270 V306 H297.5 V320 H325 V334 H490 V320 H545 V334 H710" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <g fill="#1f2937" font-size="12"><text x="226" y="316">1</text><text x="279" y="302">2</text><text x="306" y="316">1</text><text x="513" y="316">1</text></g>
+  <text x="370" y="364" text-anchor="middle" font-size="12" fill="#1f2937">0-based, half-open coordinates; dashed lines mark the boundaries that the results inherit.</text>
+  <text x="370" y="380" text-anchor="middle" font-size="12" fill="#1f2937">A ∩ B and A − B partition the bases of merge(A); depth counts records, so the p1-p2 overlap counts twice.</text>
+</svg>
