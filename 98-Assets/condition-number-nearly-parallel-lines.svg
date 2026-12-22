@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 450" width="760" height="450" font-family="Helvetica, Arial, sans-serif">
+<rect x="0" y="0" width="760" height="450" rx="14" fill="#f8fafc"/>
+<text x="380.0" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#1f2937">Same data uncertainty, different sensitivity of the solution</text>
+<defs>
+<clipPath id="c0"><rect x="50" y="80" width="300" height="300"/></clipPath>
+<clipPath id="c1"><rect x="410" y="80" width="300" height="300"/></clipPath>
+</defs>
+<text x="200.0" y="66" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f2937">Well conditioned (κ = 1)</text>
+<rect x="50" y="80" width="300" height="300" fill="#ffffff" stroke="#94a3b8"/>
+<line x1="50.0" y1="80" x2="50.0" y2="380" stroke="#e2e8f0"/>
+<line x1="50" y1="380.0" x2="350" y2="380.0" stroke="#e2e8f0"/>
+<text x="50.0" y="397" text-anchor="middle" font-size="12" fill="#475569">-1</text>
+<text x="43" y="384.0" text-anchor="end" font-size="12" fill="#475569">-1</text>
+<line x1="125.0" y1="80" x2="125.0" y2="380" stroke="#e2e8f0"/>
+<line x1="50" y1="305.0" x2="350" y2="305.0" stroke="#e2e8f0"/>
+<text x="125.0" y="397" text-anchor="middle" font-size="12" fill="#475569">0</text>
+<text x="43" y="309.0" text-anchor="end" font-size="12" fill="#475569">0</text>
+<line x1="200.0" y1="80" x2="200.0" y2="380" stroke="#e2e8f0"/>
+<line x1="50" y1="230.0" x2="350" y2="230.0" stroke="#e2e8f0"/>
+<text x="200.0" y="397" text-anchor="middle" font-size="12" fill="#475569">1</text>
+<text x="43" y="234.0" text-anchor="end" font-size="12" fill="#475569">1</text>
+<line x1="275.0" y1="80" x2="275.0" y2="380" stroke="#e2e8f0"/>
+<line x1="50" y1="155.0" x2="350" y2="155.0" stroke="#e2e8f0"/>
+<text x="275.0" y="397" text-anchor="middle" font-size="12" fill="#475569">2</text>
+<text x="43" y="159.0" text-anchor="end" font-size="12" fill="#475569">2</text>
+<line x1="350.0" y1="80" x2="350.0" y2="380" stroke="#e2e8f0"/>
+<line x1="50" y1="80.0" x2="350" y2="80.0" stroke="#e2e8f0"/>
+<text x="350.0" y="397" text-anchor="middle" font-size="12" fill="#475569">3</text>
+<text x="43" y="84.0" text-anchor="end" font-size="12" fill="#475569">3</text>
+<g clip-path="url(#c0)"><polygon points="-25.0,462.5 425.0,12.5 425.0,-2.5 -25.0,447.5" fill="#93c5fd" fill-opacity="0.45"/><line x1="-25.0" y1="455.0" x2="425.0" y2="5.0" stroke="#1d4ed8" stroke-width="2"/><polygon points="-25.0,12.5 425.0,462.5 425.0,447.5 -25.0,-2.5" fill="#fdba74" fill-opacity="0.45"/><line x1="-25.0" y1="5.0" x2="425.0" y2="455.0" stroke="#c2410c" stroke-width="2"/><polygon points="200.0,222.5 192.5,230.0 200.0,237.5 207.5,230.0" fill="#a78bfa" fill-opacity="0.75" stroke="#6d28d9" stroke-width="1.5"/><circle cx="200.0" cy="230.0" r="4.5" fill="#1f2937"/></g>
+<text x="305.0" y="110.0" text-anchor="end" font-size="13" fill="#1d4ed8">x − y = 0</text>
+<text x="95.0" y="110.0" font-size="13" fill="#c2410c">x + y = 2</text>
+<text x="560.0" y="66" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f2937">Nearly parallel (κ ≈ 42)</text>
+<rect x="410" y="80" width="300" height="300" fill="#ffffff" stroke="#94a3b8"/>
+<line x1="410.0" y1="80" x2="410.0" y2="380" stroke="#e2e8f0"/>
+<line x1="410" y1="380.0" x2="710" y2="380.0" stroke="#e2e8f0"/>
+<text x="410.0" y="397" text-anchor="middle" font-size="12" fill="#475569">-1</text>
+<text x="403" y="384.0" text-anchor="end" font-size="12" fill="#475569">-1</text>
+<line x1="485.0" y1="80" x2="485.0" y2="380" stroke="#e2e8f0"/>
+<line x1="410" y1="305.0" x2="710" y2="305.0" stroke="#e2e8f0"/>
+<text x="485.0" y="397" text-anchor="middle" font-size="12" fill="#475569">0</text>
+<text x="403" y="309.0" text-anchor="end" font-size="12" fill="#475569">0</text>
+<line x1="560.0" y1="80" x2="560.0" y2="380" stroke="#e2e8f0"/>
+<line x1="410" y1="230.0" x2="710" y2="230.0" stroke="#e2e8f0"/>
+<text x="560.0" y="397" text-anchor="middle" font-size="12" fill="#475569">1</text>
+<text x="403" y="234.0" text-anchor="end" font-size="12" fill="#475569">1</text>
+<line x1="635.0" y1="80" x2="635.0" y2="380" stroke="#e2e8f0"/>
+<line x1="410" y1="155.0" x2="710" y2="155.0" stroke="#e2e8f0"/>
+<text x="635.0" y="397" text-anchor="middle" font-size="12" fill="#475569">2</text>
+<text x="403" y="159.0" text-anchor="end" font-size="12" fill="#475569">2</text>
+<line x1="710.0" y1="80" x2="710.0" y2="380" stroke="#e2e8f0"/>
+<line x1="410" y1="80.0" x2="710" y2="80.0" stroke="#e2e8f0"/>
+<text x="710.0" y="397" text-anchor="middle" font-size="12" fill="#475569">3</text>
+<text x="403" y="84.0" text-anchor="end" font-size="12" fill="#475569">3</text>
+<g clip-path="url(#c1)"><polygon points="335.0,462.5 785.0,12.5 785.0,-2.5 335.0,447.5" fill="#93c5fd" fill-opacity="0.45"/><line x1="335.0" y1="455.0" x2="785.0" y2="5.0" stroke="#1d4ed8" stroke-width="2"/><polygon points="335.0,485.0 785.0,-10.0 785.0,-25.0 335.0,470.0" fill="#fdba74" fill-opacity="0.45"/><line x1="335.0" y1="477.5" x2="785.0" y2="-17.5" stroke="#c2410c" stroke-width="2"/><polygon points="560.0,222.5 710.0,72.5 560.0,237.5 410.0,387.5" fill="#a78bfa" fill-opacity="0.75" stroke="#6d28d9" stroke-width="1.5"/><circle cx="560.0" cy="230.0" r="4.5" fill="#1f2937"/></g>
+<text x="702.5" y="275.0" text-anchor="end" font-size="13" fill="#1d4ed8">x − y = 0</text>
+<text x="417.5" y="110.0" font-size="13" fill="#c2410c">1.1x − y = 0.1</text>
+<text x="380.0" y="424" text-anchor="middle" font-size="14" fill="#1f2937">Each right-hand side known to ±0.1 (shaded bands); the solution (1, 1) can lie anywhere in the purple region.</text>
+<text x="380.0" y="442" text-anchor="middle" font-size="13" fill="#475569">Left: region ≈ 0.14 wide. Right: it stretches from (−1, −1) to (3, 3).</text>
+</svg>
