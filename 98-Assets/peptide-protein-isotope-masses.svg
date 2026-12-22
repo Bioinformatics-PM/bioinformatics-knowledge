@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 560" width="760" height="560" font-family="Helvetica, Arial, sans-serif">
+<rect x="1" y="1" width="758" height="558" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="380" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f2937">Monoisotopic, most abundant and average mass: peptide versus protein</text>
+<text x="80" y="61" font-size="14" font-weight="bold" fill="#1f2937">A. Peptide GQSLFDNYRPEVTAAGLK (invented protein), C87H136N24O28</text>
+<line x1="80" y1="225" x2="720" y2="225" stroke="#64748b"/>
+<line x1="80" y1="75" x2="80" y2="225" stroke="#64748b"/>
+<rect x="87.2" y="119.7" width="45.6" height="105.3" fill="#93c5fd" stroke="#2563eb" stroke-width="0.8"/>
+<rect x="183.9" y="113.9" width="45.6" height="111.1" fill="#93c5fd" stroke="#2563eb" stroke-width="0.8"/>
+<rect x="280.5" y="160.9" width="45.6" height="64.1" fill="#93c5fd" stroke="#2563eb" stroke-width="0.8"/>
+<rect x="377.2" y="198.6" width="45.6" height="26.4" fill="#93c5fd" stroke="#2563eb" stroke-width="0.8"/>
+<rect x="473.9" y="216.4" width="45.6" height="8.6" fill="#93c5fd" stroke="#2563eb" stroke-width="0.8"/>
+<rect x="570.5" y="222.6" width="45.6" height="2.4" fill="#93c5fd" stroke="#2563eb" stroke-width="0.8"/>
+<rect x="667.2" y="224.4" width="45.6" height="0.6" fill="#93c5fd" stroke="#2563eb" stroke-width="0.8"/>
+<text x="110.0" y="241" text-anchor="middle" font-size="12" fill="#1f2937">M</text>
+<text x="206.7" y="241" text-anchor="middle" font-size="12" fill="#1f2937">M+1</text>
+<text x="303.3" y="241" text-anchor="middle" font-size="12" fill="#1f2937">M+2</text>
+<text x="400.0" y="241" text-anchor="middle" font-size="12" fill="#1f2937">M+3</text>
+<text x="496.7" y="241" text-anchor="middle" font-size="12" fill="#1f2937">M+4</text>
+<text x="593.3" y="241" text-anchor="middle" font-size="12" fill="#1f2937">M+5</text>
+<text x="690.0" y="241" text-anchor="middle" font-size="12" fill="#1f2937">M+6</text>
+<line x1="76" y1="113.9" x2="80" y2="113.9" stroke="#64748b"/>
+<text x="72" y="117.9" text-anchor="end" font-size="12" fill="#1f2937">100</text>
+<text x="72" y="229.0" text-anchor="end" font-size="12" fill="#1f2937">0</text>
+<text x="50" y="150.0" text-anchor="middle" font-size="12" fill="#1f2937" transform="rotate(-90 50 150.0)">relative height (%)</text>
+<line x1="222.4" y1="73" x2="222.4" y2="225" stroke="#059669" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="110.0" y="97.7" text-anchor="middle" font-size="12" fill="#1f2937">monoisotopic</text>
+<text x="110.0" y="112.7" text-anchor="middle" font-size="12" fill="#1f2937">1964.996</text>
+<text x="228.7" y="91.9" font-size="12" fill="#1f2937">most abundant</text>
+<text x="228.7" y="106.9" font-size="12" fill="#1f2937">(M+1)</text>
+<text x="303.3" y="138.9" font-size="12" fill="#059669">average mass 1966.158</text>
+<text x="303.3" y="153.9" font-size="12" fill="#059669">(M + 1.16), dashed</text>
+<text x="80" y="316" font-size="14" font-weight="bold" fill="#1f2937">B. Invented 285-residue protein, about 32.6 kDa</text>
+<line x1="80" y1="480" x2="720" y2="480" stroke="#64748b"/>
+<line x1="80" y1="330" x2="80" y2="480" stroke="#64748b"/>
+<rect x="106.1" y="480.0" width="7.8" height="0.0" fill="#93c5fd" stroke="#2563eb" stroke-width="0.8"/>
+<rect x="120.6" y="480.0" width="7.8" height="0.0" fill="#93c5fd" stroke="#2563eb" stroke-width="0.8"/>
+<rect x="135.1" y="480.0" width="7.8" height="0.0" fill="#93c5fd" stroke="#2563eb" stroke-width="0.8"/>
+<rect x="149.6" y="480.0" width="7.8" height="0.0" fill="#93c5fd" stroke="#2563eb" stroke-width="0.8"/>
+<rect x="164.1" y="480.0" width="7.8" height="0.0" fill="#93c5fd" stroke="#2563eb" stroke-width="0.8"/>
+<rect x="178.6" y="479.9" width="7.8" height="0.1" fill="#93c5fd" stroke="#2563eb" stroke-width="0.8"/>
+<rect x="193.1" y="479.8" width="7.8" height="0.2" fill="#93c5fd" stroke="#2563eb" stroke-width="0.8"/>
+<rect x="207.6" y="479.3" width="7.8" height="0.7" fill="#93c5fd" stroke="#2563eb" stroke-width="0.8"/>
+<rect x="222.1" y="478.4" width="7.8" height="1.6" fill="#93c5fd" stroke="#2563eb" stroke-width="0.8"/>
+<rect x="236.6" y="476.7" width="7.8" height="3.3" fill="#93c5fd" stroke="#2563eb" stroke-width="0.8"/>
+<rect x="251.1" y="473.6" width="7.8" height="6.4" fill="#93c5fd" stroke="#2563eb" stroke-width="0.8"/>
+<rect x="265.6" y="468.6" width="7.8" height="11.4" fill="#93c5fd" stroke="#2563eb" stroke-width="0.8"/>
+<rect x="280.1" y="461.3" width="7.8" height="18.7" fill="#93c5fd" stroke="#2563eb" stroke-width="0.8"/>
+<rect x="294.6" y="451.4" width="7.8" height="28.6" fill="#93c5fd" stroke="#2563eb" stroke-width="0.8"/>
+<rect x="309.1" y="439.2" width="7.8" height="40.8" fill="#93c5fd" stroke="#2563eb" stroke-width="0.8"/>
+<rect x="323.6" y="425.1" width="7.8" height="54.9" fill="#93c5fd" stroke="#2563eb" stroke-width="0.8"/>
+<rect x="338.1" y="410.2" width="7.8" height="69.8" fill="#93c5fd" stroke="#2563eb" stroke-width="0.8"/>
+<rect x="352.6" y="395.8" width="7.8" height="84.2" fill="#93c5fd" stroke="#2563eb" stroke-width="0.8"/>
+<rect x="367.1" y="383.5" width="7.8" height="96.5" fill="#93c5fd" stroke="#2563eb" stroke-width="0.8"/>
+<rect x="381.6" y="374.4" width="7.8" height="105.6" fill="#93c5fd" stroke="#2563eb" stroke-width="0.8"/>
+<rect x="396.1" y="369.4" width="7.8" height="110.6" fill="#93c5fd" stroke="#2563eb" stroke-width="0.8"/>
+<rect x="410.6" y="368.9" width="7.8" height="111.1" fill="#93c5fd" stroke="#2563eb" stroke-width="0.8"/>
+<rect x="425.1" y="372.8" width="7.8" height="107.2" fill="#93c5fd" stroke="#2563eb" stroke-width="0.8"/>
+<rect x="439.6" y="380.3" width="7.8" height="99.7" fill="#93c5fd" stroke="#2563eb" stroke-width="0.8"/>
+<rect x="454.1" y="390.7" width="7.8" height="89.3" fill="#93c5fd" stroke="#2563eb" stroke-width="0.8"/>
+<rect x="468.6" y="402.6" width="7.8" height="77.4" fill="#93c5fd" stroke="#2563eb" stroke-width="0.8"/>
+<rect x="483.1" y="415.2" width="7.8" height="64.8" fill="#93c5fd" stroke="#2563eb" stroke-width="0.8"/>
+<rect x="497.6" y="427.4" width="7.8" height="52.6" fill="#93c5fd" stroke="#2563eb" stroke-width="0.8"/>
+<rect x="512.1" y="438.6" width="7.8" height="41.4" fill="#93c5fd" stroke="#2563eb" stroke-width="0.8"/>
+<rect x="526.6" y="448.3" width="7.8" height="31.7" fill="#93c5fd" stroke="#2563eb" stroke-width="0.8"/>
+<rect x="541.1" y="456.4" width="7.8" height="23.6" fill="#93c5fd" stroke="#2563eb" stroke-width="0.8"/>
+<rect x="555.6" y="463.0" width="7.8" height="17.0" fill="#93c5fd" stroke="#2563eb" stroke-width="0.8"/>
+<rect x="570.1" y="468.0" width="7.8" height="12.0" fill="#93c5fd" stroke="#2563eb" stroke-width="0.8"/>
+<rect x="584.6" y="471.8" width="7.8" height="8.2" fill="#93c5fd" stroke="#2563eb" stroke-width="0.8"/>
+<rect x="599.1" y="474.5" width="7.8" height="5.5" fill="#93c5fd" stroke="#2563eb" stroke-width="0.8"/>
+<rect x="613.6" y="476.4" width="7.8" height="3.6" fill="#93c5fd" stroke="#2563eb" stroke-width="0.8"/>
+<rect x="628.1" y="477.7" width="7.8" height="2.3" fill="#93c5fd" stroke="#2563eb" stroke-width="0.8"/>
+<rect x="642.6" y="478.6" width="7.8" height="1.4" fill="#93c5fd" stroke="#2563eb" stroke-width="0.8"/>
+<rect x="657.1" y="479.1" width="7.8" height="0.9" fill="#93c5fd" stroke="#2563eb" stroke-width="0.8"/>
+<rect x="671.6" y="479.5" width="7.8" height="0.5" fill="#93c5fd" stroke="#2563eb" stroke-width="0.8"/>
+<rect x="686.1" y="479.7" width="7.8" height="0.3" fill="#93c5fd" stroke="#2563eb" stroke-width="0.8"/>
+<text x="110.0" y="496" text-anchor="middle" font-size="12" fill="#1f2937">M</text>
+<text x="182.5" y="496" text-anchor="middle" font-size="12" fill="#1f2937">M+5</text>
+<text x="255.0" y="496" text-anchor="middle" font-size="12" fill="#1f2937">M+10</text>
+<text x="327.5" y="496" text-anchor="middle" font-size="12" fill="#1f2937">M+15</text>
+<text x="400.0" y="496" text-anchor="middle" font-size="12" fill="#1f2937">M+20</text>
+<text x="472.5" y="496" text-anchor="middle" font-size="12" fill="#1f2937">M+25</text>
+<text x="545.0" y="496" text-anchor="middle" font-size="12" fill="#1f2937">M+30</text>
+<text x="617.5" y="496" text-anchor="middle" font-size="12" fill="#1f2937">M+35</text>
+<text x="690.0" y="496" text-anchor="middle" font-size="12" fill="#1f2937">M+40</text>
+<line x1="76" y1="368.9" x2="80" y2="368.9" stroke="#64748b"/>
+<text x="72" y="372.9" text-anchor="end" font-size="12" fill="#1f2937">100</text>
+<text x="72" y="484.0" text-anchor="end" font-size="12" fill="#1f2937">0</text>
+<text x="50" y="405.0" text-anchor="middle" font-size="12" fill="#1f2937" transform="rotate(-90 50 405.0)">relative height (%)</text>
+<line x1="418.7" y1="328" x2="418.7" y2="480" stroke="#059669" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="114.0" y="450.0" font-size="12" fill="#1f2937">monoisotopic 32598.75:</text>
+<text x="114.0" y="465.0" font-size="12" fill="#1f2937">height 5e-06 %, invisible</text>
+<text x="406.5" y="360.9" text-anchor="end" font-size="12" fill="#1f2937">most abundant (M+21)</text>
+<text x="426.7" y="360.9" font-size="12" fill="#059669">average mass 32620.04 (M + 21.29)</text>
+<text x="380" y="540" text-anchor="middle" font-size="12" fill="#475569">Nominal-resolution isotope peaks (H, C, N, O, S isotopes from NIST, convolved); dashed line: average mass.</text>
+</svg>
