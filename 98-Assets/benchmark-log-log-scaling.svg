@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 540" font-family="Helvetica, Arial, sans-serif">
+<rect x="1" y="1" width="758" height="538" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+<defs><clipPath id="plotarea"><rect x="100" y="80" width="600" height="360"/></clipPath></defs>
+<text x="380" y="34" text-anchor="middle" font-size="18" font-weight="bold" fill="#1f2937">Benchmark scaling on log-log axes: slope = exponent</text>
+<text x="380" y="56" text-anchor="middle" font-size="13" fill="#475569">Best of 5 repeats per size; invented 100 bp reads, 10 % duplicates; CPython 3.13, one shared x86-64 machine</text>
+<line x1="100" y1="440.0" x2="700" y2="440.0" stroke="#e2e8f0"/>
+<text x="90" y="444.0" text-anchor="end" font-size="13" fill="#1f2937">10<tspan dy="-6" font-size="10">-5</tspan></text>
+<line x1="100" y1="368.0" x2="700" y2="368.0" stroke="#e2e8f0"/>
+<text x="90" y="372.0" text-anchor="end" font-size="13" fill="#1f2937">10<tspan dy="-6" font-size="10">-4</tspan></text>
+<line x1="100" y1="296.0" x2="700" y2="296.0" stroke="#e2e8f0"/>
+<text x="90" y="300.0" text-anchor="end" font-size="13" fill="#1f2937">10<tspan dy="-6" font-size="10">-3</tspan></text>
+<line x1="100" y1="224.0" x2="700" y2="224.0" stroke="#e2e8f0"/>
+<text x="90" y="228.0" text-anchor="end" font-size="13" fill="#1f2937">10<tspan dy="-6" font-size="10">-2</tspan></text>
+<line x1="100" y1="152.0" x2="700" y2="152.0" stroke="#e2e8f0"/>
+<text x="90" y="156.0" text-anchor="end" font-size="13" fill="#1f2937">10<tspan dy="-6" font-size="10">-1</tspan></text>
+<line x1="100" y1="80.0" x2="700" y2="80.0" stroke="#e2e8f0"/>
+<text x="90" y="84.0" text-anchor="end" font-size="13" fill="#1f2937">10<tspan dy="-6" font-size="10">0</tspan></text>
+<line x1="181.1" y1="80" x2="181.1" y2="440" stroke="#e2e8f0"/>
+<text x="181.1" y="460" text-anchor="middle" font-size="13" fill="#1f2937">10<tspan dy="-6" font-size="10">3</tspan></text>
+<line x1="343.2" y1="80" x2="343.2" y2="440" stroke="#e2e8f0"/>
+<text x="343.2" y="460" text-anchor="middle" font-size="13" fill="#1f2937">10<tspan dy="-6" font-size="10">4</tspan></text>
+<line x1="505.4" y1="80" x2="505.4" y2="440" stroke="#e2e8f0"/>
+<text x="505.4" y="460" text-anchor="middle" font-size="13" fill="#1f2937">10<tspan dy="-6" font-size="10">5</tspan></text>
+<line x1="667.6" y1="80" x2="667.6" y2="440" stroke="#e2e8f0"/>
+<text x="667.6" y="460" text-anchor="middle" font-size="13" fill="#1f2937">10<tspan dy="-6" font-size="10">6</tspan></text>
+<rect x="100" y="80" width="600" height="360" fill="none" stroke="#94a3b8"/>
+<text x="400.0" y="484" text-anchor="middle" font-size="14" fill="#1f2937">number of reads n</text>
+<text x="30" y="260.0" text-anchor="middle" font-size="14" fill="#1f2937" transform="rotate(-90 30 260.0)">time per call (s)</text>
+<line x1="99.2" y1="332.7" x2="409.4" y2="50.3" stroke="#c2410c" stroke-width="2" clip-path="url(#plotarea)"/>
+<circle cx="132.3" cy="306.7" r="6" fill="#fdba74" stroke="#c2410c" stroke-width="2"/>
+<circle cx="181.1" cy="263.1" r="6" fill="#fdba74" stroke="#c2410c" stroke-width="2"/>
+<circle cx="229.9" cy="201.4" r="6" fill="#fdba74" stroke="#c2410c" stroke-width="2"/>
+<circle cx="278.7" cy="169.0" r="6" fill="#fdba74" stroke="#c2410c" stroke-width="2"/>
+<circle cx="327.5" cy="121.6" r="6" fill="#fdba74" stroke="#c2410c" stroke-width="2"/>
+<circle cx="376.3" cy="87.1" r="6" fill="#fdba74" stroke="#c2410c" stroke-width="2"/>
+<line x1="148.0" y1="423.1" x2="700.7" y2="116.9" stroke="#0f766e" stroke-width="2" clip-path="url(#plotarea)"/>
+<circle cx="181.1" cy="400.8" r="6" fill="#5eead4" stroke="#0f766e" stroke-width="2"/>
+<circle cx="343.2" cy="319.0" r="6" fill="#5eead4" stroke="#0f766e" stroke-width="2"/>
+<circle cx="505.4" cy="228.8" r="6" fill="#5eead4" stroke="#0f766e" stroke-width="2"/>
+<circle cx="667.6" cy="131.4" r="6" fill="#5eead4" stroke="#0f766e" stroke-width="2"/>
+<line x1="181.1" y1="400.8" x2="700.7" y2="170.1" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6 5" clip-path="url(#plotarea)"/>
+<text x="512.1" y="275" font-size="13" fill="#475569">slope 1 (ideal O(n))</text>
+<text x="116.6" y="118" font-size="14" fill="#9a3412" font-weight="bold">list: slope 2.05</text>
+<text x="116.6" y="136" font-size="13" fill="#9a3412">O(n²): doubling n</text>
+<text x="116.6" y="152" font-size="13" fill="#9a3412">quadruples the time</text>
+<text x="534.0" y="320.3" font-size="14" fill="#115e59" font-weight="bold">set: slope 1.25</text>
+<text x="534.0" y="338.3" font-size="13" fill="#115e59">O(n) in theory, yet the</text>
+<text x="534.0" y="354.3" font-size="13" fill="#115e59">measured exponent is above 1</text>
+<text x="380" y="520" text-anchor="middle" font-size="12" fill="#475569">Measured, not simulated: the points are the run reported in the note. Fitted lines: least squares on log10 n, log10 t.</text>
+</svg>
