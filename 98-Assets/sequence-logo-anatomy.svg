@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" width="760" height="470" font-family="Arial, Helvetica, sans-serif">
+<title>Anatomy of a sequence logo</title>
+<rect x="2" y="2" width="756" height="466" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+<text x="380.0" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#1f2937">Anatomy of a sequence logo</text>
+<text x="380.0" y="54" text-anchor="middle" font-size="12" fill="#475569">Four invented DNA columns of 10 sites each, uniform background, no small-sample correction.</text>
+<line x1="90" y1="330" x2="90" y2="104" stroke="#64748b" stroke-width="1.5"/>
+<line x1="90" y1="330" x2="520" y2="330" stroke="#64748b" stroke-width="1.5"/>
+<line x1="84" y1="330" x2="90" y2="330" stroke="#64748b" stroke-width="1.5"/>
+<text x="80" y="334" text-anchor="end" font-size="12" fill="#1f2937">0</text>
+<line x1="84" y1="275.0" x2="90" y2="275.0" stroke="#64748b" stroke-width="1.5"/>
+<text x="80" y="279.0" text-anchor="end" font-size="12" fill="#1f2937">0.5</text>
+<line x1="84" y1="220" x2="90" y2="220" stroke="#64748b" stroke-width="1.5"/>
+<text x="80" y="224" text-anchor="end" font-size="12" fill="#1f2937">1</text>
+<line x1="84" y1="165.0" x2="90" y2="165.0" stroke="#64748b" stroke-width="1.5"/>
+<text x="80" y="169.0" text-anchor="end" font-size="12" fill="#1f2937">1.5</text>
+<line x1="84" y1="110" x2="90" y2="110" stroke="#64748b" stroke-width="1.5"/>
+<text x="80" y="114" text-anchor="end" font-size="12" fill="#1f2937">2</text>
+<text x="40" y="220" text-anchor="middle" font-size="13" fill="#1f2937" transform="rotate(-90 40 220)">information (bits)</text>
+<text transform="translate(110,330.00) scale(1,3.0726)" font-size="100" font-weight="bold" textLength="80" lengthAdjust="spacingAndGlyphs" fill="#b45309">G</text>
+<text x="150.0" y="102.0" text-anchor="middle" font-size="12" fill="#475569">R = 2.00</text>
+<text x="150.0" y="350" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f2937">1</text>
+<text x="150.0" y="372" text-anchor="middle" font-size="12" fill="#1f2937">G10</text>
+<text x="150.0" y="390" text-anchor="middle" font-size="12" fill="#1f2937">H = 0.00</text>
+<text transform="translate(215,330.00) scale(1,0.7682)" font-size="100" font-weight="bold" textLength="80" lengthAdjust="spacingAndGlyphs" fill="#15803d">A</text>
+<text transform="translate(215,275.00) scale(1,0.7682)" font-size="100" font-weight="bold" textLength="80" lengthAdjust="spacingAndGlyphs" fill="#b45309">G</text>
+<text x="255.0" y="212.0" text-anchor="middle" font-size="12" fill="#475569">R = 1.00</text>
+<text x="255.0" y="350" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f2937">2</text>
+<text x="255.0" y="372" text-anchor="middle" font-size="12" fill="#1f2937">A5  G5</text>
+<text x="255.0" y="390" text-anchor="middle" font-size="12" fill="#1f2937">H = 1.00</text>
+<text transform="translate(320,330.00) scale(1,0.0988)" font-size="100" font-weight="bold" textLength="80" lengthAdjust="spacingAndGlyphs" fill="#1d4ed8">C</text>
+<text transform="translate(320,322.92) scale(1,0.0988)" font-size="100" font-weight="bold" textLength="80" lengthAdjust="spacingAndGlyphs" fill="#b45309">G</text>
+<text transform="translate(320,315.85) scale(1,0.0988)" font-size="100" font-weight="bold" textLength="80" lengthAdjust="spacingAndGlyphs" fill="#b91c1c">T</text>
+<text transform="translate(320,308.77) scale(1,0.6917)" font-size="100" font-weight="bold" textLength="80" lengthAdjust="spacingAndGlyphs" fill="#15803d">A</text>
+<text x="360.0" y="251.2" text-anchor="middle" font-size="12" fill="#475569">R = 0.64</text>
+<text x="360.0" y="350" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f2937">3</text>
+<text x="360.0" y="372" text-anchor="middle" font-size="12" fill="#1f2937">A7  C1  G1  T1</text>
+<text x="360.0" y="390" text-anchor="middle" font-size="12" fill="#1f2937">H = 1.36</text>
+<text transform="translate(425,330.00) scale(1,0.0089)" font-size="100" font-weight="bold" textLength="80" lengthAdjust="spacingAndGlyphs" fill="#1d4ed8">C</text>
+<text transform="translate(425,329.36) scale(1,0.0089)" font-size="100" font-weight="bold" textLength="80" lengthAdjust="spacingAndGlyphs" fill="#b91c1c">T</text>
+<text transform="translate(425,328.72) scale(1,0.0134)" font-size="100" font-weight="bold" textLength="80" lengthAdjust="spacingAndGlyphs" fill="#15803d">A</text>
+<text transform="translate(425,327.76) scale(1,0.0134)" font-size="100" font-weight="bold" textLength="80" lengthAdjust="spacingAndGlyphs" fill="#b45309">G</text>
+<text x="465.0" y="318.8" text-anchor="middle" font-size="12" fill="#475569">R = 0.03</text>
+<text x="465.0" y="350" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f2937">4</text>
+<text x="465.0" y="372" text-anchor="middle" font-size="12" fill="#1f2937">A3  C2  G3  T2</text>
+<text x="465.0" y="390" text-anchor="middle" font-size="12" fill="#1f2937">H = 1.97</text>
+<rect x="531" y="88" width="210" height="210" rx="8" fill="#eef2ff" stroke="#c7d2fe" fill-opacity="0.6"/>
+<text x="545" y="110" font-size="14" font-weight="bold" fill="#1f2937">How to read it</text>
+<text x="545" y="132" font-size="12" font-weight="normal" fill="#1f2937">• stack height R = 2 − H bits</text>
+<text x="545" y="154" font-size="12" font-weight="normal" fill="#1f2937">  (log2 4 = 2 for DNA)</text>
+<text x="545" y="176" font-size="12" font-weight="normal" fill="#1f2937">• letter height = f(b) × R</text>
+<text x="545" y="198" font-size="12" font-weight="normal" fill="#1f2937">• most frequent letter on top</text>
+<text x="545" y="220" font-size="12" font-weight="normal" fill="#1f2937">• column 1: invariant, 2 bits</text>
+<text x="545" y="242" font-size="12" font-weight="normal" fill="#1f2937">• column 2: two bases, 1 bit</text>
+<text x="545" y="264" font-size="12" font-weight="normal" fill="#1f2937">• column 4: near uniform, ≈ 0</text>
+<text x="545" y="286" font-size="12" font-weight="normal" fill="#1f2937">  (a 'hole' in the logo)</text>
+<text x="86" y="410" font-size="12" fill="#475569">counts per column (A C G T)</text>
+</svg>
