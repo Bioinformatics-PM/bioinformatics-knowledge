@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 460" width="780" height="460" font-family="Helvetica, Arial, sans-serif">
+<title>Anatomy of a rooted phylogenetic tree (invented taxa)</title>
+<rect x="2" y="2" width="776" height="456" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+<text x="390.0" y="34" text-anchor="middle" font-size="18" font-weight="bold" fill="#1f2937">Anatomy of a rooted phylogenetic tree (invented taxa A to E)</text>
+<rect x="138.0" y="213" width="360.0" height="159" rx="12" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.5"/>
+<line x1="100.0" y1="137.5" x2="100.0" y2="280.0" stroke="#475569" stroke-width="3"/>
+<line x1="100.0" y1="137.5" x2="200.0" y2="137.5" stroke="#475569" stroke-width="3"/>
+<line x1="100.0" y1="280.0" x2="150.0" y2="280.0" stroke="#475569" stroke-width="3"/>
+<line x1="200.0" y1="110" x2="200.0" y2="165" stroke="#475569" stroke-width="3"/>
+<line x1="200.0" y1="110" x2="400.0" y2="110" stroke="#475569" stroke-width="3"/>
+<line x1="200.0" y1="165" x2="450.0" y2="165" stroke="#475569" stroke-width="3"/>
+<line x1="150.0" y1="235" x2="150.0" y2="325.0" stroke="#475569" stroke-width="3"/>
+<line x1="150.0" y1="235" x2="450.0" y2="235" stroke="#475569" stroke-width="3"/>
+<line x1="150.0" y1="325.0" x2="300.0" y2="325.0" stroke="#475569" stroke-width="3"/>
+<line x1="300.0" y1="300" x2="300.0" y2="350" stroke="#475569" stroke-width="3"/>
+<line x1="300.0" y1="300" x2="400.0" y2="300" stroke="#475569" stroke-width="3"/>
+<line x1="300.0" y1="350" x2="420.0" y2="350" stroke="#475569" stroke-width="3"/>
+<line x1="70.0" y1="208.75" x2="100.0" y2="208.75" stroke="#475569" stroke-width="3"/>
+<circle cx="100.0" cy="208.75" r="6" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
+<circle cx="200.0" cy="137.5" r="6" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
+<circle cx="150.0" cy="280.0" r="6" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
+<circle cx="300.0" cy="325.0" r="6" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
+<circle cx="400.0" cy="110" r="5" fill="#bbf7d0" stroke="#15803d" stroke-width="1.5"/>
+<text x="412.0" y="115" font-size="16" font-weight="bold" fill="#1f2937">A</text>
+<circle cx="450.0" cy="165" r="5" fill="#bbf7d0" stroke="#15803d" stroke-width="1.5"/>
+<text x="462.0" y="170" font-size="16" font-weight="bold" fill="#1f2937">B</text>
+<circle cx="450.0" cy="235" r="5" fill="#bbf7d0" stroke="#15803d" stroke-width="1.5"/>
+<text x="462.0" y="240" font-size="16" font-weight="bold" fill="#1f2937">C</text>
+<circle cx="400.0" cy="300" r="5" fill="#bbf7d0" stroke="#15803d" stroke-width="1.5"/>
+<text x="412.0" y="305" font-size="16" font-weight="bold" fill="#1f2937">D</text>
+<circle cx="420.0" cy="350" r="5" fill="#bbf7d0" stroke="#15803d" stroke-width="1.5"/>
+<text x="432.0" y="355" font-size="16" font-weight="bold" fill="#1f2937">E</text>
+<line x1="94.0" y1="214.75" x2="40" y2="400" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="44" y="404" font-size="13" fill="#1f2937">root: common ancestor of all five</text>
+<line x1="430.0" y1="110" x2="510" y2="84" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="514" y="88" font-size="13" fill="#1f2937">leaf (tip): a sampled</text>
+<text x="514" y="105" font-size="13" fill="#1f2937">taxon or sequence</text>
+<line x1="306.0" y1="331.0" x2="510" y2="392" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="514" y="396" font-size="13" fill="#1f2937">internal node n3: inferred</text>
+<text x="514" y="413" font-size="13" fill="#1f2937">ancestor, MRCA of D and E</text>
+<line x1="325.0" y1="161" x2="510" y2="140" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="514" y="144" font-size="13" fill="#1f2937">branch to B: 0.25</text>
+<text x="514" y="161" font-size="13" fill="#1f2937">substitutions per site</text>
+<line x1="498.0" y1="275" x2="510" y2="270" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="514" y="274" font-size="13" fill="#1f2937">clade {C, D, E}: an ancestor</text>
+<text x="514" y="291" font-size="13" fill="#1f2937">and all its descendants</text>
+<text x="514" y="200" font-size="13" fill="#1f2937">{B, C} is not a clade: their</text>
+<text x="514" y="217" font-size="13" fill="#1f2937">MRCA, the root, has other</text>
+<text x="514" y="234" font-size="13" fill="#1f2937">descendants (A, D, E)</text>
+<line x1="100" y1="440" x2="200.0" y2="440" stroke="#1f2937" stroke-width="3"/>
+<text x="210.0" y="445" font-size="13" fill="#1f2937">0.1 substitutions per site (horizontal axis only; vertical spacing is arbitrary)</text>
+</svg>
