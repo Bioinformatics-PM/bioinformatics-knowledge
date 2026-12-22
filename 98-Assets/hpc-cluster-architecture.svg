@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 470" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect x="2" y="2" width="796" height="466" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="400" y="34" text-anchor="middle" font-size="19" font-weight="bold" fill="#1f2937">Anatomy of an HPC cluster</text>
+
+  <!-- laptop -->
+  <rect x="22" y="120" width="104" height="62" rx="8" fill="#e0e7ff" stroke="#3730a3"/>
+  <text x="74" y="147" text-anchor="middle" font-size="13" fill="#1f2937">your laptop</text>
+  <text x="74" y="166" text-anchor="middle" font-size="12" fill="#374151">ssh client</text>
+  <line x1="126" y1="151" x2="166" y2="151" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="146" y="140" text-anchor="middle" font-size="12" fill="#374151">SSH</text>
+
+  <!-- login nodes -->
+  <rect x="168" y="70" width="170" height="168" rx="10" fill="#dbeafe" stroke="#1e40af"/>
+  <text x="253" y="94" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f2937">login nodes</text>
+  <rect x="184" y="106" width="64" height="34" rx="5" fill="#eff6ff" stroke="#1e40af"/>
+  <text x="216" y="128" text-anchor="middle" font-size="12" fill="#1f2937">login1</text>
+  <rect x="258" y="106" width="64" height="34" rx="5" fill="#eff6ff" stroke="#1e40af"/>
+  <text x="290" y="128" text-anchor="middle" font-size="12" fill="#1f2937">login2</text>
+  <text x="253" y="164" text-anchor="middle" font-size="12" fill="#374151">edit, compile, transfer,</text>
+  <text x="253" y="182" text-anchor="middle" font-size="12" fill="#374151">submit jobs</text>
+  <text x="253" y="206" text-anchor="middle" font-size="12" fill="#9d174d">shared by all users:</text>
+  <text x="253" y="224" text-anchor="middle" font-size="12" fill="#9d174d">no heavy computing</text>
+
+  <!-- scheduler -->
+  <rect x="206" y="266" width="148" height="64" rx="10" fill="#fef3c7" stroke="#92400e"/>
+  <text x="280" y="292" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f2937">scheduler</text>
+  <text x="280" y="312" text-anchor="middle" font-size="12" fill="#374151">queue, priorities, limits</text>
+  <line x1="270" y1="238" x2="270" y2="264" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="310" y="256" text-anchor="middle" font-size="12" fill="#374151">sbatch</text>
+  <line x1="354" y1="290" x2="386" y2="214" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="384" y="282" text-anchor="middle" font-size="12" fill="#374151">starts</text>
+  <text x="384" y="298" text-anchor="middle" font-size="12" fill="#374151">jobs</text>
+
+  <!-- compute nodes -->
+  <rect x="386" y="58" width="394" height="196" rx="10" fill="#dcfce7" stroke="#166534"/>
+  <text x="583" y="82" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f2937">compute nodes (each: cores, RAM, local disk)</text>
+  <g font-size="12" fill="#1f2937" text-anchor="middle">
+    <rect x="400" y="96" width="84" height="44" rx="6" fill="#f0fdf4" stroke="#166534"/><text x="442" y="123">node01</text>
+    <rect x="494" y="96" width="84" height="44" rx="6" fill="#f0fdf4" stroke="#166534"/><text x="536" y="123">node02</text>
+    <rect x="588" y="96" width="84" height="44" rx="6" fill="#f0fdf4" stroke="#166534"/><text x="630" y="123">node03</text>
+    <rect x="682" y="96" width="84" height="44" rx="6" fill="#f0fdf4" stroke="#166534"/><text x="724" y="123">node04</text>
+    <rect x="400" y="150" width="84" height="44" rx="6" fill="#f0fdf4" stroke="#166534"/><text x="442" y="177">node05</text>
+    <rect x="494" y="150" width="84" height="44" rx="6" fill="#f0fdf4" stroke="#166534"/><text x="536" y="177">node06</text>
+    <rect x="588" y="150" width="84" height="44" rx="6" fill="#fce7f3" stroke="#9d174d"/><text x="630" y="170">high-</text><text x="630" y="186">memory</text>
+    <rect x="682" y="150" width="84" height="44" rx="6" fill="#ede9fe" stroke="#5b21b6"/><text x="724" y="177">GPU node</text>
+  </g>
+  <rect x="400" y="206" width="366" height="34" rx="6" fill="#bae6fd" stroke="#075985"/>
+  <text x="583" y="228" text-anchor="middle" font-size="13" fill="#1f2937">high-speed interconnect between nodes</text>
+
+  <!-- shared storage -->
+  <rect x="168" y="358" width="612" height="96" rx="10" fill="#f1f5f9" stroke="#475569"/>
+  <text x="474" y="380" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f2937">shared storage, mounted on every node</text>
+  <g font-size="12" fill="#1f2937" text-anchor="middle">
+    <rect x="182" y="392" width="136" height="50" rx="6" fill="#ffffff" stroke="#64748b"/><text x="250" y="412">home</text><text x="250" y="430">small, backed up</text>
+    <rect x="330" y="392" width="136" height="50" rx="6" fill="#ffffff" stroke="#64748b"/><text x="398" y="412">project</text><text x="398" y="430">shared by a group</text>
+    <rect x="478" y="392" width="136" height="50" rx="6" fill="#ffffff" stroke="#64748b"/><text x="546" y="412">scratch</text><text x="546" y="430">large, fast, purged</text>
+    <rect x="626" y="392" width="140" height="50" rx="6" fill="#ffffff" stroke="#64748b"/><text x="696" y="412">software stack</text><text x="696" y="430">environment modules</text>
+  </g>
+  <line x1="583" y1="254" x2="583" y2="356" stroke="#475569" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arr)" marker-start="url(#arr)"/>
+  <line x1="186" y1="238" x2="186" y2="356" stroke="#475569" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arr)" marker-start="url(#arr)"/>
+</svg>
