@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 450" font-family="Helvetica, Arial, sans-serif">
+<rect x="0" y="0" width="740" height="450" rx="14" fill="#f8fafc"/>
+<text x="360" y="30" font-size="17" font-weight="bold" text-anchor="middle" fill="#1f2937">Boyer-Moore on simulated DNA and protein: comparisons per text letter</text>
+<text x="360" y="50" font-size="12" text-anchor="middle" fill="#1f2937">random i.i.d. texts of 100,000 letters, mean of 30 random patterns per length (measured in this note)</text>
+<line x1="90" y1="380.0" x2="560" y2="380.0" stroke="#cbd5e1" stroke-width="1"/>
+<text x="82" y="384.0" font-size="12" text-anchor="end" fill="#1f2937">0.0</text>
+<line x1="90" y1="335.7" x2="560" y2="335.7" stroke="#cbd5e1" stroke-width="1"/>
+<text x="82" y="339.7" font-size="12" text-anchor="end" fill="#1f2937">0.2</text>
+<line x1="90" y1="291.4" x2="560" y2="291.4" stroke="#cbd5e1" stroke-width="1"/>
+<text x="82" y="295.4" font-size="12" text-anchor="end" fill="#1f2937">0.4</text>
+<line x1="90" y1="247.1" x2="560" y2="247.1" stroke="#cbd5e1" stroke-width="1"/>
+<text x="82" y="251.1" font-size="12" text-anchor="end" fill="#1f2937">0.6</text>
+<line x1="90" y1="202.9" x2="560" y2="202.9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="82" y="206.9" font-size="12" text-anchor="end" fill="#1f2937">0.8</text>
+<line x1="90" y1="158.6" x2="560" y2="158.6" stroke="#cbd5e1" stroke-width="1"/>
+<text x="82" y="162.6" font-size="12" text-anchor="end" fill="#1f2937">1.0</text>
+<line x1="90" y1="114.3" x2="560" y2="114.3" stroke="#cbd5e1" stroke-width="1"/>
+<text x="82" y="118.3" font-size="12" text-anchor="end" fill="#1f2937">1.2</text>
+<line x1="90" y1="70.0" x2="560" y2="70.0" stroke="#cbd5e1" stroke-width="1"/>
+<text x="82" y="74.0" font-size="12" text-anchor="end" fill="#1f2937">1.4</text>
+<line x1="90.0" y1="380" x2="90.0" y2="385" stroke="#64748b" stroke-width="1.5"/>
+<text x="90.0" y="400" font-size="12" text-anchor="middle" fill="#1f2937">4</text>
+<line x1="184.0" y1="380" x2="184.0" y2="385" stroke="#64748b" stroke-width="1.5"/>
+<text x="184.0" y="400" font-size="12" text-anchor="middle" fill="#1f2937">8</text>
+<line x1="278.0" y1="380" x2="278.0" y2="385" stroke="#64748b" stroke-width="1.5"/>
+<text x="278.0" y="400" font-size="12" text-anchor="middle" fill="#1f2937">16</text>
+<line x1="372.0" y1="380" x2="372.0" y2="385" stroke="#64748b" stroke-width="1.5"/>
+<text x="372.0" y="400" font-size="12" text-anchor="middle" fill="#1f2937">32</text>
+<line x1="466.0" y1="380" x2="466.0" y2="385" stroke="#64748b" stroke-width="1.5"/>
+<text x="466.0" y="400" font-size="12" text-anchor="middle" fill="#1f2937">64</text>
+<line x1="560.0" y1="380" x2="560.0" y2="385" stroke="#64748b" stroke-width="1.5"/>
+<text x="560.0" y="400" font-size="12" text-anchor="middle" fill="#1f2937">128</text>
+<line x1="90" y1="380" x2="560" y2="380" stroke="#64748b" stroke-width="1.5"/>
+<line x1="90" y1="380" x2="90" y2="70" stroke="#64748b" stroke-width="1.5"/>
+<text x="325.0" y="422" font-size="13" text-anchor="middle" fill="#1f2937">pattern length m (log scale)</text>
+<text x="28" y="225.0" font-size="13" text-anchor="middle" fill="#1f2937" transform="rotate(-90 28 225.0)">character comparisons per text letter</text>
+<line x1="90" y1="84.4" x2="560" y2="84.4" stroke="#64748b" stroke-width="2" stroke-dasharray="2 4"/>
+<text x="566" y="88.4" font-size="12" fill="#1f2937">naive, DNA: 1.33</text>
+<line x1="90" y1="146.6" x2="560" y2="146.6" stroke="#64748b" stroke-width="2" stroke-dasharray="2 4"/>
+<text x="566" y="150.6" font-size="12" fill="#1f2937">naive, protein: 1.05</text>
+<polyline points="90.0,252.0 184.0,268.0 278.0,279.5 372.0,275.3 466.0,275.7 560.0,295.2" fill="none" stroke="#ea580c" stroke-width="2.5" stroke-dasharray="6 4"/>
+<circle cx="90.0" cy="252.0" r="3.5" fill="#ea580c"/>
+<circle cx="184.0" cy="268.0" r="3.5" fill="#ea580c"/>
+<circle cx="278.0" cy="279.5" r="3.5" fill="#ea580c"/>
+<circle cx="372.0" cy="275.3" r="3.5" fill="#ea580c"/>
+<circle cx="466.0" cy="275.7" r="3.5" fill="#ea580c"/>
+<circle cx="560.0" cy="295.2" r="3.5" fill="#ea580c"/>
+<polyline points="90.0,272.2 184.0,300.1 278.0,318.2 372.0,323.8 466.0,332.2 560.0,341.5" fill="none" stroke="#ea580c" stroke-width="2.5"/>
+<circle cx="90.0" cy="272.2" r="3.5" fill="#ea580c"/>
+<circle cx="184.0" cy="300.1" r="3.5" fill="#ea580c"/>
+<circle cx="278.0" cy="318.2" r="3.5" fill="#ea580c"/>
+<circle cx="372.0" cy="323.8" r="3.5" fill="#ea580c"/>
+<circle cx="466.0" cy="332.2" r="3.5" fill="#ea580c"/>
+<circle cx="560.0" cy="341.5" r="3.5" fill="#ea580c"/>
+<polyline points="90.0,316.0 184.0,344.8 278.0,359.2 372.0,365.2 466.0,367.6 560.0,367.8" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="6 4"/>
+<circle cx="90.0" cy="316.0" r="3.5" fill="#2563eb"/>
+<circle cx="184.0" cy="344.8" r="3.5" fill="#2563eb"/>
+<circle cx="278.0" cy="359.2" r="3.5" fill="#2563eb"/>
+<circle cx="372.0" cy="365.2" r="3.5" fill="#2563eb"/>
+<circle cx="466.0" cy="367.6" r="3.5" fill="#2563eb"/>
+<circle cx="560.0" cy="367.8" r="3.5" fill="#2563eb"/>
+<polyline points="90.0,316.9 184.0,345.5 278.0,359.4 372.0,365.4 466.0,368.3 560.0,368.5" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+<circle cx="90.0" cy="316.9" r="3.5" fill="#2563eb"/>
+<circle cx="184.0" cy="345.5" r="3.5" fill="#2563eb"/>
+<circle cx="278.0" cy="359.4" r="3.5" fill="#2563eb"/>
+<circle cx="372.0" cy="365.4" r="3.5" fill="#2563eb"/>
+<circle cx="466.0" cy="368.3" r="3.5" fill="#2563eb"/>
+<circle cx="560.0" cy="368.5" r="3.5" fill="#2563eb"/>
+<rect x="318" y="148" width="232" height="112" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<line x1="330" y1="170" x2="364" y2="170" stroke="#ea580c" stroke-width="2.5" stroke-dasharray="6 4"/>
+<text x="372" y="174" font-size="12" fill="#1f2937">DNA, bad character only</text>
+<line x1="330" y1="194" x2="364" y2="194" stroke="#ea580c" stroke-width="2.5"/>
+<text x="372" y="198" font-size="12" fill="#1f2937">DNA, full Boyer-Moore</text>
+<line x1="330" y1="218" x2="364" y2="218" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="6 4"/>
+<text x="372" y="222" font-size="12" fill="#1f2937">protein, bad character only</text>
+<line x1="330" y1="242" x2="364" y2="242" stroke="#2563eb" stroke-width="2.5"/>
+<text x="372" y="246" font-size="12" fill="#1f2937">protein, full Boyer-Moore</text>
+<line x1="90" y1="281.6" x2="560" y2="281.6" stroke="#ea580c" stroke-width="1" stroke-opacity="0.6" stroke-dasharray="8 3 2 3"/>
+<text x="566" y="285.6" font-size="12" fill="#1f2937">σ/(σ−1)², σ = 4: 0.44</text>
+<line x1="90" y1="367.7" x2="560" y2="367.7" stroke="#2563eb" stroke-width="1" stroke-opacity="0.6" stroke-dasharray="8 3 2 3"/>
+<text x="566" y="371.7" font-size="12" fill="#1f2937">σ/(σ−1)², σ = 20: 0.055</text>
+</svg>
