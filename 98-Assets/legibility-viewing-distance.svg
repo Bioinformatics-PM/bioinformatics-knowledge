@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 390" width="720" height="390" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect x="2" y="2" width="716" height="386" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="360" y="32" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f2937">Same angle, same legibility: letter height must grow with viewing distance</text>
+
+  <!-- formula box -->
+  <rect x="80" y="50" width="300" height="56" rx="10" fill="#e0e7ff" stroke="#6366f1"/>
+  <text x="230" y="73" text-anchor="middle" font-size="14" fill="#1f2937">equal angle θ ≈ h₀/d₀ = h/d</text>
+  <text x="230" y="95" text-anchor="middle" font-size="14" fill="#1f2937">so h = h₀ × d / d₀</text>
+
+  <!-- rays from the eye -->
+  <line x1="60" y1="200" x2="600" y2="80" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <line x1="60" y1="200" x2="600" y2="320" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 4"/>
+
+  <!-- eye -->
+  <ellipse cx="48" cy="200" rx="15" ry="9" fill="#bfdbfe" stroke="#475569" stroke-width="1.5"/>
+  <circle cx="53" cy="200" r="4" fill="#334155"/>
+  <text x="44" y="226" text-anchor="middle" font-size="13" fill="#1f2937">viewer</text>
+
+  <!-- angle arc -->
+  <path d="M 99.05 191.32 A 40 40 0 0 1 99.05 208.68" fill="none" stroke="#dc2626" stroke-width="2"/>
+  <text x="106" y="205" font-size="14" fill="#b91c1c">θ</text>
+
+  <!-- near: printed page -->
+  <rect x="159" y="164" width="18" height="72" rx="2" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <line x1="168" y1="178" x2="168" y2="222" stroke="#475569" stroke-width="1.8" marker-start="url(#arr)" marker-end="url(#arr)"/>
+  <text x="184" y="204" font-size="13" fill="#1f2937">h₀</text>
+  <text x="168" y="262" text-anchor="middle" font-size="13" fill="#1f2937">printed page</text>
+  <text x="168" y="279" text-anchor="middle" font-size="12" fill="#475569">e.g. h₀ = 2 mm</text>
+  <text x="168" y="295" text-anchor="middle" font-size="12" fill="#475569">at d₀ = 0.4 m</text>
+
+  <!-- far: poster -->
+  <rect x="585" y="62" width="30" height="276" rx="3" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+  <line x1="600" y1="82" x2="600" y2="318" stroke="#475569" stroke-width="1.8" marker-start="url(#arr)" marker-end="url(#arr)"/>
+  <text x="622" y="190" font-size="13" fill="#1f2937">h</text>
+  <text x="622" y="214" font-size="13" fill="#1f2937">poster</text>
+  <text x="622" y="232" font-size="12" fill="#475569">h = 10 mm</text>
+  <text x="622" y="249" font-size="12" fill="#475569">at d = 2 m</text>
+
+  <!-- distances -->
+  <line x1="60" y1="348" x2="168" y2="348" stroke="#475569" stroke-width="1.5" marker-start="url(#arr)" marker-end="url(#arr)"/>
+  <text x="114" y="342" text-anchor="middle" font-size="13" fill="#1f2937">d₀</text>
+  <line x1="60" y1="370" x2="600" y2="370" stroke="#475569" stroke-width="1.5" marker-start="url(#arr)" marker-end="url(#arr)"/>
+  <text x="330" y="364" text-anchor="middle" font-size="13" fill="#1f2937">d = 5 × d₀, so h = 5 × h₀</text>
+</svg>

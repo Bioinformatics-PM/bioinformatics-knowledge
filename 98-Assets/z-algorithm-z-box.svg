@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 412" font-family="Helvetica, Arial, sans-serif">
+<rect x="0" y="0" width="760" height="412" rx="14" fill="#f8fafc"/>
+<text x="380" y="30" font-size="17" font-weight="bold" text-anchor="middle" fill="#1f2937">Z-algorithm: reusing a Z-box [l, r) to compute Z[i]</text>
+<text x="380" y="52" font-size="13" text-anchor="middle" fill="#1f2937">S = ACAGACACAGACAT (invented), 0-based; the box found at l = 6 has Z[6] = 7, so r = 13</text>
+<text x="108" y="87" font-size="12" text-anchor="middle" fill="#1f2937">0</text>
+<rect x="90" y="95" width="36" height="34" rx="5" fill="#eef2f7" stroke="#94a3b8" stroke-width="1.5"/><text x="108.0" y="118" font-size="17" text-anchor="middle" font-family="monospace" fill="#1f2937">A</text>
+<text x="148" y="87" font-size="12" text-anchor="middle" fill="#1f2937">1</text>
+<rect x="130" y="95" width="36" height="34" rx="5" fill="#eef2f7" stroke="#94a3b8" stroke-width="1.5"/><text x="148.0" y="118" font-size="17" text-anchor="middle" font-family="monospace" fill="#1f2937">C</text>
+<text x="188" y="87" font-size="12" text-anchor="middle" fill="#1f2937">2</text>
+<rect x="170" y="95" width="36" height="34" rx="5" fill="#eef2f7" stroke="#94a3b8" stroke-width="1.5"/><text x="188.0" y="118" font-size="17" text-anchor="middle" font-family="monospace" fill="#1f2937">A</text>
+<text x="228" y="87" font-size="12" text-anchor="middle" fill="#1f2937">3</text>
+<rect x="210" y="95" width="36" height="34" rx="5" fill="#eef2f7" stroke="#94a3b8" stroke-width="1.5"/><text x="228.0" y="118" font-size="17" text-anchor="middle" font-family="monospace" fill="#1f2937">G</text>
+<text x="268" y="87" font-size="12" text-anchor="middle" fill="#1f2937">4</text>
+<rect x="250" y="95" width="36" height="34" rx="5" fill="#eef2f7" stroke="#94a3b8" stroke-width="1.5"/><text x="268.0" y="118" font-size="17" text-anchor="middle" font-family="monospace" fill="#1f2937">A</text>
+<text x="308" y="87" font-size="12" text-anchor="middle" fill="#1f2937">5</text>
+<rect x="290" y="95" width="36" height="34" rx="5" fill="#eef2f7" stroke="#94a3b8" stroke-width="1.5"/><text x="308.0" y="118" font-size="17" text-anchor="middle" font-family="monospace" fill="#1f2937">C</text>
+<text x="348" y="87" font-size="12" text-anchor="middle" fill="#1f2937">6</text>
+<rect x="330" y="95" width="36" height="34" rx="5" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/><text x="348.0" y="118" font-size="17" text-anchor="middle" font-family="monospace" fill="#1f2937">A</text>
+<text x="388" y="87" font-size="12" text-anchor="middle" fill="#1f2937">7</text>
+<rect x="370" y="95" width="36" height="34" rx="5" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/><text x="388.0" y="118" font-size="17" text-anchor="middle" font-family="monospace" fill="#1f2937">C</text>
+<text x="428" y="87" font-size="12" text-anchor="middle" fill="#1f2937">8</text>
+<rect x="410" y="95" width="36" height="34" rx="5" fill="#fde68a" stroke="#d97706" stroke-width="1.5"/><text x="428.0" y="118" font-size="17" text-anchor="middle" font-family="monospace" fill="#1f2937">A</text>
+<text x="468" y="87" font-size="12" text-anchor="middle" fill="#1f2937">9</text>
+<rect x="450" y="95" width="36" height="34" rx="5" fill="#fde68a" stroke="#d97706" stroke-width="1.5"/><text x="468.0" y="118" font-size="17" text-anchor="middle" font-family="monospace" fill="#1f2937">G</text>
+<text x="508" y="87" font-size="12" text-anchor="middle" fill="#1f2937">10</text>
+<rect x="490" y="95" width="36" height="34" rx="5" fill="#fde68a" stroke="#d97706" stroke-width="1.5"/><text x="508.0" y="118" font-size="17" text-anchor="middle" font-family="monospace" fill="#1f2937">A</text>
+<text x="548" y="87" font-size="12" text-anchor="middle" fill="#1f2937">11</text>
+<rect x="530" y="95" width="36" height="34" rx="5" fill="#fde68a" stroke="#d97706" stroke-width="1.5"/><text x="548.0" y="118" font-size="17" text-anchor="middle" font-family="monospace" fill="#1f2937">C</text>
+<text x="588" y="87" font-size="12" text-anchor="middle" fill="#1f2937">12</text>
+<rect x="570" y="95" width="36" height="34" rx="5" fill="#fde68a" stroke="#d97706" stroke-width="1.5"/><text x="588.0" y="118" font-size="17" text-anchor="middle" font-family="monospace" fill="#1f2937">A</text>
+<text x="628" y="87" font-size="12" text-anchor="middle" fill="#1f2937">13</text>
+<rect x="610" y="95" width="36" height="34" rx="5" fill="#fecaca" stroke="#dc2626" stroke-width="1.5"/><text x="628.0" y="118" font-size="17" text-anchor="middle" font-family="monospace" fill="#1f2937">T</text>
+<text x="78" y="118" font-size="14" text-anchor="end" fill="#1f2937">S</text>
+<rect x="330" y="190" width="36" height="34" rx="5" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/><text x="348.0" y="213" font-size="17" text-anchor="middle" font-family="monospace" fill="#1f2937">A</text>
+<text x="348" y="240" font-size="12" text-anchor="middle" fill="#1f2937">0</text>
+<rect x="370" y="190" width="36" height="34" rx="5" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/><text x="388.0" y="213" font-size="17" text-anchor="middle" font-family="monospace" fill="#1f2937">C</text>
+<text x="388" y="240" font-size="12" text-anchor="middle" fill="#1f2937">1</text>
+<rect x="410" y="190" width="36" height="34" rx="5" fill="#fde68a" stroke="#d97706" stroke-width="1.5"/><text x="428.0" y="213" font-size="17" text-anchor="middle" font-family="monospace" fill="#1f2937">A</text>
+<text x="428" y="240" font-size="12" text-anchor="middle" fill="#1f2937">2</text>
+<rect x="450" y="190" width="36" height="34" rx="5" fill="#fde68a" stroke="#d97706" stroke-width="1.5"/><text x="468.0" y="213" font-size="17" text-anchor="middle" font-family="monospace" fill="#1f2937">G</text>
+<text x="468" y="240" font-size="12" text-anchor="middle" fill="#1f2937">3</text>
+<rect x="490" y="190" width="36" height="34" rx="5" fill="#fde68a" stroke="#d97706" stroke-width="1.5"/><text x="508.0" y="213" font-size="17" text-anchor="middle" font-family="monospace" fill="#1f2937">A</text>
+<text x="508" y="240" font-size="12" text-anchor="middle" fill="#1f2937">4</text>
+<rect x="530" y="190" width="36" height="34" rx="5" fill="#fde68a" stroke="#d97706" stroke-width="1.5"/><text x="548.0" y="213" font-size="17" text-anchor="middle" font-family="monospace" fill="#1f2937">C</text>
+<text x="548" y="240" font-size="12" text-anchor="middle" fill="#1f2937">5</text>
+<rect x="570" y="190" width="36" height="34" rx="5" fill="#fde68a" stroke="#d97706" stroke-width="1.5"/><text x="588.0" y="213" font-size="17" text-anchor="middle" font-family="monospace" fill="#1f2937">A</text>
+<text x="588" y="240" font-size="12" text-anchor="middle" fill="#1f2937">6</text>
+<rect x="610" y="190" width="36" height="34" rx="5" fill="#fecaca" stroke="#dc2626" stroke-width="1.5"/><text x="628.0" y="213" font-size="17" text-anchor="middle" font-family="monospace" fill="#1f2937">C</text>
+<text x="628" y="240" font-size="12" text-anchor="middle" fill="#1f2937">7</text>
+<text x="318" y="213" font-size="14" text-anchor="end" fill="#1f2937">prefix of S, shifted by l = 6</text>
+<path d="M330 139 L330 147 L606 147 L606 139" fill="none" stroke="#059669" stroke-width="2"/>
+<text x="442" y="165" font-size="13" fill="#1f2937">S[6..13) = S[0..7): Z-box [l, r)</text>
+<text x="628" y="256" font-size="12" text-anchor="middle" fill="#1f2937">T ≠ C ends the box</text>
+<line x1="428" y1="131" x2="428" y2="188" stroke="#d97706" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="40" y="295" font-size="14" fill="#1f2937">Amber: β = S[8..13) is a copy of S[2..7), the same letters one row down (i = 8, i' = i − l = 2).</text>
+<text x="40" y="319" font-size="14" fill="#1f2937">Case 2a, i = 8: Z[i'] = Z[2] = 1 &lt; |β| = r − i = 5, so Z[8] = 1, copied without re-reading β.</text>
+<text x="40" y="343" font-size="14" fill="#1f2937">Case 2b, i = 10: Z[4] = 3 ≥ r − i = 3, so S[10..13) matches; compare from r on:</text>
+<text x="40" y="365" font-size="14" fill="#1f2937">S[3] = G vs S[13] = T, mismatch, Z[10] = 3. Case 1 (i ≥ r): compare from scratch.</text>
+<text x="40" y="389" font-size="14" fill="#1f2937">Every matching comparison moves r to the right, so the total work is O(|S|).</text>
+</svg>

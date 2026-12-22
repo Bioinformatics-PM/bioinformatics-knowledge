@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 330" width="780" height="330" font-family="Helvetica, Arial, sans-serif">
+<rect x="1" y="1" width="778" height="328" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="390.0" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f2937">One site, three quartet topologies: S1 = S2 = A, S3 = S4 = G</text>
+<line x1="90" y1="170" x2="35" y2="100" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>
+<circle cx="35" cy="100" r="16" fill="#dbeafe" stroke="#94a3b8"/><text x="35" y="78" text-anchor="middle" font-size="13" fill="#1f2937">S1</text><text x="35" y="105" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f2937">A</text>
+<line x1="90" y1="170" x2="35" y2="240" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>
+<circle cx="35" cy="240" r="16" fill="#dbeafe" stroke="#94a3b8"/><text x="35" y="218" text-anchor="middle" font-size="13" fill="#1f2937">S2</text><text x="35" y="245" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f2937">A</text>
+<line x1="170" y1="170" x2="225" y2="100" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>
+<circle cx="225" cy="100" r="16" fill="#dcfce7" stroke="#94a3b8"/><text x="225" y="78" text-anchor="middle" font-size="13" fill="#1f2937">S3</text><text x="225" y="105" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f2937">G</text>
+<line x1="170" y1="170" x2="225" y2="240" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>
+<circle cx="225" cy="240" r="16" fill="#dcfce7" stroke="#94a3b8"/><text x="225" y="218" text-anchor="middle" font-size="13" fill="#1f2937">S4</text><text x="225" y="245" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f2937">G</text>
+<line x1="90" y1="170" x2="170" y2="170" stroke="#ea580c" stroke-width="4" stroke-dasharray="7 4"/>
+<circle cx="90" cy="170" r="12" fill="#f1f5f9" stroke="#94a3b8"/><text x="90" y="175" text-anchor="middle" font-size="13" fill="#1f2937">A</text>
+<circle cx="170" cy="170" r="12" fill="#f1f5f9" stroke="#94a3b8"/><text x="170" y="175" text-anchor="middle" font-size="13" fill="#1f2937">G</text>
+<text x="130" y="278" text-anchor="middle" font-size="14" fill="#1f2937">((S1,S2),(S3,S4))</text>
+<text x="130" y="298" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f766e">1 change</text>
+<line x1="350" y1="170" x2="295" y2="100" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>
+<circle cx="295" cy="100" r="16" fill="#dbeafe" stroke="#94a3b8"/><text x="295" y="78" text-anchor="middle" font-size="13" fill="#1f2937">S1</text><text x="295" y="105" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f2937">A</text>
+<line x1="350" y1="170" x2="295" y2="240" stroke="#ea580c" stroke-width="4" stroke-dasharray="7 4" stroke-linecap="round"/>
+<circle cx="295" cy="240" r="16" fill="#dcfce7" stroke="#94a3b8"/><text x="295" y="218" text-anchor="middle" font-size="13" fill="#1f2937">S3</text><text x="295" y="245" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f2937">G</text>
+<line x1="430" y1="170" x2="485" y2="100" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>
+<circle cx="485" cy="100" r="16" fill="#dbeafe" stroke="#94a3b8"/><text x="485" y="78" text-anchor="middle" font-size="13" fill="#1f2937">S2</text><text x="485" y="105" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f2937">A</text>
+<line x1="430" y1="170" x2="485" y2="240" stroke="#ea580c" stroke-width="4" stroke-dasharray="7 4" stroke-linecap="round"/>
+<circle cx="485" cy="240" r="16" fill="#dcfce7" stroke="#94a3b8"/><text x="485" y="218" text-anchor="middle" font-size="13" fill="#1f2937">S4</text><text x="485" y="245" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f2937">G</text>
+<line x1="350" y1="170" x2="430" y2="170" stroke="#64748b" stroke-width="3"/>
+<circle cx="350" cy="170" r="12" fill="#f1f5f9" stroke="#94a3b8"/><text x="350" y="175" text-anchor="middle" font-size="13" fill="#1f2937">A</text>
+<circle cx="430" cy="170" r="12" fill="#f1f5f9" stroke="#94a3b8"/><text x="430" y="175" text-anchor="middle" font-size="13" fill="#1f2937">A</text>
+<text x="390" y="278" text-anchor="middle" font-size="14" fill="#1f2937">((S1,S3),(S2,S4))</text>
+<text x="390" y="298" text-anchor="middle" font-size="14" font-weight="bold" fill="#c2410c">2 changes</text>
+<line x1="610" y1="170" x2="555" y2="100" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>
+<circle cx="555" cy="100" r="16" fill="#dbeafe" stroke="#94a3b8"/><text x="555" y="78" text-anchor="middle" font-size="13" fill="#1f2937">S1</text><text x="555" y="105" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f2937">A</text>
+<line x1="610" y1="170" x2="555" y2="240" stroke="#ea580c" stroke-width="4" stroke-dasharray="7 4" stroke-linecap="round"/>
+<circle cx="555" cy="240" r="16" fill="#dcfce7" stroke="#94a3b8"/><text x="555" y="218" text-anchor="middle" font-size="13" fill="#1f2937">S4</text><text x="555" y="245" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f2937">G</text>
+<line x1="690" y1="170" x2="745" y2="100" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>
+<circle cx="745" cy="100" r="16" fill="#dbeafe" stroke="#94a3b8"/><text x="745" y="78" text-anchor="middle" font-size="13" fill="#1f2937">S2</text><text x="745" y="105" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f2937">A</text>
+<line x1="690" y1="170" x2="745" y2="240" stroke="#ea580c" stroke-width="4" stroke-dasharray="7 4" stroke-linecap="round"/>
+<circle cx="745" cy="240" r="16" fill="#dcfce7" stroke="#94a3b8"/><text x="745" y="218" text-anchor="middle" font-size="13" fill="#1f2937">S3</text><text x="745" y="245" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f2937">G</text>
+<line x1="610" y1="170" x2="690" y2="170" stroke="#64748b" stroke-width="3"/>
+<circle cx="610" cy="170" r="12" fill="#f1f5f9" stroke="#94a3b8"/><text x="610" y="175" text-anchor="middle" font-size="13" fill="#1f2937">A</text>
+<circle cx="690" cy="170" r="12" fill="#f1f5f9" stroke="#94a3b8"/><text x="690" y="175" text-anchor="middle" font-size="13" fill="#1f2937">A</text>
+<text x="650" y="278" text-anchor="middle" font-size="14" fill="#1f2937">((S1,S4),(S2,S3))</text>
+<text x="650" y="298" text-anchor="middle" font-size="14" font-weight="bold" fill="#c2410c">2 changes</text>
+<text x="390.0" y="60" text-anchor="middle" font-size="12.5" fill="#6b7280">dashed orange edges carry a change; internal states shown are one optimal assignment</text>
+</svg>

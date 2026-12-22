@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" font-family="Helvetica, Arial, sans-serif">
+  <rect x="2" y="2" width="756" height="466" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="380" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#1f2937">IgG antibody: two heavy and two light chains, twelve domains (schematic)</text>
+  <!-- chain backbones -->
+  <g fill="none" stroke-width="3" stroke-linecap="round">
+    <polyline points="186,143 250,207 278,262 278,302 278,372" stroke="#2563eb"/>
+    <polyline points="414,143 350,207 322,262 322,302 322,372" stroke="#2563eb"/>
+    <polyline points="155,174 219,238" stroke="#16a34a"/>
+    <polyline points="445,174 381,238" stroke="#16a34a"/>
+  </g>
+  <!-- disulfide bonds -->
+  <g stroke="#d97706" stroke-width="3">
+    <line x1="278" y1="250" x2="322" y2="250"/>
+    <line x1="278" y1="262" x2="322" y2="262"/>
+    <line x1="232" y1="236" x2="252" y2="222"/>
+    <line x1="368" y1="236" x2="348" y2="222"/>
+  </g>
+  <!-- left Fab -->
+  <g stroke-width="1.5">
+    <ellipse cx="200" cy="157" rx="34" ry="21" transform="rotate(45 200 157)" fill="#fde68a" stroke="#b45309"/>
+    <ellipse cx="250" cy="207" rx="34" ry="21" transform="rotate(45 250 207)" fill="#bfdbfe" stroke="#2563eb"/>
+    <ellipse cx="169" cy="188" rx="34" ry="21" transform="rotate(45 169 188)" fill="#fde68a" stroke="#b45309"/>
+    <ellipse cx="219" cy="238" rx="34" ry="21" transform="rotate(45 219 238)" fill="#bbf7d0" stroke="#16a34a"/>
+  </g>
+  <!-- right Fab -->
+  <g stroke-width="1.5">
+    <ellipse cx="400" cy="157" rx="34" ry="21" transform="rotate(-45 400 157)" fill="#fde68a" stroke="#b45309"/>
+    <ellipse cx="350" cy="207" rx="34" ry="21" transform="rotate(-45 350 207)" fill="#bfdbfe" stroke="#2563eb"/>
+    <ellipse cx="431" cy="188" rx="34" ry="21" transform="rotate(-45 431 188)" fill="#fde68a" stroke="#b45309"/>
+    <ellipse cx="381" cy="238" rx="34" ry="21" transform="rotate(-45 381 238)" fill="#bbf7d0" stroke="#16a34a"/>
+  </g>
+  <!-- Fc -->
+  <g stroke-width="1.5" fill="#bfdbfe" stroke="#2563eb">
+    <ellipse cx="278" cy="310" rx="21" ry="30"/>
+    <ellipse cx="322" cy="310" rx="21" ry="30"/>
+    <ellipse cx="278" cy="375" rx="21" ry="30"/>
+    <ellipse cx="322" cy="375" rx="21" ry="30"/>
+  </g>
+  <!-- carbohydrate on CH2 -->
+  <g fill="#f9a8d4" stroke="#be185d">
+    <circle cx="295" cy="300" r="4"/><circle cx="305" cy="300" r="4"/><circle cx="300" cy="310" r="4"/>
+  </g>
+  <!-- CDR loops -->
+  <g fill="#ef4444">
+    <circle cx="178" cy="128" r="4"/><circle cx="168" cy="138" r="4"/><circle cx="160" cy="148" r="4"/>
+    <circle cx="146" cy="160" r="4"/><circle cx="138" cy="170" r="4"/><circle cx="131" cy="181" r="4"/>
+    <circle cx="422" cy="128" r="4"/><circle cx="432" cy="138" r="4"/><circle cx="440" cy="148" r="4"/>
+    <circle cx="454" cy="160" r="4"/><circle cx="462" cy="170" r="4"/><circle cx="469" cy="181" r="4"/>
+  </g>
+  <!-- antigens -->
+  <path transform="translate(10 12)" d="M120 118 q-14 -22 10 -34 q24 -10 36 8 q10 18 -8 30 q-20 12 -38 -4z" fill="#ddd6fe" stroke="#7c3aed" stroke-width="1.5"/>
+  <path transform="translate(-10 12)" d="M480 118 q14 -22 -10 -34 q-24 -10 -36 8 q-10 18 8 30 q20 12 38 -4z" fill="#ddd6fe" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="120" y="66" text-anchor="middle" font-size="12" fill="#1f2937">antigen (epitope)</text>
+  <!-- domain labels -->
+  <g font-size="12" font-weight="bold" fill="#1f2937" text-anchor="middle">
+    <text x="200" y="161">VH</text><text x="250" y="211">CH1</text>
+    <text x="169" y="192">VL</text><text x="219" y="242">CL</text>
+    <text x="400" y="161">VH</text><text x="350" y="211">CH1</text>
+    <text x="431" y="192">VL</text><text x="381" y="242">CL</text>
+    <text x="278" y="326">CH2</text><text x="322" y="326">CH2</text>
+    <text x="278" y="379">CH3</text><text x="322" y="379">CH3</text>
+  </g>
+  <!-- brackets -->
+  <g stroke="#475569" stroke-width="1.5" fill="none">
+    <rect x="132" y="150" width="155" height="95" rx="40" transform="rotate(45 209.5 197.5)" stroke-dasharray="5 4"/>
+    <path d="M350 288 L362 288 L362 405 L350 405"/>
+    <path d="M300 238 L300 228"/>
+  </g>
+  <g font-size="13" fill="#1f2937">
+    <text x="40" y="300">Fab: antigen binding</text>
+    <text x="40" y="316">(VH + CH1, VL + CL)</text>
+    <text x="370" y="342">Fc: effector functions</text>
+    <text x="370" y="358">(Fc receptors, C1q)</text>
+    <text x="300" y="222" text-anchor="middle">hinge</text>
+    <text x="300" y="430" text-anchor="middle">C-termini of the heavy chains</text>
+    <text x="300" y="80" text-anchor="middle">N-termini of all four chains</text>
+    <text x="300" y="96" text-anchor="middle">at the arm tips</text>
+  </g>
+  <!-- legend -->
+  <rect x="520" y="200" width="226" height="208" rx="10" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <g font-size="12" fill="#1f2937">
+    <ellipse cx="542" cy="222" rx="12" ry="8" fill="#fde68a" stroke="#b45309"/>
+    <text x="562" y="226">variable domains (VH, VL)</text>
+    <ellipse cx="542" cy="248" rx="12" ry="8" fill="#bfdbfe" stroke="#2563eb"/>
+    <text x="562" y="252">heavy-chain constant (CH)</text>
+    <ellipse cx="542" cy="274" rx="12" ry="8" fill="#bbf7d0" stroke="#16a34a"/>
+    <text x="562" y="278">light-chain constant (CL)</text>
+    <circle cx="542" cy="300" r="4" fill="#ef4444"/>
+    <text x="562" y="304">CDR loops (3 per V domain)</text>
+    <line x1="530" y1="326" x2="554" y2="326" stroke="#d97706" stroke-width="3"/>
+    <text x="562" y="330">disulfide bond</text>
+    <circle cx="542" cy="352" r="4" fill="#f9a8d4" stroke="#be185d"/>
+    <text x="562" y="356">carbohydrate on CH2</text>
+    <line x1="530" y1="378" x2="554" y2="378" stroke="#2563eb" stroke-width="3"/>
+    <text x="562" y="382">heavy chain (about 50 kDa)</text>
+    <line x1="530" y1="398" x2="554" y2="398" stroke="#16a34a" stroke-width="3"/>
+    <text x="562" y="402">light chain (about 25 kDa)</text>
+  </g>
+</svg>

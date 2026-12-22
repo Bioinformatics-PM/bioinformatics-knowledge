@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 380" width="780" height="380" font-family="Helvetica, Arial, sans-serif">
+<rect x="1" y="1" width="778" height="378" rx="14" fill="#f8fafc" stroke="#94a3b8"/>
+<text x="390" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f2937">Sample covariance matrix of two genes: sign, size and shape</text>
+<text x="390" y="50" text-anchor="middle" font-size="12.5" fill="#374151">40 invented samples per panel (log expression); ellipse: 2 standard deviations along the eigenvectors of S</text>
+<rect x="30" y="70" width="220" height="220" fill="#dbeafe" stroke="#94a3b8" rx="6"/>
+<polyline points="161.1,195.3 156.0,199.4 150.8,203.2 145.6,206.9 140.4,210.3 135.2,213.5 130.2,216.3 125.3,218.9 120.5,221.1 116.0,223.0 111.7,224.6 107.7,225.7 104.0,226.5 100.7,226.9 97.7,226.9 95.0,226.5 92.8,225.7 91.0,224.6 89.6,223.0 88.7,221.2 88.2,218.9 88.2,216.4 88.6,213.5 89.5,210.4 90.8,206.9 92.6,203.3 94.8,199.4 97.4,195.4 100.3,191.2 103.7,186.9 107.3,182.5 111.3,178.0 115.6,173.6 120.1,169.1 124.8,164.7 129.7,160.4 134.7,156.2 139.9,152.2 145.0,148.3 150.3,144.7 155.4,141.2 160.6,138.1 165.6,135.2 170.5,132.7 175.3,130.4 179.8,128.5 184.1,127.0 188.1,125.9 191.8,125.1 195.2,124.7 198.2,124.7 200.8,125.1 203.0,125.8 204.8,127.0 206.2,128.5 207.1,130.4 207.6,132.6 207.6,135.2 207.2,138.1 206.3,141.2 205.0,144.6 203.2,148.3 201.0,152.1 198.4,156.2 195.5,160.4 192.1,164.7 188.5,169.1 184.5,173.5 180.2,178.0 175.7,182.4 171.0,186.8 166.1,191.1 161.1,195.3" fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="5 3"/>
+<circle cx="137.7" cy="176.7" r="3.2" fill="#2563eb" fill-opacity="0.75"/>
+<circle cx="155.5" cy="182.8" r="3.2" fill="#2563eb" fill-opacity="0.75"/>
+<circle cx="161.9" cy="179.2" r="3.2" fill="#2563eb" fill-opacity="0.75"/>
+<circle cx="127.8" cy="166.6" r="3.2" fill="#2563eb" fill-opacity="0.75"/>
+<circle cx="160.2" cy="174.1" r="3.2" fill="#2563eb" fill-opacity="0.75"/>
+<circle cx="121.9" cy="188.8" r="3.2" fill="#2563eb" fill-opacity="0.75"/>
+<circle cx="143.8" cy="193.1" r="3.2" fill="#2563eb" fill-opacity="0.75"/>
+<circle cx="135.6" cy="171.5" r="3.2" fill="#2563eb" fill-opacity="0.75"/>
+<circle cx="185.8" cy="150.0" r="3.2" fill="#2563eb" fill-opacity="0.75"/>
+<circle cx="209.7" cy="144.7" r="3.2" fill="#2563eb" fill-opacity="0.75"/>
+<circle cx="199.7" cy="134.5" r="3.2" fill="#2563eb" fill-opacity="0.75"/>
+<circle cx="177.7" cy="143.9" r="3.2" fill="#2563eb" fill-opacity="0.75"/>
+<circle cx="136.5" cy="186.2" r="3.2" fill="#2563eb" fill-opacity="0.75"/>
+<circle cx="223.2" cy="120.3" r="3.2" fill="#2563eb" fill-opacity="0.75"/>
+<circle cx="140.7" cy="177.5" r="3.2" fill="#2563eb" fill-opacity="0.75"/>
+<circle cx="191.8" cy="145.4" r="3.2" fill="#2563eb" fill-opacity="0.75"/>
+<circle cx="177.0" cy="163.5" r="3.2" fill="#2563eb" fill-opacity="0.75"/>
+<circle cx="112.9" cy="216.7" r="3.2" fill="#2563eb" fill-opacity="0.75"/>
+<circle cx="134.2" cy="169.3" r="3.2" fill="#2563eb" fill-opacity="0.75"/>
+<circle cx="159.2" cy="166.0" r="3.2" fill="#2563eb" fill-opacity="0.75"/>
+<circle cx="136.0" cy="182.2" r="3.2" fill="#2563eb" fill-opacity="0.75"/>
+<circle cx="177.9" cy="147.2" r="3.2" fill="#2563eb" fill-opacity="0.75"/>
+<circle cx="109.2" cy="232.7" r="3.2" fill="#2563eb" fill-opacity="0.75"/>
+<circle cx="112.1" cy="201.1" r="3.2" fill="#2563eb" fill-opacity="0.75"/>
+<circle cx="144.8" cy="141.0" r="3.2" fill="#2563eb" fill-opacity="0.75"/>
+<circle cx="125.3" cy="213.3" r="3.2" fill="#2563eb" fill-opacity="0.75"/>
+<circle cx="133.2" cy="175.5" r="3.2" fill="#2563eb" fill-opacity="0.75"/>
+<circle cx="140.7" cy="167.5" r="3.2" fill="#2563eb" fill-opacity="0.75"/>
+<circle cx="137.0" cy="170.8" r="3.2" fill="#2563eb" fill-opacity="0.75"/>
+<circle cx="100.0" cy="225.1" r="3.2" fill="#2563eb" fill-opacity="0.75"/>
+<circle cx="137.2" cy="190.5" r="3.2" fill="#2563eb" fill-opacity="0.75"/>
+<circle cx="145.1" cy="196.6" r="3.2" fill="#2563eb" fill-opacity="0.75"/>
+<circle cx="159.7" cy="167.1" r="3.2" fill="#2563eb" fill-opacity="0.75"/>
+<circle cx="102.9" cy="190.7" r="3.2" fill="#2563eb" fill-opacity="0.75"/>
+<circle cx="187.7" cy="154.3" r="3.2" fill="#2563eb" fill-opacity="0.75"/>
+<circle cx="135.0" cy="219.1" r="3.2" fill="#2563eb" fill-opacity="0.75"/>
+<circle cx="155.3" cy="169.0" r="3.2" fill="#2563eb" fill-opacity="0.75"/>
+<circle cx="95.2" cy="205.1" r="3.2" fill="#2563eb" fill-opacity="0.75"/>
+<circle cx="153.1" cy="175.6" r="3.2" fill="#2563eb" fill-opacity="0.75"/>
+<circle cx="136.1" cy="156.5" r="3.2" fill="#2563eb" fill-opacity="0.75"/>
+<text x="140.0" y="308" text-anchor="middle" font-size="12" fill="#374151">gene A</text>
+<text x="22" y="180.0" text-anchor="middle" font-size="12" fill="#374151" transform="rotate(-90 22 180.0)">gene B</text>
+<text x="140.0" y="330" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#1f2937">co-expressed: r = 0.82</text>
+<text x="140.0" y="350" text-anchor="middle" font-size="13" fill="#1f2937">S = [[0.85, 0.54], [0.54, 0.52]]</text>
+<rect x="280" y="70" width="220" height="220" fill="#f1f5f9" stroke="#94a3b8" rx="6"/>
+<polyline points="394.0,234.4 389.1,235.3 384.2,235.7 379.3,235.8 374.4,235.5 369.6,234.8 364.9,233.8 360.4,232.3 356.0,230.5 351.9,228.4 348.1,225.9 344.5,223.1 341.2,220.1 338.3,216.7 335.7,213.1 333.5,209.3 331.7,205.4 330.3,201.2 329.3,197.0 328.8,192.6 328.7,188.2 329.0,183.8 329.7,179.3 330.8,175.0 332.4,170.6 334.4,166.4 336.7,162.4 339.5,158.5 342.5,154.8 345.9,151.4 349.6,148.2 353.6,145.3 357.8,142.6 362.2,140.3 366.8,138.4 371.6,136.8 376.4,135.6 381.3,134.7 386.3,134.2 391.2,134.1 396.1,134.4 400.9,135.1 405.5,136.2 410.1,137.6 414.4,139.4 418.5,141.6 422.4,144.0 426.0,146.8 429.2,149.9 432.2,153.2 434.7,156.8 436.9,160.6 438.7,164.6 440.1,168.7 441.1,173.0 441.7,177.4 441.8,181.8 441.5,186.2 440.7,190.6 439.6,195.0 438.0,199.3 436.1,203.5 433.7,207.6 431.0,211.5 427.9,215.1 424.5,218.6 420.8,221.8 416.8,224.7 412.6,227.3 408.2,229.6 403.6,231.6 398.9,233.2 394.0,234.4" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="5 3"/>
+<circle cx="376.2" cy="188.6" r="3.2" fill="#64748b" fill-opacity="0.75"/>
+<circle cx="401.4" cy="183.4" r="3.2" fill="#64748b" fill-opacity="0.75"/>
+<circle cx="383.6" cy="211.6" r="3.2" fill="#64748b" fill-opacity="0.75"/>
+<circle cx="389.6" cy="192.6" r="3.2" fill="#64748b" fill-opacity="0.75"/>
+<circle cx="427.7" cy="161.5" r="3.2" fill="#64748b" fill-opacity="0.75"/>
+<circle cx="389.2" cy="161.0" r="3.2" fill="#64748b" fill-opacity="0.75"/>
+<circle cx="379.0" cy="150.1" r="3.2" fill="#64748b" fill-opacity="0.75"/>
+<circle cx="389.8" cy="163.4" r="3.2" fill="#64748b" fill-opacity="0.75"/>
+<circle cx="348.2" cy="170.2" r="3.2" fill="#64748b" fill-opacity="0.75"/>
+<circle cx="335.4" cy="237.8" r="3.2" fill="#64748b" fill-opacity="0.75"/>
+<circle cx="380.1" cy="205.5" r="3.2" fill="#64748b" fill-opacity="0.75"/>
+<circle cx="395.3" cy="116.3" r="3.2" fill="#64748b" fill-opacity="0.75"/>
+<circle cx="363.1" cy="197.7" r="3.2" fill="#64748b" fill-opacity="0.75"/>
+<circle cx="396.6" cy="166.0" r="3.2" fill="#64748b" fill-opacity="0.75"/>
+<circle cx="384.3" cy="185.8" r="3.2" fill="#64748b" fill-opacity="0.75"/>
+<circle cx="412.7" cy="165.2" r="3.2" fill="#64748b" fill-opacity="0.75"/>
+<circle cx="356.6" cy="182.2" r="3.2" fill="#64748b" fill-opacity="0.75"/>
+<circle cx="391.1" cy="209.9" r="3.2" fill="#64748b" fill-opacity="0.75"/>
+<circle cx="398.4" cy="204.4" r="3.2" fill="#64748b" fill-opacity="0.75"/>
+<circle cx="421.4" cy="174.5" r="3.2" fill="#64748b" fill-opacity="0.75"/>
+<circle cx="392.9" cy="196.8" r="3.2" fill="#64748b" fill-opacity="0.75"/>
+<circle cx="386.2" cy="236.7" r="3.2" fill="#64748b" fill-opacity="0.75"/>
+<circle cx="353.4" cy="169.7" r="3.2" fill="#64748b" fill-opacity="0.75"/>
+<circle cx="321.1" cy="156.0" r="3.2" fill="#64748b" fill-opacity="0.75"/>
+<circle cx="333.5" cy="158.5" r="3.2" fill="#64748b" fill-opacity="0.75"/>
+<circle cx="362.6" cy="157.9" r="3.2" fill="#64748b" fill-opacity="0.75"/>
+<circle cx="394.2" cy="223.6" r="3.2" fill="#64748b" fill-opacity="0.75"/>
+<circle cx="430.4" cy="139.1" r="3.2" fill="#64748b" fill-opacity="0.75"/>
+<circle cx="387.9" cy="187.8" r="3.2" fill="#64748b" fill-opacity="0.75"/>
+<circle cx="384.8" cy="207.7" r="3.2" fill="#64748b" fill-opacity="0.75"/>
+<circle cx="425.5" cy="195.4" r="3.2" fill="#64748b" fill-opacity="0.75"/>
+<circle cx="388.3" cy="202.5" r="3.2" fill="#64748b" fill-opacity="0.75"/>
+<circle cx="369.7" cy="216.3" r="3.2" fill="#64748b" fill-opacity="0.75"/>
+<circle cx="430.7" cy="184.4" r="3.2" fill="#64748b" fill-opacity="0.75"/>
+<circle cx="421.3" cy="179.6" r="3.2" fill="#64748b" fill-opacity="0.75"/>
+<circle cx="367.5" cy="189.3" r="3.2" fill="#64748b" fill-opacity="0.75"/>
+<circle cx="371.9" cy="179.8" r="3.2" fill="#64748b" fill-opacity="0.75"/>
+<circle cx="377.9" cy="188.5" r="3.2" fill="#64748b" fill-opacity="0.75"/>
+<circle cx="345.4" cy="202.9" r="3.2" fill="#64748b" fill-opacity="0.75"/>
+<circle cx="443.5" cy="199.1" r="3.2" fill="#64748b" fill-opacity="0.75"/>
+<text x="390.0" y="308" text-anchor="middle" font-size="12" fill="#374151">gene A</text>
+<text x="272" y="180.0" text-anchor="middle" font-size="12" fill="#374151" transform="rotate(-90 272 180.0)">gene B</text>
+<text x="390.0" y="330" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#1f2937">independent: r = 0.08</text>
+<text x="390.0" y="350" text-anchor="middle" font-size="13" fill="#1f2937">S = [[0.76, 0.05], [0.05, 0.51]]</text>
+<rect x="530" y="70" width="220" height="220" fill="#fee2e2" stroke="#94a3b8" rx="6"/>
+<polyline points="626.4,203.3 621.2,198.7 616.1,193.9 611.3,189.1 606.6,184.2 602.3,179.4 598.2,174.5 594.4,169.8 591.0,165.1 588.0,160.6 585.4,156.2 583.2,152.1 581.4,148.2 580.1,144.5 579.3,141.2 578.9,138.1 579.0,135.5 579.5,133.1 580.5,131.2 582.0,129.7 583.9,128.5 586.3,127.8 589.1,127.5 592.2,127.7 595.8,128.2 599.7,129.2 603.8,130.6 608.3,132.4 613.0,134.5 618.0,137.1 623.1,140.0 628.3,143.2 633.6,146.7 639.0,150.5 644.4,154.6 649.8,158.9 655.1,163.4 660.3,168.0 665.3,172.7 670.2,177.5 674.8,182.4 679.2,187.2 683.2,192.1 687.0,196.8 690.4,201.5 693.4,206.0 696.1,210.4 698.3,214.5 700.0,218.5 701.3,222.1 702.2,225.4 702.6,228.5 702.5,231.2 701.9,233.5 700.9,235.4 699.4,237.0 697.5,238.1 695.1,238.8 692.4,239.1 689.2,239.0 685.7,238.4 681.8,237.4 677.6,236.1 673.1,234.3 668.4,232.1 663.5,229.5 658.4,226.6 653.1,223.4 647.8,219.9 642.4,216.1 637.0,212.0 631.7,207.7 626.4,203.3" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="5 3"/>
+<circle cx="675.7" cy="203.8" r="3.2" fill="#dc2626" fill-opacity="0.75"/>
+<circle cx="584.6" cy="159.5" r="3.2" fill="#dc2626" fill-opacity="0.75"/>
+<circle cx="641.7" cy="192.5" r="3.2" fill="#dc2626" fill-opacity="0.75"/>
+<circle cx="701.0" cy="217.8" r="3.2" fill="#dc2626" fill-opacity="0.75"/>
+<circle cx="641.3" cy="179.8" r="3.2" fill="#dc2626" fill-opacity="0.75"/>
+<circle cx="667.1" cy="194.6" r="3.2" fill="#dc2626" fill-opacity="0.75"/>
+<circle cx="655.8" cy="195.7" r="3.2" fill="#dc2626" fill-opacity="0.75"/>
+<circle cx="665.5" cy="222.5" r="3.2" fill="#dc2626" fill-opacity="0.75"/>
+<circle cx="594.1" cy="150.8" r="3.2" fill="#dc2626" fill-opacity="0.75"/>
+<circle cx="630.6" cy="172.8" r="3.2" fill="#dc2626" fill-opacity="0.75"/>
+<circle cx="650.0" cy="197.2" r="3.2" fill="#dc2626" fill-opacity="0.75"/>
+<circle cx="617.9" cy="166.9" r="3.2" fill="#dc2626" fill-opacity="0.75"/>
+<circle cx="644.9" cy="183.7" r="3.2" fill="#dc2626" fill-opacity="0.75"/>
+<circle cx="608.3" cy="141.7" r="3.2" fill="#dc2626" fill-opacity="0.75"/>
+<circle cx="623.6" cy="176.3" r="3.2" fill="#dc2626" fill-opacity="0.75"/>
+<circle cx="690.7" cy="205.5" r="3.2" fill="#dc2626" fill-opacity="0.75"/>
+<circle cx="608.5" cy="156.3" r="3.2" fill="#dc2626" fill-opacity="0.75"/>
+<circle cx="629.0" cy="157.1" r="3.2" fill="#dc2626" fill-opacity="0.75"/>
+<circle cx="621.0" cy="148.0" r="3.2" fill="#dc2626" fill-opacity="0.75"/>
+<circle cx="666.0" cy="175.0" r="3.2" fill="#dc2626" fill-opacity="0.75"/>
+<circle cx="685.8" cy="202.9" r="3.2" fill="#dc2626" fill-opacity="0.75"/>
+<circle cx="631.2" cy="157.4" r="3.2" fill="#dc2626" fill-opacity="0.75"/>
+<circle cx="592.4" cy="114.4" r="3.2" fill="#dc2626" fill-opacity="0.75"/>
+<circle cx="663.0" cy="228.7" r="3.2" fill="#dc2626" fill-opacity="0.75"/>
+<circle cx="606.5" cy="170.0" r="3.2" fill="#dc2626" fill-opacity="0.75"/>
+<circle cx="646.9" cy="171.0" r="3.2" fill="#dc2626" fill-opacity="0.75"/>
+<circle cx="675.4" cy="246.4" r="3.2" fill="#dc2626" fill-opacity="0.75"/>
+<circle cx="632.2" cy="172.7" r="3.2" fill="#dc2626" fill-opacity="0.75"/>
+<circle cx="648.0" cy="186.0" r="3.2" fill="#dc2626" fill-opacity="0.75"/>
+<circle cx="655.4" cy="219.3" r="3.2" fill="#dc2626" fill-opacity="0.75"/>
+<circle cx="637.8" cy="195.2" r="3.2" fill="#dc2626" fill-opacity="0.75"/>
+<circle cx="695.5" cy="217.3" r="3.2" fill="#dc2626" fill-opacity="0.75"/>
+<circle cx="645.1" cy="177.1" r="3.2" fill="#dc2626" fill-opacity="0.75"/>
+<circle cx="666.0" cy="213.2" r="3.2" fill="#dc2626" fill-opacity="0.75"/>
+<circle cx="664.6" cy="216.0" r="3.2" fill="#dc2626" fill-opacity="0.75"/>
+<circle cx="627.8" cy="183.6" r="3.2" fill="#dc2626" fill-opacity="0.75"/>
+<circle cx="631.4" cy="166.9" r="3.2" fill="#dc2626" fill-opacity="0.75"/>
+<circle cx="565.6" cy="142.6" r="3.2" fill="#dc2626" fill-opacity="0.75"/>
+<circle cx="611.4" cy="157.8" r="3.2" fill="#dc2626" fill-opacity="0.75"/>
+<circle cx="629.3" cy="196.5" r="3.2" fill="#dc2626" fill-opacity="0.75"/>
+<text x="640.0" y="308" text-anchor="middle" font-size="12" fill="#374151">gene A</text>
+<text x="522" y="180.0" text-anchor="middle" font-size="12" fill="#374151" transform="rotate(-90 522 180.0)">gene B</text>
+<text x="640.0" y="330" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#1f2937">anti-correlated: r = -0.83</text>
+<text x="640.0" y="350" text-anchor="middle" font-size="13" fill="#1f2937">S = [[0.91, -0.62], [-0.62, 0.62]]</text>
+</svg>

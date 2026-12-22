@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 610" width="780" height="610" font-family="Helvetica, Arial, sans-serif">
+<rect x="1" y="1" width="778" height="608" rx="14" fill="#f8fafc" stroke="#94a3b8"/>
+<text x="390" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f2937">Dot-bracket notation and arc diagrams (invented RNAs)</text>
+<text x="52" y="70" font-size="14" font-weight="bold" fill="#1f2937">(a) Nested structure: stems, bulge, interior loop, multiloop</text>
+<path d="M234.0,229 A35.0,14.7 0 0 1 304.0,229" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<path d="M220.0,229 A49.0,20.6 0 0 1 318.0,229" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<path d="M206.0,229 A63.0,26.5 0 0 1 332.0,229" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<path d="M178.0,229 A84.0,35.3 0 0 1 346.0,229" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<path d="M164.0,229 A98.0,41.2 0 0 1 360.0,229" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<path d="M150.0,229 A112.0,47.0 0 0 1 374.0,229" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<path d="M500.0,229 A28.0,11.8 0 0 1 556.0,229" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<path d="M486.0,229 A42.0,17.6 0 0 1 570.0,229" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<path d="M444.0,229 A77.0,32.3 0 0 1 598.0,229" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<path d="M430.0,229 A91.0,38.2 0 0 1 612.0,229" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<path d="M416.0,229 A105.0,44.1 0 0 1 626.0,229" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<path d="M122.0,229 A266.0,111.7 0 0 1 654.0,229" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<path d="M108.0,229 A280.0,117.6 0 0 1 668.0,229" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<path d="M94.0,229 A294.0,123.5 0 0 1 682.0,229" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<path d="M80.0,229 A308.0,129.4 0 0 1 696.0,229" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<text x="52.0" y="245" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" fill="#1f2937">A</text>
+<text x="52.0" y="263" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" font-weight="bold" fill="#64748b">.</text>
+<text x="66.0" y="245" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" fill="#1f2937">A</text>
+<text x="66.0" y="263" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" font-weight="bold" fill="#64748b">.</text>
+<text x="80.0" y="245" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" fill="#1f2937">G</text>
+<text x="80.0" y="263" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" font-weight="bold" fill="#2563eb">(</text>
+<text x="94.0" y="245" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" fill="#1f2937">C</text>
+<text x="94.0" y="263" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" font-weight="bold" fill="#2563eb">(</text>
+<text x="108.0" y="245" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" fill="#1f2937">A</text>
+<text x="108.0" y="263" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" font-weight="bold" fill="#2563eb">(</text>
+<text x="122.0" y="245" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" fill="#1f2937">G</text>
+<text x="122.0" y="263" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" font-weight="bold" fill="#2563eb">(</text>
+<text x="136.0" y="245" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" fill="#1f2937">G</text>
+<text x="136.0" y="263" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" font-weight="bold" fill="#64748b">.</text>
+<text x="150.0" y="245" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" fill="#1f2937">U</text>
+<text x="150.0" y="263" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" font-weight="bold" fill="#2563eb">(</text>
+<text x="164.0" y="245" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" fill="#1f2937">C</text>
+<text x="164.0" y="263" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" font-weight="bold" fill="#2563eb">(</text>
+<text x="178.0" y="245" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" fill="#1f2937">G</text>
+<text x="178.0" y="263" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" font-weight="bold" fill="#2563eb">(</text>
+<text x="192.0" y="245" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" fill="#1f2937">U</text>
+<text x="192.0" y="263" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" font-weight="bold" fill="#64748b">.</text>
+<text x="206.0" y="245" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" fill="#1f2937">G</text>
+<text x="206.0" y="263" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" font-weight="bold" fill="#2563eb">(</text>
+<text x="220.0" y="245" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" fill="#1f2937">C</text>
+<text x="220.0" y="263" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" font-weight="bold" fill="#2563eb">(</text>
+<text x="234.0" y="245" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" fill="#1f2937">A</text>
+<text x="234.0" y="263" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" font-weight="bold" fill="#2563eb">(</text>
+<text x="248.0" y="245" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" fill="#1f2937">C</text>
+<text x="248.0" y="263" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" font-weight="bold" fill="#64748b">.</text>
+<text x="262.0" y="245" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" fill="#1f2937">A</text>
+<text x="262.0" y="263" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" font-weight="bold" fill="#64748b">.</text>
+<text x="276.0" y="245" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" fill="#1f2937">A</text>
+<text x="276.0" y="263" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" font-weight="bold" fill="#64748b">.</text>
+<text x="290.0" y="245" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" fill="#1f2937">U</text>
+<text x="290.0" y="263" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" font-weight="bold" fill="#64748b">.</text>
+<text x="304.0" y="245" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" fill="#1f2937">U</text>
+<text x="304.0" y="263" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" font-weight="bold" fill="#2563eb">)</text>
+<text x="318.0" y="245" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" fill="#1f2937">G</text>
+<text x="318.0" y="263" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" font-weight="bold" fill="#2563eb">)</text>
+<text x="332.0" y="245" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" fill="#1f2937">C</text>
+<text x="332.0" y="263" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" font-weight="bold" fill="#2563eb">)</text>
+<text x="346.0" y="245" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" fill="#1f2937">U</text>
+<text x="346.0" y="263" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" font-weight="bold" fill="#2563eb">)</text>
+<text x="360.0" y="245" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" fill="#1f2937">G</text>
+<text x="360.0" y="263" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" font-weight="bold" fill="#2563eb">)</text>
+<text x="374.0" y="245" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" fill="#1f2937">A</text>
+<text x="374.0" y="263" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" font-weight="bold" fill="#2563eb">)</text>
+<text x="388.0" y="245" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" fill="#1f2937">A</text>
+<text x="388.0" y="263" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" font-weight="bold" fill="#64748b">.</text>
+<text x="402.0" y="245" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" fill="#1f2937">G</text>
+<text x="402.0" y="263" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" font-weight="bold" fill="#64748b">.</text>
+<text x="416.0" y="245" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" fill="#1f2937">G</text>
+<text x="416.0" y="263" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" font-weight="bold" fill="#2563eb">(</text>
+<text x="430.0" y="245" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" fill="#1f2937">U</text>
+<text x="430.0" y="263" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" font-weight="bold" fill="#2563eb">(</text>
+<text x="444.0" y="245" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" fill="#1f2937">C</text>
+<text x="444.0" y="263" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" font-weight="bold" fill="#2563eb">(</text>
+<text x="458.0" y="245" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" fill="#1f2937">A</text>
+<text x="458.0" y="263" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" font-weight="bold" fill="#64748b">.</text>
+<text x="472.0" y="245" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" fill="#1f2937">A</text>
+<text x="472.0" y="263" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" font-weight="bold" fill="#64748b">.</text>
+<text x="486.0" y="245" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" fill="#1f2937">G</text>
+<text x="486.0" y="263" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" font-weight="bold" fill="#2563eb">(</text>
+<text x="500.0" y="245" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" fill="#1f2937">G</text>
+<text x="500.0" y="263" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" font-weight="bold" fill="#2563eb">(</text>
+<text x="514.0" y="245" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" fill="#1f2937">U</text>
+<text x="514.0" y="263" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" font-weight="bold" fill="#64748b">.</text>
+<text x="528.0" y="245" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" fill="#1f2937">C</text>
+<text x="528.0" y="263" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" font-weight="bold" fill="#64748b">.</text>
+<text x="542.0" y="245" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" fill="#1f2937">A</text>
+<text x="542.0" y="263" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" font-weight="bold" fill="#64748b">.</text>
+<text x="556.0" y="245" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" fill="#1f2937">C</text>
+<text x="556.0" y="263" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" font-weight="bold" fill="#2563eb">)</text>
+<text x="570.0" y="245" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" fill="#1f2937">U</text>
+<text x="570.0" y="263" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" font-weight="bold" fill="#2563eb">)</text>
+<text x="584.0" y="245" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" fill="#1f2937">G</text>
+<text x="584.0" y="263" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" font-weight="bold" fill="#64748b">.</text>
+<text x="598.0" y="245" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" fill="#1f2937">G</text>
+<text x="598.0" y="263" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" font-weight="bold" fill="#2563eb">)</text>
+<text x="612.0" y="245" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" fill="#1f2937">A</text>
+<text x="612.0" y="263" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" font-weight="bold" fill="#2563eb">)</text>
+<text x="626.0" y="245" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" fill="#1f2937">C</text>
+<text x="626.0" y="263" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" font-weight="bold" fill="#2563eb">)</text>
+<text x="640.0" y="245" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" fill="#1f2937">A</text>
+<text x="640.0" y="263" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" font-weight="bold" fill="#64748b">.</text>
+<text x="654.0" y="245" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" fill="#1f2937">C</text>
+<text x="654.0" y="263" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" font-weight="bold" fill="#2563eb">)</text>
+<text x="668.0" y="245" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" fill="#1f2937">U</text>
+<text x="668.0" y="263" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" font-weight="bold" fill="#2563eb">)</text>
+<text x="682.0" y="245" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" fill="#1f2937">G</text>
+<text x="682.0" y="263" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" font-weight="bold" fill="#2563eb">)</text>
+<text x="696.0" y="245" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" fill="#1f2937">C</text>
+<text x="696.0" y="263" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" font-weight="bold" fill="#2563eb">)</text>
+<text x="710.0" y="245" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" fill="#1f2937">U</text>
+<text x="710.0" y="263" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" font-weight="bold" fill="#64748b">.</text>
+<text x="724.0" y="245" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" fill="#1f2937">A</text>
+<text x="724.0" y="263" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" font-weight="bold" fill="#64748b">.</text>
+<text x="52.0" y="281" text-anchor="middle" font-size="12" fill="#64748b">1</text>
+<text x="192.0" y="281" text-anchor="middle" font-size="12" fill="#64748b">11</text>
+<text x="332.0" y="281" text-anchor="middle" font-size="12" fill="#64748b">21</text>
+<text x="472.0" y="281" text-anchor="middle" font-size="12" fill="#64748b">31</text>
+<text x="612.0" y="281" text-anchor="middle" font-size="12" fill="#64748b">41</text>
+<text x="269.0" y="301" text-anchor="middle" font-size="12" fill="#1f2937">hairpin</text>
+<text x="192.0" y="301" text-anchor="middle" font-size="12" fill="#1f2937">bulge</text>
+<text x="465.0" y="301" text-anchor="middle" font-size="12" fill="#1f2937">interior</text>
+<text x="528.0" y="301" text-anchor="middle" font-size="12" fill="#1f2937">hairpin</text>
+<text x="395.0" y="301" text-anchor="middle" font-size="12" fill="#1f2937">multiloop</text>
+<text x="160" y="355" font-size="14" font-weight="bold" fill="#1f2937">(b) H-type pseudoknot: [ ] pairs cross ( ) pairs, so one bracket type is not enough</text>
+<path d="M232.0,514 A96.0,57.6 0 0 1 424.0,514" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<path d="M208.0,514 A120.0,72.0 0 0 1 448.0,514" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<path d="M184.0,514 A144.0,86.4 0 0 1 472.0,514" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<path d="M160.0,514 A168.0,100.8 0 0 1 496.0,514" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<path d="M352.0,514 A108.0,64.8 0 0 1 568.0,514" fill="none" stroke="#db2777" stroke-width="1.8"/>
+<path d="M328.0,514 A132.0,79.2 0 0 1 592.0,514" fill="none" stroke="#db2777" stroke-width="1.8"/>
+<path d="M304.0,514 A156.0,93.6 0 0 1 616.0,514" fill="none" stroke="#db2777" stroke-width="1.8"/>
+<text x="160.0" y="530" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" fill="#1f2937">G</text>
+<text x="160.0" y="548" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" font-weight="bold" fill="#2563eb">(</text>
+<text x="184.0" y="530" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" fill="#1f2937">C</text>
+<text x="184.0" y="548" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" font-weight="bold" fill="#2563eb">(</text>
+<text x="208.0" y="530" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" fill="#1f2937">A</text>
+<text x="208.0" y="548" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" font-weight="bold" fill="#2563eb">(</text>
+<text x="232.0" y="530" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" fill="#1f2937">G</text>
+<text x="232.0" y="548" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" font-weight="bold" fill="#2563eb">(</text>
+<text x="256.0" y="530" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" fill="#1f2937">A</text>
+<text x="256.0" y="548" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" font-weight="bold" fill="#64748b">.</text>
+<text x="280.0" y="530" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" fill="#1f2937">A</text>
+<text x="280.0" y="548" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" font-weight="bold" fill="#64748b">.</text>
+<text x="304.0" y="530" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" fill="#1f2937">U</text>
+<text x="304.0" y="548" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" font-weight="bold" fill="#db2777">[</text>
+<text x="328.0" y="530" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" fill="#1f2937">C</text>
+<text x="328.0" y="548" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" font-weight="bold" fill="#db2777">[</text>
+<text x="352.0" y="530" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" fill="#1f2937">G</text>
+<text x="352.0" y="548" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" font-weight="bold" fill="#db2777">[</text>
+<text x="376.0" y="530" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" fill="#1f2937">A</text>
+<text x="376.0" y="548" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" font-weight="bold" fill="#64748b">.</text>
+<text x="400.0" y="530" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" fill="#1f2937">A</text>
+<text x="400.0" y="548" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" font-weight="bold" fill="#64748b">.</text>
+<text x="424.0" y="530" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" fill="#1f2937">C</text>
+<text x="424.0" y="548" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" font-weight="bold" fill="#2563eb">)</text>
+<text x="448.0" y="530" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" fill="#1f2937">U</text>
+<text x="448.0" y="548" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" font-weight="bold" fill="#2563eb">)</text>
+<text x="472.0" y="530" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" fill="#1f2937">G</text>
+<text x="472.0" y="548" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" font-weight="bold" fill="#2563eb">)</text>
+<text x="496.0" y="530" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" fill="#1f2937">C</text>
+<text x="496.0" y="548" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" font-weight="bold" fill="#2563eb">)</text>
+<text x="520.0" y="530" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" fill="#1f2937">A</text>
+<text x="520.0" y="548" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" font-weight="bold" fill="#64748b">.</text>
+<text x="544.0" y="530" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" fill="#1f2937">A</text>
+<text x="544.0" y="548" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" font-weight="bold" fill="#64748b">.</text>
+<text x="568.0" y="530" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" fill="#1f2937">U</text>
+<text x="568.0" y="548" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" font-weight="bold" fill="#db2777">]</text>
+<text x="592.0" y="530" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" fill="#1f2937">G</text>
+<text x="592.0" y="548" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" font-weight="bold" fill="#db2777">]</text>
+<text x="616.0" y="530" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" fill="#1f2937">A</text>
+<text x="616.0" y="548" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" font-weight="bold" fill="#db2777">]</text>
+<text x="160.0" y="566" text-anchor="middle" font-size="12" fill="#64748b">1</text>
+<text x="400.0" y="566" text-anchor="middle" font-size="12" fill="#64748b">11</text>
+<text x="160" y="584" font-size="12" fill="#1f2937">pairs (i, j) and (k, l) cross when i &lt; k &lt; j &lt; l; nested pairs never cross</text>
+</svg>

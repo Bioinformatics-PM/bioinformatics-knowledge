@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 500" width="780" height="500" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<rect x="2" y="2" width="776" height="496" rx="16" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="390.0" y="34" text-anchor="middle" font-size="18" font-weight="bold" fill="#1f2937">Serine protease active site: catalytic triad and oxyanion hole</text>
+<text x="70.0" y="300.0" text-anchor="middle" font-size="14" fill="#9f1239" font-weight="bold">Asp102</text>
+<line x1="95.0" y1="262.0" x2="120.0" y2="262.0" stroke="#1f2937" stroke-width="2"/>
+<text x="80.0" y="266.0" text-anchor="middle" font-size="12" fill="#1f2937" font-weight="normal">CH₂</text>
+<line x1="120.0" y1="262.0" x2="140.0" y2="244.0" stroke="#1f2937" stroke-width="2"/>
+<line x1="120.0" y1="262.0" x2="140.0" y2="280.0" stroke="#1f2937" stroke-width="2"/>
+<line x1="116.0" y1="266.0" x2="136.0" y2="284.0" stroke="#1f2937" stroke-width="2"/>
+<text x="154.0" y="242.0" text-anchor="middle" font-size="14" fill="#1f2937" font-weight="normal">O⁻</text>
+<text x="150.0" y="294.0" text-anchor="middle" font-size="14" fill="#1f2937" font-weight="normal">O</text>
+<polyline points="234.0,240.0 257.5,272.3 295.5,260.0 295.5,220.0 257.5,207.7 234.0,240.0" fill="#e0f2fe" stroke="#1f2937" stroke-width="2"/>
+<circle cx="234.0" cy="240.0" r="11" fill="#f8fafc"/>
+<text x="234.0" y="245.0" text-anchor="middle" font-size="14" fill="#1d4ed8" font-weight="bold">N</text>
+<circle cx="295.5" cy="220.0" r="11" fill="#f8fafc"/>
+<text x="295.5" y="225.0" text-anchor="middle" font-size="14" fill="#1d4ed8" font-weight="bold">N</text>
+<text x="210.0" y="245.0" text-anchor="middle" font-size="13" fill="#1f2937" font-weight="normal">H</text>
+<line x1="160.0" y1="246.0" x2="202.0" y2="241.0" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3"/>
+<line x1="295.5" y1="260.0" x2="295.5" y2="290.0" stroke="#1f2937" stroke-width="2"/>
+<text x="295.5" y="306.0" text-anchor="middle" font-size="14" fill="#1d4ed8" font-weight="bold">His57</text>
+<text x="392.0" y="217.0" text-anchor="middle" font-size="14" fill="#047857" font-weight="bold">O</text>
+<text x="360.0" y="217.0" text-anchor="middle" font-size="13" fill="#1f2937" font-weight="normal">H</text>
+<line x1="368.0" y1="212.0" x2="382.0" y2="212.0" stroke="#1f2937" stroke-width="2"/>
+<line x1="307.5" y1="218.0" x2="352.0" y2="213.0" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3"/>
+<line x1="392.0" y1="222.0" x2="392.0" y2="254.0" stroke="#1f2937" stroke-width="2"/>
+<text x="392.0" y="270.0" text-anchor="middle" font-size="12" fill="#1f2937" font-weight="normal">CH₂</text>
+<text x="392.0" y="292.0" text-anchor="middle" font-size="14" fill="#047857" font-weight="bold">Ser195</text>
+<path d="M301.5065778087482,206.01530142205593 C307.5065778087482,162 352,166 360,198" fill="none" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#arr)"/>
+<text x="500.0" y="217.0" text-anchor="middle" font-size="14" fill="#1f2937" font-weight="bold">C</text>
+<path d="M402,202 C432,172 460,172 490,200" fill="none" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#arr)"/>
+<line x1="497.0" y1="202.0" x2="497.0" y2="170.0" stroke="#1f2937" stroke-width="2"/>
+<line x1="503.0" y1="202.0" x2="503.0" y2="170.0" stroke="#1f2937" stroke-width="2"/>
+<text x="500.0" y="164.0" text-anchor="middle" font-size="14" fill="#b91c1c" font-weight="bold">O</text>
+<line x1="510.0" y1="212.0" x2="544.0" y2="212.0" stroke="#1f2937" stroke-width="2"/>
+<text x="562.0" y="217.0" text-anchor="middle" font-size="14" fill="#1f2937" font-weight="normal">N–H</text>
+<text x="562.0" y="236.0" text-anchor="middle" font-size="12" fill="#475569" font-weight="normal">leaving</text>
+<text x="562.0" y="250.0" text-anchor="middle" font-size="12" fill="#475569" font-weight="normal">amine</text>
+<line x1="586.0" y1="212.0" x2="610.0" y2="212.0" stroke="#1f2937" stroke-width="2"/>
+<text x="622.0" y="217.0" text-anchor="middle" font-size="13" fill="#1f2937" font-weight="normal">R′</text>
+<line x1="496.0" y1="222.0" x2="476.0" y2="256.0" stroke="#1f2937" stroke-width="2"/>
+<text x="470.0" y="272.0" text-anchor="middle" font-size="13" fill="#1f2937" font-weight="normal">Cα</text>
+<line x1="470.0" y1="278.0" x2="470.0" y2="324.0" stroke="#1f2937" stroke-width="2" stroke-dasharray="2 2"/>
+<path d="M410,302 C410,382 530,382 530,302" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/>
+<ellipse cx="470" cy="334" rx="20" ry="14" fill="#fcd34d" stroke="#b45309"/>
+<text x="470.0" y="338.0" text-anchor="middle" font-size="12" fill="#1f2937" font-weight="bold">P1</text>
+<text x="470.0" y="388.0" text-anchor="middle" font-size="13" fill="#92400e" font-weight="bold">S1 pocket</text>
+<text x="420.0" y="100.0" text-anchor="middle" font-size="14" fill="#1f2937" font-weight="normal">N–H</text>
+<text x="420.0" y="82.0" text-anchor="middle" font-size="12" fill="#475569" font-weight="normal">Gly193</text>
+<line x1="432.0" y1="108.0" x2="492.0" y2="148.0" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="580.0" y="100.0" text-anchor="middle" font-size="14" fill="#1f2937" font-weight="normal">N–H</text>
+<text x="580.0" y="82.0" text-anchor="middle" font-size="12" fill="#475569" font-weight="normal">Ser195</text>
+<line x1="568.0" y1="108.0" x2="508.0" y2="148.0" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="500.0" y="62.0" text-anchor="middle" font-size="13" fill="#b91c1c" font-weight="bold">oxyanion hole (backbone N–H)</text>
+<rect x="24" y="60" width="220" height="50" rx="8" fill="#fff1f2" stroke="#e11d48"/>
+<text x="34.0" y="81.0" text-anchor="start" font-size="12" fill="#1f2937" font-weight="normal">Asp102: holds His57 in place</text>
+<text x="34.0" y="97.0" text-anchor="start" font-size="12" fill="#1f2937" font-weight="normal">and stabilizes its + charge</text>
+<rect x="24" y="352" width="300" height="50" rx="8" fill="#eff6ff" stroke="#1d4ed8"/>
+<text x="34.0" y="373.0" text-anchor="start" font-size="12" fill="#1f2937" font-weight="normal">His57: general base (takes the Ser H⁺), then</text>
+<text x="34.0" y="389.0" text-anchor="start" font-size="12" fill="#1f2937" font-weight="normal">general acid (gives H⁺ to the leaving amine)</text>
+<rect x="24" y="412" width="300" height="50" rx="8" fill="#ecfdf5" stroke="#047857"/>
+<text x="34.0" y="433.0" text-anchor="start" font-size="12" fill="#1f2937" font-weight="normal">Ser195: nucleophile; forms the acyl-enzyme</text>
+<text x="34.0" y="449.0" text-anchor="start" font-size="12" fill="#1f2937" font-weight="normal">(covalent catalysis)</text>
+<rect x="590" y="252" width="170" height="82" rx="8" fill="#fef2f2" stroke="#b91c1c"/>
+<text x="600.0" y="273.0" text-anchor="start" font-size="12" fill="#1f2937" font-weight="normal">O⁻ of the tetrahedral</text>
+<text x="600.0" y="289.0" text-anchor="start" font-size="12" fill="#1f2937" font-weight="normal">intermediate is held by</text>
+<text x="600.0" y="305.0" text-anchor="start" font-size="12" fill="#1f2937" font-weight="normal">two H-bonds: transition-</text>
+<text x="600.0" y="321.0" text-anchor="start" font-size="12" fill="#1f2937" font-weight="normal">state stabilization</text>
+<rect x="590" y="352" width="170" height="98" rx="8" fill="#fffbeb" stroke="#b45309"/>
+<text x="600.0" y="373.0" text-anchor="start" font-size="12" fill="#1f2937" font-weight="normal">S1 picks the residue</text>
+<text x="600.0" y="389.0" text-anchor="start" font-size="12" fill="#1f2937" font-weight="normal">before the cut: large</text>
+<text x="600.0" y="405.0" text-anchor="start" font-size="12" fill="#1f2937" font-weight="normal">hydrophobic in</text>
+<text x="600.0" y="421.0" text-anchor="start" font-size="12" fill="#1f2937" font-weight="normal">chymotrypsin; Lys or Arg</text>
+<text x="600.0" y="437.0" text-anchor="start" font-size="12" fill="#1f2937" font-weight="normal">(Asp189) in trypsin</text>
+<text x="390.0" y="486.0" text-anchor="middle" font-size="12" fill="#475569" font-weight="normal">Chymotrypsin numbering; schematic, not to scale. Purple arrows: electron flow in the nucleophilic attack.</text>
+</svg>

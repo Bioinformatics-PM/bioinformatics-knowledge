@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" width="780" height="400" font-family="Helvetica, Arial, sans-serif">
+<rect x="1" y="1" width="778" height="398" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="390.0" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f2937">Interaction plots: does the drug effect depend on the strain?</text>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<line x1="95" y1="90" x2="95" y2="320" stroke="#64748b" stroke-width="1.5"/>
+<line x1="90" y1="320.0" x2="95" y2="320.0" stroke="#64748b"/>
+<text x="87" y="324.0" text-anchor="end" font-size="12" fill="#1f2937">5.5</text>
+<line x1="90" y1="287.1" x2="95" y2="287.1" stroke="#64748b"/>
+<text x="87" y="291.1" text-anchor="end" font-size="12" fill="#1f2937">6.0</text>
+<line x1="90" y1="254.3" x2="95" y2="254.3" stroke="#64748b"/>
+<text x="87" y="258.3" text-anchor="end" font-size="12" fill="#1f2937">6.5</text>
+<line x1="90" y1="221.4" x2="95" y2="221.4" stroke="#64748b"/>
+<text x="87" y="225.4" text-anchor="end" font-size="12" fill="#1f2937">7.0</text>
+<line x1="90" y1="188.6" x2="95" y2="188.6" stroke="#64748b"/>
+<text x="87" y="192.6" text-anchor="end" font-size="12" fill="#1f2937">7.5</text>
+<line x1="90" y1="155.7" x2="95" y2="155.7" stroke="#64748b"/>
+<text x="87" y="159.7" text-anchor="end" font-size="12" fill="#1f2937">8.0</text>
+<line x1="90" y1="122.9" x2="95" y2="122.9" stroke="#64748b"/>
+<text x="87" y="126.9" text-anchor="end" font-size="12" fill="#1f2937">8.5</text>
+<line x1="90" y1="90.0" x2="95" y2="90.0" stroke="#64748b"/>
+<text x="87" y="94.0" text-anchor="end" font-size="12" fill="#1f2937">9.0</text>
+<text x="53" y="205.0" text-anchor="middle" font-size="13" fill="#1f2937" transform="rotate(-90 53 205.0)">mean log2 expression</text>
+<line x1="95" y1="320" x2="285" y2="320" stroke="#64748b" stroke-width="1.5"/>
+<text x="190" y="70" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f2937">No interaction</text>
+<line x1="135" y1="287.1" x2="245" y2="155.7" stroke="#3b82f6" stroke-width="3"/>
+<circle cx="135" cy="287.1" r="6" fill="#3b82f6" stroke="#ffffff" stroke-width="1"/>
+<circle cx="245" cy="155.7" r="6" fill="#3b82f6" stroke="#ffffff" stroke-width="1"/>
+<line x1="135" y1="254.3" x2="245" y2="122.9" stroke="#f59e0b" stroke-width="3"/>
+<circle cx="135" cy="254.3" r="6" fill="#f59e0b" stroke="#ffffff" stroke-width="1"/>
+<circle cx="245" cy="122.9" r="6" fill="#f59e0b" stroke="#ffffff" stroke-width="1"/>
+<text x="135" y="340" text-anchor="middle" font-size="13" fill="#1f2937">vehicle</text>
+<text x="245" y="340" text-anchor="middle" font-size="13" fill="#1f2937">drug</text>
+<text x="190" y="362" text-anchor="middle" font-size="13" fill="#1f2937">β3 = 0 (parallel)</text>
+<line x1="335" y1="90" x2="335" y2="320" stroke="#64748b" stroke-width="1.5"/>
+<line x1="335" y1="320" x2="525" y2="320" stroke="#64748b" stroke-width="1.5"/>
+<text x="430" y="70" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f2937">Interaction, same direction</text>
+<line x1="375" y1="287.1" x2="485" y2="155.7" stroke="#3b82f6" stroke-width="3"/>
+<circle cx="375" cy="287.1" r="6" fill="#3b82f6" stroke="#ffffff" stroke-width="1"/>
+<circle cx="485" cy="155.7" r="6" fill="#3b82f6" stroke="#ffffff" stroke-width="1"/>
+<line x1="375" y1="254.3" x2="485" y2="221.4" stroke="#f59e0b" stroke-width="3"/>
+<circle cx="375" cy="254.3" r="6" fill="#f59e0b" stroke="#ffffff" stroke-width="1"/>
+<circle cx="485" cy="221.4" r="6" fill="#f59e0b" stroke="#ffffff" stroke-width="1"/>
+<text x="375" y="340" text-anchor="middle" font-size="13" fill="#1f2937">vehicle</text>
+<text x="485" y="340" text-anchor="middle" font-size="13" fill="#1f2937">drug</text>
+<text x="430" y="362" text-anchor="middle" font-size="13" fill="#1f2937">β3 = 0.5 − 2.0 = −1.5</text>
+<line x1="575" y1="90" x2="575" y2="320" stroke="#64748b" stroke-width="1.5"/>
+<line x1="575" y1="320" x2="765" y2="320" stroke="#64748b" stroke-width="1.5"/>
+<text x="670" y="70" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f2937">Crossover interaction</text>
+<line x1="615" y1="287.1" x2="725" y2="155.7" stroke="#3b82f6" stroke-width="3"/>
+<circle cx="615" cy="287.1" r="6" fill="#3b82f6" stroke="#ffffff" stroke-width="1"/>
+<circle cx="725" cy="155.7" r="6" fill="#3b82f6" stroke="#ffffff" stroke-width="1"/>
+<line x1="615" y1="188.6" x2="725" y2="254.3" stroke="#f59e0b" stroke-width="3"/>
+<circle cx="615" cy="188.6" r="6" fill="#f59e0b" stroke="#ffffff" stroke-width="1"/>
+<circle cx="725" cy="254.3" r="6" fill="#f59e0b" stroke="#ffffff" stroke-width="1"/>
+<text x="615" y="340" text-anchor="middle" font-size="13" fill="#1f2937">vehicle</text>
+<text x="725" y="340" text-anchor="middle" font-size="13" fill="#1f2937">drug</text>
+<text x="670" y="362" text-anchor="middle" font-size="13" fill="#1f2937">β3 = −1.0 − 2.0 = −3.0</text>
+<line x1="250" y1="385" x2="280" y2="385" stroke="#3b82f6" stroke-width="3"/><text x="286" y="389" font-size="13" fill="#1f2937">strain A (reference): drug effect +2.0</text>
+<line x1="530" y1="385" x2="560" y2="385" stroke="#f59e0b" stroke-width="3"/><text x="566" y="389" font-size="13" fill="#1f2937">strain B</text>
+</svg>

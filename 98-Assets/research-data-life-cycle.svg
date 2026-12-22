@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<rect x="4" y="4" width="792" height="592" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="400" y="40" text-anchor="middle" font-size="18" font-weight="bold" fill="#1f2937">Research data life cycle: seven stages and what is decided at each</text>
+<circle cx="400" cy="318" r="215" fill="none" stroke="#94a3b8" stroke-width="3"/>
+<path d="M479.5,118.3 A215,215 0 0 1 506.6,131.3" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+<path d="M605.8,255.7 A215,215 0 0 1 612.4,284.9" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+<path d="M577.0,440.0 A215,215 0 0 1 558.3,463.4" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+<path d="M415.0,532.5 A215,215 0 0 1 385.0,532.5" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+<path d="M241.7,463.4 A215,215 0 0 1 223.0,440.0" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+<path d="M187.6,284.9 A215,215 0 0 1 194.2,255.7" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+<path d="M293.4,131.3 A215,215 0 0 1 320.5,118.3" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="320.0" y="74.0" width="160" height="58" rx="12" fill="#dbeafe" stroke="#64748b" stroke-width="1.5"/>
+<text x="400.0" y="99.0" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f2937">Plan</text>
+<text x="400.0" y="119.0" text-anchor="middle" font-size="12.5" fill="#374151">types, volumes, costs</text>
+<rect x="488.1" y="154.9" width="160" height="58" rx="12" fill="#dcfce7" stroke="#64748b" stroke-width="1.5"/>
+<text x="568.1" y="179.9" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f2937">Collect</text>
+<text x="568.1" y="199.9" text-anchor="middle" font-size="12.5" fill="#374151">consent, metadata</text>
+<rect x="529.6" y="336.8" width="160" height="58" rx="12" fill="#fef9c3" stroke="#64748b" stroke-width="1.5"/>
+<text x="609.6" y="361.8" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f2937">Process</text>
+<text x="609.6" y="381.8" text-anchor="middle" font-size="12.5" fill="#374151">scripted, raw read-only</text>
+<rect x="413.3" y="482.7" width="160" height="58" rx="12" fill="#ffedd5" stroke="#64748b" stroke-width="1.5"/>
+<text x="493.3" y="507.7" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f2937">Analyze</text>
+<text x="493.3" y="527.7" text-anchor="middle" font-size="12.5" fill="#374151">versions, seeds, notes</text>
+<rect x="226.7" y="482.7" width="160" height="58" rx="12" fill="#ede9fe" stroke="#64748b" stroke-width="1.5"/>
+<text x="306.7" y="507.7" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f2937">Preserve</text>
+<text x="306.7" y="527.7" text-anchor="middle" font-size="12.5" fill="#374151">formats, retention</text>
+<rect x="110.4" y="336.8" width="160" height="58" rx="12" fill="#fce7f3" stroke="#64748b" stroke-width="1.5"/>
+<text x="190.4" y="361.8" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f2937">Share</text>
+<text x="190.4" y="381.8" text-anchor="middle" font-size="12.5" fill="#374151">repository, license</text>
+<rect x="151.9" y="154.9" width="160" height="58" rx="12" fill="#cffafe" stroke="#64748b" stroke-width="1.5"/>
+<text x="231.9" y="179.9" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f2937">Reuse</text>
+<text x="231.9" y="199.9" text-anchor="middle" font-size="12.5" fill="#374151">cite, check terms</text>
+<text x="400" y="284" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f2937">One project, one turn of the cycle</text>
+<text x="400" y="306" text-anchor="middle" font-size="13" fill="#374151">Each stage inherits the decisions</text>
+<text x="400" y="324" text-anchor="middle" font-size="13" fill="#374151">of the earlier ones.</text>
+<text x="400" y="348" text-anchor="middle" font-size="13" fill="#374151">Process and analyze often loop;</text>
+<text x="400" y="366" text-anchor="middle" font-size="13" fill="#374151">reuse feeds the plan</text>
+<text x="400" y="384" text-anchor="middle" font-size="13" fill="#374151">of the next project.</text>
+<text x="400" y="582" text-anchor="middle" font-size="12" fill="#475569">Stage names as in the ELIXIR RDMkit (which spells "Analyse"); decision labels are a summary for this vault.</text>
+</svg>

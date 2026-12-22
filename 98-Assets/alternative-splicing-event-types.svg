@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 526" width="780" height="526" font-family="Helvetica, Arial, sans-serif">
+  <title>Basic types of alternative splicing and alternative transcript ends</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect x="2" y="2" width="776" height="522" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="390" y="32" font-size="18" text-anchor="middle" font-weight="bold" fill="#1f2937">Types of alternative transcript events</text>
+  <text x="390" y="52" font-size="11" text-anchor="middle" fill="#475569">Boxes: exons (grey constitutive, orange alternative). Arcs: introns removed in isoform 1 (above) and isoform 2 (below).</text>
+  <text x="30" y="98" font-size="12" text-anchor="start" font-weight="bold" fill="#1f2937">Exon skipping</text>
+  <text x="30" y="113" font-size="11" text-anchor="start" fill="#475569">(cassette exon)</text>
+  <line x1="260" y1="100" x2="740" y2="100" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="260" y="90" width="80" height="20" rx="2" fill="#cbd5e1" stroke="#64748b" stroke-width="1.2"/>
+  <rect x="460" y="90" width="60" height="20" rx="2" fill="#fdba74" stroke="#c2410c" stroke-width="1.2"/>
+  <rect x="640" y="90" width="80" height="20" rx="2" fill="#cbd5e1" stroke="#64748b" stroke-width="1.2"/>
+  <path d="M340,90 Q400.0,62 460,90" fill="none" stroke="#2563eb" stroke-width="2"/>
+  <path d="M520,90 Q580.0,62 640,90" fill="none" stroke="#2563eb" stroke-width="2"/>
+  <path d="M340,110 Q490.0,136 640,110" fill="none" stroke="#ea580c" stroke-width="2" stroke-dasharray="5 3"/>
+  <text x="30" y="162" font-size="12" text-anchor="start" font-weight="bold" fill="#1f2937">Alternative 5' splice site</text>
+  <line x1="260" y1="158" x2="740" y2="158" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="260" y="148" width="80" height="20" rx="2" fill="#cbd5e1" stroke="#64748b" stroke-width="1.2"/>
+  <rect x="340" y="148" width="40" height="20" rx="2" fill="#fdba74" stroke="#c2410c" stroke-width="1.2"/>
+  <rect x="640" y="148" width="80" height="20" rx="2" fill="#cbd5e1" stroke="#64748b" stroke-width="1.2"/>
+  <path d="M380,148 Q510.0,120 640,148" fill="none" stroke="#2563eb" stroke-width="2"/>
+  <path d="M340,168 Q490.0,194 640,168" fill="none" stroke="#ea580c" stroke-width="2" stroke-dasharray="5 3"/>
+  <text x="30" y="220" font-size="12" text-anchor="start" font-weight="bold" fill="#1f2937">Alternative 3' splice site</text>
+  <line x1="260" y1="216" x2="740" y2="216" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="260" y="206" width="80" height="20" rx="2" fill="#cbd5e1" stroke="#64748b" stroke-width="1.2"/>
+  <rect x="600" y="206" width="40" height="20" rx="2" fill="#fdba74" stroke="#c2410c" stroke-width="1.2"/>
+  <rect x="640" y="206" width="80" height="20" rx="2" fill="#cbd5e1" stroke="#64748b" stroke-width="1.2"/>
+  <path d="M340,206 Q470.0,178 600,206" fill="none" stroke="#2563eb" stroke-width="2"/>
+  <path d="M340,226 Q490.0,252 640,226" fill="none" stroke="#ea580c" stroke-width="2" stroke-dasharray="5 3"/>
+  <text x="30" y="278" font-size="12" text-anchor="start" font-weight="bold" fill="#1f2937">Mutually exclusive exons</text>
+  <line x1="260" y1="274" x2="740" y2="274" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="260" y="264" width="70" height="20" rx="2" fill="#cbd5e1" stroke="#64748b" stroke-width="1.2"/>
+  <rect x="410" y="264" width="60" height="20" rx="2" fill="#fdba74" stroke="#c2410c" stroke-width="1.2"/>
+  <rect x="540" y="264" width="60" height="20" rx="2" fill="#fdba74" stroke="#c2410c" stroke-width="1.2"/>
+  <rect x="660" y="264" width="70" height="20" rx="2" fill="#cbd5e1" stroke="#64748b" stroke-width="1.2"/>
+  <path d="M330,264 Q370.0,236 410,264" fill="none" stroke="#2563eb" stroke-width="2"/>
+  <path d="M470,264 Q565.0,236 660,264" fill="none" stroke="#2563eb" stroke-width="2"/>
+  <path d="M330,284 Q435.0,310 540,284" fill="none" stroke="#ea580c" stroke-width="2" stroke-dasharray="5 3"/>
+  <path d="M600,284 Q630.0,310 660,284" fill="none" stroke="#ea580c" stroke-width="2" stroke-dasharray="5 3"/>
+  <text x="30" y="336" font-size="12" text-anchor="start" font-weight="bold" fill="#1f2937">Intron retention</text>
+  <line x1="260" y1="332" x2="740" y2="332" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="260" y="322" width="150" height="20" rx="2" fill="#cbd5e1" stroke="#64748b" stroke-width="1.2"/>
+  <rect x="410" y="326" width="160" height="12" rx="1" fill="#fdba74" stroke="#c2410c" stroke-width="1"/>
+  <rect x="570" y="322" width="150" height="20" rx="2" fill="#cbd5e1" stroke="#64748b" stroke-width="1.2"/>
+  <path d="M410,322 Q490.0,294 570,322" fill="none" stroke="#2563eb" stroke-width="2"/>
+  <text x="490" y="355" font-size="11" text-anchor="middle" fill="#ea580c">kept in isoform 2</text>
+  <text x="30" y="388" font-size="12" text-anchor="start" font-weight="bold" fill="#1f2937">Alternative first exon</text>
+  <text x="30" y="403" font-size="11" text-anchor="start" fill="#475569">(alternative promoters)</text>
+  <line x1="260" y1="390" x2="740" y2="390" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="260" y="380" width="60" height="20" rx="2" fill="#fdba74" stroke="#c2410c" stroke-width="1.2"/>
+  <rect x="390" y="380" width="60" height="20" rx="2" fill="#fdba74" stroke="#c2410c" stroke-width="1.2"/>
+  <rect x="620" y="380" width="100" height="20" rx="2" fill="#cbd5e1" stroke="#64748b" stroke-width="1.2"/>
+  <path d="M260,380 L260,366 L278,366" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M390,380 L390,366 L408,366" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M320,380 Q470.0,352 620,380" fill="none" stroke="#2563eb" stroke-width="2"/>
+  <path d="M450,400 Q535.0,426 620,400" fill="none" stroke="#ea580c" stroke-width="2" stroke-dasharray="5 3"/>
+  <text x="30" y="446" font-size="12" text-anchor="start" font-weight="bold" fill="#1f2937">Alternative last exon</text>
+  <text x="30" y="461" font-size="11" text-anchor="start" fill="#475569">(alternative poly(A) sites)</text>
+  <line x1="260" y1="448" x2="740" y2="448" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="260" y="438" width="80" height="20" rx="2" fill="#cbd5e1" stroke="#64748b" stroke-width="1.2"/>
+  <rect x="470" y="438" width="60" height="20" rx="2" fill="#fdba74" stroke="#c2410c" stroke-width="1.2"/>
+  <rect x="650" y="438" width="60" height="20" rx="2" fill="#fdba74" stroke="#c2410c" stroke-width="1.2"/>
+  <text x="534" y="435" font-size="10" text-anchor="start" font-weight="bold" fill="#475569">pA</text>
+  <text x="714" y="435" font-size="10" text-anchor="start" font-weight="bold" fill="#475569">pA</text>
+  <path d="M340,438 Q405.0,410 470,438" fill="none" stroke="#2563eb" stroke-width="2"/>
+  <path d="M340,458 Q495.0,484 650,458" fill="none" stroke="#ea580c" stroke-width="2" stroke-dasharray="5 3"/>
+  <path d="M260,500 L300,500" stroke="#2563eb" stroke-width="2"/>
+  <text x="308" y="504" font-size="11" text-anchor="start" fill="#1f2937">isoform 1</text>
+  <path d="M400,500 L440,500" stroke="#ea580c" stroke-width="2" stroke-dasharray="5 3"/>
+  <text x="448" y="504" font-size="11" text-anchor="start" fill="#1f2937">isoform 2</text>
+  <text x="560" y="504" font-size="11" text-anchor="start" fill="#475569">arrow: TSS; pA: poly(A) site</text>
+</svg>

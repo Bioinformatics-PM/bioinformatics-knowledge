@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 420" width="780" height="420" font-family="Helvetica, Arial, sans-serif">
+<rect x="1" y="1" width="778" height="418" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="390.0" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f2937">Reference coding: each coefficient is an offset from the reference group</text>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<line x1="90" y1="70" x2="90" y2="360" stroke="#64748b" stroke-width="1.5"/>
+<line x1="85" y1="360.0" x2="90" y2="360.0" stroke="#64748b"/>
+<text x="82" y="364.0" text-anchor="end" font-size="12" fill="#1f2937">4.5</text>
+<line x1="85" y1="327.8" x2="90" y2="327.8" stroke="#64748b"/>
+<text x="82" y="331.8" text-anchor="end" font-size="12" fill="#1f2937">5.0</text>
+<line x1="85" y1="295.6" x2="90" y2="295.6" stroke="#64748b"/>
+<text x="82" y="299.6" text-anchor="end" font-size="12" fill="#1f2937">5.5</text>
+<line x1="85" y1="263.3" x2="90" y2="263.3" stroke="#64748b"/>
+<text x="82" y="267.3" text-anchor="end" font-size="12" fill="#1f2937">6.0</text>
+<line x1="85" y1="231.1" x2="90" y2="231.1" stroke="#64748b"/>
+<text x="82" y="235.1" text-anchor="end" font-size="12" fill="#1f2937">6.5</text>
+<line x1="85" y1="198.9" x2="90" y2="198.9" stroke="#64748b"/>
+<text x="82" y="202.9" text-anchor="end" font-size="12" fill="#1f2937">7.0</text>
+<line x1="85" y1="166.7" x2="90" y2="166.7" stroke="#64748b"/>
+<text x="82" y="170.7" text-anchor="end" font-size="12" fill="#1f2937">7.5</text>
+<line x1="85" y1="134.4" x2="90" y2="134.4" stroke="#64748b"/>
+<text x="82" y="138.4" text-anchor="end" font-size="12" fill="#1f2937">8.0</text>
+<line x1="85" y1="102.2" x2="90" y2="102.2" stroke="#64748b"/>
+<text x="82" y="106.2" text-anchor="end" font-size="12" fill="#1f2937">8.5</text>
+<line x1="85" y1="70.0" x2="90" y2="70.0" stroke="#64748b"/>
+<text x="82" y="74.0" text-anchor="end" font-size="12" fill="#1f2937">9.0</text>
+<text x="48" y="215.0" text-anchor="middle" font-size="13" fill="#1f2937" transform="rotate(-90 48 215.0)">log2 expression</text>
+<line x1="90" y1="360" x2="710" y2="360" stroke="#64748b" stroke-width="1.5"/>
+<line x1="110" y1="324.6" x2="700" y2="324.6" stroke="#3b82f6" stroke-dasharray="6 5" stroke-width="1.5"/>
+<text x="250" y="343.6" font-size="13" fill="#1f2937">β0 = 5.05 = mean of the reference (liver)</text>
+<circle cx="166" cy="321.3" r="5.5" fill="#3b82f6" fill-opacity="0.55" stroke="#3b82f6"/>
+<circle cx="182" cy="340.7" r="5.5" fill="#3b82f6" fill-opacity="0.55" stroke="#3b82f6"/>
+<circle cx="198" cy="308.4" r="5.5" fill="#3b82f6" fill-opacity="0.55" stroke="#3b82f6"/>
+<circle cx="214" cy="327.8" r="5.5" fill="#3b82f6" fill-opacity="0.55" stroke="#3b82f6"/>
+<line x1="150" y1="324.6" x2="230" y2="324.6" stroke="#1f2937" stroke-width="2.5"/>
+<text x="190" y="382" text-anchor="middle" font-size="14" fill="#1f2937">liver</text>
+<circle cx="356" cy="140.9" r="5.5" fill="#8b5cf6" fill-opacity="0.55" stroke="#8b5cf6"/>
+<circle cx="372" cy="108.7" r="5.5" fill="#8b5cf6" fill-opacity="0.55" stroke="#8b5cf6"/>
+<circle cx="388" cy="128.0" r="5.5" fill="#8b5cf6" fill-opacity="0.55" stroke="#8b5cf6"/>
+<circle cx="404" cy="121.6" r="5.5" fill="#8b5cf6" fill-opacity="0.55" stroke="#8b5cf6"/>
+<line x1="340" y1="124.8" x2="420" y2="124.8" stroke="#1f2937" stroke-width="2.5"/>
+<text x="380" y="382" text-anchor="middle" font-size="14" fill="#1f2937">brain</text>
+<circle cx="546" cy="263.3" r="5.5" fill="#10b981" fill-opacity="0.55" stroke="#10b981"/>
+<circle cx="562" cy="244.0" r="5.5" fill="#10b981" fill-opacity="0.55" stroke="#10b981"/>
+<circle cx="578" cy="282.7" r="5.5" fill="#10b981" fill-opacity="0.55" stroke="#10b981"/>
+<circle cx="594" cy="250.4" r="5.5" fill="#10b981" fill-opacity="0.55" stroke="#10b981"/>
+<line x1="530" y1="260.1" x2="610" y2="260.1" stroke="#1f2937" stroke-width="2.5"/>
+<text x="570" y="382" text-anchor="middle" font-size="14" fill="#1f2937">muscle</text>
+<line x1="438" y1="324.6" x2="438" y2="126.8" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<text x="446" y="228.7" font-size="13" fill="#1f2937">β_brain = +3.10</text>
+<line x1="628" y1="324.6" x2="628" y2="262.1" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<text x="636" y="296.3" font-size="13" fill="#1f2937">β_muscle = +1.00</text>
+<text x="390.0" y="405" text-anchor="middle" font-size="12" fill="#1f2937">Invented data: 4 samples per tissue; black bars are group means. Fitted means: liver β0, brain β0 + β_brain, muscle β0 + β_muscle.</text>
+</svg>

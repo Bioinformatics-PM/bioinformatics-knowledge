@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" width="760" height="430" font-family="Helvetica, Arial, sans-serif">
+<rect x="1" y="1" width="758" height="428" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+<text x="380" y="32" font-size="18" text-anchor="middle" font-weight="bold" fill="#1f2937">A spliced read: two seeds, one intron gap, one CIGAR</text>
+<text x="380" y="52" font-size="13" text-anchor="middle" fill="#64748b">Invented gene toyG on chrT (+ strand); boxes and gaps not to scale</text>
+<text x="40" y="84" font-size="13" font-weight="bold" fill="#1f2937">Spliced transcript (cDNA)</text>
+<rect x="200" y="94" width="180" height="20" fill="#bfdbfe" stroke="#3b82f6"/>
+<rect x="380" y="94" width="140" height="20" fill="#bbf7d0" stroke="#16a34a"/>
+<rect x="520" y="94" width="120" height="20" fill="#fde68a" stroke="#d97706"/>
+<text x="290" y="108" font-size="12" text-anchor="middle" fill="#1f2937">exon 1</text>
+<text x="450" y="108" font-size="12" text-anchor="middle" fill="#1f2937">exon 2</text>
+<text x="580" y="108" font-size="12" text-anchor="middle" fill="#1f2937">exon 3</text>
+<rect x="350" y="122" width="30" height="12" fill="#93c5fd" stroke="#3b82f6"/>
+<rect x="380" y="122" width="90" height="12" fill="#86efac" stroke="#16a34a"/>
+<text x="480" y="133" font-size="12" fill="#1f2937">read r_j1_15_45: 15 + 45 bases</text>
+<text x="40" y="172" font-size="13" font-weight="bold" fill="#1f2937">Genome (reference)</text>
+<line x1="40" y1="230" x2="720" y2="230" stroke="#94a3b8" stroke-width="2"/>
+<rect x="100" y="218" width="200" height="24" fill="#bfdbfe" stroke="#3b82f6"/>
+<rect x="520" y="218" width="120" height="24" fill="#bbf7d0" stroke="#16a34a"/>
+<rect x="690" y="218" width="30" height="24" fill="#fde68a" stroke="#d97706"/>
+<text x="200" y="235" font-size="12" text-anchor="middle" fill="#1f2937">exon 1</text>
+<text x="580" y="235" font-size="12" text-anchor="middle" fill="#1f2937">exon 2</text>
+<text x="100" y="258" font-size="12" text-anchor="middle" fill="#475569">501</text>
+<text x="300" y="258" font-size="12" text-anchor="middle" fill="#475569">700</text>
+<text x="520" y="258" font-size="12" text-anchor="middle" fill="#475569">1501</text>
+<text x="640" y="258" font-size="12" text-anchor="middle" fill="#475569">1650</text>
+<text x="316" y="224" font-size="12" font-weight="bold" text-anchor="middle" fill="#b45309">GT</text>
+<text x="504" y="224" font-size="12" font-weight="bold" text-anchor="middle" fill="#b45309">AG</text>
+<text x="410" y="210" font-size="12" text-anchor="middle" fill="#1f2937">intron 1: 701-1500 (800 bp)</text>
+<text x="665" y="210" font-size="12" text-anchor="middle" fill="#475569">intron 2</text>
+<rect x="270" y="276" width="30" height="14" fill="#93c5fd" stroke="#3b82f6"/>
+<rect x="520" y="276" width="90" height="14" fill="#86efac" stroke="#16a34a"/>
+<path d="M300 283 C 340 312, 480 312, 520 283" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="410" y="322" font-size="12" text-anchor="middle" fill="#1f2937">800N: reference bases skipped</text>
+<text x="285" y="306" font-size="12" text-anchor="end" fill="#1f2937">seed 1</text>
+<text x="565" y="306" font-size="12" text-anchor="middle" fill="#1f2937">seed 2</text>
+<text x="264" y="287" font-size="12" text-anchor="end" fill="#475569">686-700</text>
+<text x="616" y="287" font-size="12" text-anchor="start" fill="#475569">1501-1545</text>
+<rect x="40" y="340" width="680" height="76" rx="10" fill="#eef2ff" stroke="#a5b4fc"/>
+<text x="56" y="362" font-size="13" fill="#1f2937">Seed 1 = maximal mappable prefix (15 bases); seed 2 = MMP of the unmapped rest (45 bases).</text>
+<text x="56" y="383" font-size="13" fill="#1f2937">SAM: POS 686, CIGAR 15M800N45M, XS:A:+ (GT-AG intron); span 15 + 800 + 45 = 860, last base 1545.</text>
+<text x="56" y="404" font-size="13" fill="#1f2937">Read r_j1_05_55 (5-base overhang): STAR 5S55M (clipped), HISAT2 5M800N55M in this toy run.</text>
+</svg>

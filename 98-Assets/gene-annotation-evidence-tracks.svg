@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" font-family="Helvetica, Arial, sans-serif">
+<rect x="2" y="2" width="796" height="356" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+<text x="400" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f2937">Evidence tracks combined into one gene model (invented toy locus)</text>
+<text x="20" y="76" font-size="13" fill="#1f2937">soft-masked repeat</text>
+<line x1="150.0" y1="72" x2="762.0" y2="72" stroke="#e2e8f0" stroke-width="1"/>
+<text x="20" y="116" font-size="13" fill="#1f2937">ab initio</text>
+<line x1="150.0" y1="112" x2="762.0" y2="112" stroke="#e2e8f0" stroke-width="1"/>
+<text x="20" y="160" font-size="13" fill="#1f2937">RNA-seq</text>
+<line x1="150.0" y1="156" x2="762.0" y2="156" stroke="#e2e8f0" stroke-width="1"/>
+<text x="20" y="200" font-size="13" fill="#1f2937">protein alignment</text>
+<line x1="150.0" y1="196" x2="762.0" y2="196" stroke="#e2e8f0" stroke-width="1"/>
+<text x="20" y="244" font-size="13" fill="#1f2937">consensus model</text>
+<line x1="150.0" y1="240" x2="762.0" y2="240" stroke="#e2e8f0" stroke-width="1"/>
+<text x="20" y="284" font-size="13" fill="#1f2937">curated model</text>
+<line x1="150.0" y1="280" x2="762.0" y2="280" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="600.0" y="64.0" width="144.0" height="16" rx="2" fill="#e5e7eb" stroke="#6b7280"/>
+<text x="672.0" y="76" text-anchor="middle" font-size="12" fill="#374151">transposable element</text>
+<line x1="240.0" y1="112" x2="294.0" y2="112" stroke="#7c3aed" stroke-width="1.5"/>
+<line x1="337.6" y1="112" x2="402.0" y2="112" stroke="#7c3aed" stroke-width="1.5"/>
+<rect x="186.0" y="104.0" width="54.0" height="16" rx="2" fill="#ddd6fe" stroke="#7c3aed"/>
+<rect x="294.0" y="104.0" width="43.6" height="16" rx="2" fill="#ddd6fe" stroke="#7c3aed"/>
+<rect x="402.0" y="104.0" width="58.0" height="16" rx="2" fill="#ddd6fe" stroke="#7c3aed"/>
+<rect x="492.0" y="104.0" width="22.0" height="16" rx="2" fill="#ddd6fe" stroke="#7c3aed"/>
+<rect x="618.0" y="104.0" width="108.0" height="16" rx="2" fill="#ddd6fe" stroke="#7c3aed"/>
+<text x="672.0" y="116" text-anchor="middle" font-size="11.5" fill="#1f2937">TE ORF</text>
+<path d="M240.0,148 Q267.0,126 294.0,148" fill="none" stroke="#2563eb" stroke-width="1.5"/>
+<path d="M337.6,148 Q369.8,126 402.0,148" fill="none" stroke="#2563eb" stroke-width="1.5"/>
+<rect x="186.0" y="148.0" width="54.0" height="16" rx="2" fill="#bfdbfe" stroke="#2563eb"/>
+<rect x="294.0" y="148.0" width="43.6" height="16" rx="2" fill="#bfdbfe" stroke="#2563eb"/>
+<rect x="402.0" y="148.0" width="64.8" height="16" rx="2" fill="#bfdbfe" stroke="#2563eb"/>
+<line x1="240.0" y1="196" x2="294.0" y2="196" stroke="#ea580c" stroke-width="1.5"/>
+<line x1="337.6" y1="196" x2="402.0" y2="196" stroke="#ea580c" stroke-width="1.5"/>
+<rect x="196.8" y="188.0" width="43.2" height="16" rx="2" fill="#fed7aa" stroke="#ea580c"/>
+<rect x="294.0" y="188.0" width="43.6" height="16" rx="2" fill="#fed7aa" stroke="#ea580c"/>
+<rect x="402.0" y="188.0" width="58.0" height="16" rx="2" fill="#fed7aa" stroke="#ea580c"/>
+<line x1="240.0" y1="240" x2="294.0" y2="240" stroke="#16a34a" stroke-width="1.5"/>
+<line x1="337.6" y1="240" x2="402.0" y2="240" stroke="#16a34a" stroke-width="1.5"/>
+<rect x="186.0" y="230.0" width="54.0" height="20" rx="2" fill="#bbf7d0" stroke="#16a34a"/>
+<rect x="294.0" y="230.0" width="43.6" height="20" rx="2" fill="#bbf7d0" stroke="#16a34a"/>
+<rect x="402.0" y="230.0" width="58.0" height="20" rx="2" fill="#bbf7d0" stroke="#16a34a"/>
+<line x1="240.0" y1="280" x2="294.0" y2="280" stroke="#ca8a04" stroke-width="1.5"/>
+<line x1="337.6" y1="280" x2="402.0" y2="280" stroke="#ca8a04" stroke-width="1.5"/>
+<rect x="196.8" y="272.0" width="43.2" height="16" rx="2" fill="#fef3c7" stroke="#ca8a04"/>
+<rect x="294.0" y="272.0" width="43.6" height="16" rx="2" fill="#fef3c7" stroke="#ca8a04"/>
+<rect x="402.0" y="272.0" width="58.0" height="16" rx="2" fill="#fef3c7" stroke="#ca8a04"/>
+<line x1="150.0" y1="312" x2="762.0" y2="312" stroke="#64748b" stroke-width="1.5"/>
+<line x1="150.0" y1="312" x2="150.0" y2="318" stroke="#64748b" stroke-width="1.5"/>
+<text x="150.0" y="333" text-anchor="middle" font-size="12" fill="#1f2937">0</text>
+<line x1="330.0" y1="312" x2="330.0" y2="318" stroke="#64748b" stroke-width="1.5"/>
+<text x="330.0" y="333" text-anchor="middle" font-size="12" fill="#1f2937">500</text>
+<line x1="510.0" y1="312" x2="510.0" y2="318" stroke="#64748b" stroke-width="1.5"/>
+<text x="510.0" y="333" text-anchor="middle" font-size="12" fill="#1f2937">1000</text>
+<line x1="690.0" y1="312" x2="690.0" y2="318" stroke="#64748b" stroke-width="1.5"/>
+<text x="690.0" y="333" text-anchor="middle" font-size="12" fill="#1f2937">1500 bp</text>
+<text x="400" y="352" text-anchor="middle" font-size="12" fill="#475569">The TE ORF has a strong ab initio score but no evidence and lies in masked sequence: it is left out.</text>
+</svg>

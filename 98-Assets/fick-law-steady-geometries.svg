@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 340" font-family="Helvetica, Arial, sans-serif">
+<rect x="1" y="1" width="778" height="338" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="390.0" y="28.0" font-size="16" text-anchor="middle" font-weight="bold" fill="#1f2937" >Fick's law in three simple geometries (steady states)</text>
+<rect x="30" y="48" width="220" height="270" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="140.0" y="66.0" font-size="13" text-anchor="middle" font-weight="bold" fill="#1f2937" >A. Slab: linear profile</text>
+<line x1="60" y1="270" x2="238" y2="270" stroke="#64748b" stroke-width="1.5"/>
+<line x1="60" y1="270" x2="60" y2="84" stroke="#64748b" stroke-width="1.5"/>
+<text x="60.0" y="78.0" font-size="13" text-anchor="middle" font-weight="normal" fill="#1f2937" >c</text>
+<rect x="280" y="48" width="220" height="270" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="390.0" y="66.0" font-size="13" text-anchor="middle" font-weight="bold" fill="#1f2937" >B. Absorbing sphere</text>
+<line x1="310" y1="270" x2="488" y2="270" stroke="#64748b" stroke-width="1.5"/>
+<line x1="310" y1="270" x2="310" y2="84" stroke="#64748b" stroke-width="1.5"/>
+<text x="310.0" y="78.0" font-size="13" text-anchor="middle" font-weight="normal" fill="#1f2937" >c</text>
+<rect x="530" y="48" width="220" height="270" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="640.0" y="66.0" font-size="13" text-anchor="middle" font-weight="bold" fill="#1f2937" >C. Source + degradation</text>
+<line x1="560" y1="270" x2="738" y2="270" stroke="#64748b" stroke-width="1.5"/>
+<line x1="560" y1="270" x2="560" y2="84" stroke="#64748b" stroke-width="1.5"/>
+<text x="560.0" y="78.0" font-size="13" text-anchor="middle" font-weight="normal" fill="#1f2937" >c</text>
+<rect x="110" y="84" width="80" height="186" fill="#dbeafe" opacity="0.8"/>
+<line x1="60" y1="110" x2="110" y2="110" stroke="#2563eb" stroke-width="2.5"/>
+<line x1="110" y1="110" x2="190" y2="210" stroke="#2563eb" stroke-width="2.5"/>
+<line x1="190" y1="210" x2="236" y2="210" stroke="#2563eb" stroke-width="2.5"/>
+<text x="85.0" y="102.0" font-size="13" text-anchor="middle" font-weight="normal" fill="#1f2937" >c₁</text>
+<text x="220.0" y="202.0" font-size="13" text-anchor="middle" font-weight="normal" fill="#1f2937" >c₂</text>
+<defs><marker id="ar" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#d97706"/></marker></defs>
+<line x1="122" y1="248" x2="184" y2="248" stroke="#d97706" stroke-width="2.5" marker-end="url(#ar)"/>
+<text x="150.0" y="240.0" font-size="13" text-anchor="middle" font-weight="bold" fill="#b45309" >J</text>
+<text x="150.0" y="286.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#1f2937" >thickness L</text>
+<text x="140.0" y="308.0" font-size="13" text-anchor="middle" font-weight="normal" fill="#1f2937" >J = D (c₁ − c₂) / L</text>
+<circle cx="310" cy="270" r="21.2" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+<polyline fill="none" stroke="#059669" stroke-width="2.5" points="331.2,270.0 333.1,257.1 335.0,246.2 336.8,236.7 338.7,228.5 340.5,221.3 342.4,214.9 344.3,209.2 346.1,204.1 348.0,199.5 349.8,195.3 351.7,191.5 353.6,188.0 355.4,184.9 357.3,181.9 359.1,179.2 361.0,176.7 362.9,174.3 364.7,172.1 366.6,170.1 368.4,168.2 370.3,166.4 372.2,164.7 374.0,163.1 375.9,161.6 377.7,160.2 379.6,158.9 381.5,157.6 383.3,156.4 385.2,155.2 387.0,154.1 388.9,153.1 390.8,152.1 392.6,151.2 394.5,150.3 396.3,149.4 398.2,148.6 400.0,147.8 401.9,147.0 403.8,146.3 405.6,145.6 407.5,144.9 409.3,144.2 411.2,143.6 413.1,143.0 414.9,142.4 416.8,141.8 418.6,141.3 420.5,140.8 422.4,140.3 424.2,139.8 426.1,139.3 427.9,138.8 429.8,138.4 431.7,137.9 433.5,137.5 435.4,137.1 437.2,136.7 439.1,136.3 441.0,136.0 442.8,135.6 444.7,135.2 446.5,134.9 448.4,134.6 450.2,134.2 452.1,133.9 454.0,133.6 455.8,133.3 457.7,133.0 459.5,132.7 461.4,132.5 463.3,132.2 465.1,131.9 467.0,131.7 468.8,131.4 470.7,131.2 472.6,130.9 474.4,130.7 476.3,130.4 478.1,130.2 480.0,130.0"/>
+<line x1="310" y1="110.0" x2="486" y2="110.0" stroke="#64748b" stroke-dasharray="5,4"/>
+<text x="470.0" y="104.0" font-size="13" text-anchor="middle" font-weight="normal" fill="#1f2937" >c∞</text>
+<text x="331.2" y="286.0" font-size="13" text-anchor="middle" font-weight="normal" fill="#1f2937" >a</text>
+<text x="478.0" y="286.0" font-size="13" text-anchor="middle" font-weight="normal" fill="#1f2937" >r</text>
+<text x="398.0" y="190.0" font-size="13" text-anchor="middle" font-weight="normal" fill="#047857" >c = c∞(1 − a/r)</text>
+<text x="390.0" y="308.0" font-size="13" text-anchor="middle" font-weight="normal" fill="#1f2937" >I = 4πDac∞</text>
+<rect x="561" y="100" width="8" height="170" fill="#fde68a" stroke="#d97706"/>
+<polyline fill="none" stroke="#d97706" stroke-width="2.5" points="560.0,110.0 561.8,116.1 563.5,122.0 565.2,127.6 567.0,133.0 568.8,138.3 570.5,143.3 572.2,148.1 574.0,152.8 575.8,157.2 577.5,161.6 579.2,165.7 581.0,169.7 582.8,173.5 584.5,177.2 586.2,180.7 588.0,184.1 589.8,187.4 591.5,190.5 593.2,193.6 595.0,196.5 596.8,199.3 598.5,202.0 600.2,204.6 602.0,207.1 603.8,209.5 605.5,211.8 607.2,214.0 609.0,216.1 610.8,218.2 612.5,220.2 614.2,222.1 616.0,223.9 617.8,225.7 619.5,227.4 621.2,229.0 623.0,230.5 624.8,232.0 626.5,233.5 628.2,234.9 630.0,236.2 631.8,237.5 633.5,238.8 635.2,239.9 637.0,241.1 638.8,242.2 640.5,243.3 642.2,244.3 644.0,245.3 645.8,246.2 647.5,247.1 649.2,248.0 651.0,248.8 652.8,249.6 654.5,250.4 656.2,251.2 658.0,251.9 659.8,252.6 661.5,253.2 663.2,253.9 665.0,254.5 666.8,255.1 668.5,255.6 670.2,256.2 672.0,256.7 673.8,257.2 675.5,257.7 677.2,258.2 679.0,258.6 680.8,259.1 682.5,259.5 684.2,259.9 686.0,260.3 687.8,260.6 689.5,261.0 691.2,261.3 693.0,261.7 694.8,262.0 696.5,262.3 698.2,262.6 700.0,262.9 701.8,263.1 703.5,263.4 705.2,263.7 707.0,263.9 708.8,264.1 710.5,264.4 712.2,264.6 714.0,264.8 715.8,265.0 717.5,265.2 719.2,265.4 721.0,265.5 722.8,265.7 724.5,265.9 726.2,266.0 728.0,266.2 729.8,266.3 731.5,266.5 733.2,266.6 735.0,266.7"/>
+<line x1="560" y1="230.0" x2="736" y2="230.0" stroke="#7c3aed" stroke-dasharray="5,4"/>
+<text x="724.0" y="224.0" font-size="13" text-anchor="middle" font-weight="normal" fill="#6d28d9" >c_T</text>
+<line x1="622.4" y1="230.0" x2="622.4" y2="270" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="622.4" y="286.0" font-size="13" text-anchor="middle" font-weight="normal" fill="#6d28d9" >x_T</text>
+<text x="582.0" y="98.0" font-size="12" text-anchor="start" font-weight="normal" fill="#1f2937" >source</text>
+<text x="670.0" y="160.0" font-size="13" text-anchor="middle" font-weight="normal" fill="#b45309" >c = c₀ e^(−x/λ)</text>
+<text x="640.0" y="308.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#1f2937" >λ = √(D/k),  x_T = λ ln(c₀/c_T)</text>
+</svg>

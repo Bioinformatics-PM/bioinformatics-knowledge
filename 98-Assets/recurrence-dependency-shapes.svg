@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect x="2" y="2" width="756" height="336" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="380" y="30" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f2937">Three shapes of recurrence: what an entry depends on decides the order of evaluation</text>
+
+  <!-- Panel 1: one-dimensional -->
+  <text x="137" y="64" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f2937">1D: rabbit pairs</text>
+  <text x="137" y="84" text-anchor="middle" font-size="13" fill="#1f2937">F(n) = F(n−1) + F(n−2)</text>
+  <g font-size="13" fill="#1f2937" text-anchor="middle">
+    <rect x="35" y="130" width="34" height="34" fill="#e5e7eb" stroke="#64748b"/><text x="52" y="152">1</text>
+    <rect x="69" y="130" width="34" height="34" fill="#e5e7eb" stroke="#64748b"/><text x="86" y="152">1</text>
+    <rect x="103" y="130" width="34" height="34" fill="#e5e7eb" stroke="#64748b"/><text x="120" y="152">2</text>
+    <rect x="137" y="130" width="34" height="34" fill="#93c5fd" stroke="#64748b"/><text x="154" y="152">3</text>
+    <rect x="171" y="130" width="34" height="34" fill="#93c5fd" stroke="#64748b"/><text x="188" y="152">5</text>
+    <rect x="205" y="130" width="34" height="34" fill="#fdba74" stroke="#64748b"/><text x="222" y="152">8</text>
+    <text x="52" y="182" font-size="12">F1</text><text x="86" y="182" font-size="12">F2</text>
+    <text x="120" y="182" font-size="12">F3</text><text x="154" y="182" font-size="12">F4</text>
+    <text x="188" y="182" font-size="12">F5</text><text x="222" y="182" font-size="12">F6</text>
+  </g>
+  <path d="M188,128 Q205,104 218,127" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+  <path d="M154,128 Q188,80 216,126" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="137" y="212" text-anchor="middle" font-size="13" fill="#1f2937">F6 = F5 + F4 = 5 + 3</text>
+  <line x1="45" y1="232" x2="230" y2="232" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="137" y="264" text-anchor="middle" font-size="12" fill="#1f2937">fill left to right;</text>
+  <text x="137" y="281" text-anchor="middle" font-size="12" fill="#1f2937">only the last two values are kept</text>
+
+  <!-- Panel 2: grid -->
+  <text x="370" y="64" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f2937">2D grid: Needleman-Wunsch</text>
+  <text x="370" y="84" text-anchor="middle" font-size="13" fill="#1f2937">F(i, j) from F(i−1, j−1), F(i−1, j), F(i, j−1)</text>
+  <g stroke="#64748b" fill="#e5e7eb">
+    <rect x="300" y="110" width="28" height="28"/><rect x="328" y="110" width="28" height="28"/><rect x="356" y="110" width="28" height="28"/><rect x="384" y="110" width="28" height="28"/><rect x="412" y="110" width="28" height="28"/>
+    <rect x="300" y="138" width="28" height="28"/><rect x="328" y="138" width="28" height="28"/><rect x="356" y="138" width="28" height="28"/><rect x="384" y="138" width="28" height="28"/><rect x="412" y="138" width="28" height="28"/>
+    <rect x="300" y="166" width="28" height="28"/><rect x="328" y="166" width="28" height="28"/><rect x="356" y="166" width="28" height="28" fill="#93c5fd"/><rect x="384" y="166" width="28" height="28" fill="#93c5fd"/><rect x="412" y="166" width="28" height="28"/>
+    <rect x="300" y="194" width="28" height="28"/><rect x="328" y="194" width="28" height="28"/><rect x="356" y="194" width="28" height="28" fill="#93c5fd"/><rect x="384" y="194" width="28" height="28" fill="#fdba74"/><rect x="412" y="194" width="28" height="28" fill="#ffffff"/>
+    <rect x="300" y="222" width="28" height="28" fill="#ffffff"/><rect x="328" y="222" width="28" height="28" fill="#ffffff"/><rect x="356" y="222" width="28" height="28" fill="#ffffff"/><rect x="384" y="222" width="28" height="28" fill="#ffffff"/><rect x="412" y="222" width="28" height="28" fill="#ffffff"/>
+  </g>
+  <line x1="398" y1="182" x2="398" y2="199" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="372" y1="208" x2="389" y2="208" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="372" y1="182" x2="388" y2="198" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="370" y="104" text-anchor="middle" font-size="12" fill="#1f2937">j →</text>
+  <text x="288" y="184" text-anchor="middle" font-size="12" fill="#1f2937">i ↓</text>
+  <text x="370" y="270" text-anchor="middle" font-size="12" fill="#1f2937">fill row by row (or by anti-diagonals);</text>
+  <text x="370" y="287" text-anchor="middle" font-size="12" fill="#1f2937">row 0 and column 0 are the base cases</text>
+
+  <!-- Panel 3: intervals -->
+  <text x="630" y="64" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f2937">Intervals: Nussinov</text>
+  <text x="630" y="84" text-anchor="middle" font-size="13" fill="#1f2937">N(i, j) from shorter intervals</text>
+  <g stroke="#64748b" fill="#e5e7eb">
+    <rect x="560" y="110" width="28" height="28" fill="#cbd5e1"/><rect x="588" y="110" width="28" height="28" fill="#ddd6fe"/><rect x="616" y="110" width="28" height="28" fill="#ddd6fe"/><rect x="644" y="110" width="28" height="28" fill="#93c5fd"/><rect x="672" y="110" width="28" height="28" fill="#fdba74"/>
+    <rect x="588" y="138" width="28" height="28" fill="#cbd5e1"/><rect x="616" y="138" width="28" height="28"/><rect x="644" y="138" width="28" height="28" fill="#93c5fd"/><rect x="672" y="138" width="28" height="28" fill="#93c5fd"/>
+    <rect x="616" y="166" width="28" height="28" fill="#cbd5e1"/><rect x="644" y="166" width="28" height="28"/><rect x="672" y="166" width="28" height="28" fill="#ddd6fe"/>
+    <rect x="644" y="194" width="28" height="28" fill="#cbd5e1"/><rect x="672" y="194" width="28" height="28" fill="#ddd6fe"/>
+    <rect x="672" y="222" width="28" height="28" fill="#cbd5e1"/>
+  </g>
+  <line x1="686" y1="150" x2="686" y2="133" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="660" y1="124" x2="677" y2="124" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="660" y1="150" x2="676" y2="134" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="630" y="104" text-anchor="middle" font-size="12" fill="#1f2937">j →</text>
+  <text x="548" y="184" text-anchor="middle" font-size="12" fill="#1f2937">i ↓</text>
+  <text x="630" y="270" text-anchor="middle" font-size="12" fill="#1f2937">fill by increasing length j − i</text>
+  <text x="630" y="287" text-anchor="middle" font-size="12" fill="#1f2937">(diagonal by diagonal); N(i, i) = 0</text>
+
+  <!-- Legend -->
+  <g font-size="12" fill="#1f2937">
+    <rect x="40" y="306" width="14" height="14" fill="#fdba74" stroke="#64748b"/><text x="60" y="318">entry being computed</text>
+    <rect x="200" y="306" width="14" height="14" fill="#93c5fd" stroke="#64748b"/><text x="220" y="318">terms it uses</text>
+    <rect x="318" y="306" width="14" height="14" fill="#ddd6fe" stroke="#64748b"/><text x="338" y="318">split terms N(i, k) + N(k+1, j)</text>
+    <rect x="540" y="306" width="14" height="14" fill="#e5e7eb" stroke="#64748b"/><text x="560" y="318">already computed</text>
+    <rect x="668" y="306" width="14" height="14" fill="#cbd5e1" stroke="#64748b"/><text x="688" y="318">base</text>
+  </g>
+</svg>

@@ -24,7 +24,9 @@ How the vault itself gets built. The learner's path is the [[Curriculum]]; this 
 
 ## Phase 2 - Stage 2 content
 
-Stage 2 of each syllabus, with [[03-genome-diff]] to [[06-mutation-lab]]. Exercise sets in `70-Exercises/`.
+- [x] Write the 514 Stage 2 concepts of the syllabi (see [[Curriculum#Stage 2 - Core|Stage 2]]) across the nine domains, each sourced, with figures, runnable code and graded exercises
+- [ ] Build [[03-genome-diff]] to [[06-mutation-lab]] on top of them
+- [ ] Exercise sets in `70-Exercises/`
 
 ## Phase 3 - Stage 3 and 4 content
 

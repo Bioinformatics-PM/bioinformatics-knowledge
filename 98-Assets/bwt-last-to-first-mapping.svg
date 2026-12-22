@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" font-family="Helvetica, Arial, sans-serif">
+  <rect x="2" y="2" width="756" height="466" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="380" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f2937">Burrows-Wheeler matrix of S = TTAGTTAC$ and the last-to-first mapping</text>
+  <g font-size="13" font-weight="bold" fill="#1f2937" text-anchor="middle">
+    <text x="38" y="66">k</text><text x="84" y="66">SA[k]</text>
+    <text x="148" y="66">F</text><text x="248" y="66">sorted rotations</text><text x="324" y="66">L</text>
+    <text x="520" y="66">L (last column)</text><text x="690" y="66">F (first column)</text>
+  </g>
+  <rect x="137" y="78" width="22" height="312" rx="5" fill="#e0e7ff" stroke="#818cf8" stroke-width="1.2"/>
+  <rect x="313" y="78" width="22" height="312" rx="5" fill="#e0e7ff" stroke="#818cf8" stroke-width="1.2"/>
+  <line x1="400" y1="50" x2="400" y2="400" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <g stroke-width="2" fill="none">
+    <line x1="548" y1="95" x2="662" y2="197" stroke="#2563eb"/>
+    <line x1="548" y1="129" x2="662" y2="265" stroke="#db2777"/>
+    <line x1="548" y1="163" x2="662" y2="299" stroke="#db2777"/>
+    <line x1="548" y1="197" x2="662" y2="129" stroke="#16a34a"/>
+    <line x1="548" y1="231" x2="662" y2="163" stroke="#16a34a"/>
+    <line x1="548" y1="265" x2="662" y2="333" stroke="#db2777"/>
+    <line x1="548" y1="299" x2="662" y2="367" stroke="#db2777"/>
+    <line x1="548" y1="333" x2="662" y2="231" stroke="#d97706"/>
+    <line x1="548" y1="367" x2="662" y2="95" stroke="#64748b"/>
+  </g>
+  <text x="38" y="100" text-anchor="middle" font-size="13" fill="#1f2937">0</text>
+  <text x="84" y="100" text-anchor="middle" font-size="13" fill="#1f2937">8</text>
+  <g font-family="Menlo, Consolas, monospace" font-size="15" text-anchor="middle" fill="#1f2937">
+    <text x="148" y="100">$</text>
+    <text x="170" y="100">T</text>
+    <text x="192" y="100">T</text>
+    <text x="214" y="100">A</text>
+    <text x="236" y="100">G</text>
+    <text x="258" y="100">T</text>
+    <text x="280" y="100">T</text>
+    <text x="302" y="100">A</text>
+    <text x="324" y="100">C</text>
+  </g>
+  <rect x="496" y="81" width="48" height="26" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="516" y="100" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="15" fill="#1f2937">C<tspan font-size="11" dy="4">0</tspan></text>
+  <rect x="666" y="81" width="48" height="26" rx="6" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
+  <text x="686" y="100" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="15" fill="#1f2937">$<tspan font-size="11" dy="4">0</tspan></text>
+  <text x="38" y="134" text-anchor="middle" font-size="13" fill="#1f2937">1</text>
+  <text x="84" y="134" text-anchor="middle" font-size="13" fill="#1f2937">6</text>
+  <g font-family="Menlo, Consolas, monospace" font-size="15" text-anchor="middle" fill="#1f2937">
+    <text x="148" y="134">A</text>
+    <text x="170" y="134">C</text>
+    <text x="192" y="134">$</text>
+    <text x="214" y="134">T</text>
+    <text x="236" y="134">T</text>
+    <text x="258" y="134">A</text>
+    <text x="280" y="134">G</text>
+    <text x="302" y="134">T</text>
+    <text x="324" y="134">T</text>
+  </g>
+  <rect x="496" y="115" width="48" height="26" rx="6" fill="#fce7f3" stroke="#db2777" stroke-width="1.5"/>
+  <text x="516" y="134" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="15" fill="#1f2937">T<tspan font-size="11" dy="4">0</tspan></text>
+  <rect x="666" y="115" width="48" height="26" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="686" y="134" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="15" fill="#1f2937">A<tspan font-size="11" dy="4">0</tspan></text>
+  <text x="38" y="168" text-anchor="middle" font-size="13" fill="#1f2937">2</text>
+  <text x="84" y="168" text-anchor="middle" font-size="13" fill="#1f2937">2</text>
+  <g font-family="Menlo, Consolas, monospace" font-size="15" text-anchor="middle" fill="#1f2937">
+    <text x="148" y="168">A</text>
+    <text x="170" y="168">G</text>
+    <text x="192" y="168">T</text>
+    <text x="214" y="168">T</text>
+    <text x="236" y="168">A</text>
+    <text x="258" y="168">C</text>
+    <text x="280" y="168">$</text>
+    <text x="302" y="168">T</text>
+    <text x="324" y="168">T</text>
+  </g>
+  <rect x="496" y="149" width="48" height="26" rx="6" fill="#fce7f3" stroke="#db2777" stroke-width="1.5"/>
+  <text x="516" y="168" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="15" fill="#1f2937">T<tspan font-size="11" dy="4">1</tspan></text>
+  <rect x="666" y="149" width="48" height="26" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="686" y="168" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="15" fill="#1f2937">A<tspan font-size="11" dy="4">1</tspan></text>
+  <text x="38" y="202" text-anchor="middle" font-size="13" fill="#1f2937">3</text>
+  <text x="84" y="202" text-anchor="middle" font-size="13" fill="#1f2937">7</text>
+  <g font-family="Menlo, Consolas, monospace" font-size="15" text-anchor="middle" fill="#1f2937">
+    <text x="148" y="202">C</text>
+    <text x="170" y="202">$</text>
+    <text x="192" y="202">T</text>
+    <text x="214" y="202">T</text>
+    <text x="236" y="202">A</text>
+    <text x="258" y="202">G</text>
+    <text x="280" y="202">T</text>
+    <text x="302" y="202">T</text>
+    <text x="324" y="202">A</text>
+  </g>
+  <rect x="496" y="183" width="48" height="26" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="516" y="202" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="15" fill="#1f2937">A<tspan font-size="11" dy="4">0</tspan></text>
+  <rect x="666" y="183" width="48" height="26" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="686" y="202" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="15" fill="#1f2937">C<tspan font-size="11" dy="4">0</tspan></text>
+  <text x="38" y="236" text-anchor="middle" font-size="13" fill="#1f2937">4</text>
+  <text x="84" y="236" text-anchor="middle" font-size="13" fill="#1f2937">3</text>
+  <g font-family="Menlo, Consolas, monospace" font-size="15" text-anchor="middle" fill="#1f2937">
+    <text x="148" y="236">G</text>
+    <text x="170" y="236">T</text>
+    <text x="192" y="236">T</text>
+    <text x="214" y="236">A</text>
+    <text x="236" y="236">C</text>
+    <text x="258" y="236">$</text>
+    <text x="280" y="236">T</text>
+    <text x="302" y="236">T</text>
+    <text x="324" y="236">A</text>
+  </g>
+  <rect x="496" y="217" width="48" height="26" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="516" y="236" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="15" fill="#1f2937">A<tspan font-size="11" dy="4">1</tspan></text>
+  <rect x="666" y="217" width="48" height="26" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="686" y="236" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="15" fill="#1f2937">G<tspan font-size="11" dy="4">0</tspan></text>
+  <text x="38" y="270" text-anchor="middle" font-size="13" fill="#1f2937">5</text>
+  <text x="84" y="270" text-anchor="middle" font-size="13" fill="#1f2937">5</text>
+  <g font-family="Menlo, Consolas, monospace" font-size="15" text-anchor="middle" fill="#1f2937">
+    <text x="148" y="270">T</text>
+    <text x="170" y="270">A</text>
+    <text x="192" y="270">C</text>
+    <text x="214" y="270">$</text>
+    <text x="236" y="270">T</text>
+    <text x="258" y="270">T</text>
+    <text x="280" y="270">A</text>
+    <text x="302" y="270">G</text>
+    <text x="324" y="270">T</text>
+  </g>
+  <rect x="496" y="251" width="48" height="26" rx="6" fill="#fce7f3" stroke="#db2777" stroke-width="1.5"/>
+  <text x="516" y="270" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="15" fill="#1f2937">T<tspan font-size="11" dy="4">2</tspan></text>
+  <rect x="666" y="251" width="48" height="26" rx="6" fill="#fce7f3" stroke="#db2777" stroke-width="1.5"/>
+  <text x="686" y="270" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="15" fill="#1f2937">T<tspan font-size="11" dy="4">0</tspan></text>
+  <text x="38" y="304" text-anchor="middle" font-size="13" fill="#1f2937">6</text>
+  <text x="84" y="304" text-anchor="middle" font-size="13" fill="#1f2937">1</text>
+  <g font-family="Menlo, Consolas, monospace" font-size="15" text-anchor="middle" fill="#1f2937">
+    <text x="148" y="304">T</text>
+    <text x="170" y="304">A</text>
+    <text x="192" y="304">G</text>
+    <text x="214" y="304">T</text>
+    <text x="236" y="304">T</text>
+    <text x="258" y="304">A</text>
+    <text x="280" y="304">C</text>
+    <text x="302" y="304">$</text>
+    <text x="324" y="304">T</text>
+  </g>
+  <rect x="496" y="285" width="48" height="26" rx="6" fill="#fce7f3" stroke="#db2777" stroke-width="1.5"/>
+  <text x="516" y="304" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="15" fill="#1f2937">T<tspan font-size="11" dy="4">3</tspan></text>
+  <rect x="666" y="285" width="48" height="26" rx="6" fill="#fce7f3" stroke="#db2777" stroke-width="1.5"/>
+  <text x="686" y="304" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="15" fill="#1f2937">T<tspan font-size="11" dy="4">1</tspan></text>
+  <text x="38" y="338" text-anchor="middle" font-size="13" fill="#1f2937">7</text>
+  <text x="84" y="338" text-anchor="middle" font-size="13" fill="#1f2937">4</text>
+  <g font-family="Menlo, Consolas, monospace" font-size="15" text-anchor="middle" fill="#1f2937">
+    <text x="148" y="338">T</text>
+    <text x="170" y="338">T</text>
+    <text x="192" y="338">A</text>
+    <text x="214" y="338">C</text>
+    <text x="236" y="338">$</text>
+    <text x="258" y="338">T</text>
+    <text x="280" y="338">T</text>
+    <text x="302" y="338">A</text>
+    <text x="324" y="338">G</text>
+  </g>
+  <rect x="496" y="319" width="48" height="26" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="516" y="338" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="15" fill="#1f2937">G<tspan font-size="11" dy="4">0</tspan></text>
+  <rect x="666" y="319" width="48" height="26" rx="6" fill="#fce7f3" stroke="#db2777" stroke-width="1.5"/>
+  <text x="686" y="338" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="15" fill="#1f2937">T<tspan font-size="11" dy="4">2</tspan></text>
+  <text x="38" y="372" text-anchor="middle" font-size="13" fill="#1f2937">8</text>
+  <text x="84" y="372" text-anchor="middle" font-size="13" fill="#1f2937">0</text>
+  <g font-family="Menlo, Consolas, monospace" font-size="15" text-anchor="middle" fill="#1f2937">
+    <text x="148" y="372">T</text>
+    <text x="170" y="372">T</text>
+    <text x="192" y="372">A</text>
+    <text x="214" y="372">G</text>
+    <text x="236" y="372">T</text>
+    <text x="258" y="372">T</text>
+    <text x="280" y="372">A</text>
+    <text x="302" y="372">C</text>
+    <text x="324" y="372">$</text>
+  </g>
+  <rect x="496" y="353" width="48" height="26" rx="6" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
+  <text x="516" y="372" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="15" fill="#1f2937">$<tspan font-size="11" dy="4">0</tspan></text>
+  <rect x="666" y="353" width="48" height="26" rx="6" fill="#fce7f3" stroke="#db2777" stroke-width="1.5"/>
+  <text x="686" y="372" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="15" fill="#1f2937">T<tspan font-size="11" dy="4">3</tspan></text>
+  <g font-size="13" fill="#1f2937">
+    <text x="30" y="420">The i-th occurrence of a letter in L and its i-th occurrence in F are the same letter of S:</text>
+    <text x="30" y="440">LF(k) = C[c] + rank of L[k] among the c of L. Following LF from row 0 reads C, A, T, T, G, A, T, T,</text>
+    <text x="30" y="460">the text backwards. Equal letters in L (TT, AA, TT) precede equal contexts.</text>
+  </g>
+</svg>

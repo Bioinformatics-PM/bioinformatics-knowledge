@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" width="780" height="400" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker></defs>
+<rect x="4" y="4" width="772" height="392" rx="16" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="390.0" y="34" text-anchor="middle" font-size="18" font-weight="bold" fill="#1f2937">Polarization: the path of the tip of E, seen facing the oncoming wave</text>
+<line x1="20" y1="200" x2="260" y2="200" stroke="#94a3b8" stroke-width="1.2" marker-end="url(#ar)"/>
+<line x1="140" y1="315" x2="140" y2="102" stroke="#94a3b8" stroke-width="1.2" marker-end="url(#ar)"/>
+<text x="252" y="218" font-size="13" fill="#1f2937">x</text>
+<text x="122" y="114" font-size="13" fill="#1f2937">y</text>
+<polyline points="242.8,140.6 242.4,140.9 241.3,141.5 239.3,142.6 236.6,144.2 233.2,146.2 229.1,148.6 224.2,151.4 218.8,154.5 212.7,158.0 206.1,161.8 199.0,165.9 191.4,170.3 183.5,174.9 175.2,179.7 166.6,184.6 157.9,189.7 149.0,194.8 140.0,200.0 131.0,205.2 122.1,210.3 113.4,215.4 104.8,220.3 96.5,225.1 88.6,229.7 81.0,234.1 73.9,238.2 67.3,242.0 61.2,245.5 55.8,248.6 50.9,251.4 46.8,253.8 43.4,255.8 40.7,257.4 38.7,258.5 37.6,259.1 37.2,259.4 37.6,259.1 38.7,258.5 40.7,257.4 43.4,255.8 46.8,253.8 50.9,251.4 55.8,248.6 61.2,245.5 67.3,242.0 73.9,238.2 81.0,234.1 88.6,229.7 96.5,225.1 104.8,220.3 113.4,215.4 122.1,210.3 131.0,205.2 140.0,200.0 149.0,194.8 157.9,189.7 166.6,184.6 175.2,179.7 183.5,174.9 191.4,170.3 199.0,165.9 206.1,161.8 212.7,158.0 218.8,154.5 224.2,151.4 229.1,148.6 233.2,146.2 236.6,144.2 239.3,142.6 241.3,141.5 242.4,140.9 242.8,140.6" fill="none" stroke="#2563eb" stroke-width="2.6"/>
+<circle cx="242.8" cy="140.6" r="4" fill="#2563eb"/>
+<text x="250.8" y="134.6" font-size="12" fill="#1f2937">t0</text>
+<circle cx="212.7" cy="158.0" r="4" fill="#2563eb"/>
+<text x="220.7" y="152.0" font-size="12" fill="#1f2937">t1</text>
+<circle cx="140.0" cy="200.0" r="4" fill="#2563eb"/>
+<text x="148.0" y="194.0" font-size="12" fill="#1f2937">t2</text>
+<circle cx="67.3" cy="242.0" r="4" fill="#2563eb"/>
+<circle cx="37.2" cy="259.4" r="4" fill="#2563eb"/>
+<circle cx="67.3" cy="242.0" r="4" fill="#2563eb"/>
+<circle cx="140.0" cy="200.0" r="4" fill="#2563eb"/>
+<circle cx="212.7" cy="158.0" r="4" fill="#2563eb"/>
+<line x1="140" y1="200" x2="242.8" y2="140.6" stroke="#1f2937" stroke-width="2" marker-end="url(#ar)"/>
+<text x="140" y="64" text-anchor="middle" font-size="15" font-weight="bold" fill="#2563eb">linear, at 30°</text>
+<text x="140" y="84" text-anchor="middle" font-size="13" fill="#1f2937">Jones vector (cos 30°, sin 30°)</text>
+<line x1="270" y1="200" x2="510" y2="200" stroke="#94a3b8" stroke-width="1.2" marker-end="url(#ar)"/>
+<line x1="390" y1="315" x2="390" y2="102" stroke="#94a3b8" stroke-width="1.2" marker-end="url(#ar)"/>
+<text x="502" y="218" font-size="13" fill="#1f2937">x</text>
+<text x="372" y="114" font-size="13" fill="#1f2937">y</text>
+<polyline points="474.0,200.0 473.6,192.7 472.7,185.4 471.1,178.3 468.9,171.3 466.1,164.5 462.7,158.0 458.8,151.8 454.3,146.0 449.4,140.6 444.0,135.7 438.2,131.2 432.0,127.3 425.5,123.9 418.7,121.1 411.7,118.9 404.6,117.3 397.3,116.4 390.0,116.0 382.7,116.4 375.4,117.3 368.3,118.9 361.3,121.1 354.5,123.9 348.0,127.3 341.8,131.2 336.0,135.7 330.6,140.6 325.7,146.0 321.2,151.8 317.3,158.0 313.9,164.5 311.1,171.3 308.9,178.3 307.3,185.4 306.4,192.7 306.0,200.0 306.4,207.3 307.3,214.6 308.9,221.7 311.1,228.7 313.9,235.5 317.3,242.0 321.2,248.2 325.7,254.0 330.6,259.4 336.0,264.3 341.8,268.8 348.0,272.7 354.5,276.1 361.3,278.9 368.3,281.1 375.4,282.7 382.7,283.6 390.0,284.0 397.3,283.6 404.6,282.7 411.7,281.1 418.7,278.9 425.5,276.1 432.0,272.7 438.2,268.8 444.0,264.3 449.4,259.4 454.3,254.0 458.8,248.2 462.7,242.0 466.1,235.5 468.9,228.7 471.1,221.7 472.7,214.6 473.6,207.3 474.0,200.0" fill="none" stroke="#16a34a" stroke-width="2.6"/>
+<circle cx="474.0" cy="200.0" r="4" fill="#16a34a"/>
+<text x="482.0" y="194.0" font-size="12" fill="#1f2937">t0</text>
+<circle cx="449.4" cy="140.6" r="4" fill="#16a34a"/>
+<text x="457.4" y="134.6" font-size="12" fill="#1f2937">t1</text>
+<circle cx="390.0" cy="116.0" r="4" fill="#16a34a"/>
+<text x="398.0" y="110.0" font-size="12" fill="#1f2937">t2</text>
+<circle cx="330.6" cy="140.6" r="4" fill="#16a34a"/>
+<circle cx="306.0" cy="200.0" r="4" fill="#16a34a"/>
+<circle cx="330.6" cy="259.4" r="4" fill="#16a34a"/>
+<circle cx="390.0" cy="284.0" r="4" fill="#16a34a"/>
+<circle cx="449.4" cy="259.4" r="4" fill="#16a34a"/>
+<line x1="390" y1="200" x2="467.6" y2="167.9" stroke="#1f2937" stroke-width="2" marker-end="url(#ar)"/>
+<text x="390" y="64" text-anchor="middle" font-size="15" font-weight="bold" fill="#16a34a">circular</text>
+<text x="390" y="84" text-anchor="middle" font-size="13" fill="#1f2937">Jones vector (1, i) / √2</text>
+<line x1="520" y1="200" x2="760" y2="200" stroke="#94a3b8" stroke-width="1.2" marker-end="url(#ar)"/>
+<line x1="640" y1="315" x2="640" y2="102" stroke="#94a3b8" stroke-width="1.2" marker-end="url(#ar)"/>
+<text x="752" y="218" font-size="13" fill="#1f2937">x</text>
+<text x="622" y="114" font-size="13" fill="#1f2937">y</text>
+<polyline points="740.9,200.0 740.6,195.3 739.4,190.7 737.5,186.2 734.9,181.7 731.5,177.4 727.4,173.3 722.7,169.3 717.3,165.7 711.4,162.2 704.9,159.1 697.9,156.2 690.5,153.7 682.7,151.6 674.5,149.8 666.1,148.4 657.5,147.4 648.8,146.8 640.0,146.6 631.2,146.8 622.5,147.4 613.9,148.4 605.5,149.8 597.3,151.6 589.5,153.7 582.1,156.2 575.1,159.1 568.6,162.2 562.7,165.7 557.3,169.3 552.6,173.3 548.5,177.4 545.1,181.7 542.5,186.2 540.6,190.7 539.4,195.3 539.1,200.0 539.4,204.7 540.6,209.3 542.5,213.8 545.1,218.3 548.5,222.6 552.6,226.7 557.3,230.7 562.7,234.3 568.6,237.8 575.1,240.9 582.1,243.8 589.5,246.3 597.3,248.4 605.5,250.2 613.9,251.6 622.5,252.6 631.2,253.2 640.0,253.4 648.8,253.2 657.5,252.6 666.1,251.6 674.5,250.2 682.7,248.4 690.5,246.3 697.9,243.8 704.9,240.9 711.4,237.8 717.3,234.3 722.7,230.7 727.4,226.7 731.5,222.6 734.9,218.3 737.5,213.8 739.4,209.3 740.6,204.7 740.9,200.0" fill="none" stroke="#a855f7" stroke-width="2.6"/>
+<circle cx="740.9" cy="200.0" r="4" fill="#a855f7"/>
+<text x="748.9" y="194.0" font-size="12" fill="#1f2937">t0</text>
+<circle cx="711.4" cy="162.2" r="4" fill="#a855f7"/>
+<text x="719.4" y="156.2" font-size="12" fill="#1f2937">t1</text>
+<circle cx="640.0" cy="146.6" r="4" fill="#a855f7"/>
+<text x="648.0" y="140.6" font-size="12" fill="#1f2937">t2</text>
+<circle cx="568.6" cy="162.2" r="4" fill="#a855f7"/>
+<circle cx="539.1" cy="200.0" r="4" fill="#a855f7"/>
+<circle cx="568.6" cy="237.8" r="4" fill="#a855f7"/>
+<circle cx="640.0" cy="253.4" r="4" fill="#a855f7"/>
+<circle cx="711.4" cy="237.8" r="4" fill="#a855f7"/>
+<line x1="640" y1="200" x2="733.3" y2="179.6" stroke="#1f2937" stroke-width="2" marker-end="url(#ar)"/>
+<text x="640" y="64" text-anchor="middle" font-size="15" font-weight="bold" fill="#a855f7">elliptical</text>
+<text x="640" y="84" text-anchor="middle" font-size="13" fill="#1f2937">Jones vector (0.85, 0.45 i)</text>
+<text x="390.0" y="364" text-anchor="middle" font-size="12" fill="#475569">Dots: E every eighth of a period (t0, t1, t2, ...), wave travelling out of the page, time factor e^(-iωt).</text>
+<text x="390.0" y="382" text-anchor="middle" font-size="12" fill="#475569">Linear: the tip runs on a line. Circular: equal components a quarter period apart. Elliptical: the general case.</text>
+</svg>

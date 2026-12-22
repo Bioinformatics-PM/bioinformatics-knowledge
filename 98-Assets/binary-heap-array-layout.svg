@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 430" width="720" height="430" font-family="Helvetica, Arial, sans-serif">
+  <rect x="4" y="4" width="712" height="422" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="360" y="36" text-anchor="middle" font-size="18" font-weight="bold" fill="#1f2937">A binary min-heap: a complete tree stored level by level in an array</text>
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d4ed8"/></marker></defs>
+  <g stroke="#64748b" stroke-width="2">
+    <line x1="360" y1="85" x2="210" y2="155"/>
+    <line x1="360" y1="85" x2="510" y2="155"/>
+    <line x1="210" y1="155" x2="135" y2="225"/>
+    <line x1="210" y1="155" x2="285" y2="225"/>
+    <line x1="510" y1="155" x2="435" y2="225"/>
+    <line x1="510" y1="155" x2="585" y2="225"/>
+  </g>
+  <circle cx="360" cy="85" r="22" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="360" y="91" text-anchor="middle" font-size="18" font-weight="bold" fill="#1f2937">1</text>
+  <text x="390" y="69" font-size="13" fill="#475569">i=0</text>
+  <circle cx="210" cy="155" r="22" fill="#fde68a" stroke="#b45309" stroke-width="2"/>
+  <text x="210" y="161" text-anchor="middle" font-size="18" font-weight="bold" fill="#1f2937">4</text>
+  <text x="240" y="139" font-size="13" fill="#475569">i=1</text>
+  <circle cx="510" cy="155" r="22" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="510" y="161" text-anchor="middle" font-size="18" font-weight="bold" fill="#1f2937">2</text>
+  <text x="540" y="139" font-size="13" fill="#475569">i=2</text>
+  <circle cx="135" cy="225" r="22" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="135" y="231" text-anchor="middle" font-size="18" font-weight="bold" fill="#1f2937">9</text>
+  <text x="165" y="209" font-size="13" fill="#475569">i=3</text>
+  <circle cx="285" cy="225" r="22" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="285" y="231" text-anchor="middle" font-size="18" font-weight="bold" fill="#1f2937">8</text>
+  <text x="315" y="209" font-size="13" fill="#475569">i=4</text>
+  <circle cx="435" cy="225" r="22" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="435" y="231" text-anchor="middle" font-size="18" font-weight="bold" fill="#1f2937">7</text>
+  <text x="465" y="209" font-size="13" fill="#475569">i=5</text>
+  <circle cx="585" cy="225" r="22" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="585" y="231" text-anchor="middle" font-size="18" font-weight="bold" fill="#1f2937">3</text>
+  <text x="615" y="209" font-size="13" fill="#475569">i=6</text>
+  <text x="660" y="160" text-anchor="middle" font-size="13" fill="#1f2937">parent ≤ child</text>
+  <text x="660" y="178" text-anchor="middle" font-size="13" fill="#1f2937">on every edge</text>
+  <rect x="150" y="285" width="60" height="40" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="180" y="311" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f2937">1</text>
+  <text x="180" y="277" text-anchor="middle" font-size="13" fill="#475569">0</text>
+  <rect x="210" y="285" width="60" height="40" fill="#fde68a" stroke="#64748b" stroke-width="1.5"/>
+  <text x="240" y="311" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f2937">4</text>
+  <text x="240" y="277" text-anchor="middle" font-size="13" fill="#475569">1</text>
+  <rect x="270" y="285" width="60" height="40" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="300" y="311" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f2937">2</text>
+  <text x="300" y="277" text-anchor="middle" font-size="13" fill="#475569">2</text>
+  <rect x="330" y="285" width="60" height="40" fill="#bfdbfe" stroke="#64748b" stroke-width="1.5"/>
+  <text x="360" y="311" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f2937">9</text>
+  <text x="360" y="277" text-anchor="middle" font-size="13" fill="#475569">3</text>
+  <rect x="390" y="285" width="60" height="40" fill="#bfdbfe" stroke="#64748b" stroke-width="1.5"/>
+  <text x="420" y="311" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f2937">8</text>
+  <text x="420" y="277" text-anchor="middle" font-size="13" fill="#475569">4</text>
+  <rect x="450" y="285" width="60" height="40" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="480" y="311" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f2937">7</text>
+  <text x="480" y="277" text-anchor="middle" font-size="13" fill="#475569">5</text>
+  <rect x="510" y="285" width="60" height="40" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="540" y="311" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f2937">3</text>
+  <text x="540" y="277" text-anchor="middle" font-size="13" fill="#475569">6</text>
+  <text x="110" y="311" text-anchor="end" font-size="14" fill="#1f2937">array a</text>
+  <path d="M240,325 Q300.0,392 360,325" fill="none" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arr)"/>
+  <path d="M240,325 Q330.0,372 420,325" fill="none" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="360" y="412" text-anchor="middle" font-size="14" fill="#1f2937">Children of i: 2i + 1 and 2i + 2 (here i = 1 gives 3 and 4); parent of i: floor((i − 1) / 2). No pointers stored.</text>
+</svg>

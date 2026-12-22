@@ -1,0 +1,218 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 600" width="780" height="600" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker></defs>
+<rect x="2" y="2" width="776" height="596" rx="16" fill="#f8fafc" stroke="#94a3b8"/>
+<text x="390" y="34" text-anchor="middle" font-size="18" font-weight="bold" fill="#1f2937">One sparse count matrix, three storage formats (toy data)</text>
+<text x="188" y="62" text-anchor="middle" font-size="14" fill="#1f2937">4 cells x 6 genes, 7 nonzeros</text>
+<text x="98.0" y="82" text-anchor="middle" font-size="12" fill="#475569">g0</text>
+<text x="134.0" y="82" text-anchor="middle" font-size="12" fill="#475569">g1</text>
+<text x="170.0" y="82" text-anchor="middle" font-size="12" fill="#475569">g2</text>
+<text x="206.0" y="82" text-anchor="middle" font-size="12" fill="#475569">g3</text>
+<text x="242.0" y="82" text-anchor="middle" font-size="12" fill="#475569">g4</text>
+<text x="278.0" y="82" text-anchor="middle" font-size="12" fill="#475569">g5</text>
+<text x="72" y="112.0" text-anchor="end" font-size="12" fill="#475569">cell 0</text>
+<rect x="80" y="90" width="36" height="36" fill="#f1f5f9" stroke="#94a3b8"/>
+<text x="98.0" y="113.0" text-anchor="middle" font-size="14" fill="#94a3b8">0</text>
+<rect x="116" y="90" width="36" height="36" fill="#dbeafe" stroke="#94a3b8"/>
+<text x="134.0" y="113.0" text-anchor="middle" font-size="14" fill="#1f2937">3</text>
+<rect x="152" y="90" width="36" height="36" fill="#f1f5f9" stroke="#94a3b8"/>
+<text x="170.0" y="113.0" text-anchor="middle" font-size="14" fill="#94a3b8">0</text>
+<rect x="188" y="90" width="36" height="36" fill="#f1f5f9" stroke="#94a3b8"/>
+<text x="206.0" y="113.0" text-anchor="middle" font-size="14" fill="#94a3b8">0</text>
+<rect x="224" y="90" width="36" height="36" fill="#dbeafe" stroke="#94a3b8"/>
+<text x="242.0" y="113.0" text-anchor="middle" font-size="14" fill="#1f2937">1</text>
+<rect x="260" y="90" width="36" height="36" fill="#f1f5f9" stroke="#94a3b8"/>
+<text x="278.0" y="113.0" text-anchor="middle" font-size="14" fill="#94a3b8">0</text>
+<text x="72" y="148.0" text-anchor="end" font-size="12" fill="#475569">cell 1</text>
+<rect x="80" y="126" width="36" height="36" fill="#dcfce7" stroke="#94a3b8"/>
+<text x="98.0" y="149.0" text-anchor="middle" font-size="14" fill="#1f2937">2</text>
+<rect x="116" y="126" width="36" height="36" fill="#f1f5f9" stroke="#94a3b8"/>
+<text x="134.0" y="149.0" text-anchor="middle" font-size="14" fill="#94a3b8">0</text>
+<rect x="152" y="126" width="36" height="36" fill="#f1f5f9" stroke="#94a3b8"/>
+<text x="170.0" y="149.0" text-anchor="middle" font-size="14" fill="#94a3b8">0</text>
+<rect x="188" y="126" width="36" height="36" fill="#f1f5f9" stroke="#94a3b8"/>
+<text x="206.0" y="149.0" text-anchor="middle" font-size="14" fill="#94a3b8">0</text>
+<rect x="224" y="126" width="36" height="36" fill="#f1f5f9" stroke="#94a3b8"/>
+<text x="242.0" y="149.0" text-anchor="middle" font-size="14" fill="#94a3b8">0</text>
+<rect x="260" y="126" width="36" height="36" fill="#f1f5f9" stroke="#94a3b8"/>
+<text x="278.0" y="149.0" text-anchor="middle" font-size="14" fill="#94a3b8">0</text>
+<text x="72" y="184.0" text-anchor="end" font-size="12" fill="#475569">cell 2</text>
+<rect x="80" y="162" width="36" height="36" fill="#f1f5f9" stroke="#94a3b8"/>
+<text x="98.0" y="185.0" text-anchor="middle" font-size="14" fill="#94a3b8">0</text>
+<rect x="116" y="162" width="36" height="36" fill="#f1f5f9" stroke="#94a3b8"/>
+<text x="134.0" y="185.0" text-anchor="middle" font-size="14" fill="#94a3b8">0</text>
+<rect x="152" y="162" width="36" height="36" fill="#f1f5f9" stroke="#94a3b8"/>
+<text x="170.0" y="185.0" text-anchor="middle" font-size="14" fill="#94a3b8">0</text>
+<rect x="188" y="162" width="36" height="36" fill="#fef3c7" stroke="#94a3b8"/>
+<text x="206.0" y="185.0" text-anchor="middle" font-size="14" fill="#1f2937">5</text>
+<rect x="224" y="162" width="36" height="36" fill="#f1f5f9" stroke="#94a3b8"/>
+<text x="242.0" y="185.0" text-anchor="middle" font-size="14" fill="#94a3b8">0</text>
+<rect x="260" y="162" width="36" height="36" fill="#fef3c7" stroke="#94a3b8"/>
+<text x="278.0" y="185.0" text-anchor="middle" font-size="14" fill="#1f2937">1</text>
+<text x="72" y="220.0" text-anchor="end" font-size="12" fill="#475569">cell 3</text>
+<rect x="80" y="198" width="36" height="36" fill="#f1f5f9" stroke="#94a3b8"/>
+<text x="98.0" y="221.0" text-anchor="middle" font-size="14" fill="#94a3b8">0</text>
+<rect x="116" y="198" width="36" height="36" fill="#fce7f3" stroke="#94a3b8"/>
+<text x="134.0" y="221.0" text-anchor="middle" font-size="14" fill="#1f2937">1</text>
+<rect x="152" y="198" width="36" height="36" fill="#f1f5f9" stroke="#94a3b8"/>
+<text x="170.0" y="221.0" text-anchor="middle" font-size="14" fill="#94a3b8">0</text>
+<rect x="188" y="198" width="36" height="36" fill="#f1f5f9" stroke="#94a3b8"/>
+<text x="206.0" y="221.0" text-anchor="middle" font-size="14" fill="#94a3b8">0</text>
+<rect x="224" y="198" width="36" height="36" fill="#f1f5f9" stroke="#94a3b8"/>
+<text x="242.0" y="221.0" text-anchor="middle" font-size="14" fill="#94a3b8">0</text>
+<rect x="260" y="198" width="36" height="36" fill="#fce7f3" stroke="#94a3b8"/>
+<text x="278.0" y="221.0" text-anchor="middle" font-size="14" fill="#1f2937">4</text>
+<text x="40" y="274" font-size="13" fill="#1f2937">Colour = row (cell) of each nonzero.</text>
+<text x="40" y="296" font-size="13" fill="#1f2937">Zeros (grey) are not stored.</text>
+<text x="40" y="318" font-size="13" fill="#1f2937">COO: one (row, col, value) triplet</text>
+<text x="40" y="340" font-size="13" fill="#1f2937">   per nonzero; easy to build.</text>
+<text x="40" y="362" font-size="13" fill="#1f2937">CSR: values row by row; row i is</text>
+<text x="40" y="384" font-size="13" fill="#1f2937">   data[indptr[i] : indptr[i+1]].</text>
+<text x="40" y="406" font-size="13" fill="#1f2937">CSC: the same, column by column.</text>
+<text x="40" y="428" font-size="13" fill="#1f2937">Memory: nnz values + nnz indices</text>
+<text x="40" y="450" font-size="13" fill="#1f2937">   + (rows + 1) pointers.</text>
+<text x="340" y="80" font-size="15" font-weight="bold" fill="#1f2937">COO (coordinate)</text>
+<text x="440" y="112" text-anchor="end" font-size="13" fill="#1f2937">row</text>
+<rect x="450" y="92" width="38" height="28" fill="#dbeafe" stroke="#64748b"/>
+<text x="469.0" y="111" text-anchor="middle" font-size="14" fill="#1f2937">0</text>
+<rect x="488" y="92" width="38" height="28" fill="#dbeafe" stroke="#64748b"/>
+<text x="507.0" y="111" text-anchor="middle" font-size="14" fill="#1f2937">0</text>
+<rect x="526" y="92" width="38" height="28" fill="#dcfce7" stroke="#64748b"/>
+<text x="545.0" y="111" text-anchor="middle" font-size="14" fill="#1f2937">1</text>
+<rect x="564" y="92" width="38" height="28" fill="#fef3c7" stroke="#64748b"/>
+<text x="583.0" y="111" text-anchor="middle" font-size="14" fill="#1f2937">2</text>
+<rect x="602" y="92" width="38" height="28" fill="#fef3c7" stroke="#64748b"/>
+<text x="621.0" y="111" text-anchor="middle" font-size="14" fill="#1f2937">2</text>
+<rect x="640" y="92" width="38" height="28" fill="#fce7f3" stroke="#64748b"/>
+<text x="659.0" y="111" text-anchor="middle" font-size="14" fill="#1f2937">3</text>
+<rect x="678" y="92" width="38" height="28" fill="#fce7f3" stroke="#64748b"/>
+<text x="697.0" y="111" text-anchor="middle" font-size="14" fill="#1f2937">3</text>
+<text x="440" y="144" text-anchor="end" font-size="13" fill="#1f2937">col</text>
+<rect x="450" y="124" width="38" height="28" fill="#dbeafe" stroke="#64748b"/>
+<text x="469.0" y="143" text-anchor="middle" font-size="14" fill="#1f2937">1</text>
+<rect x="488" y="124" width="38" height="28" fill="#dbeafe" stroke="#64748b"/>
+<text x="507.0" y="143" text-anchor="middle" font-size="14" fill="#1f2937">4</text>
+<rect x="526" y="124" width="38" height="28" fill="#dcfce7" stroke="#64748b"/>
+<text x="545.0" y="143" text-anchor="middle" font-size="14" fill="#1f2937">0</text>
+<rect x="564" y="124" width="38" height="28" fill="#fef3c7" stroke="#64748b"/>
+<text x="583.0" y="143" text-anchor="middle" font-size="14" fill="#1f2937">3</text>
+<rect x="602" y="124" width="38" height="28" fill="#fef3c7" stroke="#64748b"/>
+<text x="621.0" y="143" text-anchor="middle" font-size="14" fill="#1f2937">5</text>
+<rect x="640" y="124" width="38" height="28" fill="#fce7f3" stroke="#64748b"/>
+<text x="659.0" y="143" text-anchor="middle" font-size="14" fill="#1f2937">1</text>
+<rect x="678" y="124" width="38" height="28" fill="#fce7f3" stroke="#64748b"/>
+<text x="697.0" y="143" text-anchor="middle" font-size="14" fill="#1f2937">5</text>
+<text x="440" y="176" text-anchor="end" font-size="13" fill="#1f2937">data</text>
+<rect x="450" y="156" width="38" height="28" fill="#dbeafe" stroke="#64748b"/>
+<text x="469.0" y="175" text-anchor="middle" font-size="14" fill="#1f2937">3</text>
+<rect x="488" y="156" width="38" height="28" fill="#dbeafe" stroke="#64748b"/>
+<text x="507.0" y="175" text-anchor="middle" font-size="14" fill="#1f2937">1</text>
+<rect x="526" y="156" width="38" height="28" fill="#dcfce7" stroke="#64748b"/>
+<text x="545.0" y="175" text-anchor="middle" font-size="14" fill="#1f2937">2</text>
+<rect x="564" y="156" width="38" height="28" fill="#fef3c7" stroke="#64748b"/>
+<text x="583.0" y="175" text-anchor="middle" font-size="14" fill="#1f2937">5</text>
+<rect x="602" y="156" width="38" height="28" fill="#fef3c7" stroke="#64748b"/>
+<text x="621.0" y="175" text-anchor="middle" font-size="14" fill="#1f2937">1</text>
+<rect x="640" y="156" width="38" height="28" fill="#fce7f3" stroke="#64748b"/>
+<text x="659.0" y="175" text-anchor="middle" font-size="14" fill="#1f2937">1</text>
+<rect x="678" y="156" width="38" height="28" fill="#fce7f3" stroke="#64748b"/>
+<text x="697.0" y="175" text-anchor="middle" font-size="14" fill="#1f2937">4</text>
+<text x="340" y="228" font-size="15" font-weight="bold" fill="#1f2937">CSR (compressed sparse row)</text>
+<text x="440" y="260" text-anchor="end" font-size="13" fill="#1f2937">indptr</text>
+<rect x="450" y="240" width="38" height="28" fill="#e2e8f0" stroke="#64748b"/>
+<text x="469.0" y="259" text-anchor="middle" font-size="14" fill="#1f2937">0</text>
+<rect x="488" y="240" width="38" height="28" fill="#e2e8f0" stroke="#64748b"/>
+<text x="507.0" y="259" text-anchor="middle" font-size="14" fill="#1f2937">2</text>
+<rect x="526" y="240" width="38" height="28" fill="#e2e8f0" stroke="#64748b"/>
+<text x="545.0" y="259" text-anchor="middle" font-size="14" fill="#1f2937">3</text>
+<rect x="564" y="240" width="38" height="28" fill="#e2e8f0" stroke="#64748b"/>
+<text x="583.0" y="259" text-anchor="middle" font-size="14" fill="#1f2937">5</text>
+<rect x="602" y="240" width="38" height="28" fill="#e2e8f0" stroke="#64748b"/>
+<text x="621.0" y="259" text-anchor="middle" font-size="14" fill="#1f2937">7</text>
+<text x="440" y="324" text-anchor="end" font-size="13" fill="#1f2937">indices</text>
+<rect x="450" y="304" width="38" height="28" fill="#dbeafe" stroke="#64748b"/>
+<text x="469.0" y="323" text-anchor="middle" font-size="14" fill="#1f2937">1</text>
+<rect x="488" y="304" width="38" height="28" fill="#dbeafe" stroke="#64748b"/>
+<text x="507.0" y="323" text-anchor="middle" font-size="14" fill="#1f2937">4</text>
+<rect x="526" y="304" width="38" height="28" fill="#dcfce7" stroke="#64748b"/>
+<text x="545.0" y="323" text-anchor="middle" font-size="14" fill="#1f2937">0</text>
+<rect x="564" y="304" width="38" height="28" fill="#fef3c7" stroke="#64748b"/>
+<text x="583.0" y="323" text-anchor="middle" font-size="14" fill="#1f2937">3</text>
+<rect x="602" y="304" width="38" height="28" fill="#fef3c7" stroke="#64748b"/>
+<text x="621.0" y="323" text-anchor="middle" font-size="14" fill="#1f2937">5</text>
+<rect x="640" y="304" width="38" height="28" fill="#fce7f3" stroke="#64748b"/>
+<text x="659.0" y="323" text-anchor="middle" font-size="14" fill="#1f2937">1</text>
+<rect x="678" y="304" width="38" height="28" fill="#fce7f3" stroke="#64748b"/>
+<text x="697.0" y="323" text-anchor="middle" font-size="14" fill="#1f2937">5</text>
+<text x="440" y="356" text-anchor="end" font-size="13" fill="#1f2937">data</text>
+<rect x="450" y="336" width="38" height="28" fill="#dbeafe" stroke="#64748b"/>
+<text x="469.0" y="355" text-anchor="middle" font-size="14" fill="#1f2937">3</text>
+<rect x="488" y="336" width="38" height="28" fill="#dbeafe" stroke="#64748b"/>
+<text x="507.0" y="355" text-anchor="middle" font-size="14" fill="#1f2937">1</text>
+<rect x="526" y="336" width="38" height="28" fill="#dcfce7" stroke="#64748b"/>
+<text x="545.0" y="355" text-anchor="middle" font-size="14" fill="#1f2937">2</text>
+<rect x="564" y="336" width="38" height="28" fill="#fef3c7" stroke="#64748b"/>
+<text x="583.0" y="355" text-anchor="middle" font-size="14" fill="#1f2937">5</text>
+<rect x="602" y="336" width="38" height="28" fill="#fef3c7" stroke="#64748b"/>
+<text x="621.0" y="355" text-anchor="middle" font-size="14" fill="#1f2937">1</text>
+<rect x="640" y="336" width="38" height="28" fill="#fce7f3" stroke="#64748b"/>
+<text x="659.0" y="355" text-anchor="middle" font-size="14" fill="#1f2937">1</text>
+<rect x="678" y="336" width="38" height="28" fill="#fce7f3" stroke="#64748b"/>
+<text x="697.0" y="355" text-anchor="middle" font-size="14" fill="#1f2937">4</text>
+<path d="M 469 268 L 454 302" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
+<path d="M 507 268 L 530 302" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
+<path d="M 545 268 L 568 302" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
+<path d="M 583 268 L 644 302" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
+<text x="340" y="410" font-size="15" font-weight="bold" fill="#1f2937">CSC (compressed sparse column)</text>
+<text x="440" y="442" text-anchor="end" font-size="13" fill="#1f2937">indptr</text>
+<rect x="450" y="422" width="38" height="28" fill="#e2e8f0" stroke="#64748b"/>
+<text x="469.0" y="441" text-anchor="middle" font-size="14" fill="#1f2937">0</text>
+<rect x="488" y="422" width="38" height="28" fill="#e2e8f0" stroke="#64748b"/>
+<text x="507.0" y="441" text-anchor="middle" font-size="14" fill="#1f2937">1</text>
+<rect x="526" y="422" width="38" height="28" fill="#e2e8f0" stroke="#64748b"/>
+<text x="545.0" y="441" text-anchor="middle" font-size="14" fill="#1f2937">3</text>
+<rect x="564" y="422" width="38" height="28" fill="#e2e8f0" stroke="#64748b"/>
+<text x="583.0" y="441" text-anchor="middle" font-size="14" fill="#1f2937">3</text>
+<rect x="602" y="422" width="38" height="28" fill="#e2e8f0" stroke="#64748b"/>
+<text x="621.0" y="441" text-anchor="middle" font-size="14" fill="#1f2937">4</text>
+<rect x="640" y="422" width="38" height="28" fill="#e2e8f0" stroke="#64748b"/>
+<text x="659.0" y="441" text-anchor="middle" font-size="14" fill="#1f2937">5</text>
+<rect x="678" y="422" width="38" height="28" fill="#e2e8f0" stroke="#64748b"/>
+<text x="697.0" y="441" text-anchor="middle" font-size="14" fill="#1f2937">7</text>
+<text x="440" y="506" text-anchor="end" font-size="13" fill="#1f2937">indices</text>
+<rect x="450" y="486" width="38" height="28" fill="#dcfce7" stroke="#64748b"/>
+<text x="469.0" y="505" text-anchor="middle" font-size="14" fill="#1f2937">1</text>
+<rect x="488" y="486" width="38" height="28" fill="#dbeafe" stroke="#64748b"/>
+<text x="507.0" y="505" text-anchor="middle" font-size="14" fill="#1f2937">0</text>
+<rect x="526" y="486" width="38" height="28" fill="#fce7f3" stroke="#64748b"/>
+<text x="545.0" y="505" text-anchor="middle" font-size="14" fill="#1f2937">3</text>
+<rect x="564" y="486" width="38" height="28" fill="#fef3c7" stroke="#64748b"/>
+<text x="583.0" y="505" text-anchor="middle" font-size="14" fill="#1f2937">2</text>
+<rect x="602" y="486" width="38" height="28" fill="#dbeafe" stroke="#64748b"/>
+<text x="621.0" y="505" text-anchor="middle" font-size="14" fill="#1f2937">0</text>
+<rect x="640" y="486" width="38" height="28" fill="#fef3c7" stroke="#64748b"/>
+<text x="659.0" y="505" text-anchor="middle" font-size="14" fill="#1f2937">2</text>
+<rect x="678" y="486" width="38" height="28" fill="#fce7f3" stroke="#64748b"/>
+<text x="697.0" y="505" text-anchor="middle" font-size="14" fill="#1f2937">3</text>
+<text x="440" y="538" text-anchor="end" font-size="13" fill="#1f2937">data</text>
+<rect x="450" y="518" width="38" height="28" fill="#dcfce7" stroke="#64748b"/>
+<text x="469.0" y="537" text-anchor="middle" font-size="14" fill="#1f2937">2</text>
+<rect x="488" y="518" width="38" height="28" fill="#dbeafe" stroke="#64748b"/>
+<text x="507.0" y="537" text-anchor="middle" font-size="14" fill="#1f2937">3</text>
+<rect x="526" y="518" width="38" height="28" fill="#fce7f3" stroke="#64748b"/>
+<text x="545.0" y="537" text-anchor="middle" font-size="14" fill="#1f2937">1</text>
+<rect x="564" y="518" width="38" height="28" fill="#fef3c7" stroke="#64748b"/>
+<text x="583.0" y="537" text-anchor="middle" font-size="14" fill="#1f2937">5</text>
+<rect x="602" y="518" width="38" height="28" fill="#dbeafe" stroke="#64748b"/>
+<text x="621.0" y="537" text-anchor="middle" font-size="14" fill="#1f2937">1</text>
+<rect x="640" y="518" width="38" height="28" fill="#fef3c7" stroke="#64748b"/>
+<text x="659.0" y="537" text-anchor="middle" font-size="14" fill="#1f2937">1</text>
+<rect x="678" y="518" width="38" height="28" fill="#fce7f3" stroke="#64748b"/>
+<text x="697.0" y="537" text-anchor="middle" font-size="14" fill="#1f2937">4</text>
+<path d="M 469 450 L 454 484" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
+<path d="M 507 450 L 492 484" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
+<path d="M 545 450 L 568 484" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
+<path d="M 583 450 L 568 484" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
+<path d="M 621 450 L 606 484" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
+<path d="M 659 450 L 644 484" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
+<text x="40" y="576" font-size="13" fill="#475569">indptr marks where each row (CSR) or column (CSC) starts; the empty gene g2 gives a repeated pointer (3, 3).</text>
+</svg>

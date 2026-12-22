@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" font-family="Helvetica, Arial, sans-serif">
+<rect x="2" y="2" width="896" height="436" rx="16" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="450.0" y="34" text-anchor="middle" font-size="18" font-weight="bold" fill="#1f2937">Where antibiotic classes act in a bacterial cell</text>
+<text x="450.0" y="56" text-anchor="middle" font-size="13" fill="#475569">schematic Gram-negative cell: each target is absent from human cells, or differs enough to be hit selectively</text>
+<rect x="250" y="80" width="400" height="310" rx="42" fill="#ecfdf5" stroke="#047857" stroke-width="2"/>
+<rect x="264" y="94" width="372" height="282" rx="34" fill="#f8fafc" stroke="#0f766e" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="450" y="112" text-anchor="middle" font-size="12" fill="#0f766e">outer membrane / peptidoglycan wall / inner membrane</text>
+<ellipse cx="360" cy="180" rx="56" ry="36" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="360" y="177" text-anchor="middle" font-size="12" fill="#1e3a8a">chromosome</text>
+<text x="360" y="194" text-anchor="middle" font-size="11" fill="#1e3a8a">gyrase, topo IV</text>
+<rect x="470" y="150" width="140" height="58" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="540" y="173" text-anchor="middle" font-size="12" fill="#4c1d95">RNA polymerase</text>
+<text x="540" y="191" text-anchor="middle" font-size="11" fill="#4c1d95">transcription</text>
+<circle cx="470" cy="312" r="27" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<circle cx="470" cy="291" r="18" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
+<text x="470" y="318" text-anchor="middle" font-size="11" fill="#78350f">50S</text>
+<text x="470" y="295" text-anchor="middle" font-size="11" fill="#78350f">30S</text>
+<text x="470" y="358" text-anchor="middle" font-size="12" fill="#78350f">70S ribosome</text>
+<rect x="276" y="270" width="134" height="58" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>
+<text x="343" y="293" text-anchor="middle" font-size="12" fill="#7f1d1d">folate synthesis</text>
+<text x="343" y="311" text-anchor="middle" font-size="11" fill="#7f1d1d">(no host pathway)</text>
+<line x1="228" y1="122" x2="252" y2="134" stroke="#64748b" stroke-width="1.2"/>
+<circle cx="252" cy="134" r="3.5" fill="#64748b"/>
+<text x="236" y="126" text-anchor="end" font-weight="bold" font-size="12.5" fill="#1f2937">β-lactams, glycopeptides</text>
+<text x="236" y="143" text-anchor="end" font-size="12.5" fill="#1f2937">→ peptidoglycan synthesis</text>
+<line x1="228" y1="212" x2="251" y2="222" stroke="#64748b" stroke-width="1.2"/>
+<circle cx="251" cy="222" r="3.5" fill="#64748b"/>
+<text x="236" y="216" text-anchor="end" font-weight="bold" font-size="12.5" fill="#1f2937">polymyxins, daptomycin</text>
+<text x="236" y="233" text-anchor="end" font-size="12.5" fill="#1f2937">→ membranes, LPS</text>
+<line x1="228" y1="302" x2="310" y2="196" stroke="#64748b" stroke-width="1.2"/>
+<circle cx="310" cy="196" r="3.5" fill="#64748b"/>
+<text x="236" y="306" text-anchor="end" font-weight="bold" font-size="12.5" fill="#1f2937">fluoroquinolones</text>
+<text x="236" y="323" text-anchor="end" font-size="12.5" fill="#1f2937">→ gyrase / topoisomerase IV</text>
+<line x1="228" y1="378" x2="290" y2="328" stroke="#64748b" stroke-width="1.2"/>
+<circle cx="290" cy="328" r="3.5" fill="#64748b"/>
+<text x="236" y="382" text-anchor="end" font-weight="bold" font-size="12.5" fill="#1f2937">sulfonamides, trimethoprim</text>
+<text x="236" y="399" text-anchor="end" font-size="12.5" fill="#1f2937">→ folate synthesis</text>
+<line x1="672" y1="126" x2="610" y2="172" stroke="#64748b" stroke-width="1.2"/>
+<circle cx="610" cy="172" r="3.5" fill="#64748b"/>
+<text x="664" y="130" text-anchor="start" font-weight="bold" font-size="12.5" fill="#1f2937">rifamycins</text>
+<text x="664" y="147" text-anchor="start" font-size="12.5" fill="#1f2937">→ RNA polymerase</text>
+<line x1="672" y1="236" x2="487" y2="284" stroke="#64748b" stroke-width="1.2"/>
+<circle cx="487" cy="284" r="3.5" fill="#64748b"/>
+<text x="664" y="240" text-anchor="start" font-weight="bold" font-size="12.5" fill="#1f2937">aminoglycosides, tetracyclines</text>
+<text x="664" y="257" text-anchor="start" font-size="12.5" fill="#1f2937">→ 30S subunit</text>
+<line x1="672" y1="326" x2="497" y2="315" stroke="#64748b" stroke-width="1.2"/>
+<circle cx="497" cy="315" r="3.5" fill="#64748b"/>
+<text x="664" y="330" text-anchor="start" font-weight="bold" font-size="12.5" fill="#1f2937">macrolides, chloramphenicol</text>
+<text x="664" y="347" text-anchor="start" font-size="12.5" fill="#1f2937">→ 50S subunit</text>
+</svg>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" font-family="Helvetica, Arial, sans-serif">
+  <rect x="2" y="2" width="756" height="426" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="380" y="34" text-anchor="middle" font-size="19" font-weight="bold" fill="#1f2937">Virtual machines versus containers</text>
+
+  <!-- Left: virtual machines -->
+  <text x="195" y="66" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f2937">Virtual machines</text>
+  <text x="195" y="85" text-anchor="middle" font-size="12" fill="#374151">each VM boots its own kernel</text>
+  <rect x="40" y="100" width="148" height="196" rx="10" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <rect x="202" y="100" width="148" height="196" rx="10" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <rect x="50" y="110" width="128" height="50" rx="6" fill="#fce7f3" stroke="#9d174d"/>
+  <text x="114" y="140" text-anchor="middle" font-size="13" fill="#1f2937">tool A</text>
+  <rect x="212" y="110" width="128" height="50" rx="6" fill="#fce7f3" stroke="#9d174d"/>
+  <text x="276" y="140" text-anchor="middle" font-size="13" fill="#1f2937">tool B</text>
+  <rect x="50" y="170" width="128" height="50" rx="6" fill="#dcfce7" stroke="#166534"/>
+  <text x="114" y="200" text-anchor="middle" font-size="13" fill="#1f2937">libraries</text>
+  <rect x="212" y="170" width="128" height="50" rx="6" fill="#dcfce7" stroke="#166534"/>
+  <text x="276" y="200" text-anchor="middle" font-size="13" fill="#1f2937">libraries</text>
+  <rect x="50" y="230" width="128" height="56" rx="6" fill="#fde68a" stroke="#92400e"/>
+  <text x="114" y="255" text-anchor="middle" font-size="13" fill="#1f2937">guest OS</text>
+  <text x="114" y="273" text-anchor="middle" font-size="13" fill="#1f2937">+ kernel</text>
+  <rect x="212" y="230" width="128" height="56" rx="6" fill="#fde68a" stroke="#92400e"/>
+  <text x="276" y="255" text-anchor="middle" font-size="13" fill="#1f2937">guest OS</text>
+  <text x="276" y="273" text-anchor="middle" font-size="13" fill="#1f2937">+ kernel</text>
+  <rect x="40" y="306" width="310" height="40" rx="6" fill="#dbeafe" stroke="#1e40af"/>
+  <text x="195" y="331" text-anchor="middle" font-size="13" fill="#1f2937">host OS + hypervisor</text>
+  <rect x="40" y="354" width="310" height="36" rx="6" fill="#e2e8f0" stroke="#475569"/>
+  <text x="195" y="377" text-anchor="middle" font-size="13" fill="#1f2937">hardware (CPU, RAM, disk)</text>
+
+  <!-- Right: containers -->
+  <text x="565" y="66" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f2937">Containers</text>
+  <text x="565" y="85" text-anchor="middle" font-size="12" fill="#374151">all share the host kernel</text>
+  <rect x="410" y="100" width="148" height="132" rx="10" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <rect x="572" y="100" width="148" height="132" rx="10" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <rect x="420" y="110" width="128" height="50" rx="6" fill="#fce7f3" stroke="#9d174d"/>
+  <text x="484" y="140" text-anchor="middle" font-size="13" fill="#1f2937">tool A</text>
+  <rect x="582" y="110" width="128" height="50" rx="6" fill="#fce7f3" stroke="#9d174d"/>
+  <text x="646" y="140" text-anchor="middle" font-size="13" fill="#1f2937">tool B</text>
+  <rect x="420" y="170" width="128" height="52" rx="6" fill="#dcfce7" stroke="#166534"/>
+  <text x="484" y="192" text-anchor="middle" font-size="13" fill="#1f2937">libraries</text>
+  <text x="484" y="210" text-anchor="middle" font-size="12" fill="#374151">(image layers)</text>
+  <rect x="582" y="170" width="128" height="52" rx="6" fill="#dcfce7" stroke="#166534"/>
+  <text x="646" y="192" text-anchor="middle" font-size="13" fill="#1f2937">libraries</text>
+  <text x="646" y="210" text-anchor="middle" font-size="12" fill="#374151">(image layers)</text>
+  <rect x="410" y="244" width="310" height="52" rx="6" fill="#dbeafe" stroke="#1e40af"/>
+  <text x="565" y="266" text-anchor="middle" font-size="13" fill="#1f2937">container runtime</text>
+  <text x="565" y="284" text-anchor="middle" font-size="12" fill="#374151">Docker engine, or Apptainer (no daemon)</text>
+  <rect x="410" y="306" width="310" height="40" rx="6" fill="#fde68a" stroke="#92400e"/>
+  <text x="565" y="331" text-anchor="middle" font-size="13" fill="#1f2937">host OS kernel (one, shared)</text>
+  <rect x="410" y="354" width="310" height="36" rx="6" fill="#e2e8f0" stroke="#475569"/>
+  <text x="565" y="377" text-anchor="middle" font-size="13" fill="#1f2937">hardware (CPU, RAM, disk)</text>
+
+  <text x="380" y="414" text-anchor="middle" font-size="12" fill="#374151">Dashed box: what one VM or one container image ships. Yellow: a running kernel.</text>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" font-family="Helvetica, Arial, sans-serif">
+<rect x="0" y="0" width="760" height="520" rx="18" fill="#f8fafc"/>
+<text x="380" y="34" text-anchor="middle" font-size="18" font-weight="bold" fill="#1f2937">Kyte-Doolittle hydropathy profile of an invented 82-residue protein</text>
+<text x="380" y="56" text-anchor="middle" font-size="13" fill="#4b5563">mean hydropathy of each window, plotted at the window centre</text>
+<rect x="80" y="90" width="600" height="300" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="80.0" y="90" width="133.3" height="300" fill="#fef3c7" opacity="0.8"/>
+<rect x="420.7" y="90" width="140.7" height="300" fill="#dbeafe" opacity="0.8"/>
+<line x1="80" y1="370.0" x2="680" y2="370.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="70" y="374.0" text-anchor="end" font-size="13" fill="#1f2937">-3</text>
+<line x1="80" y1="330.0" x2="680" y2="330.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="70" y="334.0" text-anchor="end" font-size="13" fill="#1f2937">-2</text>
+<line x1="80" y1="290.0" x2="680" y2="290.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="70" y="294.0" text-anchor="end" font-size="13" fill="#1f2937">-1</text>
+<line x1="80" y1="250.0" x2="680" y2="250.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="70" y="254.0" text-anchor="end" font-size="13" fill="#1f2937">0</text>
+<line x1="80" y1="210.0" x2="680" y2="210.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="70" y="214.0" text-anchor="end" font-size="13" fill="#1f2937">1</text>
+<line x1="80" y1="170.0" x2="680" y2="170.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="70" y="174.0" text-anchor="end" font-size="13" fill="#1f2937">2</text>
+<line x1="80" y1="130.0" x2="680" y2="130.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="70" y="134.0" text-anchor="end" font-size="13" fill="#1f2937">3</text>
+<line x1="80" y1="90.0" x2="680" y2="90.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="70" y="94.0" text-anchor="end" font-size="13" fill="#1f2937">4</text>
+<text x="80.0" y="410" text-anchor="middle" font-size="13" fill="#1f2937">1</text>
+<text x="220.7" y="410" text-anchor="middle" font-size="13" fill="#1f2937">20</text>
+<text x="368.9" y="410" text-anchor="middle" font-size="13" fill="#1f2937">40</text>
+<text x="517.0" y="410" text-anchor="middle" font-size="13" fill="#1f2937">60</text>
+<text x="680.0" y="410" text-anchor="middle" font-size="13" fill="#1f2937">82</text>
+<line x1="80" y1="250.0" x2="680" y2="250.0" stroke="#9ca3af" stroke-width="1.5"/>
+<line x1="80" y1="186.0" x2="680" y2="186.0" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="676" y="180.0" text-anchor="end" font-size="13" fill="#b91c1c">threshold 1.6</text>
+<polyline points="109.6,224.7 117.0,216.2 124.4,182.0 131.9,156.7 139.3,175.3 146.7,184.2 154.1,158.4 161.5,138.4 168.9,150.0 176.3,185.6 183.7,194.4 191.1,226.9 198.5,238.0 205.9,239.8 213.3,263.3 220.7,297.6 228.1,330.0 235.6,333.6 243.0,333.6 250.4,343.3 257.8,343.3 265.2,355.8 272.6,358.0 280.0,346.0 287.4,332.2 294.8,332.2 302.2,328.2 309.6,316.7 317.0,330.4 324.4,330.4 331.9,330.4 339.3,340.2 346.7,340.2 354.1,354.0 361.5,345.6 368.9,358.0 376.3,355.8 383.7,343.3 391.1,310.9 398.5,275.3 405.9,241.1 413.3,229.6 420.7,201.6 428.1,177.6 435.6,163.8 443.0,145.1 450.4,125.1 457.8,123.3 465.2,135.3 472.6,134.0 480.0,122.0 487.4,136.2 494.8,145.1 502.2,124.7 509.6,124.7 517.0,145.6 524.4,145.6 531.9,136.7 539.3,176.7 546.7,216.7 554.1,232.2 561.5,257.6 568.9,279.8 576.3,312.2 583.7,310.0 591.1,344.2 598.5,376.7 605.9,372.2 613.3,355.3 620.7,345.1 628.1,345.1 635.6,361.6 643.0,349.6 650.4,363.3" fill="none" stroke="#10b981" stroke-width="2.5" stroke-dasharray="3 3"/>
+<polyline points="146.7,203.7 154.1,215.1 161.5,208.3 168.9,201.8 176.3,217.2 183.7,232.5 191.1,236.5 198.5,238.4 205.9,249.6 213.3,259.9 220.7,275.3 228.1,290.6 235.6,297.2 243.0,298.0 250.4,302.6 257.8,318.8 265.2,328.3 272.6,328.5 280.0,328.5 287.4,339.7 294.8,339.7 302.2,345.6 309.6,345.6 317.0,345.6 324.4,341.6 331.9,341.6 339.3,339.1 346.7,333.2 354.1,324.3 361.5,307.5 368.9,291.3 376.3,284.7 383.7,277.2 391.1,268.3 398.5,261.8 405.9,252.3 413.3,242.4 420.7,226.2 428.1,215.1 435.6,198.2 443.0,181.4 450.4,180.5 457.8,169.4 465.2,157.2 472.6,141.8 480.0,142.8 487.4,132.5 494.8,132.5 502.2,151.5 509.6,169.8 517.0,181.8 524.4,195.9 531.9,205.6 539.3,212.1 546.7,220.9 554.1,236.3 561.5,252.5 568.9,263.7 576.3,274.6 583.7,287.5 591.1,294.8 598.5,308.1 605.9,318.6 613.3,334.0" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+<text x="380.0" y="434" text-anchor="middle" font-size="15" fill="#1f2937">residue (window centre)</text>
+<text x="30" y="240.0" text-anchor="middle" font-size="15" fill="#1f2937" transform="rotate(-90 30 240.0)">mean hydropathy</text>
+<text x="146.7" y="108" text-anchor="middle" font-size="12" fill="#92400e">hydrophobic</text>
+<text x="146.7" y="123" text-anchor="middle" font-size="12" fill="#92400e">N-terminus</text>
+<text x="491.1" y="108" text-anchor="middle" font-size="12" fill="#1e40af">hydrophobic stretch</text>
+<text x="491.1" y="123" text-anchor="middle" font-size="12" fill="#1e40af">(residues 47-66)</text>
+<line x1="100" y1="470" x2="130" y2="470" stroke="#2563eb" stroke-width="2.5"/>
+<text x="138" y="474" font-size="13" fill="#1f2937">window 19: one peak above 1.6</text>
+<line x1="380" y1="470" x2="410" y2="470" stroke="#10b981" stroke-width="2.5" stroke-dasharray="3 3"/>
+<text x="418" y="474" font-size="13" fill="#1f2937">window 9: noisier, two peaks above 1.6</text>
+</svg>

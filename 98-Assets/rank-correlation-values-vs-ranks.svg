@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 410" width="760" height="410" font-family="Helvetica, Arial, sans-serif">
+<rect x="1" y="1" width="758" height="408" rx="14" fill="#f8fafc" stroke="#94a3b8"/>
+<text x="380" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f2937">Rank correlation: replace values by their ranks</text>
+<text x="205.0" y="60" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f2937">A. Values (invented, 30 cells + 1 outlier)</text>
+<rect x="70" y="80" width="270" height="250" fill="#ffffff" stroke="#94a3b8"/>
+<line x1="70.0" y1="80" x2="70.0" y2="330" stroke="#eef2f7"/><text x="70.0" y="346" text-anchor="middle" font-size="12" fill="#1f2937">0</text>
+<line x1="133.5" y1="80" x2="133.5" y2="330" stroke="#eef2f7"/><text x="133.5" y="346" text-anchor="middle" font-size="12" fill="#1f2937">2</text>
+<line x1="197.1" y1="80" x2="197.1" y2="330" stroke="#eef2f7"/><text x="197.1" y="346" text-anchor="middle" font-size="12" fill="#1f2937">4</text>
+<line x1="260.6" y1="80" x2="260.6" y2="330" stroke="#eef2f7"/><text x="260.6" y="346" text-anchor="middle" font-size="12" fill="#1f2937">6</text>
+<line x1="324.1" y1="80" x2="324.1" y2="330" stroke="#eef2f7"/><text x="324.1" y="346" text-anchor="middle" font-size="12" fill="#1f2937">8</text>
+<line x1="70" y1="330.0" x2="340" y2="330.0" stroke="#eef2f7"/><text x="64" y="334.0" text-anchor="end" font-size="12" fill="#1f2937">0</text>
+<line x1="70" y1="280.0" x2="340" y2="280.0" stroke="#eef2f7"/><text x="64" y="284.0" text-anchor="end" font-size="12" fill="#1f2937">2</text>
+<line x1="70" y1="230.0" x2="340" y2="230.0" stroke="#eef2f7"/><text x="64" y="234.0" text-anchor="end" font-size="12" fill="#1f2937">4</text>
+<line x1="70" y1="180.0" x2="340" y2="180.0" stroke="#eef2f7"/><text x="64" y="184.0" text-anchor="end" font-size="12" fill="#1f2937">6</text>
+<line x1="70" y1="130.0" x2="340" y2="130.0" stroke="#eef2f7"/><text x="64" y="134.0" text-anchor="end" font-size="12" fill="#1f2937">8</text>
+<line x1="70" y1="80.0" x2="340" y2="80.0" stroke="#eef2f7"/><text x="64" y="84.0" text-anchor="end" font-size="12" fill="#1f2937">10</text>
+<text x="205.0" y="364" text-anchor="middle" font-size="13" fill="#1f2937">regulator, log expression</text>
+<text x="36" y="205.0" text-anchor="middle" font-size="13" fill="#1f2937" transform="rotate(-90 36 205.0)">target, log expression</text>
+<circle cx="196.2" cy="221.6" r="4" fill="#2563eb" fill-opacity="0.8" stroke="#f8fafc" stroke-width="0.8"/>
+<circle cx="174.8" cy="222.6" r="4" fill="#2563eb" fill-opacity="0.8" stroke="#f8fafc" stroke-width="0.8"/>
+<circle cx="118.9" cy="256.3" r="4" fill="#2563eb" fill-opacity="0.8" stroke="#f8fafc" stroke-width="0.8"/>
+<circle cx="292.3" cy="195.3" r="4" fill="#2563eb" fill-opacity="0.8" stroke="#f8fafc" stroke-width="0.8"/>
+<circle cx="87.4" cy="285.8" r="4" fill="#2563eb" fill-opacity="0.8" stroke="#f8fafc" stroke-width="0.8"/>
+<circle cx="205.7" cy="206.6" r="4" fill="#2563eb" fill-opacity="0.8" stroke="#f8fafc" stroke-width="0.8"/>
+<circle cx="299.9" cy="204.2" r="4" fill="#2563eb" fill-opacity="0.8" stroke="#f8fafc" stroke-width="0.8"/>
+<circle cx="105.1" cy="267.8" r="4" fill="#2563eb" fill-opacity="0.8" stroke="#f8fafc" stroke-width="0.8"/>
+<circle cx="217.9" cy="221.8" r="4" fill="#2563eb" fill-opacity="0.8" stroke="#f8fafc" stroke-width="0.8"/>
+<circle cx="232.8" cy="208.9" r="4" fill="#2563eb" fill-opacity="0.8" stroke="#f8fafc" stroke-width="0.8"/>
+<circle cx="95.6" cy="271.0" r="4" fill="#2563eb" fill-opacity="0.8" stroke="#f8fafc" stroke-width="0.8"/>
+<circle cx="176.2" cy="225.5" r="4" fill="#2563eb" fill-opacity="0.8" stroke="#f8fafc" stroke-width="0.8"/>
+<circle cx="253.5" cy="208.4" r="4" fill="#2563eb" fill-opacity="0.8" stroke="#f8fafc" stroke-width="0.8"/>
+<circle cx="193.6" cy="223.4" r="4" fill="#2563eb" fill-opacity="0.8" stroke="#f8fafc" stroke-width="0.8"/>
+<circle cx="258.6" cy="212.9" r="4" fill="#2563eb" fill-opacity="0.8" stroke="#f8fafc" stroke-width="0.8"/>
+<circle cx="123.3" cy="252.6" r="4" fill="#2563eb" fill-opacity="0.8" stroke="#f8fafc" stroke-width="0.8"/>
+<circle cx="142.6" cy="251.1" r="4" fill="#2563eb" fill-opacity="0.8" stroke="#f8fafc" stroke-width="0.8"/>
+<circle cx="112.3" cy="265.7" r="4" fill="#2563eb" fill-opacity="0.8" stroke="#f8fafc" stroke-width="0.8"/>
+<circle cx="206.5" cy="218.6" r="4" fill="#2563eb" fill-opacity="0.8" stroke="#f8fafc" stroke-width="0.8"/>
+<circle cx="306.0" cy="204.4" r="4" fill="#2563eb" fill-opacity="0.8" stroke="#f8fafc" stroke-width="0.8"/>
+<circle cx="226.5" cy="208.3" r="4" fill="#2563eb" fill-opacity="0.8" stroke="#f8fafc" stroke-width="0.8"/>
+<circle cx="270.3" cy="204.9" r="4" fill="#2563eb" fill-opacity="0.8" stroke="#f8fafc" stroke-width="0.8"/>
+<circle cx="177.3" cy="223.5" r="4" fill="#2563eb" fill-opacity="0.8" stroke="#f8fafc" stroke-width="0.8"/>
+<circle cx="263.6" cy="209.3" r="4" fill="#2563eb" fill-opacity="0.8" stroke="#f8fafc" stroke-width="0.8"/>
+<circle cx="110.1" cy="275.5" r="4" fill="#2563eb" fill-opacity="0.8" stroke="#f8fafc" stroke-width="0.8"/>
+<circle cx="155.3" cy="233.5" r="4" fill="#2563eb" fill-opacity="0.8" stroke="#f8fafc" stroke-width="0.8"/>
+<circle cx="246.5" cy="217.4" r="4" fill="#2563eb" fill-opacity="0.8" stroke="#f8fafc" stroke-width="0.8"/>
+<circle cx="258.8" cy="207.2" r="4" fill="#2563eb" fill-opacity="0.8" stroke="#f8fafc" stroke-width="0.8"/>
+<circle cx="186.4" cy="225.4" r="4" fill="#2563eb" fill-opacity="0.8" stroke="#f8fafc" stroke-width="0.8"/>
+<circle cx="106.8" cy="266.8" r="4" fill="#2563eb" fill-opacity="0.8" stroke="#f8fafc" stroke-width="0.8"/>
+<circle cx="89.1" cy="105.0" r="5" fill="#ea580c" fill-opacity="0.8" stroke="#f8fafc" stroke-width="0.8"/>
+<text x="332" y="98" text-anchor="end" font-size="12.5" fill="#1f2937">Pearson r = 0.49</text>
+<text x="332" y="115" text-anchor="end" font-size="12.5" fill="#1f2937">Spearman ρ = 0.78</text>
+<text x="332" y="132" text-anchor="end" font-size="12.5" fill="#1f2937">Kendall τ = 0.73</text>
+<text x="98.6" y="109.0" font-size="12" fill="#ea580c">outlier</text>
+<text x="585.0" y="60" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f2937">B. The same cells as ranks</text>
+<rect x="450" y="80" width="270" height="250" fill="#ffffff" stroke="#94a3b8"/>
+<line x1="458.4" y1="80" x2="458.4" y2="330" stroke="#eef2f7"/><text x="458.4" y="346" text-anchor="middle" font-size="12" fill="#1f2937">1</text>
+<line x1="534.4" y1="80" x2="534.4" y2="330" stroke="#eef2f7"/><text x="534.4" y="346" text-anchor="middle" font-size="12" fill="#1f2937">10</text>
+<line x1="618.8" y1="80" x2="618.8" y2="330" stroke="#eef2f7"/><text x="618.8" y="346" text-anchor="middle" font-size="12" fill="#1f2937">20</text>
+<line x1="711.6" y1="80" x2="711.6" y2="330" stroke="#eef2f7"/><text x="711.6" y="346" text-anchor="middle" font-size="12" fill="#1f2937">31</text>
+<line x1="450" y1="322.2" x2="720" y2="322.2" stroke="#eef2f7"/><text x="444" y="326.2" text-anchor="end" font-size="12" fill="#1f2937">1</text>
+<line x1="450" y1="251.9" x2="720" y2="251.9" stroke="#eef2f7"/><text x="444" y="255.9" text-anchor="end" font-size="12" fill="#1f2937">10</text>
+<line x1="450" y1="173.8" x2="720" y2="173.8" stroke="#eef2f7"/><text x="444" y="177.8" text-anchor="end" font-size="12" fill="#1f2937">20</text>
+<line x1="450" y1="87.8" x2="720" y2="87.8" stroke="#eef2f7"/><text x="444" y="91.8" text-anchor="end" font-size="12" fill="#1f2937">31</text>
+<text x="585.0" y="364" text-anchor="middle" font-size="13" fill="#1f2937">rank of regulator</text>
+<text x="416" y="205.0" text-anchor="middle" font-size="13" fill="#1f2937" transform="rotate(-90 416 205.0)">rank of target</text>
+<circle cx="593.4" cy="197.2" r="4" fill="#2563eb" fill-opacity="0.8" stroke="#f8fafc" stroke-width="0.8"/>
+<circle cx="551.2" cy="212.8" r="4" fill="#2563eb" fill-opacity="0.8" stroke="#f8fafc" stroke-width="0.8"/>
+<circle cx="517.5" cy="275.3" r="4" fill="#2563eb" fill-opacity="0.8" stroke="#f8fafc" stroke-width="0.8"/>
+<circle cx="694.7" cy="95.6" r="4" fill="#2563eb" fill-opacity="0.8" stroke="#f8fafc" stroke-width="0.8"/>
+<circle cx="458.4" cy="322.2" r="4" fill="#2563eb" fill-opacity="0.8" stroke="#f8fafc" stroke-width="0.8"/>
+<circle cx="601.9" cy="126.9" r="4" fill="#2563eb" fill-opacity="0.8" stroke="#f8fafc" stroke-width="0.8"/>
+<circle cx="703.1" cy="103.4" r="4" fill="#2563eb" fill-opacity="0.8" stroke="#f8fafc" stroke-width="0.8"/>
+<circle cx="483.8" cy="298.8" r="4" fill="#2563eb" fill-opacity="0.8" stroke="#f8fafc" stroke-width="0.8"/>
+<circle cx="618.8" cy="205.0" r="4" fill="#2563eb" fill-opacity="0.8" stroke="#f8fafc" stroke-width="0.8"/>
+<circle cx="635.6" cy="158.1" r="4" fill="#2563eb" fill-opacity="0.8" stroke="#f8fafc" stroke-width="0.8"/>
+<circle cx="475.3" cy="306.6" r="4" fill="#2563eb" fill-opacity="0.8" stroke="#f8fafc" stroke-width="0.8"/>
+<circle cx="559.7" cy="244.1" r="4" fill="#2563eb" fill-opacity="0.8" stroke="#f8fafc" stroke-width="0.8"/>
+<circle cx="652.5" cy="150.3" r="4" fill="#2563eb" fill-opacity="0.8" stroke="#f8fafc" stroke-width="0.8"/>
+<circle cx="585.0" cy="220.6" r="4" fill="#2563eb" fill-opacity="0.8" stroke="#f8fafc" stroke-width="0.8"/>
+<circle cx="660.9" cy="173.8" r="4" fill="#2563eb" fill-opacity="0.8" stroke="#f8fafc" stroke-width="0.8"/>
+<circle cx="525.9" cy="267.5" r="4" fill="#2563eb" fill-opacity="0.8" stroke="#f8fafc" stroke-width="0.8"/>
+<circle cx="534.4" cy="259.7" r="4" fill="#2563eb" fill-opacity="0.8" stroke="#f8fafc" stroke-width="0.8"/>
+<circle cx="509.1" cy="283.1" r="4" fill="#2563eb" fill-opacity="0.8" stroke="#f8fafc" stroke-width="0.8"/>
+<circle cx="610.3" cy="189.4" r="4" fill="#2563eb" fill-opacity="0.8" stroke="#f8fafc" stroke-width="0.8"/>
+<circle cx="711.6" cy="111.2" r="4" fill="#2563eb" fill-opacity="0.8" stroke="#f8fafc" stroke-width="0.8"/>
+<circle cx="627.2" cy="142.5" r="4" fill="#2563eb" fill-opacity="0.8" stroke="#f8fafc" stroke-width="0.8"/>
+<circle cx="686.2" cy="119.1" r="4" fill="#2563eb" fill-opacity="0.8" stroke="#f8fafc" stroke-width="0.8"/>
+<circle cx="568.1" cy="228.4" r="4" fill="#2563eb" fill-opacity="0.8" stroke="#f8fafc" stroke-width="0.8"/>
+<circle cx="677.8" cy="165.9" r="4" fill="#2563eb" fill-opacity="0.8" stroke="#f8fafc" stroke-width="0.8"/>
+<circle cx="500.6" cy="314.4" r="4" fill="#2563eb" fill-opacity="0.8" stroke="#f8fafc" stroke-width="0.8"/>
+<circle cx="542.8" cy="251.9" r="4" fill="#2563eb" fill-opacity="0.8" stroke="#f8fafc" stroke-width="0.8"/>
+<circle cx="644.1" cy="181.6" r="4" fill="#2563eb" fill-opacity="0.8" stroke="#f8fafc" stroke-width="0.8"/>
+<circle cx="669.4" cy="134.7" r="4" fill="#2563eb" fill-opacity="0.8" stroke="#f8fafc" stroke-width="0.8"/>
+<circle cx="576.6" cy="236.2" r="4" fill="#2563eb" fill-opacity="0.8" stroke="#f8fafc" stroke-width="0.8"/>
+<circle cx="492.2" cy="290.9" r="4" fill="#2563eb" fill-opacity="0.8" stroke="#f8fafc" stroke-width="0.8"/>
+<circle cx="466.9" cy="87.8" r="5" fill="#ea580c" fill-opacity="0.8" stroke="#f8fafc" stroke-width="0.8"/>
+<text x="712" y="300" text-anchor="end" font-size="12.5" fill="#1f2937">Pearson on ranks = 0.78</text>
+<text x="712" y="317" text-anchor="end" font-size="12.5" fill="#1f2937">= Spearman ρ</text>
+<text x="466.9" y="103.8" font-size="12" fill="#ea580c">rank 31: no larger pull</text>
+<text x="380" y="394" text-anchor="middle" font-size="12" fill="#1f2937">Saturation bends the cloud and one outlier drags r; on ranks the curve is straightened and the outlier counts as one more rank.</text>
+</svg>

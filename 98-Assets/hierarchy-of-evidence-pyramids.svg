@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 480" width="780" height="480" font-family="Helvetica, Arial, sans-serif">
+<defs><clipPath id="trapR"><path d="M 508 78 L 632 78 L 742 388 L 398 388 Z"/></clipPath></defs>
+<rect x="1" y="1" width="778" height="478" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="390" y="28" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f2937">Hierarchy of evidence for a question of effect (schematic)</text>
+<text x="200" y="60" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f2937">Traditional pyramid: design alone</text>
+<text x="570" y="60" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f2937">Revision after Murad et al. (2016)</text>
+<path d="M 138.0 78.0 L 262.0 78.0 L 280.3 129.7 L 119.7 129.7 Z" fill="#c7d2fe" stroke="#64748b" stroke-width="1.2"/>
+<text x="200" y="100.3" text-anchor="middle" font-size="12.5" fill="#1f2937">Systematic reviews</text>
+<text x="200" y="115.3" text-anchor="middle" font-size="12.5" fill="#1f2937">and meta-analyses</text>
+<path d="M 119.7 129.7 L 280.3 129.7 L 298.7 181.3 L 101.3 181.3 Z" fill="#bfdbfe" stroke="#64748b" stroke-width="1.2"/>
+<text x="200" y="152.0" text-anchor="middle" font-size="12.5" fill="#1f2937">Randomized</text>
+<text x="200" y="167.0" text-anchor="middle" font-size="12.5" fill="#1f2937">controlled trials</text>
+<path d="M 101.3 181.3 L 298.7 181.3 L 317.0 233.0 L 83.0 233.0 Z" fill="#bae6fd" stroke="#64748b" stroke-width="1.2"/>
+<text x="200" y="211.2" text-anchor="middle" font-size="12.5" fill="#1f2937">Cohort studies</text>
+<path d="M 83.0 233.0 L 317.0 233.0 L 335.3 284.7 L 64.7 284.7 Z" fill="#bbf7d0" stroke="#64748b" stroke-width="1.2"/>
+<text x="200" y="262.8" text-anchor="middle" font-size="12.5" fill="#1f2937">Case-control studies</text>
+<path d="M 64.7 284.7 L 335.3 284.7 L 353.7 336.3 L 46.3 336.3 Z" fill="#fde68a" stroke="#64748b" stroke-width="1.2"/>
+<text x="200" y="307.0" text-anchor="middle" font-size="12.5" fill="#1f2937">Case reports</text>
+<text x="200" y="322.0" text-anchor="middle" font-size="12.5" fill="#1f2937">and case series</text>
+<path d="M 46.3 336.3 L 353.7 336.3 L 372.0 388.0 L 28.0 388.0 Z" fill="#fecaca" stroke="#64748b" stroke-width="1.2"/>
+<text x="200" y="358.7" text-anchor="middle" font-size="12.5" fill="#1f2937">Anecdote,</text>
+<text x="200" y="373.7" text-anchor="middle" font-size="12.5" fill="#1f2937">expert opinion</text>
+<line x1="26" y1="384" x2="26" y2="92" stroke="#475569" stroke-width="2"/>
+<path d="M 19 100 L 26 84 L 33 100 Z" fill="#475569"/>
+<text x="0" y="0" transform="translate(40 236) rotate(-90)" text-anchor="middle" font-size="12" fill="#1f2937">more protection against bias and chance</text>
+<g clip-path="url(#trapR)">
+<path d="M 390 68.0 Q 400.0 62.0 410 68.0 T 430 68.0 T 450 68.0 T 470 68.0 T 490 68.0 T 510 68.0 T 530 68.0 T 550 68.0 T 570 68.0 T 590 68.0 T 610 68.0 T 630 68.0 T 650 68.0 T 670 68.0 T 690 68.0 T 710 68.0 T 730 68.0 T 750 68.0 L 750 393 L 390 393 Z" fill="#bfdbfe" stroke="#64748b" stroke-width="1.2"/>
+<path d="M 390 140.0 Q 400.0 134.0 410 140.0 T 430 140.0 T 450 140.0 T 470 140.0 T 490 140.0 T 510 140.0 T 530 140.0 T 550 140.0 T 570 140.0 T 590 140.0 T 610 140.0 T 630 140.0 T 650 140.0 T 670 140.0 T 690 140.0 T 710 140.0 T 730 140.0 T 750 140.0 L 750 393 L 390 393 Z" fill="#bae6fd" stroke="#64748b" stroke-width="1.2"/>
+<path d="M 390 202.0 Q 400.0 196.0 410 202.0 T 430 202.0 T 450 202.0 T 470 202.0 T 490 202.0 T 510 202.0 T 530 202.0 T 550 202.0 T 570 202.0 T 590 202.0 T 610 202.0 T 630 202.0 T 650 202.0 T 670 202.0 T 690 202.0 T 710 202.0 T 730 202.0 T 750 202.0 L 750 393 L 390 393 Z" fill="#bbf7d0" stroke="#64748b" stroke-width="1.2"/>
+<path d="M 390 264.0 Q 400.0 258.0 410 264.0 T 430 264.0 T 450 264.0 T 470 264.0 T 490 264.0 T 510 264.0 T 530 264.0 T 550 264.0 T 570 264.0 T 590 264.0 T 610 264.0 T 630 264.0 T 650 264.0 T 670 264.0 T 690 264.0 T 710 264.0 T 730 264.0 T 750 264.0 L 750 393 L 390 393 Z" fill="#fde68a" stroke="#64748b" stroke-width="1.2"/>
+<path d="M 390 326.0 Q 400.0 320.0 410 326.0 T 430 326.0 T 450 326.0 T 470 326.0 T 490 326.0 T 510 326.0 T 530 326.0 T 550 326.0 T 570 326.0 T 590 326.0 T 610 326.0 T 630 326.0 T 650 326.0 T 670 326.0 T 690 326.0 T 710 326.0 T 730 326.0 T 750 326.0 L 750 393 L 390 393 Z" fill="#fecaca" stroke="#64748b" stroke-width="1.2"/>
+</g>
+<path d="M 508 78 L 632 78 L 742 388 L 398 388 Z" fill="none" stroke="#64748b" stroke-width="1.2"/>
+<text x="570" y="105.5" text-anchor="middle" font-size="12.5" fill="#1f2937">Randomized</text>
+<text x="570" y="120.5" text-anchor="middle" font-size="12.5" fill="#1f2937">controlled trials</text>
+<text x="570" y="175.0" text-anchor="middle" font-size="12.5" fill="#1f2937">Cohort studies</text>
+<text x="570" y="237.0" text-anchor="middle" font-size="12.5" fill="#1f2937">Case-control studies</text>
+<text x="570" y="291.5" text-anchor="middle" font-size="12.5" fill="#1f2937">Case reports</text>
+<text x="570" y="306.5" text-anchor="middle" font-size="12.5" fill="#1f2937">and case series</text>
+<text x="570" y="353.5" text-anchor="middle" font-size="12.5" fill="#1f2937">Anecdote,</text>
+<text x="570" y="368.5" text-anchor="middle" font-size="12.5" fill="#1f2937">expert opinion</text>
+<circle cx="706" cy="112" r="40" fill="#e0e7ff" fill-opacity="0.75" stroke="#4f46e5" stroke-width="3"/>
+<line x1="734" y1="141" x2="758" y2="166" stroke="#4f46e5" stroke-width="6" stroke-linecap="round"/>
+<text x="706" y="108" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f2937">systematic</text>
+<text x="706" y="123" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f2937">review / MA</text>
+<text x="200" y="414" text-anchor="middle" font-size="12" fill="#1f2937">Each design sits at a fixed rank.</text>
+<text x="200" y="429" text-anchor="middle" font-size="12" fill="#1f2937">Synthesis sits at the apex.</text>
+<text x="570" y="414" text-anchor="middle" font-size="12" fill="#1f2937">Wavy lines: GRADE rates a body of evidence</text>
+<text x="570" y="429" text-anchor="middle" font-size="12" fill="#1f2937">down (bias, inconsistency, indirectness,</text>
+<text x="570" y="444" text-anchor="middle" font-size="12" fill="#1f2937">imprecision, publication bias) or up (large effect).</text>
+<text x="570" y="459" text-anchor="middle" font-size="12" fill="#1f2937">Lens: reviews appraise and apply the evidence.</text>
+</svg>

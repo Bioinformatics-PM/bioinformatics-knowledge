@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" font-family="Helvetica, Arial, sans-serif">
+  <rect x="2" y="2" width="756" height="426" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="380" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#1f2937">Neuron: the signal path and a chemical synapse (schematic)</text>
+  <!-- dendrites -->
+  <g stroke="#3b82f6" stroke-linecap="round" fill="none">
+    <path d="M96 190 L60 150 L40 120" stroke-width="5"/>
+    <path d="M60 150 L30 150" stroke-width="3"/>
+    <path d="M110 178 L105 130 L90 100" stroke-width="5"/>
+    <path d="M105 130 L125 105" stroke-width="3"/>
+    <path d="M92 228 L55 260 L40 290" stroke-width="5"/>
+    <path d="M55 260 L28 255" stroke-width="3"/>
+    <path d="M112 243 L110 290 L125 320" stroke-width="5"/>
+    <path d="M110 290 L90 315" stroke-width="3"/>
+  </g>
+  <!-- soma and nucleus -->
+  <circle cx="120" cy="210" r="34" fill="#bfdbfe" stroke="#3b82f6" stroke-width="2"/>
+  <circle cx="114" cy="207" r="12" fill="#93c5fd" stroke="#3b82f6"/>
+  <!-- axon hillock and axon -->
+  <polygon points="150,196 150,224 180,215 180,205" fill="#bfdbfe" stroke="#3b82f6" stroke-width="1.5"/>
+  <line x1="180" y1="210" x2="442" y2="210" stroke="#64748b" stroke-width="4"/>
+  <g fill="#fde68a" stroke="#d97706" stroke-width="1.5">
+    <rect x="192" y="200" width="52" height="20" rx="10"/>
+    <rect x="256" y="200" width="52" height="20" rx="10"/>
+    <rect x="320" y="200" width="52" height="20" rx="10"/>
+    <rect x="384" y="200" width="52" height="20" rx="10"/>
+  </g>
+  <!-- terminals -->
+  <g stroke="#7c3aed" stroke-width="3" fill="none" stroke-linecap="round">
+    <path d="M442 210 L466 178"/>
+    <path d="M442 210 L470 210"/>
+    <path d="M442 210 L466 242"/>
+  </g>
+  <g fill="#c4b5fd" stroke="#7c3aed" stroke-width="1.5">
+    <circle cx="469" cy="174" r="7"/>
+    <circle cx="474" cy="210" r="7"/>
+    <circle cx="469" cy="246" r="7"/>
+  </g>
+  <!-- zoom marker -->
+  <circle cx="474" cy="210" r="15" fill="none" stroke="#94a3b8" stroke-dasharray="4 3"/>
+  <line x1="488" y1="203" x2="518" y2="150" stroke="#94a3b8" stroke-dasharray="4 3"/>
+  <line x1="488" y1="217" x2="518" y2="300" stroke="#94a3b8" stroke-dasharray="4 3"/>
+  <!-- neuron labels -->
+  <g font-size="13" fill="#1f2937">
+    <text x="22" y="84">Dendrites: receive inputs</text>
+    <text x="150" y="285" >Cell body (soma)</text>
+    <line x1="160" y1="273" x2="140" y2="240" stroke="#64748b"/>
+    <text x="150" y="150">Axon hillock / initial</text>
+    <text x="150" y="166">segment: trigger zone</text>
+    <line x1="168" y1="172" x2="168" y2="202" stroke="#64748b"/>
+    <text x="300" y="186" text-anchor="middle">Myelin sheath</text>
+    <text x="314" y="262" text-anchor="middle">Node of Ranvier</text>
+    <line x1="314" y1="249" x2="314" y2="214" stroke="#64748b"/>
+    <text x="440" y="285" text-anchor="middle">Axon terminals</text>
+    <line x1="455" y1="272" x2="466" y2="254" stroke="#64748b"/>
+  </g>
+  <!-- direction arrow -->
+  <line x1="200" y1="318" x2="420" y2="318" stroke="#dc2626" stroke-width="2.5"/>
+  <polygon points="420,312 432,318 420,324" fill="#dc2626"/>
+  <text x="316" y="340" text-anchor="middle" font-size="12" fill="#1f2937">action potential: from the trigger zone to the terminals</text>
+  <!-- inset synapse -->
+  <rect x="518" y="56" width="226" height="300" rx="14" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="631" y="76" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f2937">Presynaptic terminal</text>
+  <rect x="536" y="84" width="190" height="126" rx="36" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <g fill="#fbcfe8" stroke="#db2777" stroke-width="1.5">
+    <circle cx="576" cy="118" r="9"/>
+    <circle cx="606" cy="104" r="9"/>
+    <circle cx="640" cy="120" r="9"/>
+    <circle cx="672" cy="106" r="9"/>
+    <circle cx="694" cy="134" r="9"/>
+    <circle cx="660" cy="150" r="9"/>
+  </g>
+  <path d="M622 210 A10 10 0 0 1 642 210" fill="#fbcfe8" stroke="#db2777" stroke-width="1.5"/>
+  <text x="631" y="176" text-anchor="middle" font-size="12" fill="#1f2937">vesicles of transmitter</text>
+  <rect x="556" y="201" width="12" height="18" fill="#86efac" stroke="#16a34a"/>
+  <text x="562" y="195" text-anchor="middle" font-size="12" fill="#1f2937">Ca²⁺</text>
+  <g fill="#db2777">
+    <circle cx="624" cy="218" r="2.5"/><circle cx="634" cy="222" r="2.5"/><circle cx="642" cy="217" r="2.5"/>
+    <circle cx="616" cy="226" r="2.5"/><circle cx="648" cy="228" r="2.5"/><circle cx="630" cy="230" r="2.5"/>
+  </g>
+  <text x="736" y="228" text-anchor="end" font-size="12" fill="#1f2937">cleft</text>
+  <rect x="536" y="238" width="190" height="104" rx="18" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+  <g fill="#fca5a5" stroke="#dc2626">
+    <rect x="598" y="232" width="10" height="14"/>
+    <rect x="626" y="232" width="10" height="14"/>
+    <rect x="654" y="232" width="10" height="14"/>
+  </g>
+  <line x1="631" y1="250" x2="631" y2="272" stroke="#1f2937" stroke-width="1.5"/>
+  <polygon points="626,270 631,280 636,270" fill="#1f2937"/>
+  <text x="631" y="298" text-anchor="middle" font-size="12" fill="#1f2937">ions flow through receptors</text>
+  <text x="631" y="314" text-anchor="middle" font-size="12" fill="#1f2937">→ postsynaptic potential</text>
+  <text x="631" y="334" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f2937">Postsynaptic cell</text>
+  <!-- step legend -->
+  <g font-size="12" fill="#1f2937">
+    <text x="24" y="378">Synapse steps: 1 the action potential opens voltage-gated Ca²⁺ channels; 2 Ca²⁺ entry triggers vesicle fusion;</text>
+    <text x="24" y="396">3 transmitter diffuses across the cleft; 4 it binds receptors on the postsynaptic membrane; 5 ions flow and the</text>
+    <text x="24" y="414">membrane potential changes (excitatory or inhibitory); 6 transmitter is removed by an enzyme or by reuptake.</text>
+  </g>
+</svg>

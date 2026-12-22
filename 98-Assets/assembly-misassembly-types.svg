@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 360" font-family="Helvetica, Arial, sans-serif">
+  <rect x="2" y="2" width="776" height="356" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="390" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f2937">Three kinds of misassembly breakpoint (reference above, contig below)</text>
+
+  <!-- Panel 1: relocation -->
+  <g transform="translate(20,0)">
+    <text x="120" y="60" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f2937">Relocation</text>
+    <text x="10" y="86" font-size="12" fill="#475569">chrA</text>
+    <rect x="10" y="92" width="220" height="14" rx="4" fill="#e2e8f0" stroke="#64748b"/>
+    <rect x="20" y="92" width="70" height="14" fill="#93c5fd" stroke="#2563eb"/>
+    <rect x="150" y="92" width="70" height="14" fill="#fdba74" stroke="#ea580c"/>
+    <polygon points="20,106 90,106 110,206 40,206" fill="#bfdbfe" fill-opacity="0.6" stroke="#2563eb" stroke-width="1"/>
+    <polygon points="150,106 220,106 180,206 110,206" fill="#fed7aa" fill-opacity="0.6" stroke="#ea580c" stroke-width="1"/>
+    <rect x="40" y="206" width="70" height="16" fill="#93c5fd" stroke="#2563eb"/>
+    <rect x="110" y="206" width="70" height="16" fill="#fdba74" stroke="#ea580c"/>
+    <text x="75" y="219" text-anchor="middle" font-size="12" fill="#1f2937">→</text>
+    <text x="145" y="219" text-anchor="middle" font-size="12" fill="#1f2937">→</text>
+    <line x1="110" y1="196" x2="110" y2="232" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="4 3"/>
+    <text x="120" y="248" text-anchor="middle" font-size="12" fill="#475569">contig</text>
+    <text x="120" y="272" text-anchor="middle" font-size="12.5" fill="#1f2937">same chromosome and strand,</text>
+    <text x="120" y="289" text-anchor="middle" font-size="12.5" fill="#1f2937">flanks &gt; 1 kbp apart or overlapping</text>
+  </g>
+
+  <!-- Panel 2: translocation -->
+  <g transform="translate(270,0)">
+    <text x="120" y="60" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f2937">Translocation</text>
+    <text x="10" y="86" font-size="12" fill="#475569">chrA</text>
+    <text x="130" y="86" font-size="12" fill="#475569">chrB</text>
+    <rect x="10" y="92" width="100" height="14" rx="4" fill="#e2e8f0" stroke="#64748b"/>
+    <rect x="130" y="92" width="100" height="14" rx="4" fill="#e2e8f0" stroke="#64748b"/>
+    <rect x="30" y="92" width="70" height="14" fill="#93c5fd" stroke="#2563eb"/>
+    <rect x="145" y="92" width="70" height="14" fill="#fdba74" stroke="#ea580c"/>
+    <polygon points="30,106 100,106 110,206 40,206" fill="#bfdbfe" fill-opacity="0.6" stroke="#2563eb" stroke-width="1"/>
+    <polygon points="145,106 215,106 180,206 110,206" fill="#fed7aa" fill-opacity="0.6" stroke="#ea580c" stroke-width="1"/>
+    <rect x="40" y="206" width="70" height="16" fill="#93c5fd" stroke="#2563eb"/>
+    <rect x="110" y="206" width="70" height="16" fill="#fdba74" stroke="#ea580c"/>
+    <text x="75" y="219" text-anchor="middle" font-size="12" fill="#1f2937">→</text>
+    <text x="145" y="219" text-anchor="middle" font-size="12" fill="#1f2937">→</text>
+    <line x1="110" y1="196" x2="110" y2="232" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="4 3"/>
+    <text x="120" y="248" text-anchor="middle" font-size="12" fill="#475569">contig</text>
+    <text x="120" y="272" text-anchor="middle" font-size="12.5" fill="#1f2937">flanks align on</text>
+    <text x="120" y="289" text-anchor="middle" font-size="12.5" fill="#1f2937">different chromosomes</text>
+  </g>
+
+  <!-- Panel 3: inversion -->
+  <g transform="translate(520,0)">
+    <text x="120" y="60" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f2937">Inversion</text>
+    <text x="10" y="86" font-size="12" fill="#475569">chrA</text>
+    <rect x="10" y="92" width="220" height="14" rx="4" fill="#e2e8f0" stroke="#64748b"/>
+    <rect x="25" y="92" width="70" height="14" fill="#93c5fd" stroke="#2563eb"/>
+    <rect x="140" y="92" width="70" height="14" fill="#fdba74" stroke="#ea580c"/>
+    <text x="175" y="104" text-anchor="middle" font-size="11" fill="#1f2937">←</text>
+    <polygon points="25,106 95,106 110,206 40,206" fill="#bfdbfe" fill-opacity="0.6" stroke="#2563eb" stroke-width="1"/>
+    <polygon points="140,106 210,106 110,206 180,206" fill="#fed7aa" fill-opacity="0.6" stroke="#ea580c" stroke-width="1"/>
+    <rect x="40" y="206" width="70" height="16" fill="#93c5fd" stroke="#2563eb"/>
+    <rect x="110" y="206" width="70" height="16" fill="#fdba74" stroke="#ea580c"/>
+    <text x="75" y="219" text-anchor="middle" font-size="12" fill="#1f2937">→</text>
+    <text x="145" y="219" text-anchor="middle" font-size="12" fill="#1f2937">→</text>
+    <line x1="110" y1="196" x2="110" y2="232" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="4 3"/>
+    <text x="120" y="248" text-anchor="middle" font-size="12" fill="#475569">contig</text>
+    <text x="120" y="272" text-anchor="middle" font-size="12.5" fill="#1f2937">same chromosome,</text>
+    <text x="120" y="289" text-anchor="middle" font-size="12.5" fill="#1f2937">flanks on opposite strands</text>
+  </g>
+
+  <line x1="30" y1="310" x2="750" y2="310" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="40" y1="328" x2="40" y2="344" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="4 3"/>
+  <text x="52" y="341" font-size="12.5" fill="#1f2937">breakpoint: NGA50 cuts each contig here and counts the aligned blocks separately (blue and orange).</text>
+</svg>
