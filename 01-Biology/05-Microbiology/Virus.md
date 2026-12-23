@@ -114,9 +114,15 @@ The most widely used classification, the **Baltimore classification**, groups vi
 
 $$P(K = k) = \frac{e^{-m} m^k}{k!}, \qquad k = 0, 1, 2, \dots$$
 
+> [!tip] In plain words
+> With $m$ virions per cell on average, the share of cells that receive exactly $k$. The bottom multiplies all whole numbers from 1 to $k$ (it is 1 for $k = 0$). For $m = 1$, about 37 % of cells get none, 37 % one, 26 % several.
+
 Fractions of cells: uninfected $P(0) = e^{-m}$; infected $1 - e^{-m}$; infected by exactly one virion $m e^{-m}$; by several $1 - e^{-m} - m e^{-m}$. To infect a fraction $f$ of cells, solve $1 - e^{-m} = f$:
 
 $$m = -\ln(1 - f).$$
+
+> [!tip] In plain words
+> How many virions per cell are needed to infect a chosen share of the cells? About 3 per cell for 95 %, about 4.6 for 99 %. The last cells are costly because virions land at random, often on cells already hit.
 
 **Amplification.** With burst size $b$ (virions released per infected cell), each new virion starting a new cycle and hosts not limiting, $n$ cycles give $N_n = N_0 b^n$, so reaching $N$ virions from one takes $n = \log N / \log b$ cycles: the mathematics of [[Bacterial Growth]] with a much larger factor per generation ([[Exponential Function]], [[Logarithm]]).
 

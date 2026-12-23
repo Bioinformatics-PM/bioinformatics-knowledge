@@ -139,9 +139,13 @@ Each step has its off switch: G proteins and Ras hydrolyze their GTP, phosphatas
 - **Receptor occupancy.** For $R + L \rightleftharpoons RL$ at equilibrium, with dissociation constant $K_d = [R][L]/[RL]$, the fraction of occupied receptors is
 $$\theta = \frac{[L]}{K_d + [L]},$$
 half-occupancy at $[L] = K_d$ ([[Ligand Binding]]).
+  > [!tip] In plain words
+  > The more ligand, the larger the occupied share, but each addition helps less because fewer receptors remain free. With $[L]$ at 9 times $K_d$, 90 % are occupied; reaching 99 % takes 99 times $K_d$.
 - **Hill function.** A cooperative step responds as
 $$f(x) = \frac{x^n}{K^n + x^n},$$
 with $K$ the input giving half the maximal output and $n$ the Hill coefficient, the steepness ([[Hill Function]], [[Cooperativity]]).[^mit8591]
+  > [!tip] In plain words
+  > The output climbs from 0 toward 1 as the input grows. A larger $n$ turns a gentle rise into something close to a switch: at twice the input $K$, the output is 67 % for $n = 1$ and 94 % for $n = 4$.
 - **Logarithmic sensitivity.** The response coefficient $\rho = \dfrac{d \ln f}{d \ln x}$ measures the percent change in output per percent change in input. For the Hill function, $\rho = n\,(1 - f)$: highest at low output, equal to $n/2$ at half-maximum.
 - **Cascades multiply sensitivities.** For $y = f_3(f_2(f_1(x)))$, the chain rule gives $\rho_{\text{total}} = \rho_1\,\rho_2\,\rho_3$, each evaluated where that step operates. With $n = 1$ every $\rho_i \le 1$, so the cascade is never steeper than a single hyperbola.
 - **Effective Hill coefficient.** For a Hill curve the doses giving 10% and 90% of the maximum satisfy $\mathrm{EC}_{90}/\mathrm{EC}_{10} = 81^{1/n}$, so any measured or simulated dose-response has $n_{\text{eff}} = \ln 81 / \ln(\mathrm{EC}_{90}/\mathrm{EC}_{10})$.

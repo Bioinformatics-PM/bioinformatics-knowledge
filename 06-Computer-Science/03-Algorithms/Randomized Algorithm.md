@@ -77,6 +77,9 @@ $$E[C_n] = \sum_{1 \le i < j \le n} \frac{2}{j - i + 1} = 2(n + 1)H_n - 4n \appr
 
 with $H_n = \sum_{m=1}^{n} 1/m$ the harmonic number.
 
+> [!tip] In plain words
+> For each pair of ranks, take the chance that the two keys are ever compared, certain for neighbors, small for distant ones, and add up. For 1,000 keys, the exact average is about 10,986 comparisons, out of 499,500 possible pairs.
+
 *Proof.* Let $z_1 < \dots < z_n$ be the keys in sorted order and $X_{ij}$ the indicator that $z_i$ and $z_j$ are compared. Keys are compared only with a pivot, which then leaves the recursion, so each pair is compared at most once and $C_n = \sum_{i<j} X_{ij}$. Until a key of $Z_{ij} = \{z_i, \dots, z_j\}$ is chosen as pivot, all of $Z_{ij}$ stays in one subarray. If the first such pivot lies strictly between $z_i$ and $z_j$, they are separated forever; if it is $z_i$ or $z_j$, they are compared. Each of the $j - i + 1$ keys of $Z_{ij}$ is equally likely to be first, so $P(X_{ij} = 1) = \frac{2}{j - i + 1}$. By linearity of expectation, which needs no independence,[^blitzstein][^lehman] $E[C_n] = \sum_{i<j} \frac{2}{j-i+1}$. Grouping pairs by $m = j - i + 1$ (there are $n + 1 - m$ of them): $\sum_{m=2}^{n} \frac{2(n + 1 - m)}{m} = 2(n+1)(H_n - 1) - 2(n - 1) = 2(n+1)H_n - 4n$. $\square$
 
 The expectation is over the algorithm's coins, for the worst input; the worst case $\Theta(n^2)$ still exists, but for no input is it likely. Measured below: 10,994 comparisons on average for sorted input of size 1,000, against the predicted 10,986.
@@ -86,6 +89,9 @@ The expectation is over the algorithm's coins, for the worst input; the worst ca
 Partition around a random pivot and recurse into the **one** side that contains rank $k$. Let $E(n)$ be the largest expected number of comparisons over inputs of size at most $n$ and all ranks. The pivot rank $q$ is uniform on $\{1, \dots, n\}$ and the recursion continues on at most $\max(q - 1, n - q)$ keys, each value in $\{\lfloor n/2 \rfloor, \dots, n - 1\}$ arising for at most two values of $q$:
 
 $$E(n) \le n - 1 + \frac{2}{n} \sum_{m = \lfloor n/2 \rfloor}^{n-1} E(m).$$
+
+> [!tip] In plain words
+> One pass compares the pivot with the $n - 1$ other keys. Work then continues in one side. Assume the worst, always the larger one: its size falls evenly between half of $n$ and nearly all of it, hence an average of the costs $E(m)$.
 
 Assume $E(m) \le 4m$ for $m < n$. Since $\sum_{m=\lfloor n/2 \rfloor}^{n-1} m \le \frac{3n^2}{8}$, $E(n) \le n - 1 + \frac{8}{n} \cdot \frac{3n^2}{8} < 4n$: **expected linear time for every input and every rank**.[^clrs9][^stanford] The running time is random: over 50 runs below, the median of 100,001 values cost $3.05n$ comparisons on average but up to $6.14n$ in one run.
 
@@ -117,6 +123,9 @@ flowchart LR
 For a uniformly random ordering $\pi$ of all k-mers and two k-mer sets $A$ and $B$, the minimum of $\pi$ over $A \cup B$ is equally likely to be any element of $A \cup B$, and the minima over $A$ and over $B$ coincide exactly when it lies in $A \cap B$:
 
 $$P\big(\min \pi(A) = \min \pi(B)\big) = \frac{|A \cap B|}{|A \cup B|} = J(A, B).$$
+
+> [!tip] In plain words
+> Shuffle all the k-mers and see which one comes first in each set. Both sets have the same first k-mer with a chance equal to the shared k-mers divided by all the distinct ones: 30 % of the time with 30 shared out of 100.
 
 With $s$ independent orderings, the fraction of agreements $\hat J$ is an unbiased Monte Carlo estimate of the Jaccard index with variance $J(1 - J)/s$ ([[Binomial Distribution]]): standard error $O(1/\sqrt{s})$ whatever the genome sizes ([[MinHash]]).
 

@@ -56,6 +56,11 @@ $$\mu = \mu^\circ + RT\ln\frac{c}{c^\circ},$$
 
 where $\mu^\circ$ is its value in the standard state ($c^\circ = 1$ M), $R$ the gas constant and $T$ the absolute temperature.[^pboc] It is the per-mole, species-by-species form of [[Gibbs Free Energy]]: $\Delta G = \Delta G^\circ + RT\ln Q$ is a sum of such terms ([[Gibbs Free Energy#Mathematical representation]]).
 
+> [!tip] In plain words
+> Add a tiny bit of B, keep everything else fixed, and see how much the total free energy $G$ moves. That change, per mole added, is $\mu_B$. The sign ∂ means: how fast it changes when only one thing varies.
+>
+> The more concentrated a solute, the higher its chemical potential, so it tends to move to where it is more dilute. At 1 M the ln is zero and only the standard value remains. Each tenfold dilution lowers $\mu$ by the same amount.
+
 ## Why it matters
 
 - **One rule for every passive process.** Diffusion across a membrane, ion flow through a channel, a drug dissolving into a lipid, water flowing into a cell and a ligand binding a receptor all stop when chemical potentials are equal. Transport models, [[Membrane Potential|membrane potentials]] and binding curves are bookkeeping of $\mu$.
@@ -112,6 +117,8 @@ The third line *is* the law of mass action: substituting $\mu_i = \mu_i^\circ + 
 - Occupancy of a site of dissociation constant $K_d$: since $c/c^\circ = e^{(\mu_{\mathrm{L}} - \mu_{\mathrm{L}}^\circ)/RT}$,
 $$\theta = \frac{c}{c + K_d} = \frac{1}{1 + e^{-(\mu_{\mathrm{L}} - \mu_{1/2})/RT}}, \qquad \mu_{1/2} = \mu_{\mathrm{L}}^\circ + RT\ln\frac{K_d}{c^\circ}.$$
 Going from $\theta = 0.1$ to $0.9$ takes $\Delta\mu_{\mathrm{L}} = 2RT\ln 9$, a factor 81 in concentration (Exercise 6).
+  > [!tip] In plain words
+  > This is the share of sites filled, written with energies instead of concentrations. It draws an S-shaped curve: one half when $\mu_{\mathrm{L}}$ equals $\mu_{1/2}$, close to 0 far below, close to 1 far above. $RT$ sets how gradual the rise is.
 
 ## Computational representation
 

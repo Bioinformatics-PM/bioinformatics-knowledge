@@ -163,11 +163,17 @@ The worked example sizes a job this way from measured pilot runs.
 
 $$R_i = \left[\left\lfloor \frac{iN}{K} \right\rfloor, \left\lfloor \frac{(i+1)N}{K} \right\rfloor\right).$$
 
+> [!tip] In plain words
+> Cut the list into $K$ pieces as equal as possible, each starting where the previous one stops. With 10 items and 3 tasks: items 0 to 2, 3 to 5, and 6 to 9. The brackets round down.
+
 The ranges are disjoint, cover $\{0, \dots, N-1\}$ (the bounds telescope from 0 to $N$), and have sizes $\lfloor N/K \rfloor$ or $\lceil N/K \rceil$. This is how arrays handle more items than the site's maximum array size, or items too small to deserve one task each.
 
 **Efficiency.** For a job with $c$ cores, elapsed time $T$, CPU time $T_{\text{cpu}}$, memory request $m$ and peak memory $r$:
 
 $$E_{\text{cpu}} = \frac{T_{\text{cpu}}}{c\,T}, \qquad E_{\text{mem}} = \frac{r}{m}.$$
+
+> [!tip] In plain words
+> What was used, divided by what was reserved. With 8 cores for 10 hours and 20 hours of CPU time, the CPU efficiency is 20 out of 80, 25 %. With 64 GB requested and a peak of 16 GB, the memory efficiency is also 25 %.
 
 $E_{\text{cpu}} \approx 1$ means every core was busy; $E_{\text{cpu}} = 1/c$ is a single-threaded program given $c$ cores.
 

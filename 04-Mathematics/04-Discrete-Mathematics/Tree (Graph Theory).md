@@ -95,6 +95,9 @@ The handshake lemma ([[Graph#The handshake lemma]]) fixes their sizes. In an unr
 
 $$m = n - 2, \qquad |E| = 2n - 3.$$
 
+> [!tip] In plain words
+> The number of leaves fixes everything else: two fewer internal vertices than leaves, and twice the leaves minus three edges. With 5 leaves, there are 3 internal vertices and 7 edges, whatever the shape of the binary tree.
+
 A rooted binary tree has $n - 1$ internal vertices and $2n - 2$ edges (Exercise 3). Rooting an unrooted binary tree on one of its $2n - 3$ edges, by inserting a root vertex in the middle of that edge, gives a rooted binary tree, and each edge gives a different one.
 
 ### Counting binary trees: why tree search is heuristic
@@ -108,6 +111,9 @@ Let $U(n)$ be the number of unrooted binary trees with $n$ labelled leaves. Ther
 $$U(n+1) = (2n-3)\,U(n), \qquad U(n) = 1 \cdot 3 \cdot 5 \cdots (2n-5) = (2n-5)!!,$$
 
 the result Felsenstein's book uses to show why exhaustive search fails.[^fels] Rooted trees follow from the rooting argument: $R(n) = (2n-3)\,U(n) = (2n-3)!!$.
+
+> [!tip] In plain words
+> A new leaf can go on any existing edge, so each tree gives as many new trees as it has edges, and the counts multiply. From 3 to 6 leaves, the number of trees goes 1, 3, 15, 105.
 
 | Leaves $n$ | Unrooted $U(n) = (2n-5)!!$ | Rooted $R(n) = (2n-3)!!$ |
 |---:|---:|---:|

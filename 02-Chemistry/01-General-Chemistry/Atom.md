@@ -87,6 +87,9 @@ $$A = Z + N, \qquad q = Z - n_e,$$
 
 where $Z$ is the number of protons, $N$ the number of neutrons, $A$ the mass number, $n_e$ the number of electrons and $q$ the net charge in units of the elementary charge $e$ ([[Electric Charge]]). For a molecule with $k_i$ atoms of element $i$ and net charge $q$, the electron count is $n_e = \sum_i k_i Z_i - q$, and the **nominal mass** (the sum of mass numbers of the most abundant isotopes) is $\sum_i k_i A_i$, an integer approximation of the real mass ([[Monoisotopic Mass]]).
 
+> [!tip] In plain words
+> The mass number counts the particles in the nucleus: protons plus neutrons. The charge compares protons with electrons. With 11 protons, 12 neutrons and 10 electrons, the mass number is 23 and the charge is +1: one electron is missing.
+
 ## Computational representation
 
 A molecular formula string is parsed into a dictionary `{element: count}`; per-element constants ($Z$, isotope mass numbers) live in lookup tables.

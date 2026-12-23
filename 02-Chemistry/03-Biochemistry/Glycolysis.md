@@ -52,6 +52,9 @@ sources:
 
 $$\text{glucose} + 2\,\mathrm{P_i} + 2\,\mathrm{ADP} + 2\,\mathrm{NAD^+} \rightarrow 2\,\text{pyruvate} + 2\,\mathrm{ATP} + 2\,\mathrm{NADH} + 2\,\mathrm{H^+} + 2\,\mathrm{H_2O}.$$
 
+> [!tip] In plain words
+> One six-carbon glucose is split into two three-carbon pyruvates. On the way, two ADP are recharged into two ATP, and electrons taken from the glucose turn two NAD⁺ into two NADH. Oxygen gas appears on neither side.
+
 ## Why it matters
 
 - **The reference pathway map.** KEGG's `map00010` (glycolysis and gluconeogenesis) is where most people first read a pathway map and check which of an organism's genes fill each EC box ([[Metabolic Pathway]], [[Gene Annotation]]).[^kegg]

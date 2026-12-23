@@ -62,6 +62,10 @@ For a local alignment score $S$ found in a search of a query of length $m$ again
 
 A raw score $S$ means nothing alone: +100 under BLOSUM62 and +100 under a DNA +1/−2 scheme are not the same evidence. The bit score normalizes it:
 $$S' = \frac{\lambda S - \ln K}{\ln 2}, \qquad E = mn\,2^{-S'}.$$
+
+> [!tip] In plain words
+> The bit score puts all scoring systems on one scale. Each extra bit then halves the number of hits expected by chance, and twice as much sequence to search doubles it. With $mn = 2^{30}$ and 40 bits, $E = 2^{-10}$, about 0.001.
+
 The second formula follows from the first and $E = Kmn\,e^{-\lambda S}$ (substitute and simplify). Read it as: a hit with $S'$ bits is as surprising as $S'$ consecutive heads, scaled by the number of places it could have occurred.
 
 - **Each extra bit halves $E$**; 10 extra bits divide it by about 1,000.
@@ -90,6 +94,10 @@ Bit scores do not move; E-values grow exactly tenfold with each tenfold database
 
 The number of chance alignments scoring at least $S$ is approximately [[Poisson Distribution|Poisson]] with mean $E$, so the probability of at least one is[^durbin]
 $$P = 1 - e^{-E}.$$
+
+> [!tip] In plain words
+> $e^{-E}$ is the chance of no accidental hit at all, so the rest, up to 1, is the chance of at least one. With $E = 1$, that is about 63 %, not 100 %: some searches give several accidental hits, others none.
+
 For $E \le 0.01$, $P \approx E$; for large $E$, $P \to 1$ while $E$ keeps growing. E-values are reported because they stay informative in both regimes: $E = 5$ says "expect five such hits by chance", where $P = 0.993$ says little more than "likely".
 
 ### Reading a report

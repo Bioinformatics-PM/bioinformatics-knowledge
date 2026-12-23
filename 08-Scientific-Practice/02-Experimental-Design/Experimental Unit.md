@@ -124,6 +124,11 @@ $$\mathrm{Var}(\hat\tau) = \frac{2}{m}\left(\sigma_u^2 + \frac{\sigma_\varepsilo
 
 and the unit means give an exact $t$ test with $2(m - 1)$ degrees of freedom. Measurements within a unit have intraclass correlation $\rho = \sigma_u^2 / (\sigma_u^2 + \sigma_\varepsilon^2)$.
 
+> [!tip] In plain words
+> Each measurement stacks four things: a base level, the treatment effect if the unit received it, a shift shared by all the measurements of that unit, and an error of its own. Measurements from one unit therefore resemble each other.
+>
+> More measurements per unit ($k$) shrink only the error inside units; more units ($m$) shrink everything. If both variances are equal, going from 1 to 100 measurements per unit only about halves the variance of the estimate.
+
 **Same animals, two designs.** With $L$ litters of $k$ pups ($N = Lk$):
 
 - Whole litters assigned ($m = L/2$): $\mathrm{Var}(\hat\tau) = \dfrac{4\sigma_u^2}{L} + \dfrac{4\sigma_\varepsilon^2}{N}$.

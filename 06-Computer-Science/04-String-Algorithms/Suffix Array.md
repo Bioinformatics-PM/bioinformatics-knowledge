@@ -120,6 +120,8 @@ flowchart LR
 - **Interval lemma.** Let $\mathrm{pre}_m(x)$ be the first $m$ letters of $x$. Truncation preserves order: $x < y \Rightarrow \mathrm{pre}_m(x) \le \mathrm{pre}_m(y)$. So $k \mapsto \mathrm{pre}_m(S_{\mathrm{SA}[k]})$ is non-decreasing, and the ranks where it equals $P$ form an interval
 $$ I(P) = [\mathit{lo}, \mathit{hi}), \quad \mathit{lo} = \#\{k : \mathrm{pre}_m(S_{\mathrm{SA}[k]}) < P\}, \quad \mathit{hi} = \#\{k : \mathrm{pre}_m(S_{\mathrm{SA}[k]}) \le P\}, $$
 with $\mathrm{Occ}(P) = \{\mathrm{SA}[k] : k \in I(P)\}$ and $\lvert \mathrm{Occ}(P) \rvert = \mathit{hi} - \mathit{lo}$.
+  > [!tip] In plain words
+  > In sorted order, all the suffixes that start with $P$ stand side by side, like the words starting with "car" in a dictionary. $\mathit{lo}$ counts the suffixes before that block (# means "number of"), and $\mathit{hi}$ counts those up to its end.
 - **Search cost.** Each bound takes $\lceil \log_2(n + 2) \rceil$ probes of at most $m$ letter comparisons: $O(m \log n)$ in all, plus $O(\mathit{occ})$ to report.
 - **Space.** With $w$-byte entries, $(n + 1)w$ bytes, where $w$ must satisfy $n < 2^{8w}$: $w = 4$ up to $n + 1 = 2^{32}$ suffixes, then $w = 5$ or, in practice, 8.
 

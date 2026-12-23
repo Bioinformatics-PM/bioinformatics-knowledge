@@ -52,6 +52,9 @@ sources:
 The **helix-coil transition** is the cooperative conversion of a chain molecule between a helix, such as the α helix of a polypeptide held by backbone hydrogen bonds[^pauling] or the double helix of a nucleic acid, and a disordered coil. In the **Zimm-Bragg model** each unit (residue) is helical (h) or coil (c): a coil unit has weight 1, a helical unit that continues a helix has weight $s$, and a helical unit that starts a helix has weight $\sigma s$, where $\sigma \ll 1$ is a correction factor for helix initiation.[^zimm][^dill26] A configuration therefore weighs
 $$W = \sigma^{\,\text{number of helices}}\; s^{\,\text{number of helical units}}.$$
 
+> [!tip] In plain words
+> Multiply by $s$ for every helical unit, and by the small penalty $\sigma$ once per helix. With $s = 2$ and $\sigma = 0.01$, six helical units weigh 0.64 in one helix but 0.0064 split into two: grouping pays.
+
 ## Why it matters
 
 - **Sharp transitions from weak interactions.** The model shows how a small free energy per residue becomes a transition that looks all-or-none, the statistical-physics explanation of cooperativity in biopolymers ([[Cooperativity]]). MIT 8.592J applies this toolkit to the DNA double helix, RNA secondary structure and protein folding.[^8592]
@@ -74,10 +77,19 @@ where $(1, \sigma s)$ is the first residue, coil or starting a helix ([[Ising Mo
 $$\theta = \frac{1}{N}\frac{\partial\ln Z_N}{\partial\ln s}\ \ (\text{fraction helical}), \qquad \nu = \frac{1}{N}\frac{\partial\ln Z_N}{\partial\ln\sigma}\ \ (\text{helices per residue}),$$
 and $\theta/\nu$ is the mean number of residues per helix.
 
+> [!tip] In plain words
+> The table $\mathbf M$ gives the weight of the next residue (column) for each state of the current one (row). Each multiplication adds a residue, and the last column adds up both endings. $Z_N$ is the total weight of all configurations, without listing them.
+>
+> Raise $s$ by a tiny percentage: the total weight grows by that percentage times the average number of helical residues. The same test on $\sigma$ gives the average number of helices. Dividing by $N$ turns both into values per residue.
+
 ### Long chains: sigma sets the sharpness
 
 For long chains $Z_N \approx C\lambda_1^N$ with the largest eigenvalue
 $$\lambda_1 = \frac{1 + s + \sqrt{(1 - s)^2 + 4\sigma s}}{2}, \qquad \theta = \frac{d\ln\lambda_1}{d\ln s}.$$
+
+> [!tip] In plain words
+> Each residue added to a long chain multiplies the total weight by $\lambda_1$. To read the helical fraction, raise $s$ by 1 % and look at $\lambda_1$: if it grows by 0.5 %, half of the residues are helical.
+
 Three results, checked numerically below: the chain is half helical at $s = 1$ whatever $\sigma$; the slope there is $d\theta/d\ln s = 1/(4\sqrt\sigma)$; and helices are on average $1 + 1/\sqrt\sigma$ residues long. A smaller $\sigma$ makes fewer, longer helices and a sharper transition: $\sigma = 10^{-4}$ gives helices of about 100 residues and a slope 25 times that of independent residues.
 
 ### Short chains: the nucleation cost
@@ -89,6 +101,9 @@ A chain of $N$ residues can hold at most a few helices, so it must recover $\sig
 Helix propagation is driven by enthalpy, so write $\ln s = -\frac{\Delta H}{R}\left(\frac1T - \frac1{T^*}\right)$, with $\Delta H < 0$ the propagation enthalpy per residue and $T^*$ the temperature where $s = 1$. Near $T^*$,
 $$\frac{d\theta}{dT} = \frac{d\theta}{d\ln s}\,\frac{d\ln s}{dT} = \frac{1}{4\sqrt\sigma}\,\frac{\Delta H}{RT^2}:$$
 cooperativity multiplies the temperature sensitivity of a single residue by $1/(4\sqrt\sigma)$. With an illustrative $\Delta H = -4$ kJ/mol per residue, a long chain melts from 90 % to 10 % helix over 36 K if $\sigma = 10^{-3}$ and 11 K if $\sigma = 10^{-4}$, whereas independent residues would spread the change over hundreds of kelvins (Exercise 4).
+
+> [!tip] In plain words
+> The helical fraction depends on $s$, and $s$ depends on temperature, so the two sensitivities multiply. Since $\Delta H$ is negative, heating melts the helix. A $\sigma$ 100 times smaller makes the melting 10 times steeper.
 
 ### Bio: peptides and DNA
 

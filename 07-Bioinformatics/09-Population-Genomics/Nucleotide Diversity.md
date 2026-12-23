@@ -121,9 +121,13 @@ Mutation creates differences; [[Genetic Drift]] removes them, so in a population
 - **Data.** Sequences $x_1, \dots, x_n$ aligned over $L$ comparable sites; $d_{ij} = \#\{s : x_{is} \ne x_{js}\}$ the number of differences of pair $(i, j)$.
 - **Pairwise estimator.**[^neili]
 $$\hat\pi = \frac{1}{L}\binom{n}{2}^{-1}\sum_{i<j} d_{ij}.$$
+  > [!tip] In plain words
+  > Compare every pair of sequences, count the differences, take the average over the pairs, then divide by the length. With 3 sequences whose pairs differ by 2, 3 and 4 sites out of 1,000, $\hat\pi = 3/1000 = 0.003$.
 - **Site form.** Writing $c_{sa}$ for the number of sequences carrying allele $a$ at site $s$, exchanging the two sums $\sum_{i<j}\sum_s = \sum_s\sum_{i<j}$ gives
 $$\hat\pi = \frac{1}{L}\sum_{s=1}^{L}\left[1 - \binom{n}{2}^{-1}\sum_a \binom{c_{sa}}{2}\right] = \frac{1}{L}\sum_{s=1}^{L}\frac{n}{n-1}\left(1 - \sum_a \hat p_{sa}^2\right),$$
 with $\hat p_{sa} = c_{sa}/n$. For a biallelic site with $k_s$ copies of one allele, the bracket is $k_s(n - k_s)/\binom{n}{2} = 2k_s(n-k_s)/(n(n-1))$.
+  > [!tip] In plain words
+  > The same average, computed site by site: at each site, 1 minus the chance that two different sequences of the sample carry the same allele. With 2 A and 2 G among 4 sequences, 4 pairs out of 6 differ.
 - **Population quantity.** $\pi = \frac{1}{L}\sum_s H_s$ with $H_s = 1 - \sum_a p_{sa}^2$, the expected heterozygosity of site $s$. The factor $n/(n-1)$ is Nei's small-sample correction, which makes each site term unbiased ([[Heterozygosity#Mathematical representation]];[^nei78] Exercise 4).
 - **Neutral expectation.** $E[\hat\pi] = \theta = 4N_e\mu$, $\mu$ per site per generation.[^hartl]
 - **Between populations.** For biallelic sites with frequencies $p_s^X$ and $p_s^Y$: $d_{XY} = \frac{1}{L}\sum_s \left[p_s^X(1 - p_s^Y) + p_s^Y(1 - p_s^X)\right]$.

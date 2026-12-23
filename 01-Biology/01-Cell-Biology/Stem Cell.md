@@ -114,13 +114,22 @@ Reprogramming with four transcription factors shows that potency is a state of t
 $$m = 2p + r = 1 + p - q,$$
 and a pool of $S_0$ stem cells that divide once per round has $\mathbb{E}[S_k] = S_0\, m^k$ after $k$ rounds. Homeostasis is $m = 1$, that is $p = q$.
 
+> [!tip] In plain words
+> The average number of stem cells left by one division: 2 with probability $p$, 1 with probability $r$, 0 with probability $q$. The second form uses the fact that the three add up to 1. With $p = 0.3$ and $q = 0.2$, it is 1.1.
+
 **Clone survival.** The number of stem daughters of one division has generating function $f(s) = q + r s + p s^2$. If $e_k$ is the probability that a clone founded by one stem cell has no stem cell left after $k$ rounds, then
 $$e_0 = 0, \qquad e_k = f(e_{k-1}),$$
 since the clone dies out by round $k$ exactly when every stem daughter of the first division founds a clone that dies out in the remaining $k-1$ rounds.
 
+> [!tip] In plain words
+> $f(s)$ answers a question: if each stem daughter's line dies out with chance $s$, what is the chance that the whole clone does? Start from 0 and feed each answer back in. With $p = q = 1/4$, it goes 0, 25 %, 39 %, and so on.
+
 **Survivors grow.** At homeostasis $\mathbb{E}[S_k] = 1$, and since $\mathbb{E}[S_k] = \mathbb{E}[S_k \mid S_k > 0]\,(1 - e_k)$, the mean size of the surviving clones is
 $$\mathbb{E}[S_k \mid S_k > 0] = \frac{1}{1 - e_k},$$
 which grows as $e_k \to 1$: fewer and fewer clones carry the whole tissue.
+
+> [!tip] In plain words
+> The average over all clones stays at 1, and it includes the clones that have vanished. If 9 clones out of 10 are gone, the remaining ones must hold 10 stem cells on average to keep that overall average at 1.
 
 ## Computational representation
 

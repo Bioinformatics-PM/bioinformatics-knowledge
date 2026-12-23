@@ -95,9 +95,14 @@ For preprint $i$, let $t_i$ be its posting date, $P_i$ its journal publication d
 
 $$\hat\pi_{\text{naive}} = \frac{\#\{i : P_i \le \tau\}}{n}$$
 
-is biased downward, because recent preprints have had less time. For a horizon $h$ (say one year), an unbiased estimate of $\pi(h) = P(d \le h)$ uses only the preprints with $\tau - t_i \ge h$:
+is biased downward, because recent preprints have had less time. For a horizon $h$ (say one year), an unbiased estimate of $\pi(h) = P(d \le h)$ uses only the preprints with $\tau - t_i \ge h$ (assuming that delays do not change with the posting date):
 
 $$\hat\pi(h) = \frac{\#\{i : \tau - t_i \ge h,\ d_i \le h\}}{\#\{i : \tau - t_i \ge h\}}.$$
+
+> [!tip] In plain words
+> Count the preprints already published on the day of the survey and divide by the total. If 40 out of 100 are published, the estimate is 40 %, even if half of the 100 were posted the week before.
+>
+> Keep only the preprints old enough to have had the whole period $h$ to be published, and count those that made it in time. If 80 are over a year old and 48 of them came out within a year, the estimate is 60 %.
 
 The full delay distribution is estimated with censored-data methods such as the [[Kaplan-Meier Estimator]].
 

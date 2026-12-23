@@ -75,11 +75,17 @@ flowchart LR
 
 $$F(w) = \Big(\sum_{j=0}^{k-1} c(w_j)\, B^{\,k-1-j}\Big) \bmod p .$$
 
+> [!tip] In plain words
+> Each letter has a number code, and its weight depends on its place: the last letter counts once, the one before it $B$ times, the one before that $B^2$ times. Add up, and keep the remainder after dividing by $p$, so the value stays small.
+
 Sliding from $w = s[i..i+k)$ to $s[i+1..i+k+1)$, with leaving code $x = c(s_i)$ and entering code $y = c(s_{i+k})$:
 
 $$F_{i+1} = \big((F_i - x\,B^{k-1})\,B + y\big) \bmod p ,$$
 
 valid because reduction modulo $p$ commutes with $+$, $-$ and $\times$ (derivation in [[Modular Arithmetic#Rolling hashes of k-mers]]). $B^{k-1} \bmod p$ is computed once.[^clrs32]
+
+> [!tip] In plain words
+> Take out the first letter with its weight, shift the rest one place left by multiplying by $B$, and add the new letter. In base 10, sliding from 275 to 759 along 2759: $(275 - 200) \times 10 + 9 = 759$. The work is the same for any $k$.
 
 **Reverse-complement hash.** The reverse complement of $w$ is $\bar{w}_{k-1} \dots \bar{w}_0$; its forward hash, rewritten with $j$ indexing $w$, is
 
@@ -90,6 +96,11 @@ ascending powers. Sliding removes the term of weight $B^0$, divides the others b
 $$R_{i+1} = \big((R_i - \bar{x})\, B^{-1} + \bar{y}\, B^{k-1}\big) \bmod p ,$$
 
 where $B^{-1}$ is the inverse of $B$ modulo the prime $p$ ([[Modular Arithmetic#Greatest common divisor and inverses]]).
+
+> [!tip] In plain words
+> Read backward, the window has its weights the other way round: the first letter counts once, the next $B$ times, and so on. The bar means the code of the complementary base. The window is never actually reversed.
+>
+> The mirror image of the previous update. Take out the old first letter, whose weight is 1, shift the rest one place right by dividing by $B$, and add the new letter at the heavy end. Modulo $p$, dividing means multiplying by $B^{-1}$.
 
 **Strand symmetry.** Since $\mathrm{rc}(\mathrm{rc}(w)) = w$, $R(\mathrm{rc}(w)) = F(w)$ and $F(\mathrm{rc}(w)) = R(w)$: the pair $\{F, R\}$ is the same for a k-mer and its reverse complement. Any symmetric combination is therefore strand-independent; the usual one is the **canonical hash** $H(w) = \min(F(w), R(w))$.
 

@@ -110,6 +110,9 @@ $$\frac{\text{Ts}}{\text{Tv}} = \frac{\alpha}{2\beta} = \frac{\kappa}{2},$$
 
 so a ratio of 2 corresponds to $\kappa = 4$: each transition is four times as likely as each particular transversion. Keep the two quantities apart: Ts/Tv counts events, $\kappa$ compares per-pathway rates.
 
+> [!tip] In plain words
+> Each base has one way to make a transition but two ways to make a transversion, hence the 2 at the bottom. Even when each path is equally easy ($\kappa = 1$), transversions are twice as common and the ratio is one half.
+
 ### Context matters
 
 Mutation rates depend on the neighbouring bases (CpG is the classic case).[^alberts] Describing a substitution with its 5' and 3' neighbours gives a **trinucleotide context**, such as `T[C>T]G`: 6 classes x 4 x 4 flanking bases = **96 channels**.

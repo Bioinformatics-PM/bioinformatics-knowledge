@@ -79,6 +79,9 @@ The least-squares solution satisfies the normal equations $A^\top A\hat x = A^\t
 
 $$R\hat x = Q^\top b .$$
 
+> [!tip] In plain words
+> Take the dot product of $b$ with each column of $Q$, then solve from the bottom up. $R$ is a triangle, so the last line holds one unknown, the line above it two, and each answer feeds the next.
+
 Compute $c = Q^\top b$ (the coordinates of the projection of $b$ in the orthonormal basis), then solve the triangular system by back substitution ([[LU Decomposition#Solving with the factors]]). The fitted vector is $A\hat x = QQ^\top b$, the [[Orthogonal Projection]] of $b$ onto the column space, and the residual sum of squares is $\lVert b \rVert^2 - \lVert c \rVert^2$ (Pythagoras).[^strang][^1806]
 
 ```mermaid

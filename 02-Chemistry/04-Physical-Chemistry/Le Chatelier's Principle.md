@@ -93,6 +93,9 @@ $$K_P = \prod_i (x_i P)^{\nu_i} = K_x\, P^{\Delta n}, \qquad K_x = K_P\, P^{-\De
 
 with $\Delta n = \sum_i \nu_i$ the change in moles of gas and $P$ in bar. If $\Delta n < 0$ (fewer gas molecules on the product side), raising $P$ raises $K_x$: the mixture shifts toward products. If $\Delta n = 0$, pressure has no effect. Adding an inert gas at constant volume leaves every partial pressure, hence $Q$, unchanged: no shift.
 
+> [!tip] In plain words
+> At a given temperature $K_P$ stays fixed, so when the pressure changes, the mixture ($K_x$) has to adapt. If 4 gas molecules turn into 2, doubling the pressure multiplies $K_x$ by 4, in favor of the products.
+
 ### Dilution in solution
 
 Dilution acts like a pressure change: it favors the side with more dissolved particles. For unbinding $\mathrm{PL \rightleftharpoons P + L}$, $Q = [\mathrm{P}][\mathrm{L}]/[\mathrm{PL}]$ falls tenfold when the solution is diluted tenfold, so the complex dissociates (Exercise 4). Assays that dilute a sample before measuring a complex underestimate it unless binding is much tighter than the concentrations used.

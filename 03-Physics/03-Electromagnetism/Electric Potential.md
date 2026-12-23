@@ -46,6 +46,10 @@ sources:
 
 The **electric potential** $V$ at a point is the electric potential energy $U$ of a test charge placed there divided by its charge: $V = U/q$. Its unit is the **volt** (1 V = 1 J/C). Only potential differences are physical:
 $$\Delta V = V_B - V_A = -\int_A^B \vec E \cdot d\vec\ell .$$
+
+> [!tip] In plain words
+> Go from A to B in tiny steps, multiply each step by the field along it, and add up (∫). The minus sign says that following the field lowers the potential: 2 m along a field of 5 V/m means 10 V less.
+
 With the reference $V = 0$ at infinity, a point charge $q$ creates $V = kq/r$, $k = 1/4\pi\varepsilon_0$.[^up7] The **electronvolt** is the energy gained by an elementary charge across 1 V: $1\ \text{eV} = 1.602\,176\,634 \times 10^{-19}$ J exactly.[^up7][^nist]
 
 ## Why it matters
@@ -95,8 +99,15 @@ Field and force are vectors; potential and energy are numbers. Dividing by the c
 $$V_T = \frac{k_B T}{e} = \frac{RT}{F}$$
 is 25.7 mV at 25 °C and 26.7 mV at 37 °C (computed below); physical biology rounds it to about 25 mV.[^pboc] The two forms are equal because $R = N_A k_B$ and $F = N_A e$.[^nist] A potential difference of one $V_T$ changes the energy of a unit charge by exactly $k_B T$, so a 70 mV membrane is "2.6 thermal units" deep for a monovalent ion and 5.2 for a divalent one.
 
+> [!tip] In plain words
+> Divide the thermal energy by the charge: this is the voltage at which electric energy and thermal agitation have the same size for a singly charged ion. The first form counts per molecule, the second per mole.
+
 **Potentials sort ions: Boltzmann and Nernst.** At equilibrium, ions are distributed between two regions according to the [[Boltzmann Distribution]] of their energy $zeV$:[^pboc]
 $$\frac{c_\text{in}}{c_\text{out}} = \exp\!\left(-\frac{ze\,(V_\text{in} - V_\text{out})}{k_B T}\right).$$
+
+> [!tip] In plain words
+> Ions gather where their energy is lower. The exponent compares the electric energy difference with thermal energy. For an ion with one positive charge, each $k_BT/e$ by which the inside is more negative multiplies the ratio in/out by $e$, about 2.7.
+
 Solved for the voltage, this is the [[Nernst Equation]], $V_\text{in} - V_\text{out} = \dfrac{k_B T}{ze} \ln\dfrac{c_\text{out}}{c_\text{in}}$,[^alberts] which gives −89 mV for K⁺ at 37 °C ([[Ionic Bond]]). Each tenfold concentration ratio is worth $V_T \ln 10$: 59.2 mV at 25 °C, 61.5 mV at 37 °C for $z = 1$.
 
 **Electrochemical gradient.** An ion crossing a membrane feels both its concentration difference and the voltage; together they form the electrochemical gradient that drives it through open channels ([[Chemical Potential]], [[Ion Channel]]).[^alberts] The worked example adds the two terms for Na⁺.

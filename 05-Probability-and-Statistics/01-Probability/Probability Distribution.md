@@ -56,6 +56,9 @@ $$p_X(x) = P(X = x),$$
 
 which satisfies $p_X(x) \ge 0$ and $\sum_x p_X(x) = 1$. The **support** of $X$ is the set of values with $p_X(x) > 0$, and for any set $B$, $P(X \in B) = \sum_{x \in B} p_X(x)$.[^blitz3][^mit4a][^6041]
 
+> [!tip] In plain words
+> A list giving the chance of each possible value. For the number of heads in two tosses of a fair coin: 0 has chance 1/4, 1 has 1/2 and 2 has 1/4. The list adds up to 1.
+
 ## Why it matters
 
 - **A model is a distribution.** Read counts per gene, alternative-allele reads at a site, occurrences of a [[K-mer]] and new mutations per genome are all modeled by choosing a distribution for a count ([[Binomial Distribution]], [[Poisson Distribution]], [[Negative Binomial Distribution]]). Generative models of discrete data are the starting point of modern statistics for biology.[^holmes1]
@@ -107,6 +110,9 @@ If $Y = g(X)$, the PMF of $Y$ collects the mass of every $x$ mapped to the same 
 
 $$p_Y(y) = \sum_{x \,:\, g(x) = y} p_X(x).$$
 
+> [!tip] In plain words
+> Several values of $x$ can lead to the same $y$, so add up their chances. If $Y$ says whether a fair die shows an even number, then "even" collects the faces 2, 4 and 6: three times 1/6, one half.
+
 For example the indicator "the 3-mer contains at least one A", $Y = \mathbf{1}\{X \ge 1\}$, has $p_Y(0) = 27/64$ and $p_Y(1) = 37/64$: a [[Bernoulli Distribution]]. Presence/absence of a k-mer in a genome is such a function of its count.
 
 ### Sums of independent variables: convolution
@@ -114,6 +120,9 @@ For example the indicator "the 3-mer contains at least one A", $Y = \mathbf{1}\{
 If $X$ and $Y$ are independent ([[Independence (Probability)]]) with integer values, then summing over the ways to reach $s$:
 
 $$p_{X+Y}(s) = \sum_{x} p_X(x)\, p_Y(s - x).$$
+
+> [!tip] In plain words
+> List every way to reach the total $s$: the first gives $x$, the second must give the rest, $s - x$. Multiply the two chances for each way, then add. Two dice total 4 in three ways (1+3, 2+2, 3+1): chance 3/36.
 
 The number of A in two independent 3-mers is the number of A in a 6-mer, so convolving $\mathrm{Bin}(3, 1/4)$ with itself must give $\mathrm{Bin}(6, 1/4)$ (Exercise 4). The count of a word in a genome is the sum of its counts over chromosomes, and its PMF is their convolution when the chromosomes are modeled as independent.
 
@@ -126,6 +135,9 @@ Two variables measured on the same outcome (the counts of A and of T above; the 
 "The distribution of counts of a k-mer across genomes" is rarely one model. Genomes differ in composition, so if a fraction $w_j$ of genomes belongs to class $j$ with PMF $p_j$, the [[Law of Total Probability]] gives the **mixture**
 
 $$p(x) = \sum_j w_j\, p_j(x), \qquad \sum_j w_j = 1.$$
+
+> [!tip] In plain words
+> Pick a class at random according to the shares $w_j$, then draw a value from it. The overall chance is a weighted average. If a word is absent with chance 0.1 in 70 % of genomes and 0.5 in the other 30 %, overall it is $0.07 + 0.15 = 0.22$.
 
 With GAATTC (four A or T, two G or C) in random 10 kb sequences, the expected count is 3.42 at 35 % GC and 0.99 at 65 % GC. Pooling 500 simulated genomes of each (Exercise 5) gives $P(X = 0) = 0.183$ and $P(X \ge 6) = 0.061$, against $0.092$ and $0.038$ for uniform-composition genomes with a similar mean (2.45): the mixture has **heavier tails on both sides**. This is the mechanism behind [[Overdispersion]] of biological counts and behind count models built as mixtures, such as the gamma-Poisson ([[Negative Binomial Distribution]], [[Mixture Model]]).[^holmes] Real genomes add dependence between neighbouring bases and repeats, so "random sequence" is a null model to compare with, not a description ([[K-mer]]).
 

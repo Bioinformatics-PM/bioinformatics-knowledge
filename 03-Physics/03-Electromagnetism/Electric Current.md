@@ -57,6 +57,9 @@ The **electric current** $I$ through a surface is the rate at which charge cross
 $$I = z\,e\,\Phi \qquad\text{or, per mole,}\qquad I = z\,F\,\Phi_\text{mol},$$
 with $F$ the Faraday constant and $\Phi_\text{mol}$ in mol/s.
 
+> [!tip] In plain words
+> Current is charge per second: multiply the number of ions passing each second by the charge of each one. The second version counts the ions in moles. For the same flow, ions with two charges carry twice the current.
+
 ```mermaid
 flowchart LR
     P["ion flux Φ (ions/s)"] -- "× z e" --> I["current I (A)"]
@@ -83,6 +86,9 @@ flowchart LR
 **From one channel to a cell.** A channel flips randomly between closed and open states.[^alberts] If a cell has $N$ identical channels, each open with probability $p_o$ and carrying $i$ when open, the expected macroscopic current is
 $$\langle I \rangle = N\,p_o\,i,$$
 a sum of independent two-state contributions ([[Two-State Model]]). With 1,000 channels, $p_o = 0.1$ and $i = 2$ pA, $\langle I \rangle = 200$ pA: whole-cell currents are averages of picoampere events.
+
+> [!tip] In plain words
+> Multiply the number of channels by the chance that each is open, then by the current of one open channel. The result is an average: at a given moment, the number of open channels fluctuates around $N p_o$.
 
 ## Mathematical representation
 

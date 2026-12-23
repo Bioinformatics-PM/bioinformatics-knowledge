@@ -49,6 +49,9 @@ $$E = h\nu = \frac{hc}{\lambda}, \qquad h = 6.626\,070\,15 \times 10^{-34} \text
 
 where $h$ is the Planck constant and $c$ the speed of light. A photon has no mass, travels at $c$ and carries momentum $p = h/\lambda$.[^up6]
 
+> [!tip] In plain words
+> Multiply the frequency by a fixed number to get the energy of one photon. Half the wavelength means twice the frequency, so twice the energy. Brightness does not appear: a brighter beam has more photons, not stronger ones.
+
 ## Why it matters
 
 - **Energy per photon decides what light does to molecules.** It explains why UV light is mutagenic, why GFP is excited with blue light, and why infrared only warms a sample. The same logic chooses laser lines and filters for imaging ([[Fluorescence]]).
@@ -62,6 +65,9 @@ where $h$ is the Planck constant and $c$ the speed of light. A photon has no mas
 $$K_{\max} = h\nu - \phi,$$
 
 where $\phi$ is the work function, the minimum energy needed to free an electron from that metal. Intensity sets how many photons arrive, and so how many electrons leave; frequency sets what each one can do.
+
+> [!tip] In plain words
+> The photon's energy first pays the exit fee $\phi$; what is left becomes motion of the electron. A photon of 5 eV on a metal with a fee of 3 eV leaves at most 2 eV. Below the fee, no electron comes out.
 
 **Photon energies in useful units.** With the exact SI constants,[^nist] $hc = 1239.84$ eV nm, so $E\,[\text{eV}] = 1239.84/\lambda\,[\text{nm}]$; one mole of photons carries $N_A E$. Compared with average bond energies[^c2e] and with $RT = 2.58$ kJ/mol at 37 °C (computed below):
 
@@ -101,6 +107,9 @@ Shimomura found in 1962 that the green fluorescent protein (GFP) of the jellyfis
 **Counting photons.** A beam of power $P$ carries a photon flux
 
 $$\Phi = \frac{P}{h\nu} = \frac{P\lambda}{hc} \quad (\text{photons s}^{-1}).$$
+
+> [!tip] In plain words
+> Power is energy per second. Divide it by the energy of one photon to get the number of photons per second. At equal power, a longer wavelength means more photons, because each one carries less energy.
 
 1 mW at 488 nm is $2.46 \times 10^{15}$ photons per second (computed below). If photons arrive independently, the number $N$ recorded by a pixel during an exposure follows a [[Poisson Distribution]], with variance equal to the mean. The relative fluctuation is then $\sqrt{\bar N}/\bar N = 1/\sqrt{\bar N}$: 10 % for 100 photons, 1 % for 10 000. This is [[Shot Noise]], the floor below which no low-light image can be cleaned.
 

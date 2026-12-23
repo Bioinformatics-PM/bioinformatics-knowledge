@@ -82,6 +82,9 @@ Stimulated emission depletion (STED) was proposed by Hell and Wichmann in 1994: 
 
 $$h_\text{eff}(r) = e^{-4\ln 2\, r^2/d^2}\, e^{-c r^2} = \exp\!\left(-4\ln 2\,\frac{r^2 (1+\zeta)}{d^2}\right), \qquad \zeta = \frac{c\,d^2}{4\ln 2},$$
 
+> [!tip] In plain words
+> Two bells multiplied: the chance of being excited, and the chance of escaping the doughnut that switches molecules off. The product is again a bell, but narrower. $\zeta$ says how strong the doughnut is: with $\zeta = 3$, the spot is half as wide.
+
 so $\mathrm{FWHM}_\text{eff} = d/\sqrt{1 + \zeta}$. For a doughnut that peaks at $I_\text{max}$ on a ring of radius $d$, $\zeta = \frac{e}{4\ln 2}\,I_\text{max}/I_\text{sat} \approx 0.98\,I_\text{max}/I_\text{sat}$. Resolution has no floor in principle, but improves only as the square root of the depletion intensity. The full doughnut, not just its quadratic centre, gives nearly the same widths:
 
 ```python
@@ -145,6 +148,9 @@ Single-molecule localization microscopy (SMLM) builds the image from many frames
 Fitting the centre of an isolated spot localizes a fluorescent particle about an order of magnitude more precisely than the microscope's resolution.[^thompson] The reason is statistical. Model each of the $N$ detected photons as landing at $x_i = x_0 + \varepsilon_i$, where $x_0$ is the molecule's true position and the $\varepsilon_i$ are independent with mean 0 and standard deviation $s$, the width of the PSF. The centroid $\bar x = \frac{1}{N}\sum_i x_i$ is unbiased and
 
 $$\operatorname{Var}(\bar x) = \frac{s^2}{N}, \qquad \sigma_\text{loc} = \frac{s}{\sqrt N}.$$
+
+> [!tip] In plain words
+> Each photon gives a rough position, off by about $s$. In the average of $N$ photons, errors to the left and to the right partly cancel, leaving $s$ divided by the square root of $N$. With 100 nm and 400 photons: 5 nm.
 
 A spot 200 nm wide is located to within a few nanometres with a few thousand photons. Ten times better precision costs a hundred times more photons, the same square-root law as [[Shot Noise]].
 
@@ -237,6 +243,9 @@ $$\sigma_\text{loc}^2 = \frac{s^2 + a^2/12}{N} + \frac{8\pi s^4 b^2}{a^2 N^2},$$
 
 where $s$ is the standard deviation of the PSF, $a$ the pixel size (in the specimen), $N$ the number of photons and $b$ the standard deviation of the background per pixel, in photons. The first term is the $1/\sqrt N$ law, with $a^2/12$ added because a uniform position within a pixel has variance $a^2/12$. The second, from background, falls as $1/N^2$ and dominates for dim molecules.
 
+> [!tip] In plain words
+> Two squared errors added. The first is the spread of the photons, slightly widened by the pixel size; doubling the photons halves it. The second comes from the background; doubling the photons divides it by four, so it matters most when photons are few.
+
 ```python
 def thompson_sigma(n: float, s: float = 100.0, a: float = 100.0, b: float = 0.0) -> float:
     """Localization precision (nm) of a 2D Gaussian fit, Thompson et al. 2002 eq.:
@@ -275,6 +284,9 @@ Real data are pixel counts. With expected count $\mu_k(\theta) = N\,\mathrm{PSF}
 $$\ell(\theta) = \sum_k \left[n_k \log \mu_k(\theta) - \mu_k(\theta) - \log n_k!\right],$$
 
 maximized numerically over $\theta = (x_0, y_0, N, b)$. Its Fisher information, computed from the same model, gives the attainable precision for a given camera, pixel size and background; least-squares fitting of a Gaussian, the setting of the Thompson formula, ignores the Poisson weighting of the pixels.
+
+> [!tip] In plain words
+> Guess a position, a brightness and a background, and compute the count $\mu_k$ that each pixel should then show. Score how well the real count $n_k$ agrees with it, and add the scores of all pixels (Σ). The best guess has the highest total.
 
 ## Limitations and biases
 

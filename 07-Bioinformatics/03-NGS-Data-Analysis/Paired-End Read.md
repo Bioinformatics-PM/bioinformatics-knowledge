@@ -95,10 +95,14 @@ When one mate is unique and the other matches several copies of a repeat, each c
 
 - **Mate alignment.** $m = (c, x, s, \ell)$: reference $c$, leftmost 1-based position $x$, strand $s \in \{+, -\}$, aligned length $\ell$. For two mates on the same reference, with $m_L$ the leftmost and $m_R$ the other:
 $$\text{span} = \max(x_L + \ell_L,\; x_R + \ell_R) - x_L, \qquad \text{orientation} = \begin{cases} \text{FR} & s_L = +,\ s_R = - \\ \text{RF} & s_L = -,\ s_R = + \\ \text{same strand} & s_L = s_R \end{cases}$$
+  > [!tip] In plain words
+  > The span goes from the leftmost base of the pair to the rightmost one. The orientation compares the strands: FR means that the left mate points right and the right mate points left, so they face each other.
 - **Proper pair** (one common rule): same reference, FR, and $\text{span} \in [\tilde{\mu} - k\hat{\sigma},\ \tilde{\mu} + k\hat{\sigma}]$, with the median $\tilde{\mu}$ of spans of unique pairs and the robust scale $\hat{\sigma} = 1.4826 \times \mathrm{median}(|\text{span}_i - \tilde{\mu}|)$, which equals the standard deviation for normal data ([[Median]]).
 - **Mate rescue.** For candidates $j$ of the ambiguous mate with spans $d_j$, equally good alignments and a normal insert model:
 $$P(j \mid \text{data}) = \frac{\phi\big((d_j - \tilde{\mu})/\hat{\sigma}\big)\, \mathbb{1}[\text{FR}_j]}{\sum_{j'} \phi\big((d_{j'} - \tilde{\mu})/\hat{\sigma}\big)\, \mathbb{1}[\text{FR}_{j'}]}, \qquad Q = -10 \log_{10}\big(1 - \max_j P(j \mid \text{data})\big),$$
 with $\phi$ the standard normal density ([[Normal Distribution]]).
+  > [!tip] In plain words
+  > Each candidate place implies a fragment length. The closer it is to the usual length, the larger its share; a place with the wrong orientation gets 0 (that is what $\mathbb{1}$ does). Then the doubt left about the best place becomes a quality.
 - **Overlap.** Mates of length $L$ overlap over $\max(0, 2L - I)$ bases; the inner distance is $I - 2L$ when positive.
 
 ## Computational representation

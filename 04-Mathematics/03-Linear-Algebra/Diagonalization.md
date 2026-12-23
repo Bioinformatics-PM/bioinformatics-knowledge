@@ -60,6 +60,9 @@ An $n \times n$ matrix $A$ is **diagonalizable** if there is an invertible matri
 
 $$A = V\Lambda V^{-1}, \qquad \text{equivalently} \qquad AV = V\Lambda .$$
 
+> [!tip] In plain words
+> The matrix $A$ does its work in three simpler steps: switch to better axes with $V^{-1}$, stretch along each axis by the matching number of $\Lambda$, and switch back with $V$. Since $\Lambda$ is zero outside its diagonal, the axes never mix.
+
 Reading $AV = V\Lambda$ column by column gives $Av_i = \lambda_iv_i$: the columns of $V$ are eigenvectors and the diagonal of $\Lambda$ holds the eigenvalues ([[Eigenvalues and Eigenvectors]]). $A$ is diagonalizable exactly when it has $n$ linearly independent eigenvectors, a basis of eigenvectors. This holds whenever the $n$ eigenvalues are distinct, and fails for **defective** matrices such as $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$.[^strang][^1806][^axler] Two matrices $A$ and $B = M^{-1}AM$ are **similar**: they represent the same [[Linear Transformation]] in two bases and share their eigenvalues; diagonalizing means finding the basis in which the map is a pure scaling.
 
 ## Why it matters
@@ -76,6 +79,9 @@ Reading $AV = V\Lambda$ column by column gives $Av_i = \lambda_iv_i$: the column
 To apply $A$ to $x$, write $x$ in the eigenvector basis, $c = V^{-1}x$; scale each coordinate, $\Lambda c$; return to standard coordinates, $V\Lambda c$. Repeating $A$ $k$ times repeats only the middle step:
 
 $$A^k = (V\Lambda V^{-1})(V\Lambda V^{-1})\cdots(V\Lambda V^{-1}) = V\Lambda^kV^{-1}, \qquad \Lambda^k = \operatorname{diag}(\lambda_1^k, \dots, \lambda_n^k).$$
+
+> [!tip] In plain words
+> Each $V^{-1}$ meets the $V$ of the next copy and the two cancel, so one change of axes remains at each end. In the middle, raise each stretching factor to the power $k$: a factor 2 applied 10 times is 1024.
 
 ```mermaid
 flowchart LR
@@ -103,6 +109,9 @@ For $P = \begin{pmatrix} 1 - a & a \\ b & 1 - b \end{pmatrix}$ ($0 < a + b < 2$)
 
 $$P^k = \frac{1}{a + b}\begin{pmatrix} b & a \\ b & a \end{pmatrix} + \frac{(1 - a - b)^k}{a + b}\begin{pmatrix} a & -a \\ -b & b \end{pmatrix}.$$
 
+> [!tip] In plain words
+> The chances after $k$ steps are a fixed part, the same whatever the starting state, plus a part that fades. With $a = 0.1$ and $b = 0.3$, the fading part is multiplied by 0.6 at each step: after 5 steps, about 8 % of it is left.
+
 The first term has identical rows, the stationary distribution $\pi = \big(\tfrac{b}{a + b}, \tfrac{a}{a + b}\big)$; the second decays like $\lambda_2^k$.[^6041][^strang] For the gene switching on and off of [[Eigenvalues and Eigenvectors#Worked example]] ($a = 0.1$, $b = 0.2$): $\pi = (2/3, 1/3)$ and the deviation shrinks by 0.7 per hour. If $a + b > 1$, $\lambda_2 < 0$ and the chain overshoots, alternating around $\pi$.
 
 ### Repeated substitution: Jukes-Cantor in discrete steps
@@ -116,6 +125,11 @@ because the two projections are idempotent and multiply to zero. The probability
 $$P_{\text{same}}(k) = \tfrac14 + \tfrac34(1 - 4\alpha)^k,$$
 
 which decays from 1 to the saturation value $\tfrac14$: beyond a certain divergence, two sequences are no more similar than random ones, which is why observed differences must be corrected into distances ([[Jukes-Cantor Model]]). The continuous-time version replaces $(1 - 4\alpha)^k$ by $e^{-4\mu t/3}$, the eigenvalue $-\tfrac43\mu$ of the rate matrix entering through $e^{\lambda t}$ ([[Matrix Exponential]]).[^yang]
+
+> [!tip] In plain words
+> Split the table into an even mix, where each base has one chance in four, and what remains. A step leaves the even mix unchanged and multiplies the rest by $1 - 4\alpha$. After many steps only the even mix is left.
+>
+> With no step, the base is certainly the same: one quarter plus three quarters makes 1. The three quarters fade step after step, while the quarter stays: the chance of a match by luck among four bases. With $\alpha = 0.01$, 10 steps give about 0.75.
 
 ## Advanced (L3)
 

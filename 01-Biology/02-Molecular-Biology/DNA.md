@@ -95,6 +95,8 @@ sources:
 - A strand is a word $s = s_1 s_2 \dots s_n \in \Sigma^n$ over $\Sigma = \{A, C, G, T\}$, written 5' → 3'; $n = |s|$ is its length.
 - With the complement $c$ of [[Nucleotide#Mathematical representation]], the **reverse complement** is
 $$\mathrm{rc}(s)_i = c(s_{n+1-i}), \quad i = 1, \dots, n.$$
+  > [!tip] In plain words
+  > Read the strand backward and swap each letter for its partner (A with T, C with G). The first letter of the result is the partner of the last letter of $s$. For example, AACG becomes CGTT.
 - Properties: $\mathrm{rc}(\mathrm{rc}(s)) = s$ (involution) and $\mathrm{rc}(uv) = \mathrm{rc}(v)\,\mathrm{rc}(u)$ for concatenated words $u, v$.
 - A duplex is the unordered pair $\{s, \mathrm{rc}(s)\}$. Writing $\#_x(s)$ for the count of base $x$ in $s$, complementarity gives $\#_A(\mathrm{rc}(s)) = \#_T(s)$, so the duplex totals satisfy $\#_A = \#_T$ and $\#_G = \#_C$: **Chargaff's parity rule is a theorem of the model**, true for the duplex, not for each strand separately.
 - **GC content** $\mathrm{GC}(s) = \dfrac{\#_G(s) + \#_C(s)}{n}$, and $\mathrm{GC}(\mathrm{rc}(s)) = \mathrm{GC}(s)$ because $c$ swaps G and C.

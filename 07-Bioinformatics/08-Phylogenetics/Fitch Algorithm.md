@@ -62,12 +62,18 @@ $$
 c_v(x) = g_l(x) + g_r(x), \qquad g_w(x) = \min_{y} \big( c_w(y) + \mathbf{1}[x \ne y] \big).
 $$
 
+> [!tip] In plain words
+> For each child, pick the cheapest state $y$, paying 1 more if it differs from the state $x$ of the parent. The cost of the node is the sum for its two children, so the table fills from the leaves up to the root.
+
 **Fitch's sets are the argmins.** Define $S_v = \arg\min_x c_v(x)$. Taking $y = x$ costs $c_w(x)$, equal to $m_w$ if and only if $x \in S_w$; taking $y \in S_w$, $y \neq x$, costs $m_w + 1$. Hence
 
 $$
 g_w(x) = m_w + \mathbf{1}[x \notin S_w], \qquad
 c_v(x) = m_l + m_r + \mathbf{1}[x \notin S_l] + \mathbf{1}[x \notin S_r].
 $$
+
+> [!tip] In plain words
+> If $x$ is one of the best states of a child, that child costs its minimum; if not, exactly 1 more. So the node pays 0, 1 or 2 extra changes, depending on how many of its two children disagree with $x$.
 
 The minimum over $x$ is $m_l + m_r$, reached exactly on $S_l \cap S_r$, if that intersection is non-empty; otherwise it is $m_l + m_r + 1$, reached on $S_l \cup S_r$. These are Fitch's rules, and the root's $m$ is the minimum number of changes for the column. The whole $c_v$ table never needs to be stored: the set $S_v$ and the counter carry all the information.
 

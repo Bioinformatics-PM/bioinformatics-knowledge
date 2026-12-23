@@ -74,6 +74,9 @@ The squeeze theorem: if $g \le f \le h$ near $a$ and $\lim g = \lim h = L$, then
 
 $$\lim_{n\to\infty}\left(1 + \frac{x}{n}\right)^n = e^x .$$
 
+> [!tip] In plain words
+> Split a growth of 100 % ($x = 1$) into smaller and smaller steps, each applied to the current total. In 1 step the amount is multiplied by 2, in 10 steps by 2.594, in 1000 steps by 2.717. It does not explode: it settles on $e$.
+
 This is a limit of the form "$1^\infty$": the base tends to 1 while the exponent explodes, and the two effects balance. Biological reading: a quantity that grows by a fraction $x/n$ in each of $n$ sub-steps grows by the factor $e^x$ when the steps become continuous ([[Exponential Growth]]).
 
 **Rare events: binomial to Poisson.** With $x = -\lambda$, $(1 - \lambda/n)^n \to e^{-\lambda}$. This is the one non-trivial limit in the proof that the $\mathrm{Bin}(n, \lambda/n)$ probabilities converge to the Poisson ones, $\binom{n}{k}(\lambda/n)^k(1-\lambda/n)^{n-k} \to e^{-\lambda}\lambda^k/k!$; the derivation is in [[Poisson Distribution#Mathematical representation]] and is not repeated here.[^blitz] For $k = 0$ it reads: the probability that none of $n$ independent opportunities, each of probability $\lambda/n$, produces an event tends to $e^{-\lambda}$.
@@ -114,6 +117,9 @@ With quantifiers read as in [[Predicate Logic]]:
 Key limits reused across the curriculum (proved in this note or in [[Differentiation Rules]]):
 
 $$\lim_{u\to 0}\frac{\ln(1 + u)}{u} = 1, \qquad \lim_{u\to 0}\frac{e^u - 1}{u} = 1, \qquad \lim_{n\to\infty}\Big(1 + \frac{x}{n}\Big)^n = e^x, \qquad \lim_{n\to\infty} \frac{n^k}{a^n} = 0 \ \ (a > 1).$$
+
+> [!tip] In plain words
+> For a tiny $u$, both $\ln(1 + u)$ and $e^u - 1$ are nearly equal to $u$: for 0.01 they give 0.00995 and 0.01005. The third limit is growth split into ever smaller steps. The last says that an exponential always ends up outrunning a power.
 
 The first two are the derivatives of $\ln$ at 1 and of $\exp$ at 0.
 

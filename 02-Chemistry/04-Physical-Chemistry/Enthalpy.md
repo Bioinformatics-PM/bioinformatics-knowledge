@@ -73,6 +73,9 @@ $$\mathrm{C_2H_6(g) + \tfrac{7}{2}\,O_2(g) \longrightarrow 2\,CO_2(g) + 3\,H_2O(
 
 (computed below from tabulated data). Doubling every coefficient doubles $\Delta H$; writing the reaction backward changes its sign; physical states must be stated, because $\mathrm{H_2O(l)}$ and $\mathrm{H_2O(g)}$ differ by the enthalpy of vaporization.[^chem5]
 
+> [!tip] In plain words
+> One mole of ethane burns with 3.5 moles of oxygen and gives two moles of carbon dioxide and three of water. The minus sign means that heat is given off. The half is allowed because the numbers count moles, not single molecules.
+
 ### Hess's law
 
 Because $H$ is a state function, $\Delta H$ depends only on the initial and final states, not on the path: if a reaction is the sum of several steps, its $\Delta H$ is the sum of theirs (**Hess's law**).[^chem5]
@@ -90,11 +93,17 @@ The practical form uses **standard enthalpies of formation** $\Delta H_f^\circ$:
 
 $$\Delta H^\circ_{\text{rxn}} = \sum_{\text{products}} n\,\Delta H_f^\circ - \sum_{\text{reactants}} n\,\Delta H_f^\circ .$$
 
+> [!tip] In plain words
+> Imagine taking the reactants apart into elements, then building the products from them. Add up the formation values of the products, each times its coefficient, and subtract those of the reactants. With $-500$ and $-200$ (invented), the reaction gives $-300$: heat is released.
+
 ### Bond enthalpies
 
 Breaking a bond always costs energy; forming one releases it ([[Chemical Bond]]). With average **bond energies** $D$ (gas phase), a reaction enthalpy can be estimated as[^chem7]
 
 $$\Delta H \approx \sum D(\text{bonds broken}) - \sum D(\text{bonds formed}).$$
+
+> [!tip] In plain words
+> Pay to break the old bonds, get paid for the new ones. With the table below, two H₂ and one O₂ cost 1,370 kJ to break, and the four O-H bonds of two waters return 1,856. The result is $-486$ kJ: heat is given off.
 
 | Bond | H–H | C–H | C–C | C=C | C=O | O–H | O=O |
 |---|---:|---:|---:|---:|---:|---:|---:|

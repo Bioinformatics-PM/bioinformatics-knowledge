@@ -82,6 +82,9 @@ Example: $f(x) = x^3 - 3x$ on $[-2, 3]$. $f'(x) = 3x^2 - 3 = 0$ at $x = \pm 1$, 
 
 $$\ell(p) = k\ln p + (n - k)\ln(1 - p), \qquad \ell'(p) = \frac{k}{p} - \frac{n - k}{1 - p} = \frac{k - np}{p(1 - p)}$$
 
+> [!tip] In plain words
+> In the last fraction the bottom is always positive, so the sign of the slope comes from $k - np$ alone. With 3 successes in 10 trials, the curve climbs while $p$ is below 0.3 and descends above it: the top is at 0.3.
+
 ([[Differentiation Rules]]). For $0 < k < n$:
 
 1. **Critical point.** $\ell'(p) = 0 \iff k - np = 0 \iff p = k/n$.
@@ -105,6 +108,9 @@ Hence $\hat p = k/n$: the maximum likelihood estimate of a binomial proportion i
 $$-\frac{1}{\ell''(\hat p)} = \frac{\hat p(1 - \hat p)}{n},$$
 
 which is the variance of the estimator $k/n$, $\frac{np(1 - p)}{n^2}$ ([[Binomial Distribution]]),[^blitz4] evaluated at $\hat p$. A sharply peaked log-likelihood (large $n$) pins $p$ down; a flat one does not. The general version of this link is [[Fisher Information]].
+
+> [!tip] In plain words
+> $\ell''$ says how sharply the curve bends at its top. Turned upside down, with its sign changed, it gives the estimated variance of $\hat p$. With $\hat p = 0.5$, 100 trials give 0.0025, and 400 trials give four times less.
 
 ## Advanced (L3)
 

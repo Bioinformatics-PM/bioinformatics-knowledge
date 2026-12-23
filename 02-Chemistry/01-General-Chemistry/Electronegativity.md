@@ -77,6 +77,9 @@ The trend follows the [[Periodic Table]]: across period 2, C < N < O < F as the 
 
 $$|\boldsymbol{\mu}| = 2\,\mu_b \cos(\theta/2).$$
 
+> [!tip] In plain words
+> Picture two equal arrows leaving the same atom. Their sideways parts cancel, and only the parts along the middle line add up. The wider the angle, the less is left: at 90° the total is about 1.41 times one arrow, at 120° exactly one arrow.
+
 At 180° (CO₂) this is 0; at water's 104.5°[^c2e82] it is $1.22\,\mu_b$. Symmetric shapes with identical outer atoms (linear AX₂, trigonal planar AX₃, tetrahedral AX₄) are always nonpolar; replacing one outer atom (CH₃Cl instead of CH₄) or adding lone pairs (NH₃, H₂O) breaks the cancellation.[^c2e76]
 
 **Partial charges are not formal charges.** $\delta+$ and $\delta-$ describe how shared electrons are actually distributed; the formal charge of a [[Lewis Structure]] is a bookkeeping count that splits every bond equally. In NH₄⁺ the formal charge +1 sits on N, yet N is more electronegative than H, so the positive charge is carried mostly by the hydrogens.

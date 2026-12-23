@@ -69,6 +69,9 @@ The entropy computed from observed frequencies (the plug-in estimate) is biased 
 
 $$e(n) \approx \frac{s - 1}{2 n \ln 2} \text{ bits},$$
 
+> [!tip] In plain words
+> The larger the alphabet and the fewer the sequences, the larger the overestimate. Twice as many sequences halve it. The $\ln 2$, about 0.69, only converts the result into bits.
+
 0.22 bits for 10 DNA sequences, 1.37 bits for 10 protein sequences. The simulation below checks it. Subtracting such a correction can make a logo built from very few sequences flat.[^schneider]
 
 ## Advanced (L3)
@@ -83,6 +86,9 @@ $$e(n) \approx \frac{s - 1}{2 n \ln 2} \text{ bits},$$
 Let $\Sigma$ be the alphabet ($s = |\Sigma|$), $n$ the number of aligned sequences, $n_{b,\ell}$ the count of letter $b$ at position $\ell$ and $f(b,\ell) = n_{b,\ell}/n$.
 
 $$H(\ell) = -\sum_{b \in \Sigma} f(b,\ell) \log_2 f(b,\ell), \qquad R(\ell) = \log_2 s - \big(H(\ell) + e(n)\big), \qquad h(b,\ell) = f(b,\ell)\, R(\ell).$$
+
+> [!tip] In plain words
+> Measure how mixed the column is ($H$), then subtract it, with the correction, from the maximum possible: this is the height $R$ of the stack. Each letter takes a part equal to its frequency. Uncorrected, an all-A DNA column is an A of 2 bits.
 
 $0 \le H(\ell) \le \log_2 s$, so without correction $0 \le R(\ell) \le \log_2 s$. The information of a site of width $w$ is $R_{\text{site}} = \sum_{\ell=1}^{w} R(\ell)$.
 

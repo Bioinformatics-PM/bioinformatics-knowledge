@@ -112,6 +112,9 @@ $$\mathrm{route}(f, j, \ell, a, r) = \begin{cases} \text{gold} & f \wedge j \wed
 
 whose six cases partition the input space. A prevalence like "28 % OA" is estimated from a random sample of $n$ articles of which $k$ are open: $\hat p = k/n$, with approximate 95 % interval $\hat p \pm 1.96\sqrt{\hat p(1-\hat p)/n}$ ([[Confidence Interval]]). Halving the interval width requires four times as many articles.
 
+> [!tip] In plain words
+> Read it as a chain of yes or no questions. Free at the publisher: the type of journal decides, then the fee or the license. Not free: a repository copy makes it green, no copy makes it closed.
+
 ## Computational representation
 
 ```python

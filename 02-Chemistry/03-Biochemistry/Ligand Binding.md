@@ -67,6 +67,9 @@ Binding is dynamic. With association rate constant $k_{on}$ (M⁻¹ s⁻¹) and 
 
 $$K_d = \frac{k_{off}}{k_{on}}.$$
 
+> [!tip] In plain words
+> Divide how fast the pair falls apart by how readily it forms. A pair that forms readily and separates slowly has a small $K_d$, that is, tight binding. With $k_{off} = 0.01$ per second and $k_{on} = 10^6$, $K_d$ is $10^{-8}$ M.
+
 A complex lives on average $1/k_{off}$ before falling apart. Two ligands with the same $K_d$ can differ a thousandfold in how fast they bind and leave.
 
 ### The hyperbolic binding curve
@@ -80,6 +83,9 @@ where $[\mathrm{L}]$ is the **free** ligand concentration. When ligand is in lar
 - $\theta = 1/2$ exactly when $[\mathrm{L}] = K_d$.
 - At low concentration $\theta \approx [\mathrm{L}]/K_d$: occupancy is proportional to concentration.
 - Saturation is slow: $\theta = 0.9$ needs $9K_d$ and $\theta = 0.99$ needs $99K_d$. Going from 10 % to 90 % takes an 81-fold change of concentration, whatever the affinity ([[Two-State Model]]).
+
+> [!tip] In plain words
+> This is the share of protein that carries a ligand. Adding ligand always helps, but less and less, because fewer sites are empty. With $K_d = 10$, a free concentration of 10 fills 50 % of the sites, 30 fills 75 % and 70 fills 87.5 %.
 
 ![[ligand-binding-hyperbola-linear-log.svg]]
 
@@ -95,6 +101,9 @@ From $\Delta G^\circ = -RT\ln K_a$ ([[Chemical Equilibrium]]) with standard conc
 
 $$\Delta G^\circ_{\text{bind}} = RT\ln\frac{K_d}{c^\circ}.$$
 
+> [!tip] In plain words
+> Tight binding means a small $K_d$. When it is below 1 M, the ratio is less than 1 and its ln is negative, and so is the free energy: binding is favorable under standard conditions. The smaller $K_d$, the more negative the energy.
+
 At 25 °C every tenfold gain in affinity is worth $RT\ln 10 = 5.71$ kJ/mol, and $K_d$ of 1 mM, 1 µM and 1 nM correspond to −17.1, −34.2 and −51.4 kJ/mol (Computational representation). Two consequences guide compound design:
 
 - **Selectivity is a ratio.** A compound with $K_d$ 2 nM on its target and 200 nM on a related protein occupies 91 % and 9 % of them at 20 nM free concentration (Worked example).
@@ -107,6 +116,9 @@ At 25 °C every tenfold gain in affinity is worth $RT\ln 10 = 5.71$ kJ/mol, and 
 If the protein concentration is not small compared with $K_d$, bound ligand depletes the free pool. With totals $P_t$ and $L_t$, conservation and the definition of $K_d$ give a quadratic whose physical root is
 
 $$[\mathrm{PL}] = \frac{s - \sqrt{s^2 - 4P_tL_t}}{2}, \qquad s = P_t + L_t + K_d.$$
+
+> [!tip] In plain words
+> This gives the exact amount of complex from the totals, with no need to know the free ligand. With totals of 2 and 3 and $K_d = 2$, $s$ is 7 and the square root is 5, so 1 complex forms: half the protein is bound.
 
 At half saturation the free ligand is $K_d$ and the bound ligand is $P_t/2$, so the **total** ligand needed is $L_{t,1/2} = K_d + P_t/2$. When $P_t \gg K_d$ the curve no longer reports $K_d$ at all: it is a stoichiometric titration whose midpoint measures $P_t$. With 1 µM protein and $K_d = 10$ nM, half saturation needs 0.51 µM total ligand, and the naive formula applied to total ligand predicts 98 % occupancy there. To measure a $K_d$, the protein concentration must be at or below it. Dilution artefacts in pull-down assays are the same equilibrium shifting ([[Le Chatelier's Principle]]).
 

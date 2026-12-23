@@ -69,6 +69,9 @@ $$o \ge \ell_{\min} \quad\text{and}\quad \mathrm{Ham}\big(u[d, L),\, v[0, o)\big
 
 where $\mathrm{Ham}$ counts mismatching positions ([[Hamming Distance]]). The **overlap graph** has the reads as vertices and an edge $u \to v$ labelled $d_{uv}$ for each overlap (the smallest $d$, i.e. the longest overlap, if several pass).
 
+> [!tip] In plain words
+> Two conditions for $v$ to continue $u$: the common stretch is long enough, and the end of $u$ and the beginning of $v$ disagree on at most a fraction $\varepsilon$ of it. With 40 bases in common and 5 %, up to 2 differences.
+
 **Layout as a Hamiltonian path.** If every read is in the genome once and overlaps are exact, the order of the reads along the genome is a path that visits every vertex exactly once: a [[Hamiltonian Path]].[^compeau] Deciding whether a graph has one is NP-complete,[^clrs] so no efficient exact algorithm is known ([[NP-Completeness]]).
 
 **Transitive reduction.** If $u \to v$, $v \to w$ and $u \to w$ with $d_{uw} = d_{uv} + d_{vw}$, the edge $u \to w$ adds no layout information: it is **transitive**. Removing all transitive edges gives Myers's **string graph**, computable in expected linear time.[^myers]
@@ -78,6 +81,9 @@ where $\mathrm{Ham}$ counts mismatching positions ([[Hamming Distance]]). The **
 **Consensus.** For a layout $\{(r, p_r)\}$ (read $r$ at offset $p_r$), column $j$ receives the bases $r[j - p_r]$ of the reads covering it, and the consensus is
 
 $$c_j = \arg\max_{b \in \{A, C, G, T\}} \big|\{ r : p_r \le j < p_r + L,\ r[j - p_r] = b \}\big|.$$
+
+> [!tip] In plain words
+> A vote. In each column, look at all the reads that cover it, count each base (that is what the bars do), and keep the most frequent one. With G, G, T, G, G, the consensus is G and the isolated error disappears.
 
 ## Algorithm
 

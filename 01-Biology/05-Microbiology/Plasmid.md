@@ -105,9 +105,15 @@ Strand-displacement replication is associated with the IncQ family of broad-host
 
 $$\ell = 2 \cdot 2^{-N} = 2^{1-N}.$$
 
+> [!tip] In plain words
+> Like tossing $N$ coins and getting all heads or all tails: each has chance $2^{-N}$, and there are two ways to do it. With 4 copies it happens in 1 division out of 8, with 10 copies in about 1 out of 500.
+
 Without fitness differences, plasmid-bearing cells $P_g$ and plasmid-free cells $F_g$ follow $P_{g+1} = (2 - \ell) P_g$ and $F_{g+1} = 2F_g + \ell P_g$, so the bearing fraction after $g$ generations is
 
 $$p_g = \frac{P_g}{P_g + F_g} = \left(1 - \frac{\ell}{2}\right)^g .$$
+
+> [!tip] In plain words
+> Every generation multiplies the share of carriers by the same number, a little below 1, so small losses pile up. Starting with carriers only and losing 2 % per division ($\ell = 0.02$), about 37 % of the cells still carry the plasmid after 100 generations.
 
 With $N = 2$, $\ell = 0.5$: the model implies that a low-copy plasmid persisting in a population must segregate better than at random or be selected for.
 

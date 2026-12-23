@@ -113,6 +113,9 @@ x \text{ and } y \text{ are }
 \end{cases}
 $$
 
+> [!tip] In plain words
+> Go center by center and count the differences, $d$. None means the same molecule, all of them mirror images, anything in between diastereomers. With three centers, RRR and SSS are mirror images, while RRR and RRS differ at one center and are epimers.
+
 Every stereoisomer therefore has one enantiomer, $k$ epimers and $\sum_{d=1}^{k-1} \binom{k}{d} = 2^k - 2$ diastereomers ([[Binomial Coefficient]]). For the aldohexoses ($k = 4$): 1 enantiomer, 4 epimers, 14 diastereomers.
 
 **Symmetry.** If the constitution has a symmetry operation $g$ (one that permutes stereocenters, such as turning a symmetric chain end for end), $x$ and $g(x)$ describe the same molecule. Molecules are then the orbits of the group $G$ of such operations, counted by Burnside's lemma:
@@ -121,11 +124,17 @@ $$N = \frac{1}{|G|} \sum_{g \in G} |\mathrm{Fix}(g)|,$$
 
 where $\mathrm{Fix}(g)$ is the set of vectors that $g$ leaves unchanged. A stereoisomer is **meso** (achiral) when its mirror image lies in its own orbit.
 
+> [!tip] In plain words
+> For each symmetry operation, including doing nothing, count the vectors it leaves unchanged. The average of these counts is the number of different molecules. With 4 vectors and one turn that leaves 2 of them unchanged, the average of 4 and 2 gives 3 molecules.
+
 **Alditols.** Write the OH sides of the $m$ inner carbons of a Fischer projection as a word $s \in \{L, R\}^m$, and $\bar{s}$ for the word with L and R swapped. The mirror image is $\mu(s) = \bar{s}$. Both ends are CH₂OH, so turning the projection 180° in its plane gives the same molecule: $\rho(s)_i = \bar{s}_{m+1-i}$. The alditol is meso when $\mu(s) = \rho(s)$, that is $s_i = s_{m+1-i}$ for every $i$: **the OH pattern is a palindrome**, a cousin of the reverse palindromes of [[DNA#Mathematical representation]]. With $G = \{e, \rho\}$: $|\mathrm{Fix}(e)| = 2^m$; $\rho$ fixes $2^{m/2}$ words when $m$ is even (first half free, second half forced) and none when $m$ is odd (the middle letter would have to equal its own swap). Hence
 
 $$N(m) = \frac{2^m + 2^{m/2}}{2} \ \ (m \text{ even}), \qquad N(m) = 2^{m-1} \ \ (m \text{ odd}),$$
 
 so 10 hexitols ($m = 4$) and 4 pentitols ($m = 3$).
+
+> [!tip] In plain words
+> Each inner carbon has its OH on the left or the right: $2^m$ words. Turning the drawing upside down pairs most of them two by two, so about half remain. The extra term adds the words that are their own partner: $m = 2$ gives 3 alditols.
 
 ## Computational representation
 

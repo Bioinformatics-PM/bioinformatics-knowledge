@@ -97,6 +97,10 @@ In the canonical ensemble the energy fluctuates, with $\operatorname{Var}(E) = k
 
 An experiment on $1\ \mu$L of a $1\ \mu$M solution measures, at one instant, $10^{-6}\ \text{L} \times 10^{-6}\ \text{M} \times N_A = 6 \times 10^{11}$ molecules:[^nist] an **ensemble average**. A molecular dynamics run, a Markov chain or a single-molecule experiment ([[Optical Tweezers]]) follows **one** system in time and reports a **time average**
 $$\bar{A}_\tau = \frac{1}{\tau}\int_0^\tau A(x(t))\,dt.$$
+
+> [!tip] In plain words
+> Follow one system, add up the value of $A$ over all instants (this is what ∫ does), and divide by the duration $\tau$. If $A$ is 1 when a channel is open and 0 when closed, 30 seconds open out of 100 give 0.3.
+
 The **ergodic hypothesis** states that $\bar A_\tau \to \langle A\rangle$ as $\tau\to\infty$: given enough time, one trajectory visits every accessible region in proportion to its equilibrium probability. Molecular simulation relies on it.[^frenkel] It fails in practice whenever the run is shorter than the time needed to cross the barriers between important states: with an Arrhenius waiting time $\tau_{\text{cross}} \propto e^{\Delta G^\ddagger/k_BT}$ ([[Activation Energy]]), each extra $10\,k_BT$ of barrier multiplies it by $e^{10} \approx 22{,}000$. A trajectory stuck in one basin estimates the average **within that basin**, with error bars that look small because they measure only the noise inside it (Computational representation).
 
 ### Bio: which ensemble a simulation samples

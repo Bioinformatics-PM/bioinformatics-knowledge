@@ -118,6 +118,8 @@ Homology is a statement about sequences **or parts of them**. A protein made of 
 - **Identity** of a pairwise alignment with columns $1, \dots, L$, of which $m$ are identical residue pairs, $L_{\text{pairs}}$ are gap-free columns, and ungapped lengths $n_x, n_y$:
 $$\mathrm{id}_{\text{col}} = \frac{m}{L}, \qquad \mathrm{id}_{\text{pairs}} = \frac{m}{L_{\text{pairs}}}, \qquad \mathrm{id}_{\text{short}} = \frac{m}{\min(n_x, n_y)}.$$
 These differ for the same alignment; a reported identity must name its denominator.
+  > [!tip] In plain words
+  > The same count of identical pairs, divided by three different lengths. With 40 identical pairs, 100 columns, 80 of them without a gap, and a shorter sequence of 85 letters, the identity is 40 %, 50 % or 47 %.
 - **Chance identity.** For unrelated sequences with independent residues of frequencies $p_a$, an aligned pair is identical with probability $\sum_a p_a^2$: $4 \times (1/4)^2 = 1/4$ for uniform DNA, $1/20$ for uniform proteins.
 - **Significance.** Search tools convert a score $S$ into the expected number $E$ of chance alignments scoring at least $S$ in the search space; homology is inferred when $E$ is small ([[E-Value]]).
 

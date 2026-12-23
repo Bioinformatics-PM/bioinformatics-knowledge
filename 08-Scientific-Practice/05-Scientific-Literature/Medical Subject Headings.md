@@ -109,6 +109,11 @@ and the result sets of the field tags are
 
 $$R(d[\mathrm{mh}]) = \bigcup_{d' \in E(d)} I(d'), \qquad R(d[\mathrm{mh{:}noexp}]) = I(d) \subseteq R(d[\mathrm{mh}]).$$
 
+> [!tip] In plain words
+> Take a heading and collect everything filed below it in the tree, itself included, like opening a folder with all its subfolders. A heading filed in several places brings along what is below it in each place.
+>
+> The normal search gathers the records tagged with the heading or with any narrower heading below it. With noexp, only the records tagged with the heading itself remain, so the result is never larger.
+
 The lowest common ancestor of two tree numbers is their longest common block prefix. A concept block $c$ with headings $h_i$ and text words $w_j$ retrieves $R(c) = \bigcup_i R(h_i) \cup \bigcup_j R(w_j)$, and the query is $\bigcap_c R(c)$ ([[Set]]).
 
 ## Computational representation

@@ -109,6 +109,9 @@ where $u$ is the 5' UTR, $v$ the 3' UTR, $k$ the tail length, and the CDS $c$ sa
 - its last codon is in $T$ and none of its first $\ell - 1$ codons is;
 - under the strict scanning model, the first occurrence of $AUG$ in $m$ starts at position $|u| + 1$.
 
+> [!tip] In plain words
+> An mRNA is four pieces glued end to end: a leading untranslated part, the coding part, a trailing untranslated part, and a tail of $k$ letters A. Here the dots mean "followed by", not "times".
+
 The protein has $\ell - 1$ residues and $|m| = |u| + 3\ell + |v| + k$. These conditions are checked codon by codon from left to right, so recognizing this anatomy needs only a finite-state scan ([[State Machine]], [[Regular Expression]]).
 
 **Level of an mRNA.** If mRNA molecules are made at a constant rate $k_s$ (molecules per unit time) and each is degraded with probability rate $k_d$, the number $M(t)$ follows
@@ -116,6 +119,9 @@ The protein has $\ell - 1$ residues and $|m| = |u| + 3\ell + |v| + k$. These con
 $$\frac{dM}{dt} = k_s - k_d M, \qquad M^* = \frac{k_s}{k_d}, \qquad t_{1/2} = \frac{\ln 2}{k_d},$$
 
 and after a change in $k_s$, $M$ approaches the new steady state $M^*$ exponentially with the same half-life ([[Ordinary Differential Equation]]). Stable mRNAs accumulate to higher levels but respond more slowly.
+
+> [!tip] In plain words
+> Production is constant, while losses grow with the number present, so the level settles where the two are equal. With 10 molecules made per hour and a loss rate of 0.5 per hour, that is 20 molecules. The half-life depends only on the loss rate.
 
 ## Computational representation
 

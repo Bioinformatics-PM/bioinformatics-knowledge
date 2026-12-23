@@ -130,9 +130,15 @@ Erythrocytes circulate for about 120 days before macrophages remove them.[^ap18]
 $$\pi(v) = \{\ell \in L : \ell \text{ is reachable from } v\},$$
 and an edge $(u, v)$ always satisfies $\pi(v) \subsetneq \pi(u)$ (strict restriction). The **last shared progenitor** of two types is their lowest common ancestor.
 
+> [!tip] In plain words
+> The potency of a cell is the list of mature types it can still become. Follow every arrow down from it and write down the endpoints reached. The root reaches them all; a mature cell reaches only itself.
+
 **Fate probabilities and amplification.** Let $p_{uv}$ be the probability that a cell at node $u$ commits to child $v$ ($\sum_v p_{uv} = 1$), and $a_\ell$ the number of mature cells produced per committed precursor of leaf $\ell$ (for $k$ symmetric divisions, $a_\ell = 2^k$). The expected output of type $\ell$ per commitment event at the root is
 $$O_\ell = a_\ell \prod_{(u,v) \in \text{path}(\text{root}, \ell)} p_{uv},$$
 and the composition of the output is $O_\ell / \sum_m O_m$. Choices are probabilities along paths, as in an [[Absorbing Markov Chain]] whose absorbing states are the mature types.
+
+> [!tip] In plain words
+> Multiply the probabilities of each choice along the path to the cell type (that is Π), then multiply by the number of cells made at the end. Choices of 0.5 and 0.2, then 1,000 cells per precursor, give 100 cells on average.
 
 **Steady state.** For a cell type with $N$ cells in circulation and mean lifespan $T$, production must equal removal: $R = N / T$.
 

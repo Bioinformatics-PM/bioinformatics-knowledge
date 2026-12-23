@@ -100,6 +100,8 @@ If all lineages evolve at the same rate, every leaf lies at the same distance fr
 - **Pulley principle**: for two leaves with states $x$ and $y$ and a root at distances $a$ and $b$ from them, with stationary frequencies $\pi$ and transition probabilities $P(t)$,
 $$P(x, y) = \sum_z \pi_z P_{zx}(a) P_{zy}(b) = \pi_x \sum_z P_{xz}(a) P_{zy}(b) = \pi_x P_{xy}(a + b),$$
 using reversibility $\pi_z P_{zx}(a) = \pi_x P_{xz}(a)$ and then Chapman-Kolmogorov. The probability depends on $a + b$ only: sliding the root along the path changes nothing. Applied branch by branch, the same argument shows that the likelihood of a whole tree is root-independent.[^f81]
+  > [!tip] In plain words
+  > The chance of seeing $x$ and $y$, added up over all the possible ancestors $z$. Because the model looks the same run backward, climbing from $x$ to the ancestor and going down to $y$ is one single walk of length $a + b$.
 
 ## Computational representation
 

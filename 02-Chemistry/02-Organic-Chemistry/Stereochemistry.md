@@ -88,6 +88,9 @@ sources:
 
 $$V = u_1 \cdot (u_2 \times u_3) = \det\,[\,u_1 \; u_2 \; u_3\,].$$
 
+> [!tip] In plain words
+> The three arrows from the center to the substituents span a slanted box, and $V$ is its volume. The sign tells which way the three arrows turn, like a right or a left hand: that sign, not the size, separates the two mirror forms.
+
 Under a motion, $V \mapsto \det(Q)\, V$: a rotation keeps the sign, a reflection flips it. Exchanging two substituents swaps two columns and also flips the sign. The sign of $V$ for a fixed priority order of the substituents therefore labels the configuration ([[Chirality]] turns it into R or S).
 
 **Chiral object.** An object is chiral when no proper motion maps it onto its mirror image; for a molecule, conformational changes are allowed in that search.

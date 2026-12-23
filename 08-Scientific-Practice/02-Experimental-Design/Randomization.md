@@ -100,11 +100,17 @@ It guarantees that the treatment is independent of every pre-existing property o
 
 $$E[\bar z_T - \bar z_C] = 0, \qquad \operatorname{Var}(\bar z_T - \bar z_C) = S_z^2 \left( \frac{1}{n_T} + \frac{1}{n_C} \right).$$
 
+> [!tip] In plain words
+> Draw the groups at random again and again: on average, they have the same mean for any property, even one that nobody measured. A single draw can still be uneven, but the typical gap shrinks as the groups grow.
+
 If $z$ shifts the outcome by $\beta z$, the bias of a given allocation is $\beta(\bar z_T - \bar z_C)$: zero on average, with a spread that shrinks like $1/\sqrt{n}$, and of the same form as the noise that the test's standard error already includes. In potential-outcome terms, the treatment indicator is independent of $(Y(0), Y(1))$ ([[Causality]]).[^holland]
 
 **A binary covariate.** If $K$ of the $n$ units carry a feature (female, older passage), the number $J$ in the treated group is hypergeometric ([[Hypergeometric Distribution]]):
 
 $$P(J = j) = \frac{\binom{K}{j}\binom{n - K}{n_T - j}}{\binom{n}{n_T}}.$$
+
+> [!tip] In plain words
+> Count the ways to place exactly $j$ of the marked units in the treated group, and divide by the number of possible groups. With 10 units, 4 of them marked and 5 treated, the even split (2 and 2) happens 48 % of the time.
 
 ## Computational representation
 

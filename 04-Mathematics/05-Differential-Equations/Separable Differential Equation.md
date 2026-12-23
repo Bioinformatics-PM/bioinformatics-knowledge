@@ -46,6 +46,9 @@ $$\frac{dy}{dt} = g(t)\,h(y),$$
 
 the product of a function of $t$ alone and a function of $y$ alone. **Separation of variables** solves it: where $h(y) \neq 0$, rewrite it as $\frac{dy}{h(y)} = g(t)\,dt$ and integrate both sides, giving $H(y) = G(t) + C$ with $H' = 1/h$ and $G' = g$; then solve for $y$ if possible and fix $C$ with the initial condition.[^os43] Each zero $y^*$ of $h$ gives a constant solution $y = y^*$, which the division by $h(y)$ removes and which must be added back.
 
+> [!tip] In plain words
+> The speed of change is a product of two factors: one depends only on the moment, the other only on the current amount. A plant that grows in proportion to "sunlight today" times "size so far" is of this kind.
+
 ## Why it matters
 
 - **Half-lives.** Every first-order decay, of an mRNA after transcription shut-off, a protein after a pulse-chase, an isotope or a drug, is $A' = -kA$, solved by separation; $t_{1/2} = \ln 2/k$ is read off the solution ([[Rate Law]], [[Radioactive Decay]]).
@@ -62,6 +65,9 @@ Let $y(t)$ be a solution with $h(y(t)) \neq 0$ and let $H$ be an antiderivative 
 $$\frac{d}{dt}H(y(t)) = \frac{y'(t)}{h(y(t))} = g(t),$$
 
 so $H(y(t))$ and $G(t)$ have the same derivative and differ by a constant ([[Antiderivative]]). Writing $dy/h(y) = g\,dt$ is shorthand for this argument, which is the substitution rule run backwards ([[Integration by Substitution]]).
+
+> [!tip] In plain words
+> The speed of $y$ is $g$ times $h$, so dividing by $h$ leaves $g(t)$ alone. Seen through $H$, the complicated evolution of $y$ becomes a plain accumulation of $g$ over time.
 
 ```mermaid
 flowchart LR
@@ -90,9 +96,15 @@ $N' = rN(1 - N/K)$, with $r$ the low-density growth rate and $K$ the carrying ca
 
 $$\frac{1}{N(1 - N/K)} = \frac{1}{N} + \frac{1/K}{1 - N/K}, \qquad \int \frac{dN}{N(1 - N/K)} = \ln N - \ln\left(1 - \frac{N}{K}\right).$$
 
+> [!tip] In plain words
+> One awkward fraction is replaced by the sum of two easy ones, and each of them integrates to a logarithm. Check with $K = 10$ and $N = 5$: the left side is 1 / 2.5 = 0.4, the right side 0.2 + 0.2 = 0.4.
+
 Hence $\ln\dfrac{N}{1 - N/K} = rt + C$. Exponentiating and using $N(0) = N_0$:
 
 $$\frac{N}{1 - N/K} = \frac{N_0}{1 - N_0/K}e^{rt} \quad\Longrightarrow\quad N(t) = \frac{K}{1 + \dfrac{K - N_0}{N_0}e^{-rt}}.$$
+
+> [!tip] In plain words
+> The left quantity compares the population with the room left, and it grows as a plain exponential. Solved for $N$: as time passes, $e^{-rt}$ fades, the bottom of the fraction tends to 1, and $N$ settles at $K$.
 
 The formula holds for every $N_0 > 0$, including $N_0 > K$ (decline toward $K$).[^os44] Two readings:
 
@@ -111,6 +123,9 @@ $$\frac{dS}{dt} = -\frac{V_{\max}S}{K_m + S} \quad\Longrightarrow\quad \int_{S_0
 
 gives $t$ as a function of $S$, not the reverse. Rearranged as $\frac{S}{K_m}e^{S/K_m} = \frac{S_0}{K_m}e^{(S_0 - V_{\max}t)/K_m}$, it is solved by the Lambert $W$ function ($W(x)e^{W(x)} = x$): $S(t) = K_m\,W\!\left(\frac{S_0}{K_m}e^{(S_0 - V_{\max}t)/K_m}\right)$. In practice the implicit equation is solved numerically at each $t$ (Exercise 6). This integrated form lets a full progress curve, rather than initial rates only, constrain $K_m$ and $V_{\max}$.
 
+> [!tip] In plain words
+> This gives the time needed to bring the substrate from $S_0$ down to $S$. Two parts add up: the plain difference, which dominates while substrate is abundant, and a logarithm, which dominates once it is scarce. Dividing the total by $V_{\max}$ gives the time.
+
 **Solvable does not mean understood.** Strogatz's opening example of one-dimensional flows is separable and has an exact solution that is hard to read, whereas the graph of $h(y)$ answers the questions immediately; the [[Phase Line]] is that graphical method.[^strogatz]
 
 ## Mathematical representation
@@ -119,11 +134,17 @@ Let $g$ be continuous on an interval $I \ni t_0$, $h$ continuously differentiabl
 
 $$H(y) = \int_{y_0}^{y}\frac{ds}{h(s)}, \qquad G(t) = \int_{t_0}^{t}g(u)\,du.$$
 
+> [!tip] In plain words
+> Two running totals, both zero at the starting point. $G$ adds up the time factor $g$ from $t_0$ to $t$; $H$ adds up $1/h$ from $y_0$ to $y$. The letters $s$ and $u$ are only names for the value moving along the range.
+
 $H$ is strictly monotonic on the interval around $y_0$ where $h \neq 0$, so it is invertible there, and the solution of $y' = g(t)h(y)$, $y(t_0) = y_0$ is
 
 $$y(t) = H^{-1}(G(t))$$
 
 as long as $G(t)$ stays in the range of $H$. If $h(y_0) = 0$, the solution is the constant $y \equiv y_0$ (unique, since $h$ is continuously differentiable). For an autonomous equation ($g \equiv 1$), $t = H(y)$: the **travel time** between two states is $\int_{y_1}^{y_2}dy/h(y)$.
+
+> [!tip] In plain words
+> $H^{-1}$ means "undo $H$", not "1 over $H$". Compute how much $G$ has piled up by time $t$, then find the value of $y$ at which $H$ reaches that same amount.
 
 ## Computational representation
 

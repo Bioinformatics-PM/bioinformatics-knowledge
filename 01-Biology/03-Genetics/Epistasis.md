@@ -125,6 +125,9 @@ $$y = \beta_0 + \beta_1 x_1 + \beta_2 x_2 + \beta_{12}\, x_1 x_2 + \varepsilon,$
 
 statistical epistasis is a non-zero $\beta_{12}$ ([[Interaction Effect]]). Genome-wide, $m$ variants give $m(m - 1)/2$ pairs: about $5 \times 10^{11}$ for $10^6$ variants, hence a Bonferroni threshold near $0.05 / (5 \times 10^{11}) = 10^{-13}$, and little power for small interaction effects ([[Multiple Testing Correction]]).
 
+> [!tip] In plain words
+> Each copy of variant 1 adds $\beta_1$ to the trait, each copy of variant 2 adds $\beta_2$. The product term counts only when both are present: a bonus or a penalty on top of the two separate effects. $\varepsilon$ is what remains unexplained.
+
 ## Frontier (M1)
 
 - **One quantitative framework.** With high-throughput functional genomics and systems approaches, gene interactions are measured at scale, and Phillips argues for treating their functional, compositional and statistical aspects together.[^phillips] Double-mutant screens extend the [[Genetic Screen]] from single genes to pairs, and their interaction scores can be analysed as a [[Biological Network]].

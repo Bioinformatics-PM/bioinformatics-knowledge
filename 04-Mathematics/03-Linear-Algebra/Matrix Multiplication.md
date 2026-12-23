@@ -48,6 +48,9 @@ If $A$ is $m \times n$ and $B$ is $n \times p$, their **product** $AB$ is the $m
 $$(AB)_{ij} = \sum_{k=1}^{n} a_{ik} b_{kj},$$
 the [[Dot Product]] of row $i$ of $A$ with column $j$ of $B$. It is defined only when the number of columns of $A$ equals the number of rows of $B$.[^strang][^1806] The product represents composition: $(AB)x = A(Bx)$, first apply $B$, then $A$.[^strang]
 
+> [!tip] In plain words
+> To fill one cell, take a row of $A$ and a column of $B$, multiply them number by number and add up (Σ). Row (1, 2) with column (3, 4) gives 1 × 3 + 2 × 4 = 11.
+
 ## Why it matters
 
 - **One step of a Markov chain.** Write the probabilities of the states at time $t$ as a row vector $p_t$ and the transition probabilities $p_{ij} = P(\text{state } j \text{ at } t+1 \mid \text{state } i \text{ at } t)$ as a matrix $P$.[^durbin3] Summing over the current state gives $p_{t+1} = p_t P$, hence $p_t = p_0 P^t$ (Deeper).
@@ -85,6 +88,9 @@ The column view applied to one vector is the matrix-vector product of [[Matrix]]
 Cut $A$ and $B$ into blocks whose sizes are compatible; then blocks multiply like numbers, as long as their order is kept:[^strang]
 $$\begin{pmatrix} A_{11} & A_{12} \\ A_{21} & A_{22} \end{pmatrix} \begin{pmatrix} B_{11} & B_{12} \\ B_{21} & B_{22} \end{pmatrix} = \begin{pmatrix} A_{11}B_{11} + A_{12}B_{21} & A_{11}B_{12} + A_{12}B_{22} \\ A_{21}B_{11} + A_{22}B_{21} & A_{21}B_{12} + A_{22}B_{22} \end{pmatrix}.$$
 
+> [!tip] In plain words
+> Treat each block as if it were one number and use the usual rule, row times column: each block of the answer is the sum of two products. Blocks of $A$ stay on the left, because swapping the order can change a product of matrices.
+
 ## Deeper (L2)
 
 **Markov chains in matrix form.** By the law of total probability, $P(X_{t+1} = j) = \sum_i P(X_t = i)\,p_{ij}$: the row vector $p_{t+1}$ is $p_t P$. Associativity gives $p_t = (\cdots((p_0 P) P) \cdots) P = p_0 P^t$, and $P^{s+t} = P^s P^t$: the probability of going from $i$ to $j$ in $s + t$ steps sums over the state reached after $s$ steps (the Chapman-Kolmogorov equation, [[Transition Matrix]]). Each row of $P^t$ is a probability distribution: if $P\mathbf{1} = \mathbf{1}$ then $P^t\mathbf{1} = \mathbf{1}$.
@@ -95,6 +101,9 @@ $$\begin{pmatrix} A_{11} & A_{12} \\ A_{21} & A_{22} \end{pmatrix} \begin{pmatri
 **A toy PAM.** Reduce the alphabet to purine (R) and pyrimidine (Y), and let 1 % of sites change per step (invented numbers):
 $$P = \begin{pmatrix} 0.99 & 0.01 \\ 0.01 & 0.99 \end{pmatrix}, \quad P^n = \begin{pmatrix} \frac{1 + 0.98^n}{2} & \frac{1 - 0.98^n}{2} \\ \frac{1 - 0.98^n}{2} & \frac{1 + 0.98^n}{2} \end{pmatrix}$$
 (check $n = 1$, then multiply by $P$ to get $n + 1$). After 250 steps, $P(\text{same state}) = \tfrac12(1 + 0.98^{250}) \approx 0.5032$: the chain has almost forgotten where it started, although 250 changes per 100 sites have been "applied", because many hit sites that had already changed, some changing back. Dayhoff's model applies exactly this logic to the 20 amino acids.[^dayhoff]
+
+> [!tip] In plain words
+> $P$ gives the chances after one step, $P^n$ after $n$ steps. The part $0.98^n$ is the memory of the start. It shrinks by 2 % at each step, and as it fades both chances approach one half.
 
 **Diagonal and triangular shortcuts.** If $D$ is diagonal, $DA$ scales the rows of $A$ and $AD$ scales its columns: normalizing each sample of a count matrix by its library size is $X D^{-1}$ with $D = \operatorname{diag}(N_1, \dots, N_n)$ ([[Count Normalization]]).
 

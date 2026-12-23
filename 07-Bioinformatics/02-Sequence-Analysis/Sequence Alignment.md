@@ -153,12 +153,16 @@ Let $\Sigma$ be an alphabet, $- \notin \Sigma$ the gap symbol, $s \in \Sigma^n$,
 - **Score with a linear gap penalty** $d > 0$ and substitution scores $\sigma$:
 $$S(\hat{s}, \hat{t}) = \sum_{l=1}^{L} w(\hat{s}_l, \hat{t}_l), \qquad w(a, b) = \sigma(a, b),\quad w(a, -) = w(-, b) = -d.$$
 With affine gaps, each maximal run of $g$ gap columns in the same row costs $-d - (g-1)e$ instead of $-gd$.
+  > [!tip] In plain words
+  > Go through the alignment column by column and add up: a pair of letters gets its score from $\sigma$, a column with a gap costs $d$. With 1 per match, $-1$ per mismatch and $d = 2$, five matches, one mismatch and one gap give 2.
 - **Log-odds scores** $\sigma(a, b) = \log \big(p_{ab} / (q_a q_b)\big)$, so $S$ is a log-likelihood ratio of a "related" model against a "random" model when columns are independent.[^durbin]
 - **Optimal global alignment** $\max_{(\hat{s}, \hat{t})} S(\hat{s}, \hat{t})$. The **edit distance** is $\min$ of the cost with $\sigma(a, a) = 0$, $\sigma(a, b) = -1$ for $a \neq b$ and $d = 1$, negated.[^gusfield]
 - **Grid graph.** Vertices $(i, j)$, $0 \le i \le n$, $0 \le j \le m$; edges $(i-1, j-1) \to (i, j)$ of weight $\sigma(s_i, t_j)$, $(i-1, j) \to (i, j)$ and $(i, j-1) \to (i, j)$ of weight $-d$. Alignments are in bijection with paths from $(0, 0)$ to $(n, m)$, and the score is the path weight.[^compeau]
 - **Counting.** A path with $k$ diagonal steps also has $n - k$ vertical and $m - k$ horizontal steps, in any order, so the number of alignments is the Delannoy number
 $$D(n, m) = \sum_{k=0}^{\min(n, m)} \frac{(n + m - k)!}{k!\,(n-k)!\,(m-k)!} = \sum_{k=0}^{\min(n, m)} \binom{n}{k} \binom{m}{k} 2^k,$$
 the second form being a classical identity that is cheaper to compute. For the figure, $D(4, 3) = 129$.
+  > [!tip] In plain words
+  > Sort the paths through the grid by their number $k$ of diagonal steps, count each kind, and add up. The number grows extremely fast: two sequences of 10 letters already have 8,097,453 alignments.
 
 ## Computational representation
 

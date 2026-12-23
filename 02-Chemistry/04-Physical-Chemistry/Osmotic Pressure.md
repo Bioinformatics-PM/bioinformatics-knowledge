@@ -51,6 +51,9 @@ $$\Pi = cRT,$$
 
 with $c$ the molar concentration of dissolved particles, $R$ the gas constant and $T$ the absolute temperature.[^chem11] Van 't Hoff received the first Nobel Prize in Chemistry (1901) for "the laws of chemical dynamics and osmotic pressure in solutions".[^nobel] The [[Pressure]] and [[Ideal Gas Law]] notes introduce the formula; this note explains where it comes from and what it controls.
 
+> [!tip] In plain words
+> Count the dissolved particles, whatever they are, and multiply by the temperature and a constant. Twice as many particles give twice the pressure. For example, 0.1 mol/L at 25 °C gives about 2.5 bar.
+
 ## Why it matters
 
 - **Cells live or burst by it.** An animal cell, bounded only by its membrane, swells in a hypotonic medium and shrinks in a hypertonic one; walled plant cells build turgor pressure instead.[^bio] Any buffer, lysis solution or culture medium whose osmolarity differs from the cell's changes its volume ([[Cell Membrane]]).
@@ -67,6 +70,9 @@ In an ideal solution the chemical potential of water is $\mu_w = \mu_w^* + RT\ln
 $$\bar V_w\,\Pi = -RT\ln x_w \approx RT\,x_s \approx RT\,\frac{n_s}{n_w} \qquad\Rightarrow\qquad \Pi \approx \frac{n_s}{n_w\bar V_w}RT = cRT,$$
 
 using $x_s = 1 - x_w \ll 1$ and $n_w\bar V_w \approx V$ for a dilute solution. $\Pi$ is therefore not a push of solute molecules on the membrane: it is the pressure that brings the chemical potential of water back to that of pure water ([[Pressure#Common misconceptions]]). Gibbs-Duhem gives the same result ([[Chemical Potential#Exercises]], Exercise 5).
+
+> [!tip] In plain words
+> Solute lowers the chemical potential of water, pressure raises it, and the first part sets the two effects equal. For a dilute solution, the ln is almost equal to minus the solute fraction, and what remains is concentration times $RT$.
 
 ![[osmotic-pressure-osmometer-cell-volume.svg]]
 
@@ -94,6 +100,9 @@ A cell membrane lets water through much faster than ions ([[Cell Membrane#Select
 $$V = V_b + \frac{n}{c_{\text{out}}}, \qquad \frac{V}{V_0} = b + (1-b)\,\frac{c_0}{c_{\text{out}}},$$
 
 a straight line in $1/c_{\text{out}}$ (figure, panel b; $b = V_b/V_0$ and $c_0$ the initial osmolarity). Halving the outside osmolarity swells a cell with $b = 0.4$ (invented) by 60 %. Only solutes that cannot cross count: a permeant solute equilibrates and leaves no lasting pressure difference, which is why biologists describe media by their **tonicity**, their effect on cell volume, rather than by osmolarity alone.[^bio]
+
+> [!tip] In plain words
+> The volume has two parts: solids that never change, and a watery part that adjusts until it is as concentrated as the outside. Doubling the outside concentration halves the watery part: a cell with 40 % solids shrinks to 70 % of its volume.
 
 ### Lab: dialysis
 

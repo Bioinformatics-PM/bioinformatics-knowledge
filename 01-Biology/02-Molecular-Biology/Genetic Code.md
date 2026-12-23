@@ -133,6 +133,9 @@ Let $\Sigma = \{A, C, G, U\}$ and $\mathcal{C} = \Sigma^3$ the set of codons, $|
 
 $$g : \mathcal{C} \to \mathcal{A} \cup \{*\}.$$
 
+> [!tip] In plain words
+> The genetic code is a lookup table. Give it any of the 64 codons and it returns one amino acid or the stop symbol. The arrow goes from what is fed in to what comes out.
+
 The standard code is **surjective** (every amino acid is coded) and **not injective** (degenerate). The degeneracy of $a$ is $d(a) = |g^{-1}(a)|$, with $\sum_{a \in \mathcal{A} \cup \{*\}} d(a) = 64$. Variant codes are other functions $g'$ that differ from $g$ on a few codons.
 
 **Reading frames.** For $s \in \Sigma^n$ and frame $f \in \{0, 1, 2\}$, the codons are $c_k = s_{f+3k+1}\, s_{f+3k+2}\, s_{f+3k+3}$ for $k = 0, \dots, \lfloor (n - f)/3 \rfloor - 1$, and the frame's translation is $T_f(s) = g(c_0)\, g(c_1) \cdots$. The six frames are $T_0, T_1, T_2$ applied to $s$ and to $\operatorname{rc}(s)$.
@@ -140,6 +143,9 @@ The standard code is **surjective** (every amino acid is coded) and **not inject
 **Random ORFs.** In a random sequence with independent, uniform bases, each codon is a stop with probability $q = 3/64$. The number of codons read until the first stop (included) is geometric with mean $1/q = 64/3 \approx 21.3$, and
 
 $$P(\text{no stop in } k \text{ codons}) = (1 - q)^k = (61/64)^k.$$
+
+> [!tip] In plain words
+> Each codon escapes being a stop with chance 61/64, about 95 %. To escape $k$ times in a row, multiply that chance by itself $k$ times. It fades quickly: about 62 % after 10 codons, 9 % after 50.
 
 $(61/64)^{100} \approx 0.008$: an ORF of 100 codons is unlikely by chance, which is the statistical basis of ORF-based gene detection. With a biased base composition, $q$ changes (Exercise 5).
 

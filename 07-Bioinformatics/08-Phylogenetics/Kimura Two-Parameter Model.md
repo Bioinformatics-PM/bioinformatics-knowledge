@@ -46,6 +46,9 @@ The **Kimura two-parameter model** (K80, also K2P) is a continuous-time Markov m
 
 $$\hat d = -\tfrac12 \ln(1 - 2P - Q) - \tfrac14 \ln(1 - 2Q).$$
 
+> [!tip] In plain words
+> Two corrections, because transitions and transversions do not pile up at the same pace. With 10 % of transition differences and 5 % of transversion differences, the estimate is about 0.17 substitutions per site, a little above the 0.15 observed.
+
 ## Why it matters
 
 - **Transitions are the common changes.** Real DNA accumulates transitions faster than transversions ([[Point Mutation]]), which [[Jukes-Cantor Model|JC69]] ignores; K80 is the simplest model that does not.[^kimura][^yang]
@@ -68,6 +71,9 @@ R = \begin{pmatrix}
 \end{pmatrix}
 $$
 
+> [!tip] In plain words
+> Each row is a starting base and each column an arriving one. Of the three possible changes, one is a transition, at rate $\alpha$, and two are transversions, at rate $\beta$. The diagonal is minus the total rate of leaving.
+
 Every base leaves at the same total rate $\alpha + 2\beta$, so over a time $t$ separating two sequences (summed along the path through their ancestor) a site undergoes on average $d = (\alpha + 2\beta)\,t$ substitutions: that is the distance. **JC69 is the special case $\alpha = \beta$** ($\kappa = 1$).[^yang][^fels] As in the [[Nucleotide Substitution Model|general framework]], $\alpha$, $\beta$ and $t$ only appear as the products $\alpha t$ and $\beta t$, so time and rate cannot be separated from one pair of sequences.
 
 ### Two kinds of differences
@@ -89,6 +95,9 @@ $$
 \hat\kappa = \frac{2\hat S}{\hat V}.
 $$
 
+> [!tip] In plain words
+> The total is split in two: $\hat S$ for transitions and $\hat V$ for transversions. $\hat\kappa$ compares the rate of the transition with the rate of one transversion. The 2 is there because each base has two possible transversions but a single transition.
+
 For small $P$ and $Q$, $\ln(1 - x) \approx -x$ gives $\hat d \approx P + Q = p$: correction matters only once multiple hits become likely.
 
 ![[k80-transition-transversion-saturation.svg]]
@@ -107,6 +116,9 @@ $$
 
 where $p_{\text{tv}}$ is the probability of one **given** transversion. The expected proportions are $E[P] = p_{\text{ts}}$ and $E[Q] = 2p_{\text{tv}}$.
 
+> [!tip] In plain words
+> Three fates for a site after a time $t$: the same base, its transition partner, or one given transversion. At $t = 0$ the chances are 1, 0 and 0. Then the exponentials fade, and all three settle at one quarter.
+
 **Where the distance comes from.** From these, $1 - 2E[Q] = e^{-4\beta t}$ and $1 - 2E[P] - E[Q] = e^{-2(\alpha + \beta)t}$. Taking logarithms, $\beta t = -\frac14 \ln(1 - 2Q)$ and $(\alpha + \beta)t = -\frac12 \ln(1 - 2P - Q)$; adding them gives $(\alpha + 2\beta)t = d$, Kimura's formula with observed proportions in place of expectations (a method-of-moments estimate).
 
 **Estimation.** The same formula is the maximum-likelihood estimate of $d$ from the counts of identical, transition and transversion sites (Exercise 5).[^yang] Its sampling variance follows from the [[Maximum Likelihood Estimation|delta method]] applied to the multinomial proportions $P$, $Q$:
@@ -116,6 +128,9 @@ $$
 $$
 
 where $a$ and $b$ are the derivatives of $\hat d$ with respect to $P$ and $Q$ (Exercise 3 checks it by simulation). The variance explodes near saturation, where the denominators approach 0.
+
+> [!tip] In plain words
+> How much the estimated distance would vary from one sample of sites to another. $a$ and $b$ say how strongly $\hat d$ reacts to a small change in $P$ or in $Q$. With 4 times more sites $n$, the typical error is halved.
 
 **Place in the model hierarchy.** K80 keeps equal base frequencies; HKY85 adds unequal frequencies to the $\kappa$ parameter, and GTR gives each pair of bases its own rate. Whether $\kappa = 1$ (JC69) is enough for a data set is a [[Likelihood Ratio Test|likelihood ratio test]] between nested models ([[Substitution Model Selection]]). Like JC69, K80 also assumes one rate for all sites, which [[Among-Site Rate Variation]] relaxes.[^yang][^fels]
 

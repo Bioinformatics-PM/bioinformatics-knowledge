@@ -124,6 +124,8 @@ Trimming low-quality ends, aligning the read to the expected sequence (design of
 
 - New strand $s = s_1 \dots s_L$; termination probability $f_b$ for base $b$ (set by the ddNTP/dNTP ratio). A chain stops at position $i$ with probability
 $$P(\text{length} = i) = f_{s_i} \prod_{j < i} (1 - f_{s_j}).$$
+  > [!tip] In plain words
+  > To end at position $i$, a chain must pass every earlier position without stopping, then stop. So multiply the chances of not stopping (Π) by the chance of stopping. With 0.5 at each base, length 3 has 0.5 × 0.5 × 0.5 = 12.5 %.
 - With equal $f$ for all bases, the length is geometric with mean $1/f$ ([[Geometric Distribution]]): $P(\text{length} = i) = f(1 - f)^{i - 1}$, and $P(\text{length} > k) = (1 - f)^k$.
 - A peak at position $i$ has height proportional to $P(\text{length} = i)$, coloured by $s_i$. For a 1:1 mixture of templates $s$ and $s'$, the heights add, so a position where $s_i \ne s'_i$ shows two peaks of about half height.
 

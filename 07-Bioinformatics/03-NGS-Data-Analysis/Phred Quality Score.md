@@ -49,6 +49,10 @@ sources:
 
 The **Phred quality** of an event that is wrong with probability $p$ is
 $$Q = -10 \log_{10} p \quad \Longleftrightarrow \quad p = 10^{-Q/10}.$$
+
+> [!tip] In plain words
+> Count the zeros: one chance of error in 10 gives 10, one in 100 gives 20, one in 10,000 gives 40. Going up by 10 points means 10 times fewer errors; going up by 3 points, about half as many.
+
 It was introduced by the phred base caller, which estimated an error probability for every base call and reported it as a quality value: a call with error probability 1/1000 has quality 30.[^ewing] The SAM specification defines the Phred scale of $p$ as $-10 \log_{10} p$ rounded to the nearest integer.[^sam] The same scale serves for base qualities (FASTQ, SAM `QUAL`, encoded as the character of code $Q + 33$),[^cock][^sam] for mapping quality (`MAPQ`, $-10 \log_{10} \Pr(\text{mapping position is wrong})$)[^sam] and for variant quality (VCF `QUAL`, $-10 \log_{10} \Pr(\text{no variant})$ when an alternate allele is given).[^vcf] Character encodings and their history are in [[FASTQ Format]]; this note is about the numbers.
 
 ## Why it matters
@@ -100,6 +104,8 @@ Two rules cover most uses; both assume independence.
 2. **Agreeing independent evidence** (two reads show the same base): with a flat prior and an error that produces each of the 3 other bases with probability $p/3$, the posterior error is
 $$P(\text{wrong} \mid \text{both show } b) = \frac{p_1 p_2 / 3}{(1 - p_1)(1 - p_2) + p_1 p_2 / 3} \approx \frac{p_1 p_2}{3},$$
 so the qualities **add**, plus $10 \log_{10} 3 = 4.8$: two agreeing Q20 bases give about Q44.7. The rule fails when the reads are not independent: PCR duplicates and the overlapping part of the two mates of a pair are one molecule read twice ([[Duplicate Read]], [[Paired-End Read]]).
+   > [!tip] In plain words
+   > Two explanations for what both reads show: both made the same mistake, or both are right. The first needs two errors that also agree, which is far rarer than one error. The result is its share among the two.
 
 ### Phred-scaled likelihoods
 

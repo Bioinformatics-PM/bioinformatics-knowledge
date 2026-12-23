@@ -127,16 +127,25 @@ $$^{q}\!D = \left( \sum_{i=1}^{S} p_i^{\,q} \right)^{1/(1-q)}, \qquad q \neq 1,$
 
 with $^{0}\!D = S$ (richness), $^{1}\!D = e^{H}$ (the limit $q \to 1$, exponential of Shannon) and $^{2}\!D = 1/\lambda$ (inverse Simpson). Larger $q$ weights abundant taxa more. **Evenness** is $J = H / \ln S \in [0, 1]$, equal to 1 when all taxa are equally abundant.
 
+> [!tip] In plain words
+> An "effective" number of taxa: how many equally common taxa would give the same diversity. With $q = 2$, two taxa at 50 % each count as 2, but two taxa at 90 % and 10 % count as only about 1.2.
+
 **Competition for one niche.** The Lotka-Volterra competition model extends [[Logistic Growth]] to two populations $N_1, N_2$ with intrinsic rates $r_i$, carrying capacities $K_i$ and competition coefficients $\alpha_{12}, \alpha_{21}$ (the effect of one individual of the other species, in units of one's own):[^murray]
 
 $$\frac{dN_1}{dt} = r_1 N_1 \left( 1 - \frac{N_1 + \alpha_{12} N_2}{K_1} \right), \qquad
 \frac{dN_2}{dt} = r_2 N_2 \left( 1 - \frac{N_2 + \alpha_{21} N_1}{K_2} \right).$$
 
+> [!tip] In plain words
+> Each population grows until its environment is full. The other species takes up room too: each of its individuals counts as $\alpha$ of one's own. When the total reaches $K_1$, the bracket is zero and species 1 stops growing.
+
 Setting both derivatives to zero gives the coexistence equilibrium
 
 $$N_1^{*} = \frac{K_1 - \alpha_{12} K_2}{1 - \alpha_{12}\alpha_{21}}, \qquad N_2^{*} = \frac{K_2 - \alpha_{21} K_1}{1 - \alpha_{12}\alpha_{21}},$$
 
-which is positive and stable when $\alpha_{12}\alpha_{21} < 1$: interspecific competition weaker than intraspecific competition, the formal version of "coexistence requires different niches". When both $\alpha$ exceed 1, one population excludes the other and which one wins depends on the starting point.
+which is positive and stable when $K_1 > \alpha_{12} K_2$ and $K_2 > \alpha_{21} K_1$ (together they imply $\alpha_{12}\alpha_{21} < 1$): each population limits itself more than it limits the other, the formal version of "coexistence requires different niches". When both inequalities are reversed, one population excludes the other and which one wins depends on the starting point; when only one holds, the same population always wins.
+
+> [!tip] In plain words
+> The numbers at which neither population changes any more. With both $K$ at 100 and both $\alpha$ at 0.5, each species settles at 50 divided by 0.75, about 67: fewer than alone, but more in total.
 
 ## Computational representation
 
@@ -194,7 +203,7 @@ even 5 1.609 0.2 1.0
 714.3 571.4
 ```
 
-Same richness (5), different Shannon index: diversity is not a count, it is a count weighted by evenness, and the even community reaches the maximum $H = \ln 5 = 1.609$ with evenness 1. The simulation reproduces the analytic equilibrium exactly for weak competition ($\alpha_{12}\alpha_{21} = 0.30 < 1$) and gives exclusion for strong competition.
+Same richness (5), different Shannon index: diversity is not a count, it is a count weighted by evenness, and the even community reaches the maximum $H = \ln 5 = 1.609$ with evenness 1. The simulation reproduces the analytic equilibrium exactly for weak competition (here $K_1 = K_2$, so both conditions reduce to $\alpha_{12} < 1$ and $\alpha_{21} < 1$) and gives exclusion for strong competition.
 
 ## Worked example
 

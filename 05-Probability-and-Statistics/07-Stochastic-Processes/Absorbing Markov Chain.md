@@ -52,6 +52,9 @@ $$P = \begin{pmatrix} Q & R \\ 0 & I \end{pmatrix},$$
 
 where $Q$ holds transitions among the $t$ transient states and $R$ transitions from transient to absorbing states. The **fundamental matrix** $N = (I - Q)^{-1}$ exists; $N_{ij}$ is the expected number of visits to transient state $j$ starting from $i$, the expected number of steps before absorption is $\tau = N\mathbf{1}$, and the absorption probabilities are $B = NR$, with $B_{ia}$ the probability of being absorbed in $a$ from $i$.[^gs][^6041]
 
+> [!tip] In plain words
+> Read the table in four blocks, each row being the state one starts from. The top row of blocks is for the temporary states. The bottom row says that a final state is never left: chance 0 of going back, chance 1 of staying put.
+
 ## Why it matters
 
 - **Fate of an allele.** Under drift without mutation, the number of copies of an allele is a Markov chain absorbed at 0 (lost) and $2N$ (fixed) ([[Wright-Fisher Model]], [[Genetic Drift]]). Absorption probabilities are fixation probabilities; times to absorption are how long polymorphism lasts.[^hartl]
@@ -68,6 +71,9 @@ Condition on the first move. Let $h_i$ be the probability of eventually reaching
 $$h_i = \sum_j P_{ij}h_j, \qquad m_i = 1 + \sum_j P_{ij}m_j,$$
 
 with boundary values $h = 1$ at the target, $h = 0$ at the other absorbing states, and $m = 0$ at every absorbing state. These are linear equations, one per transient state.
+
+> [!tip] In plain words
+> Look one step ahead. The chance of reaching the target from here is the average of the chances from each possible next state, weighted by how likely each move is. For the time, count the step being made, plus the average time left after it.
 
 ```mermaid
 flowchart LR
@@ -97,6 +103,9 @@ In the Wright-Fisher model, $X_{t+1} \mid X_t = i \sim \mathrm{Bin}(2N, i/2N)$ (
 $$\sum_j P_{ij}\frac{j}{2N} = \frac{E[X_{t+1} \mid X_t = i]}{2N} = \frac{i}{2N} = h_i,$$
 
 and the boundary values $h_0 = 0$, $h_{2N} = 1$ hold. Since an absorbing chain's first-step equations have a unique solution ($I - Q$ is invertible), **the fixation probability of a neutral allele is its initial frequency**, $p_0 = i/2N$, and a new mutation fixes with probability $1/2N$.[^hartl][^kimura] The same argument works for any model in which the expected count does not change (Moran included); selection breaks it (Exercise 3).
+
+> [!tip] In plain words
+> On average, the next generation has as many copies as this one: chance pushes neither up nor down. So the guess $h_i = i/2N$ passes the one-step test. An allele with 3 copies out of 10 ends up fixed with probability 0.3.
 
 ## Advanced (L3)
 

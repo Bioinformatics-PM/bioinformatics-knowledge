@@ -93,6 +93,11 @@ $$x_k = 2\cos\frac{k\pi}{N + 1}, \qquad c_{kj} \propto \sin\frac{jk\pi}{N + 1}, 
 
 for $k, j = 1, \dots, N$: orbital $k$ has $k - 1$ nodes, and the gap tends to 0 as $N \to \infty$.
 
+> [!tip] In plain words
+> $\mathbf A$ is a table with a 1 wherever two carbons are bonded and 0 elsewhere. The sum puts $\alpha$, the energy of an electron staying on one atom, along the diagonal, and $\beta$, the link between neighbors, at each 1.
+>
+> The first part gives the energy level of each orbital, the second its shape along the chain, like the wave of a guitar string. The third is the gap between filled and empty levels: $2|\beta|$ for 2 atoms, about $1.24|\beta|$ for 4.
+
 ### Where simple Hückel fails
 
 Fitting $|\beta|$ on butadiene (217 nm) predicts 301 nm for hexatriene and 386 nm for octatetraene, against 258 and 290 nm measured (Computational representation): real gaps shrink more slowly than the model's. A single $\beta$ treats every C–C bond alike, whereas a polyene alternates double and single bonds. Giving the two kinds of bond different interactions keeps a finite gap even for an infinite chain (Exercise 5), and an affine fit through the three measured gaps extrapolates to a long-chain limit near 510 nm, in the visible (Exercise 4). The model ignores σ electrons and electron-electron repulsion: it explains trends and orderings, not absolute energies.
@@ -106,6 +111,8 @@ The π bond order between atoms $r$ and $s$ is $p_{rs} = \sum_k n_k\, c_{kr} c_{
 - **Two identical atoms (LCAO).** $\psi = c_A\phi_A + c_B\phi_B$ with $H_{AA} = H_{BB} = \alpha$, $H_{AB} = \beta$ and overlap $S = \langle\phi_A|\phi_B\rangle$. The secular equation $\det(\mathbf H - E\mathbf S) = 0$ gives
 $$E_\pm = \frac{\alpha \pm \beta}{1 \pm S}, \qquad \psi_\pm = \frac{\phi_A \pm \phi_B}{\sqrt{2(1 \pm S)}}.$$
 Since $\beta < 0$, the in-phase $\psi_+$ is bonding and the out-of-phase $\psi_-$, which vanishes midway between the nuclei, is antibonding. With $S = 0$ this is the Hückel case, $E = \alpha \pm \beta$.
+  > [!tip] In plain words
+  > The electron waves of the two atoms can be added (plus) or subtracted (minus). Each choice has its own energy, so one level becomes two. The divisions by $1 \pm S$ and by the square root correct for the region where the two waves overlap.
 - **Bond order** $= \frac12(n_{\text{bonding}} - n_{\text{antibonding}})$; **π energy** $E_\pi = \sum_k n_k E_k$.
 - **Absorption.** A photon is absorbed when $hc/\lambda = E_{\text{LUMO}} - E_{\text{HOMO}}$. With $h = 6.626 \times 10^{-34}$ J s and $c = 2.998 \times 10^8$ m/s,[^chem6] $hc = 1240$ eV nm, so $\lambda\,(\text{nm}) = 1240/\Delta E\,(\text{eV})$; 1 eV per molecule is 96.5 kJ/mol (using $e = 1.602 \times 10^{-19}$ C and $N_A = 6.022 \times 10^{23}$ mol⁻¹).[^c2e23][^c2e31]
 

@@ -103,6 +103,9 @@ $$\mathrm{2\,pyruvate + 4\,ATP + 2\,GTP + 2\,NADH + 6\,H_2O \to glucose + 4\,ADP
 
 with $\Delta G^{\circ\prime} = -38$ kJ/mol, while the simple reversal of glycolysis, which would consume only 2 ATP, has $\Delta G^{\circ\prime} = +84$ kJ/mol.[^berg] The four extra high-energy phosphates make the difference (Worked example). Making one glucose from pyruvate costs 6 ATP equivalents plus 2 NADH; glycolysis gives back only 2 ATP.
 
+> [!tip] In plain words
+> Two pyruvates of three carbons are joined into one glucose of six. The price is six high-energy phosphates (four from ATP, two from GTP), which come out as six free phosphates, and two NADH, which supply electrons.
+
 ### Precursors
 
 - **Lactate**, made by active muscle and red blood cells, returns to the liver, is oxidized to pyruvate and becomes glucose, which returns to the muscle: the **Cori cycle**.[^berg]
@@ -137,6 +140,9 @@ Effectors from Berg.[^berg] The logic: AMP (low energy) and fructose 2,6-bisphos
 **Substrate cycle amplification.** Let $v_f$ (for example PFK-1) and $v_b$ (FBPase-1) be the opposing rates, $J = v_f - v_b$ the net flux. If a signal changes $v_f$ by $+x$ and $v_b$ by $-x$ (relative), the new net flux is $v_f(1+x) - v_b(1-x) = J + x(v_f + v_b)$, a relative change of
 
 $$\frac{\Delta J}{J} = x\,\frac{v_f + v_b}{v_f - v_b}.$$
+
+> [!tip] In plain words
+> The net flow is a small difference between two large opposite flows, so small changes in each weigh heavily on it. With flows of 100 and 90, the net is 10 and the sum 190: a 1 % signal becomes a 19 % change.
 
 Without cycling ($v_b = 0$), the factor is 1. With $v_b$ close to $v_f$, a small signal produces a large change of net flux; the price is ATP hydrolyzed at rate $v_b$.
 

@@ -87,11 +87,17 @@ The public-good model below makes the "for the good of the species" error precis
 
 $$w_{\text{alt}} = 1 + b x - c, \qquad w_{\text{self}} = 1 + b x, \qquad \bar w = x\,w_{\text{alt}} + (1-x)\,w_{\text{self}} = 1 + (b - c)\,x.$$
 
+> [!tip] In plain words
+> Everyone enjoys the benefit $bx$, but only altruists pay the cost $c$, so inside a group the selfish always do better. Yet the average of the group, the third formula, is higher with more altruists whenever $b$ exceeds $c$.
+
 Since $w_{\text{alt}} - w_{\text{self}} = -c < 0$ for every $x$, the haploid recursion $x' = x\,w_{\text{alt}} / \bar w$ gives $x' < x$: altruists decline. If $b > c$, $\bar w$ falls as $x$ falls: **selection lowers the mean fitness of the group.**
 
 **Several groups.** For equal-size groups with altruist fractions $x_g$, mean $\bar x$ and between-group variance $V$, summing the change within groups and the differential growth of groups gives
 
 $$\bar w\,\Delta \bar x = (b - c)\,V - c\left[\bar x(1 - \bar x) - V\right] = b\,V - c\,\bar x(1 - \bar x).$$
+
+> [!tip] In plain words
+> Two forces oppose each other. When $b$ exceeds $c$, groups with more altruists grow more, which counts a lot if groups are very different (large $V$). Inside each group, altruists lose ground because they pay $c$. The sign of the total says which force wins.
 
 Altruism increases globally iff $b\,\dfrac{V}{\bar x(1-\bar x)} > c$, which has the form of Hamilton's rule with the standardized between-group variance in the role of relatedness.
 

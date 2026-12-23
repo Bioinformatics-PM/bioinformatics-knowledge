@@ -121,6 +121,8 @@ The second stage reads the first stage's predictions for neighbouring residues, 
 - **Propensity window score.** With propensities $P_S(a)$ and a window of half-width $h$, the score of state $S$ at position $i$ is
 $$\sigma_S(i) = \frac{1}{|W_i|} \sum_{k \in W_i} \log P_S(a_k), \qquad W_i = \{k : |k - i| \le h,\ 1 \le k \le L\},$$
 and the prediction is $\hat y_i = \arg\max_S \sigma_S(i)$. Summing log-propensities treats the residues of the window as independent evidence.
+  > [!tip] In plain words
+  > Slide a window over the sequence and, for each state, average the log-propensities of the residues inside. The average is positive when these residues favor the state on the whole, negative when they avoid it. The state with the highest average wins.
 - **Profile version.** With $p_k(a)$ the frequency of residue $a$ in alignment column $k$, replace $\log P_S(a_k)$ by its expectation $\sum_a p_k(a) \log P_S(a)$. A single sequence is the special case $p_k(a) = 1$ for $a = a_k$.
 - **Window network.** A neural network maps the window $x_i \in \mathbb{R}^{(2h+1) \times m}$ ($m$ features per position, such as 20 PSSM scores plus a flag for positions beyond the chain ends) to probabilities $\pi_i = \mathrm{softmax}(W_2\, g(W_1 x_i + b_1) + b_2) \in \Delta^2$, trained by minimizing the cross-entropy $-\sum_i \log \pi_i(y_i)$ ([[Neural Network]]).
 - **Scores.** $Q_3 = \frac{1}{L}\sum_i \mathbb{1}[\hat y_i = y_i]$; recall of state $S$: $\frac{|\{i : \hat y_i = y_i = S\}|}{|\{i : y_i = S\}|}$.

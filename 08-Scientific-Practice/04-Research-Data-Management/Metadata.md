@@ -121,6 +121,8 @@ Rules that make values machine-readable: dates in ISO 8601 (`2026-03-04`, never 
 - Let $P$ be a set of **properties**. A metadata record is a partial function $r : P \rightharpoonup V$ assigning values to some properties; $\mathrm{dom}(r) \subseteq P$ is the set of properties it fills.
 - A **schema** is a pair $(R, \{D_p\}_{p \in P})$ with required properties $R \subseteq P$ and a domain $D_p$ of allowed values for each property. A record is **valid** iff
 $$R \subseteq \mathrm{dom}(r) \quad \text{and} \quad \forall p \in \mathrm{dom}(r),\ r(p) \in D_p.$$
+  > [!tip] In plain words
+  > Two checks: every required property is filled in, and every value filled in is an allowed one. If a date is required, leaving it out fails the first check, and writing "last spring" fails the second.
 - A **controlled vocabulary** is a finite domain $D_p = V_p$. Normalization is a map $\nu : \Sigma^* \to V_p \cup \{\bot\}$ from free text to a term, with $\bot$ for "unknown, needs curation".
 - **Completeness** of a record with respect to recommended properties $Q \subseteq P$: $c(r) = |\mathrm{dom}(r) \cap Q| / |Q| \in [0, 1]$. Validity is binary; completeness measures how far a valid record is from a rich one.
 

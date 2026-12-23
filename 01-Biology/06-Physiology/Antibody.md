@@ -121,6 +121,8 @@ The heavy-chain V domain is encoded by three gene segments (IGHV, IGHD, IGHJ), a
 - **Variability**: for a set of numbered sequences, the per-position Shannon entropy ([[Shannon Entropy]])
 $$H_p = -\sum_{a} f_{p,a} \log_2 f_{p,a},$$
 where $f_{p,a}$ is the frequency of symbol $a$ (amino acid or gap) at position $p$, is low in frameworks and high in CDRs.
+  > [!tip] In plain words
+  > For each position, measure how mixed the symbols are across the antibodies. Always the same amino acid gives 0; four equally common ones give 2 bits. The minus sign is there because logarithms of fractions are negative.
 - **Binding**: one site at antigen concentration $c$ is occupied with probability $\theta = c/(c + K_D)$ ([[Ligand Binding]]); in the crude model of $v$ independent sites, at least one is bound with probability $1 - (1 - \theta)^v$.
 
 ## Computational representation

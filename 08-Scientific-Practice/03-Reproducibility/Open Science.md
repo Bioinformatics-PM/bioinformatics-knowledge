@@ -110,6 +110,10 @@ In a study of about 1.4 million Jupyter notebooks collected from GitHub, about 2
 
 A rerun needs every ingredient at once. Let $A_d, A_c, A_e, A_m$ be the events "the data", "the code", "the software versions" and "the method details" of a paper are available. Reproduction is possible only on the intersection
 $$A = A_d \cap A_c \cap A_e \cap A_m, \qquad P(A) \le \min\big(P(A_d), P(A_c), P(A_e), P(A_m)\big).$$
+
+> [!tip] In plain words
+> All four must be available at the same time (this is what $\cap$ means). Having everything cannot be more frequent than having the rarest item: if only 30 % of papers share their code, at most 30 % can be rerun.
+
 If each ingredient is available independently with probability $p$, then $P(A) = p^4$: with $p = 0.8$, only $0.41$. Openness is a **weakest-link** property: the least-shared ingredient caps reproducibility, and improving an ingredient that is already shared helps little.
 
 ## Computational representation

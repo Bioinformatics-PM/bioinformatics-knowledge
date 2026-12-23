@@ -113,6 +113,8 @@ There is no universal number. For a figure, two or three. For clustering or neig
 - **Pythagoras.** Each row splits into $x P$ and $x(I - P)$, orthogonal to each other, so with the Frobenius norm $\lVert A \rVert_F^2 = \sum_{ij} a_{ij}^2$:
 $$\underbrace{\lVert X_c \rVert_F^2}_{\text{total}} = \underbrace{\lVert X_c W \rVert_F^2}_{\text{retained}} + \underbrace{\lVert X_c - X_c W W^\top \rVert_F^2}_{\text{reconstruction error}}.$$
 Divided by $n - 1$, the three terms are the total variance (sum of the variable variances, the trace of the [[Covariance Matrix]]), the variance of the scores and the variance lost. Since the total is fixed, **minimizing reconstruction error and maximizing retained variance are the same problem**; its solution is PCA.
+  > [!tip] In plain words
+  > Each data point is cut into a part that is kept and a part that is lost. The two are at right angles, so their squared sizes add up, as in Pythagoras. With a total of 100 and 80 retained, the error is 20.
 - **Contraction.** For samples $x$, $y$: $\lVert P(x - y) \rVert \le \lVert x - y \rVert$, with equality iff $x - y$ lies in the subspace.
 
 ## Computational representation

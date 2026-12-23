@@ -121,10 +121,14 @@ reported     5'-GTAAGCCAT-3'
 - **Antiparallel duplex.** Two strands $s, t \in \Sigma^n$, both written 5' → 3', pair perfectly iff
 $$(s_i,\, t_{n+1-i}) \in P \quad \text{for all } i = 1, \dots, n,$$
 because position $i$ of $s$ faces position $n + 1 - i$ of $t$. With $P_{WC}$, this holds iff $t = \mathrm{rc}(s)$: the partner strand exists and is unique.
+  > [!tip] In plain words
+  > Read one strand from its start and the other from its end, and check each pair of facing letters: all must be allowed. In strands of 5 letters, the first letter of $s$ faces the fifth of $t$, the second faces the fourth.
 - **Mismatches.** The number of mismatches is $m(s, t) = |\{i : (s_i, t_{n+1-i}) \notin P_{WC}\}| = d_H(t, \mathrm{rc}(s))$, the [[Hamming Distance]] between $t$ and the perfect partner.
 - **Partners with wobble.** Let $w(x) = |\{y : (x, y) \in P_{RNA}\}|$, so $w(A) = w(C) = 1$ and $w(G) = w(U) = 2$. The number of RNA strands that pair perfectly with $s$ is $\prod_{i=1}^{n} w(s_i)$.
 - **Hydrogen bonds.** With $N_x$ the count of base $x$ in $s$ and $\mathrm{GC}(s) = (N_G + N_C)/n$, the perfect DNA duplex of $s$ has
 $$H(s) = 2(N_A + N_T) + 3(N_G + N_C) = 2n + N_G + N_C = n\,\big(2 + \mathrm{GC}(s)\big).$$
+  > [!tip] In plain words
+  > Each A-T pair is held by 2 hydrogen bonds, each G-C pair by 3. Counting 2 for every pair, plus one extra for each G or C, gives the same total. Ten pairs, 4 of them G-C, have 20 + 4 = 24 bonds.
 
 ## Computational representation
 

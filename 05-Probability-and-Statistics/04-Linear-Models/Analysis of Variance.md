@@ -62,6 +62,9 @@ $$F = \frac{\text{MSB}}{\text{MSW}},$$
 
 the mean square between groups over the mean square within groups; under $H_0$, $F$ follows an [[F-Distribution]] with $k - 1$ and $N - k$ degrees of freedom ($N$ observations in total), and the test is right-tailed.[^os13][^1805] It assumes independent random samples from normal populations with equal variances.[^os13] More generally, ANOVA partitions the total sum of squares of a response into components attributable to each factor, their interactions and the residual.
 
+> [!tip] In plain words
+> If the means are equal, top and bottom both measure the same noise, and $F$ is around 1. With MSB = 30 and MSW = 5, $F$ is 6: the group means vary six times more, in variance, than the noise inside the groups predicts.
+
 ## Why it matters
 
 - **More than two groups.** Expression across tissues, cell types, time points or doses raises one question before any pairwise one: does this gene vary at all? The GTEx atlas, for example, holds RNA-seq samples from 54 tissues.[^gtex]
@@ -76,6 +79,9 @@ the mean square between groups over the mean square within groups; under $H_0$, 
 Groups $i = 1, \dots, k$ with $n_i$ observations $y_{ij}$, group means $\bar y_i$, grand mean $\bar y$, $N = \sum_i n_i$. The total sum of squares splits exactly into a between part and a within part (proof in Mathematical representation):
 
 $$\underbrace{\sum_{i,j} (y_{ij} - \bar y)^2}_{\text{SST}} = \underbrace{\sum_i n_i (\bar y_i - \bar y)^2}_{\text{SSB}} + \underbrace{\sum_{i,j} (y_{ij} - \bar y_i)^2}_{\text{SSW}}$$
+
+> [!tip] In plain words
+> The distance from a value to the overall mean has two parts: from the value to its group mean, then from there to the overall mean. Squared and added up, they give back the total. For the groups 1, 3 and 5, 7: $20 = 16 + 4$.
 
 | Source | SS | df | Mean square | $F$ |
 |---|---|---|---|---|
@@ -141,6 +147,9 @@ Tissue dominates the variation. The interaction is significant: the sex differen
 **Random effects and variance components.** When the groups are a sample from a population (donors, plates, litters), the question is not whether these particular means differ but how much variance the grouping contributes. In $y_{ij} = \mu + a_i + \varepsilon_{ij}$ with $a_i \sim \mathcal N(0, \sigma_a^2)$ and $n$ observations per group, $E[\text{MSW}] = \sigma^2$ and $E[\text{MSB}] = \sigma^2 + n\sigma_a^2$, so
 
 $$\hat\sigma_a^2 = \frac{\text{MSB} - \text{MSW}}{n}, \qquad \text{ICC} = \frac{\sigma_a^2}{\sigma_a^2 + \sigma^2}.$$
+
+> [!tip] In plain words
+> Even with no real difference, group means vary a little by noise, which MSW measures. What MSB shows beyond that, divided by $n$, estimates the real variance between groups. With 3 between and 1 within, the ICC is 0.75.
 
 The intraclass correlation is the share of variance between groups; measured on clones grown in a common environment, this between-genotype share is a broad-sense [[Heritability]] ([[Phenotype]]). [[Linear Mixed Model|Linear mixed models]] generalize this to several random factors and unbalanced data.
 

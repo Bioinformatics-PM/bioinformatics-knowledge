@@ -163,6 +163,9 @@ Python does not hide the hierarchy; the snippets in the computational section sh
 
 $$\bar t = h\, t_h + (1 - h)(t_h + t_m) = t_h + (1 - h)\, t_m.$$
 
+> [!tip] In plain words
+> Every access pays the quick time $t_h$, and only the misses pay the extra $t_m$. With 1 for a hit and 100 more for a miss, 2 % of misses are enough to triple the average time.
+
 With $t_h = 1.4$ ns and $t_m = 200$ ns, a hit rate of 0.99 gives $\bar t = 3.4$ ns and a hit rate of 0.90 gives $21.4$ ns: a 9-point drop in hit rate makes memory six times slower. Miss rates, not hit rates, drive performance.
 
 **Spatial locality.** With cache lines of $L$ bytes and elements of $b$ bytes read with stride $k$, the fraction of each fetched line that the program uses is
@@ -170,6 +173,9 @@ With $t_h = 1.4$ ns and $t_m = 200$ ns, a hit rate of 0.99 gives $\bar t = 3.4$ 
 $$u = \frac{b}{\min(k b, L)},$$
 
 which is 1 for $k = 1$ and falls to $b / L = 1/8$ for float64 once $k b \geq 64$.
+
+> [!tip] In plain words
+> Memory arrives in whole lines. A program that takes one element and skips the next ones pays for bytes that it never uses. Reading one float64 out of 4, with 64-byte lines, uses 25 % of each line.
 
 **Working set.** If the data a loop touches repeatedly (its working set $W$) fits in a level of capacity $C$ ($W \leq C$), only compulsory misses remain after the first pass; if $W > C$, a cyclic sweep can miss on every line.
 

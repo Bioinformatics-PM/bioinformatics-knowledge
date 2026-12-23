@@ -54,6 +54,9 @@ $$\frac{dN}{dt} = rN \quad\Longrightarrow\quad N(t) = N_0\, e^{rt},$$
 
 where $r > 0$ is the **per-capita (intrinsic) growth rate**, equal to the per-capita birth rate minus the per-capita death rate; for a population this is the Malthusian model.[^murray][^calc] With separate generations or cycles, the discrete form is $N_{n+1} = R\,N_n$, so $N_n = N_0 R^n$ for a constant factor $R$ per step. The **doubling time** is $T_d = \ln 2 / r$.[^calc]
 
+> [!tip] In plain words
+> The more there is, the more is added per hour. At $r = 0.1$ per hour, 100 cells become 110.5 after one hour, not 110, because the cells added along the way grow too.
+
 ## Why it matters
 
 - **Rates from data.** The doubling time of a culture or a cell line is a fitted parameter of this model; the plate-reader workflow is in [[Bacterial Growth]].
@@ -108,6 +111,9 @@ Solving $N_0 (1 + E)^{C_t} = N_\theta$ for $C_t$:
 
 $$C_t = \frac{\log_{10} N_\theta - \log_{10} N_0}{\log_{10}(1 + E)}.$$
 
+> [!tip] In plain words
+> On a log scale, each cycle climbs a step of fixed height. Divide the total climb, from the starting amount to the threshold, by the height of one step to get the number of cycles. With perfect doubling, a 1024-fold climb takes 10 cycles.
+
 - **Standard curve.** $C_t$ is linear in $\log_{10} N_0$ with slope $s = -1/\log_{10}(1 + E)$, so a dilution series of known amounts gives the efficiency, $E = 10^{-1/s} - 1$. Perfect doubling gives $s = -3.32$ cycles per tenfold dilution. An unknown is then read off the line (Worked example).
 - **Efficiency from one curve.** In the exponential window the fluorescence, proportional to product, follows $F_c = F_0 (1 + E)^c$, so the slope of $\ln F_c$ against $c$ is $\ln(1 + E)$ (Computational representation).
 - **Comparing samples.** Two samples measured with the same assay differ in starting amount by $(1 + E)^{\Delta C_t}$. The $2^{-\Delta\Delta C_t}$ method normalizes the target to a reference gene and to a calibrator sample and converts cycles with base 2, which assumes efficiencies close to 100 % and similar for target and reference.[^livak] If the true efficiency is 0.9, assuming 2 overestimates a ratio by $(2/1.9)^{\Delta C_t}$: 1.05-fold for one cycle, 1.67-fold for ten (computed below).
@@ -126,6 +132,9 @@ Real growth slows: nutrients run out and cultures enter stationary phase;[^micro
 With few template molecules, amplification is random: in each cycle each molecule is copied with probability $E$. This is a **Galton-Watson branching process** ([[Branching Process]]). Its mean follows the deterministic model exactly, $E[N_n] = N_0 (1 + E)^n$, but the early cycles leave a relative spread that later cycles do not remove: the coefficient of variation of the final amount tends to $\sqrt{(1 - E)/((1 + E) N_0)}$ (derived below). On top of that, the number of molecules pipetted into a well is Poisson-distributed with mean $\lambda$ ([[Poisson Distribution]]): a well is empty with probability $e^{-\lambda}$, 37 % at $\lambda = 1$. Combining both sources, the standard deviation of $C_t$ between replicate wells is about
 
 $$\mathrm{SD}(C_t) \approx \frac{1}{\ln(1 + E)} \sqrt{\frac{2}{(1 + E)\,\lambda}},$$
+
+> [!tip] In plain words
+> The fewer the starting copies $\lambda$, the more the result depends on chance. The scatter follows a square root: four times more copies halve it. The factor in front converts a relative error on the amount into a number of cycles.
 
 0.16 cycles at 100 copies and 0.5 at 10 copies for $E = 0.9$ (Exercise 6). Low-copy replicates scatter for reasons of counting, not of technique, and a $\Delta C_t$ of half a cycle between single wells at about 10 copies means little.
 

@@ -51,6 +51,9 @@ For $f(x, y)$ on a rectangle $R = [a, b] \times [c, d]$, cut $R$ into small rect
 
 $$\iint_R f(x, y)\,dA = \lim_{m, n \to \infty}\sum_{i=1}^{m}\sum_{j=1}^{n} f(x_{ij}^*, y_{ij}^*)\,\Delta A.$$
 
+> [!tip] In plain words
+> Cover the rectangle with small tiles. On each one, raise a column as tall as the surface, and multiply its height by the area of the tile. The two Σ add up all the columns, and as the tiles shrink the total becomes exact.
+
 For $f \ge 0$ it is the volume under the surface $z = f(x, y)$. **Fubini's theorem**: if $f$ is continuous on $R$, the double integral equals either iterated integral, $\int_a^b\!\left(\int_c^d f(x, y)\,dy\right)dx = \int_c^d\!\left(\int_a^b f(x, y)\,dx\right)dy$. Triple integrals $\iiint_E f\,dV$ over solids are defined and computed the same way.[^os5ch][^1802]
 
 ## Why it matters
@@ -70,11 +73,17 @@ $$\int_0^1\!\int_0^2 (x + 2y)\,dy\,dx = \int_0^1 \left[xy + y^2\right]_0^2 dx = 
 
 and integrating in $x$ first gives $\int_0^2 (\tfrac12 + 2y)\,dy = 5$ as well.
 
+> [!tip] In plain words
+> Work from the inside out. The inner step gives the area of one slice at a fixed $x$, and the outer step adds up the slices. A total of 5 over a rectangle of area 2 means an average height of 2.5.
+
 ### General regions
 
 A **type I** region lies between two graphs, $a \le x \le b$ and $g_1(x) \le y \le g_2(x)$; the inner limits depend on the outer variable:
 
 $$\iint_D f\,dA = \int_a^b\!\left(\int_{g_1(x)}^{g_2(x)} f(x, y)\,dy\right)dx.$$
+
+> [!tip] In plain words
+> When the region is not a rectangle, the strips have different lengths: at each $x$, start at the lower curve and stop at the upper one. It is like slicing a loaf whose slices are not all the same size, then adding the slices.
 
 Each inner integral sums one vertical strip, and the outer integral sums the strips (panel a). A **type II** region, $c \le y \le d$ and $h_1(y) \le x \le h_2(y)$, is sliced horizontally. Many regions are both; the order is then a choice, and one order may be impossible by hand while the other is easy (Exercise 2).[^os5ch] Draw the region before writing the limits.
 
@@ -86,6 +95,9 @@ Discs, rings and wedges are rectangles in polar coordinates, $x = r\cos\theta$, 
 
 $$\iint_D f(x, y)\,dx\,dy = \iint_S f(T(u, v))\,\left\lvert\frac{\partial(x, y)}{\partial(u, v)}\right\rvert\,du\,dv.$$
 
+> [!tip] In plain words
+> Changing coordinates changes the tiles. A small tile in $u$ and $v$ covers a patch of a different size in $x$ and $y$, and the factor between vertical bars is the ratio of the two areas. Multiplying by it gives each tile its true area.
+
 Triple integrals use $dV = r\,dr\,d\theta\,dz$ in cylindrical and $dV = \rho^2\sin\varphi\,d\rho\,d\varphi\,d\theta$ in spherical coordinates.[^os57]
 
 **The Gaussian integral.** $I = \int_{-\infty}^{\infty} e^{-x^2/2}\,dx$ has no elementary antiderivative ([[Improper Integral]]), but its square is a double integral that polar coordinates solve:
@@ -93,6 +105,9 @@ Triple integrals use $dV = r\,dr\,d\theta\,dz$ in cylindrical and $dV = \rho^2\s
 $$I^2 = \iint_{\mathbb{R}^2} e^{-(x^2 + y^2)/2}\,dx\,dy = \int_0^{2\pi}\!\int_0^{\infty} e^{-r^2/2}\,r\,dr\,d\theta = 2\pi\left[-e^{-r^2/2}\right]_0^{\infty} = 2\pi,$$
 
 so $I = \sqrt{2\pi}$: the constant of the [[Normal Distribution]]. The factor $r$ is what makes the inner integral elementary.
+
+> [!tip] In plain words
+> The integral times itself is the volume under a round hill. Cut the hill into thin rings around its center instead of square tiles: a ring at distance $r$ is longer when $r$ is larger, which brings the factor $r$. The volume is exactly $2\pi$.
 
 ### Bio: probabilities from a joint density
 
@@ -102,6 +117,9 @@ A joint density $f(x, y) \ge 0$ with $\iint_{\mathbb{R}^2} f\,dA = 1$ gives prob
 
 $$P(T_1 < T_2) = \int_0^\infty \lambda_1 e^{-\lambda_1 t_1}\left(\int_{t_1}^\infty \lambda_2 e^{-\lambda_2 t_2}\,dt_2\right)dt_1 = \int_0^\infty \lambda_1 e^{-(\lambda_1 + \lambda_2)t_1}\,dt_1 = \frac{\lambda_1}{\lambda_1 + \lambda_2} = 0.833.$$
 
+> [!tip] In plain words
+> Two clocks race, and each wins in proportion to its share of the total rate. Here the rates are 0.05 and 0.01 per hour, so division has 5 parts out of 6: it comes first in about 83 % of cells.
+
 The inner integral is the probability that death has not happened by $t_1$; the outer one averages it over the division time.
 
 ### Bio: the bivariate normal
@@ -109,6 +127,9 @@ The inner integral is the probability that death has not happened by $t_1$; the 
 Two co-regulated genes measured across samples have log-expression values $(X, Y)$ that are often modeled as bivariate normal with means $\mu_x, \mu_y$, standard deviations $\sigma_x, \sigma_y$ and correlation $\rho$:[^blitz]
 
 $$f(x, y) = \frac{1}{2\pi\sigma_x\sigma_y\sqrt{1 - \rho^2}}\exp\!\left(-\frac{u^2 - 2\rho uv + v^2}{2(1 - \rho^2)}\right), \qquad u = \frac{x - \mu_x}{\sigma_x},\ v = \frac{y - \mu_y}{\sigma_y}.$$
+
+> [!tip] In plain words
+> Measure how far each gene is from its mean, in standard deviations: $u$ and $v$. The density is highest at the center and falls off around it, like a hill. With a positive $\rho$, the hill stretches along the direction where both genes rise together.
 
 The worked example derives the constant with two changes of variables and polar coordinates. In panel (b), the elliptical contours lean along the diagonal because $\rho = 0.6$, and the probability that both genes are above their means is the integral over the shaded quadrant, $\frac14 + \frac{\arcsin\rho}{2\pi} = 0.352$ instead of $0.25$ for independent genes (Exercise 5).
 

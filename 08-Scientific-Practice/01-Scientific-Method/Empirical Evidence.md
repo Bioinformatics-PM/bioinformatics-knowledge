@@ -88,6 +88,9 @@ $$\Lambda = \frac{P(D \mid H_1)}{P(D \mid H_2)},$$
 
 where $P(D \mid H)$ is the probability of the observed data if $H$ is true. In the odds form of [[Bayes' Theorem]], posterior odds equal $\Lambda$ times prior odds, so $\Lambda > 1$ moves belief toward $H_1$ whatever the prior.[^blitz2] For $k$ seeds of the dominant form among $n$, under a model in which each seed is dominant with probability $p$, $P(D \mid p) = \binom{n}{k} p^k (1 - p)^{n - k}$, and the binomial coefficient cancels in $\Lambda$. Evidence is a relation between data and *two* claims, never a property of the data alone.
 
+> [!tip] In plain words
+> Ask how expected the data are under each claim, and divide. A result of 4 means that the data are four times more probable under $H_1$ than under $H_2$, not that $H_1$ itself is four times more probable.
+
 ## Computational representation
 
 ```python

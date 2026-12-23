@@ -55,6 +55,11 @@ $$\langle \mathbf{t}(s) \cdot \mathbf{t}(0) \rangle = e^{-s/\xi_p}, \qquad \xi_p
 
 which defines the **persistence length** $\xi_p$ (also written $L_p$).[^pboc] Measured values: about 53 nm for double-stranded DNA in 10 mM Na⁺,[^bustamante] 17.7 µm for actin filaments and 5.2 mm for microtubules.[^gittes]
 
+> [!tip] In plain words
+> Walk along the filament and watch how fast its direction turns. Square this rate, add it up over the whole length (∫), and multiply by half the stiffness. At equal length, twice the curvature costs four times the energy.
+>
+> Compare the direction of the filament at two points: 1 means the same direction, 0 means no relation on average. The agreement fades with the distance $s$ along the filament, down to 37 % after one persistence length.
+
 ## Why it matters
 
 - **DNA looping.** A transcription factor bound at one site contacts a protein at another site by looping the DNA between them; whether a loop of a given length is cheap or prohibitive is set by $\xi_p$ ([[Gene Regulation]], [[Enhancer]]).
@@ -70,6 +75,9 @@ Bending a filament of length $L$ into an arc of constant radius $R$ (curvature $
 
 $$\langle \theta^2 \rangle = 2 \times \frac{L\,k_BT}{\kappa} = \frac{2L}{\xi_p} \qquad (L \ll \xi_p).$$
 
+> [!tip] In plain words
+> Heat keeps bending the filament, and the longer the piece, the larger the typical angle. For a piece one fiftieth of $\xi_p$ long, the mean squared angle is 0.04: a typical bend of 0.2 radian, about 11 degrees.
+
 The persistence length is the length over which thermal energy alone bends the filament by about a radian. Conversely, $\kappa = \xi_p k_B T$ turns a measured length back into a stiffness.
 
 ### Exponential loss of directional memory
@@ -83,6 +91,9 @@ Each piece of filament bends relative to the direction of the previous piece, in
 Integrating the correlation over the contour (Mathematical representation) gives the mean square end-to-end distance of a semiflexible chain:
 
 $$\langle R^2 \rangle = 2\xi_p L - 2\xi_p^2 \left(1 - e^{-L/\xi_p}\right).$$
+
+> [!tip] In plain words
+> When the contour is exactly one persistence length, the typical distance between the ends is 86 % of the contour: nearly straight. At 100 persistence lengths, it is only 14 %: a loose coil.
 
 For $L \ll \xi_p$ it reduces to $L^2$: a rod. For $L \gg \xi_p$ it becomes $2\xi_p L$, the $\langle R^2 \rangle = bL$ of a [[Freely Jointed Chain]] with Kuhn length $b = 2\xi_p$. The same molecule is a rod or a coil depending on the scale at which it is looked at:
 
@@ -101,6 +112,9 @@ A nucleosome core wraps 146 bp of DNA in 1.65 turns around the histone octamer.[
 $$E = \frac{\xi_p L}{2R^2}\, k_BT = \frac{50 \times 49.6}{2 \times 4.8^2}\, k_BT \approx 54\, k_BT,$$
 
 far beyond thermal fluctuations: the histone-DNA contacts must supply more binding free energy than this, and the stored bending energy favors unwrapping wherever contacts break (code below).
+
+> [!tip] In plain words
+> The length counts once, but the radius counts squared. Wrapped around a spool twice as wide, the same piece of DNA would cost about 13 $k_BT$ instead of 54.
 
 ### Bio: looping DNA between two binding sites
 
@@ -134,6 +148,8 @@ $\xi_p = \kappa/k_BT$ depends on temperature through $k_BT$, and $\kappa$ itself
 - **Persistence length**: $\xi_p = \kappa/(k_BT)$; correlation $\langle \mathbf{t}(s)\cdot\mathbf{t}(s')\rangle = e^{-|s - s'|/\xi_p}$ in 3D, $e^{-|s - s'|/(2\xi_p)}$ in 2D.
 - **Size**:
 $$\langle R^2 \rangle = \int_0^L\!\!\int_0^L e^{-|s-s'|/\xi_p} ds\, ds' = 2\int_0^L \xi_p\left(1 - e^{-s/\xi_p}\right) ds = 2\xi_p L - 2\xi_p^2\left(1 - e^{-L/\xi_p}\right).$$
+  > [!tip] In plain words
+  > The squared end-to-end distance adds up, over every pair of points, how well the filament's directions agree there. Close points agree and count fully, distant ones hardly count. The rest carries out the two sums (∫), one after the other.
 - **Limits**: $L \ll \xi_p$: $\langle R^2\rangle \to L^2$; $L \gg \xi_p$: $\langle R^2\rangle \to 2\xi_p L$, Kuhn length $b = 2\xi_p$.
 - **Discretization**: segments of length $\Delta s$; a joint bending by a small angle vector $\boldsymbol{\theta}$ (two components) costs $\kappa\theta^2/(2\Delta s)$, so each component is Gaussian with variance $\Delta s/\xi_p$ and $\langle\cos\theta\rangle \approx 1 - \Delta s/\xi_p \approx e^{-\Delta s/\xi_p}$.
 

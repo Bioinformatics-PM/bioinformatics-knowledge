@@ -104,9 +104,13 @@ flowchart LR
 - **E1cB.** For S + B ⇌ S⁻ + BH⁺ (rate constants $k_1$ forward, $k_{-1}$ back) followed by S⁻ → alkene + LG⁻ ($k_2$), the steady state of the carbanion ([[Steady-State Approximation]]) gives
 $$v = \frac{k_1 k_2 [\mathrm{S}][\mathrm{B}]}{k_{-1}[\mathrm{BH^+}] + k_2}.$$
 If $k_2 \gg k_{-1}[\mathrm{BH^+}]$, $v \approx k_1[\mathrm{S}][\mathrm{B}]$: second order, indistinguishable from E2. If $k_{-1}[\mathrm{BH^+}] \gg k_2$, the carbanion is in pre-equilibrium and $v \approx \frac{k_1 k_2}{k_{-1}} \frac{[\mathrm{S}][\mathrm{B}]}{[\mathrm{BH^+}]}$, slowed by the conjugate acid of the base.
+  > [!tip] In plain words
+  > The top is the way forward: make the carbanion, then expel the leaving group. The bottom adds the carbanion's two ways out: take a proton back, or go on to the alkene. The easier it is to go back, the slower the alkene forms.
 - **Dihedral angle.** For atoms at positions $p_0, p_1, p_2, p_3$ (here H, Cβ, Cα, LG), with $b_1 = p_1 - p_0$, $b_2 = p_2 - p_1$, $b_3 = p_3 - p_2$,
 $$\phi = \operatorname{atan2}\!\big(\lVert b_2 \rVert\, b_1 \cdot (b_2 \times b_3),\ (b_1 \times b_2) \cdot (b_2 \times b_3)\big),$$
 and E2 needs $|\phi| \approx 180°$ ([[Vector]], [[Dot Product]]).
+  > [!tip] In plain words
+  > Look straight down the middle bond, as along an axle: the angle is how far the last atom is turned from the first. The two quantities in the parentheses are in proportion to its sine and cosine, and atan2 converts them into a signed angle.
 - **Hydration equilibrium.** $K' = [\text{hydrated product}]/[\text{alkene}]$ with water activity 1, $\Delta G^{\circ\prime} = -RT \ln K'$, and $\Delta G = \Delta G^{\circ\prime} + RT \ln Q$ for the actual ratio $Q$.
 
 ## Computational representation

@@ -117,6 +117,8 @@ In a [[SAM Format|SAM]] file every alignment is written on the forward genomic s
 - **Fragment and read.** Let $g \in \Sigma^G$ be the genome, $\Sigma = \{A, C, G, T\}$. A fragment is the interval $[a, a + I)$ with strand $\sigma \in \{+, -\}$; its template is $t = g[a, a + I)$ if $\sigma = +$ and $t = \mathrm{rc}(g[a, a + I))$ if $\sigma = -$, with $\mathrm{rc}$ the [[Reverse Complement]]. With adapter $\alpha$, the read of length $L$ is
 $$r = (t\,\alpha)[0, L),$$
 which holds $\min(I, L)$ insert bases and $\max(0, L - I)$ adapter bases.
+  > [!tip] In plain words
+  > Put the adapter right after the fragment and read the first $L$ letters. With a fragment of 100 bases and a read of 150, the last 50 letters come from the adapter, not from the genome.
 - **Placement.** For an error-free read with $I \ge L$: if $\sigma = +$, $r = g[a, a + L)$; if $\sigma = -$, $\mathrm{rc}(r) = g[a + I - L, a + I)$. A minus-strand read therefore maps to the **right** end of its fragment, with leftmost mapped coordinate $a + I - L$.
 - **Strand.** Unstranded library: $P(\sigma = +) = 1/2$. Stranded library: read 1 antisense to the transcript with probability $s$, close to 1 for a good dUTP library ([[Reverse Transcription#Mathematical representation]]).
 - **Yield and length.** For $n$ reads of lengths $L_1, \dots, L_n$: yield $Y = \sum_k L_k$, mean $\bar{L} = Y / n$. The **N50** is the largest $\ell$ such that reads of length $\ge \ell$ hold at least half the yield: $\sum_{k : L_k \ge \ell} L_k \ge Y/2$. It weights each read by its bases.

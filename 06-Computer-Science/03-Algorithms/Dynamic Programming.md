@@ -163,6 +163,9 @@ For base-pair maximization on an RNA $x_{1..n}$, let $N(i, j)$ be the maximum nu
 $$N(i, j) = \max\Big\{ N(i{+}1, j),\ N(i, j{-}1),\ N(i{+}1, j{-}1) + \delta(x_i, x_j),\ \max_{i < k < j} \big(N(i, k) + N(k{+}1, j)\big) \Big\},$$
 with $\delta = 1$ for a permitted pair, and evaluation by increasing interval length.[^durbin10] Real predictors replace pair counts by free energies of loops and stacks, with the same interval structure;[^zuker] structures that are not nested (pseudoknots) fall outside the recurrence ([[RNA Secondary Structure]], Exercise 4).
 
+> [!tip] In plain words
+> Try every way to handle the two ends of the stretch and keep the best count. Each option leaves shorter stretches, already solved, so looking up their values is enough. $\delta$ adds 1 when the two end letters can pair, 0 otherwise.
+
 ### Same DAG, different operations
 
 Replace $(\max, +)$ in the recurrence by other pairs of operations and the same table computes something else:
@@ -189,6 +192,8 @@ The forward and Viterbi algorithms differ only in replacing a sum by a maximum.[
 - **Recurrence** (Bellman equation): for $s \notin B$,
 $$V(s) = \bigoplus_{(s', s) \in A} \big( V(s') \otimes c(s', s) \big),$$
 with $c(s', s)$ the contribution of the choice and $(\oplus, \otimes) = (\max, +)$ for scores, $(\min, +)$ for costs, $(+, \times)$ for counts and probabilities.
+  > [!tip] In plain words
+  > For each state $s'$ that $s$ depends on, combine its value with the contribution of the step ($\otimes$), then merge the candidates ($\oplus$). For the cheapest route to a town: add the last stretch to each known cost, and keep the smallest total.
 - **Correctness**: strong induction along a topological order $s_1, s_2, \dots$: when $s_k$ is evaluated, every predecessor has a correct value, and optimal substructure makes the recurrence correct.
 - **Cost**: time $\sum_{s} \mathrm{indeg}(s) \cdot t_{\text{op}} = O(|A|)$ when each term costs $O(1)$, plus $O(|\mathcal{S}|)$; memory $O(|\mathcal{S}|)$ for full traceback, or the largest set of values still needed by future states (two rows for alignment).
 - **Naive recursion** costs the number of root-to-leaf paths instead of the number of arcs. For Fibonacci, $C(n) = C(n-1) + C(n-2) + 1$ with $C(0) = C(1) = 1$; $D(n) = C(n) + 1$ satisfies the Fibonacci recurrence with $D(0) = D(1) = 2$, so $C(n) = 2F(n+1) - 1$, which grows like $\varphi^n$ with $\varphi = (1 + \sqrt 5)/2$. For $n = 25$: $2 \times 121{,}393 - 1 = 242{,}785$.

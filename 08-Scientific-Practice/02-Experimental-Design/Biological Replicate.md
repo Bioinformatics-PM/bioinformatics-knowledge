@@ -86,6 +86,9 @@ $$\mathrm{CV}^2 = \frac{1}{\mu} + \phi :$$
 
 the Poisson term shrinks as sequencing depth raises $\mu$, the biological term $\phi$ does not. Beyond moderate depth, only more biological replicates improve precision ([[Sequencing Experiment Design]]).
 
+> [!tip] In plain words
+> Relative variation has two parts. The counting part shrinks with depth: 0.01 at 100 reads, 0.001 at 1,000. The biological part stays: with $\phi = 0.04$, the CV never falls below 20 %, however deep the sequencing.
+
 ## Advanced (L3)
 
 **A fixed budget belongs to biological replicates.** With $N = bt$ measurements, $\mathrm{Var}(\bar y) = \sigma_B^2/b + \sigma_T^2/N$: the technical term depends only on the total, the biological term only on $b$. Spending the budget on new biological units always lowers the standard error, unless a new unit costs much more than a new measurement ([[Technical Replicate#Advanced (L3)]] works out the optimum).
@@ -106,12 +109,17 @@ $$y_{ij} = \mu + B_i + \varepsilon_{ij}, \qquad B_i \sim \mathcal N(0, \sigma_B^
 
 all independent, with $\bar y_{i\cdot}$ the mean of replicate $i$ and $\bar y_{\cdot\cdot}$ the grand mean.
 
+> [!tip] In plain words
+> Each measurement is the overall mean, plus a shift shared by all the measurements of the same biological replicate, plus a technical error of its own. $\mathcal N$ means "drawn from a bell curve", here centered on zero.
+
 - Mean squares: $\mathrm{MS_B} = \frac{t}{b - 1}\sum_i (\bar y_{i\cdot} - \bar y_{\cdot\cdot})^2$ and $\mathrm{MS_W} = \frac{1}{b(t - 1)}\sum_{i,j} (y_{ij} - \bar y_{i\cdot})^2$, with $E[\mathrm{MS_W}] = \sigma_T^2$ and $E[\mathrm{MS_B}] = \sigma_T^2 + t\sigma_B^2$.
 - Method-of-moments estimates: $\hat\sigma_T^2 = \mathrm{MS_W}$, $\hat\sigma_B^2 = \max\!\left(\frac{\mathrm{MS_B} - \mathrm{MS_W}}{t}, 0\right)$.
 - Intraclass correlation: $\rho = \frac{\sigma_B^2}{\sigma_B^2 + \sigma_T^2}$, the correlation of two measurements of the same replicate.
 - **Effective sample size.** With $\sigma^2 = \sigma_B^2 + \sigma_T^2$,
 $$\mathrm{Var}(\bar y_{\cdot\cdot}) = \frac{\sigma_B^2}{b} + \frac{\sigma_T^2}{bt} = \frac{\sigma^2}{bt}\,[1 + (t - 1)\rho],$$
 so $bt$ correlated measurements are worth $n_{\text{eff}} = \frac{bt}{1 + (t - 1)\rho}$ independent ones, which tends to $b/\rho$ as $t \to \infty$ and to $b$ when $\rho \to 1$.
+  > [!tip] In plain words
+  > More measurements per replicate ($t$) shrink only the technical part; more biological replicates ($b$) shrink both. With 3 replicates, even endless measuring leaves a third of the biological variance.
 
 ## Computational representation
 

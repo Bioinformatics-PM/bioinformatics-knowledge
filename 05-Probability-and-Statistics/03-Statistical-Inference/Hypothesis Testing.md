@@ -101,6 +101,9 @@ $$Z = \frac{\bar X - \mu_0}{\sigma/\sqrt n} \sim \mathcal N(0, 1) \text{ under }
 
 the observed difference measured in standard errors ([[Sampling Distribution]]).[^os9]
 
+> [!tip] In plain words
+> Take the gap between the observed mean and the value claimed by $H_0$, and divide by the gap that chance usually produces. With a mean of 103 against 100, $\sigma = 10$ and 25 observations, the standard error is 2 and $Z = 1.5$.
+
 ### Rejection rule and significance level
 
 With $\alpha = 0.05$ and a two-sided $H_1$, reject when $|Z| \ge 1.96$, because $P(|Z| \ge 1.96) = 0.05$ under $H_0$ ([[Normal Distribution]]). Equivalently, reject when the [[P-Value]], the probability under $H_0$ of a statistic at least as extreme as the one observed, is at most $\alpha$.[^1805]
@@ -127,6 +130,9 @@ $\alpha$ is controlled by the choice of rejection region; $\beta$ depends on the
 Under $H_1$ with true shift $\delta$, the z statistic is centered at $\delta\sqrt n/\sigma$ instead of 0 (figure). The power of the two-sided test is the probability that it lands beyond $\pm z_{1-\alpha/2}$:
 
 $$1 - \beta = \Phi\!\left(\frac{\delta\sqrt n}{\sigma} - z_{1-\alpha/2}\right) + \Phi\!\left(-\frac{\delta\sqrt n}{\sigma} - z_{1-\alpha/2}\right).$$
+
+> [!tip] In plain words
+> The test rejects when $Z$ falls beyond a cutoff on either side; each term is the area of the shifted bell beyond one of them. The second is usually tiny. A larger effect, less noise or more data pushes the bell outward, raising the power.
 
 For a true doubling ($\delta = 1$ on the log2 scale), $\sigma = 0.8$ and 3 replicates, the power is 0.58: the experiment misses a real doubling 42 % of the time. Solving for $n$ gives $n = \left[(z_{1-\alpha/2} + z_{1-\beta})\,\sigma/\delta\right]^2$: 6 replicates for 80 % power, 7 for 90 % (Computational representation). Power is decided before the experiment, by its design ([[Statistical Power]]).[^lazic]
 
@@ -165,6 +171,8 @@ The z statistic grows with $\sqrt n$, so with enough data any non-zero differenc
 - **What "significant" means in a screen.** If a fraction $\pi_1$ of the tested genes truly change, the probability that a significant gene is real is, by [[Bayes' Theorem]],
 $$P(\text{real} \mid \text{significant}) = \frac{(1-\beta)\,\pi_1}{(1-\beta)\,\pi_1 + \alpha\,(1 - \pi_1)}.$$
 With $\pi_1 = 0.1$, $\alpha = 0.05$ and power 0.8 it is 0.64; with power 0.2 it falls to 0.31. Low power and a low prior make most "discoveries" false, the argument of Ioannidis's essay.[^ioannidis] Controlling the [[False Discovery Rate]] targets this quantity directly.
+  > [!tip] In plain words
+  > On top, the real changes that the test detects. At the bottom, everything called significant: those plus the false alarms. For 1,000 genes with 100 real changes, power 0.8 and $\alpha = 0.05$: about 80 true calls and 45 false ones, so 80/125 are real.
 - **The test must be fixed before the data.** Peeking at the p-value after each new replicate and stopping as soon as $p \le 0.05$ raises the real type I error from 5 % to about 21 % when looking from 3 to 20 replicates (Exercise 5). Trying several tests, outlier rules or normalizations and reporting the best has the same effect. The ASA statement calls for full reporting of all analyses performed for this reason ([[P-Hacking]]).[^asa]
 - **Decision versus evidence.** The fixed-$\alpha$ procedure controls long-run error rates of decisions; it does not grade the strength of evidence in one experiment, and scientific conclusions should not rest only on whether a threshold is crossed.[^asa] Estimation with intervals, or Bayesian posterior probabilities, answer the questions that a binary verdict leaves open ([[Confidence Interval]], [[Bayesian Inference]]).
 

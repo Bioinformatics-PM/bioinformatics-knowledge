@@ -53,6 +53,9 @@ An **optimization problem** in standard form is[^boyd-theory]
 
 $$\begin{aligned} \text{minimize}\quad & f_0(\mathbf{x}) \\ \text{subject to}\quad & f_i(\mathbf{x}) \le 0, \quad i = 1, \dots, m, \\ & h_j(\mathbf{x}) = 0, \quad j = 1, \dots, p. \end{aligned}$$
 
+> [!tip] In plain words
+> Among all the choices $\mathbf{x}$ that respect every rule, find the one that makes $f_0$ smallest. A rule says that some quantity is at most zero, or exactly zero. A limit such as "at most 10" fits this mold by subtracting 10.
+
 - $\mathbf{x} \in \mathbb{R}^n$ are the **decision variables** (the unknowns we choose).
 - $f_0$ is the **objective** (cost, loss); maximizing $g$ is minimizing $f_0 = -g$.
 - $f_i \le 0$ and $h_j = 0$ are the inequality and equality **constraints**.

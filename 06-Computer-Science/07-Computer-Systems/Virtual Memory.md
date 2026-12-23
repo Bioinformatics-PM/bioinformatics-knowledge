@@ -153,6 +153,9 @@ $$\mathrm{VPN} = \left\lfloor v / P \right\rfloor, \qquad \mathrm{off} = v \bmod
 
 and translation replaces the page number: $a_{\text{phys}} = \mathrm{PFN}(\mathrm{VPN}) \cdot P + \mathrm{off}$, where $\mathrm{PFN}$ is the page-table map from virtual page to physical frame (undefined for absent pages, which fault). With $P = 4096$, $p = 12$: the low 12 bits are the offset.
 
+> [!tip] In plain words
+> Like finding a line in a book by its page: divide the address by the page size; the whole part is the page number, the remainder is the place inside the page. With pages of 4,096 bytes, address 10,000 is on page 2, offset 1,808.
+
 For a process at any time, $\text{RSS} \leq \text{VmSize}$, and the memory a job must be granted is $\max_t \text{RSS}(t)$, the **peak** resident set, not its average and not its virtual size.
 
 ## Computational representation

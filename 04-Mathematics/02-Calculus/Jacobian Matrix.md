@@ -55,6 +55,9 @@ For $F : \mathbb{R}^n \to \mathbb{R}^m$ with components $F_1, \dots, F_m$, the *
 
 $$J_F(\mathbf{x}) = \begin{pmatrix} \dfrac{\partial F_1}{\partial x_1} & \cdots & \dfrac{\partial F_1}{\partial x_n} \\ \vdots & & \vdots \\ \dfrac{\partial F_m}{\partial x_1} & \cdots & \dfrac{\partial F_m}{\partial x_n} \end{pmatrix}, \qquad J_{ij} = \frac{\partial F_i}{\partial x_j}.$$
 
+> [!tip] In plain words
+> A table of all the slopes of a machine with several inputs and several outputs. The cell in row $i$, column $j$ says how fast output $i$ changes when only input $j$ moves. With 3 inputs and 2 outputs: 2 rows, 3 columns.
+
 Row $i$ is the [[Gradient]] of the component $F_i$; column $j$ is how the whole output moves when input $x_j$ moves. When $m = n$, its determinant $\det J_F$, the **Jacobian determinant** (written $\frac{\partial(x, y)}{\partial(u, v)}$ for a map $(u, v) \mapsto (x, y)$), measures how the map scales areas and volumes; it is the factor that enters a change of variables in a multiple integral.[^os5][^1802]
 
 ## Why it matters
@@ -72,6 +75,9 @@ For $F(x, y) = (xy,\ x^2 - y)$,
 
 $$J_F(x, y) = \begin{pmatrix} y & x \\ 2x & -1 \end{pmatrix}, \qquad J_F(1, 2) = \begin{pmatrix} 2 & 1 \\ 2 & -1 \end{pmatrix}.$$
 
+> [!tip] In plain words
+> Each column follows one input. At the point (1, 2), raising $x$ by 0.01 raises both outputs by about 0.02. Raising $y$ by 0.01 instead raises the first output by 0.01 and lowers the second by 0.01.
+
 Near $(1, 2)$, $F(\mathbf{x} + \mathbf{h}) \approx F(\mathbf{x}) + J_F(\mathbf{x})\,\mathbf{h}$, the vector version of [[Linear Approximation]]. With $\mathbf{h} = (0.1, -0.1)$: $F(1, 2) + J\mathbf{h} = (2, -1) + (0.1, 0.3) = (2.1, -0.7)$, against the true $F(1.1, 1.9) = (2.09, -0.69)$. Two special cases are familiar: for $m = 1$, $J$ is the gradient written as a row; for $m = n = 1$, it is the [[Derivative]] $f'(x)$.
 
 ### Steady states and their stability
@@ -81,6 +87,9 @@ For a system $\mathbf{x}' = F(\mathbf{x})$, a steady state ([[Fixed Point]]) sat
 $$\mathbf{h}' = F(\mathbf{x}^* + \mathbf{h}) \approx J(\mathbf{x}^*)\,\mathbf{h},$$
 
 a linear system whose solutions are combinations of $e^{\lambda t}\mathbf{v}$, with $\lambda$ and $\mathbf{v}$ the [[Eigenvalues and Eigenvectors|eigenvalues and eigenvectors]] of $J(\mathbf{x}^*)$. If every eigenvalue has a negative real part, small deviations decay: the state is **stable**. If one eigenvalue has a positive real part, deviations along it grow: the state is **unstable**. For a $2 \times 2$ Jacobian, the eigenvalues are the roots of $\lambda^2 - \tau\lambda + \Delta = 0$, with trace $\tau = J_{11} + J_{22}$ and determinant $\Delta = \det J$, so the state is stable exactly when $\tau < 0$ and $\Delta > 0$; $\Delta < 0$ means one positive and one negative eigenvalue, a **saddle**.[^strogatz][^1803] The finer classification (nodes, spirals, centers) is in [[Phase Portrait]].
+
+> [!tip] In plain words
+> Very close to a steady state, the details of the curves hardly matter: their slopes at that point do almost all the work. The speed of the deviation is then nearly a fixed table of numbers times the deviation, a much easier system.
 
 ```mermaid
 flowchart LR
@@ -100,6 +109,9 @@ In the SIR model with fractions $S$ (susceptible) and $I$ (infected), $S' = -\be
 
 $$J = \begin{pmatrix} -\beta I & -\beta S \\ \beta I & \beta S - \gamma \end{pmatrix}, \qquad J(1, 0) = \begin{pmatrix} 0 & -\beta \\ 0 & \beta - \gamma \end{pmatrix}.$$
 
+> [!tip] In plain words
+> Each cell says how a small rise in $S$ or $I$ alters the speed of $S$ or $I$. When everyone is susceptible, the bottom right cell is the balance per infected person: new infections, $\beta$, minus recoveries, $\gamma$.
+
 At the disease-free state $(S, I) = (1, 0)$, $J$ is triangular, so its eigenvalues are its diagonal entries: $0$ and $\beta - \gamma$. A few infections grow when $\beta > \gamma$, that is when $R_0 = \beta/\gamma > 1$ ([[Basic Reproduction Number]]). With invented rates $\beta = 0.3$ and $\gamma = 0.1$ per day, $R_0 = 3$ and early cases grow like $e^{0.2t}$, doubling every $\ln 2/0.2 \approx 3.5$ days. The eigenvalue $0$ is not an accident: every state $(S, 0)$ is a steady state, a whole line of them, and moving along that line changes nothing (Exercise 3).
 
 ### The determinant: how a map stretches area
@@ -109,6 +121,9 @@ When $m = n$, a small rectangle of sides $\Delta u$, $\Delta v$ is mapped onto a
 $$J_T = \begin{pmatrix} \cos\theta & -r\sin\theta \\ \sin\theta & r\cos\theta \end{pmatrix}, \qquad \det J_T = r\cos^2\theta + r\sin^2\theta = r,$$
 
 so $dx\,dy = r\,dr\,d\theta$: rectangles far from the origin are stretched more.[^os5]
+
+> [!tip] In plain words
+> Turning by the same small angle sweeps a longer arc when far from the center. A patch 0.1 long and 0.1 in angle covers about 0.01 at distance 1, but about 0.1 at distance 10. The determinant $r$ is this stretching factor.
 
 ![[jacobian-polar-area-scaling.svg]]
 

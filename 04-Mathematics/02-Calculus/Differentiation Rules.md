@@ -76,9 +76,15 @@ $$\frac{f(x+h)g(x+h) - f(x)g(x)}{h} = f(x + h)\,\frac{g(x + h) - g(x)}{h} + \fra
 
 using $f(x + h) \to f(x)$ (a differentiable function is continuous). Each factor changes while the other is held fixed, and both contributions add.
 
+> [!tip] In plain words
+> Picture a rectangle with sides $f$ and $g$. When both sides grow a little, the area gains one strip along each side: $f$ times the growth of $g$, plus $g$ times the growth of $f$. The tiny corner between the strips vanishes in the limit.
+
 **Quotient rule: Michaelis-Menten sensitivity.** The Michaelis-Menten equation gives the velocity of an enzyme reaction as $v(S) = \frac{V_{max} S}{K_M + S}$.[^berg] With $f = V_{max}S$ and $g = K_M + S$:
 
 $$v'(S) = \frac{V_{max}(K_M + S) - V_{max}S}{(K_M + S)^2} = \frac{V_{max}K_M}{(K_M + S)^2}.$$
+
+> [!tip] In plain words
+> This is how much speed a little more substrate buys. In the numerator the two $V_{max}S$ cancel, so the top no longer depends on $S$ while the bottom keeps growing with it: each extra dose of substrate buys less than the one before.
 
 The sensitivity is $V_{max}/K_M$ at $S = 0$, $V_{max}/(4K_M)$ at $S = K_M$, and decays like $1/S^2$ at saturation: adding substrate to a saturated enzyme barely changes its velocity ([[Michaelis-Menten Kinetics]]).
 
@@ -90,6 +96,9 @@ The sensitivity is $V_{max}/K_M$ at $S = 0$, $V_{max}/(4K_M)$ at $S = K_M$, and 
 
 $$\ell(p) = \ln\binom{n}{k} + k\ln p + (n - k)\ln(1 - p), \qquad \ell'(p) = \frac{k}{p} - \frac{n - k}{1 - p}.$$
 
+> [!tip] In plain words
+> The slope compares two pulls: each G or C pulls $p$ up, each other base pulls it down. With 3 G or C among 10 bases, the slope at $p = 0.5$ is 6 − 14 = −8, so a smaller $p$ fits better.
+
 Three rules did the work: the constant $\ln\binom{n}{k}$ has derivative 0, the constant multiple $k\ln p$ gives $k/p$, and the chain rule on $\ln(1 - p)$ supplies the minus sign. Where $\ell' > 0$ the data favour a larger $p$; $\ell'$ vanishes at $p = k/n$, the maximum likelihood estimate derived in [[Extremum]].[^holmes][^durbin]
 
 ## Deeper (L2)
@@ -100,11 +109,17 @@ $$\ell'(\theta) = \sum_{i=1}^n \frac{f'(x_i;\theta)}{f(x_i;\theta)},$$
 
 a sum of simple terms (logarithmic differentiation).[^calc1] Since $\ln$ is increasing, $L$ and $\ell$ are maximized at the same $\theta$ ([[Extremum]]); numerically, products of many probabilities underflow while sums of logs do not ([[Log-Space Arithmetic]]).
 
+> [!tip] In plain words
+> Each observation gives one vote: how fast its density changes when $\theta$ moves (the prime), as a fraction of its current value. Add the votes. A positive total says that a slightly larger $\theta$ fits the data better, a negative one a slightly smaller $\theta$.
+
 **Inverse functions.** If $y = f(x)$ has an inverse, $(f^{-1})'(y) = \frac{1}{f'(x)}$: the slope of the mirrored graph is the reciprocal slope.[^calc1] Example: the doubling time $T = \ln 2 / r$ of exponential growth has $\frac{dT}{dr} = -\frac{\ln 2}{r^2}$, so an error on a small growth rate becomes a large error on the doubling time.
 
 **Implicit differentiation: how a steady state moves.** The steady state $x^*$ of the self-repression model $\frac{dx}{dt} = \frac{\beta}{1 + x^2} - \gamma x$ ([[Continuity]]) satisfies $\frac{\beta}{1 + x^{*2}} = \gamma x^*$, with no convenient formula for $x^*(\beta)$. Differentiate both sides with respect to $\beta$, treating $x^*$ as a function of $\beta$:[^calc1]
 
 $$\frac{1}{1 + x^{*2}} - \frac{2\beta x^*}{(1 + x^{*2})^2}\frac{dx^*}{d\beta} = \gamma\frac{dx^*}{d\beta} \quad\Rightarrow\quad \frac{dx^*}{d\beta} = \frac{1/(1 + x^{*2})}{\gamma + 2\beta x^*/(1 + x^{*2})^2} > 0.$$
+
+> [!tip] In plain words
+> If $\beta$ moves a little, $x^*$ must move too, so that production still equals removal. Take the slope of both sides, gather the terms containing the unknown slope, and divide. Every quantity in the result is positive, so the slope is positive.
 
 Stronger production raises the steady state, as expected; with $\beta = 2$, $\gamma = 1$, $x^* = 1$, the sensitivity is $\frac{1/2}{1 + 1} = 0.25$.
 
@@ -130,6 +145,9 @@ flowchart LR
 $$\frac{d\ell}{d\theta} = \frac{d\ell}{dp}\frac{dp}{d\theta} = \left(\frac{k}{p} - \frac{n - k}{1 - p}\right)p(1 - p) = k - np:$$
 
 observed minus expected count. The same chain-rule step links any model fitted on the log-odds scale back to probabilities ([[Generalized Linear Model]]).
+
+> [!tip] In plain words
+> Moving $\theta$ moves $p$, which moves $\ell$, so the two slopes multiply. The denominators $p$ and $1 - p$ then cancel, leaving a plain gap. With 7 G or C among 10 bases and $p = 0.5$, it is 7 − 5 = 2: $\theta$ should go up.
 
 ## Mathematical representation
 

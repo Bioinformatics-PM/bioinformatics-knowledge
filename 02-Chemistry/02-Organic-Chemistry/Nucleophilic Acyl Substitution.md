@@ -119,11 +119,17 @@ $$\Delta G^{\circ\prime}_{\mathrm{transfer}} = \Delta G^{\circ\prime}_{\mathrm{h
 
 with $R$ the gas constant and $T$ the temperature. A donor transfers favourably to an acceptor whose adduct has a less negative free energy of hydrolysis: this is the thermodynamic form of the downhill rule.
 
+> [!tip] In plain words
+> The transfer breaks one bond and makes another, so compare what each releases with water. If hydrolysis of A-X gives $-40$ kJ/mol and that of A-Y gives $-25$ (invented numbers), the transfer gives $-15$: it is downhill, and $K'$ is above 1.
+
 **Kinetics of the two steps.** For R–CO–Y + Nu ⇌ T (rate constants $k_1$, $k_{-1}$), then T → R–CO–Nu + Y ($k_2$), the steady state of the tetrahedral intermediate T ([[Steady-State Approximation]]) gives
 
 $$v = \frac{k_1 k_2}{k_{-1} + k_2}\,[\mathrm{RCOY}][\mathrm{Nu}], \qquad p_{\text{forward}} = \frac{k_2}{k_{-1} + k_2},$$
 
 where $p_{\text{forward}}$ is the probability that T expels Y rather than Nu. If Nu is a much better leaving group than Y ($k_{-1} \gg k_2$), almost every intermediate reverts: methoxide adding to an amide falls back off.
+
+> [!tip] In plain words
+> The intermediate stands at a fork: go back ($k_{-1}$) or go on ($k_2$). With $k_2 = 3$ and $k_{-1} = 1$, three out of four go on. The speed is the rate of reaching the fork times that share.
 
 **Reaction center.** With mapped atoms, an acyl transfer from Y to Nu is two edits: $\Delta b(\mathrm{C_{acyl}}, \mathrm{Y}) = -1$ and $\Delta b(\mathrm{C_{acyl}}, \mathrm{Nu}) = +1$ ([[Nucleophilic Addition#Mathematical representation]]).
 

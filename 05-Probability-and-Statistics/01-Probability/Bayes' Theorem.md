@@ -56,9 +56,15 @@ For events $A$ and $B$ with $P(A) > 0$ and $P(B) > 0$,
 
 $$P(A \mid B) = \frac{P(B \mid A)\, P(A)}{P(B)}.$$
 
+> [!tip] In plain words
+> Start from the chance of $A$ before looking, multiply by how often $B$ shows up when $A$ is true, and divide by how often $B$ shows up in general. If $B$ is three times more frequent with $A$ than overall, the chance of $A$ triples.
+
 $P(A)$ is the **prior** probability of $A$, $P(A \mid B)$ its **posterior** probability once $B$ is observed, and $P(B \mid A)$, the probability of the evidence under the hypothesis, is the **likelihood**.[^blitz2][^1805-bayes] When the hypotheses $A_1, \dots, A_n$ form a partition, the denominator comes from the [[Law of Total Probability]]:
 
 $$P(A_j \mid B) = \frac{P(B \mid A_j)\, P(A_j)}{\sum_{i=1}^{n} P(B \mid A_i)\, P(A_i)}.$$
+
+> [!tip] In plain words
+> Give each hypothesis a score: its prior chance times how well it predicts $B$. Then divide by the sum of all the scores (Σ means add up), so that the results total 1. With two scores, 0.3 and 0.1, the posteriors are 0.75 and 0.25.
 
 This is Bayes' rule, used to invert conditional probabilities.[^blitz2][^1805-3]
 
@@ -91,6 +97,9 @@ Let $D$ be "the person has the condition" and $+$ "the test is positive". The te
 
 $$\mathrm{PPV} = \frac{P(+ \mid D)\,P(D)}{P(+ \mid D)\,P(D) + \big(1 - P(- \mid D^c)\big)\big(1 - P(D)\big)}.$$
 
+> [!tip] In plain words
+> On top, the share of people who have the condition and test positive. At the bottom, all positive tests: that same share plus the healthy people flagged by mistake. For a rare condition, healthy people are so numerous that false alarms can outnumber real cases.
+
 Invented figures: sensitivity = specificity = 0.99, prevalence 1 in 1,000. In natural frequencies, out of 100,000 people:
 
 ```mermaid
@@ -113,9 +122,15 @@ Take the model of [[Law of Total Probability#Core (L1)]]: a diploid site with re
 
 $$P(\text{reads} \mid g) = \prod_{i} P(b_i \mid g), \qquad P(T \mid CC) = \tfrac{e}{3}, \quad P(T \mid CT) = \tfrac12 - \tfrac{e}{3}, \quad P(T \mid TT) = 1 - e.$$
 
+> [!tip] In plain words
+> Each read brings its own factor, and the factors multiply (Π means multiply together). A read showing T is a mistake if the person is CC, nearly a coin toss if the person is CT, and almost certain if the person is TT.
+
 For a single read showing T, with $q = 0.1$ and $e = 0.01$, the law of total probability gave $P(T) = 0.1020$, hence
 
 $$P(CT \mid T) = \frac{0.4967 \times 0.18}{0.1020} = 0.876, \qquad P(TT \mid T) = \frac{0.99 \times 0.01}{0.1020} = 0.097, \qquad P(CC \mid T) = \frac{0.00333 \times 0.81}{0.1020} = 0.026.$$
+
+> [!tip] In plain words
+> Each top is one route to a T: how often that genotype shows a T, times how common the genotype is. Dividing by the chance of a T by any route turns the three into shares that add up to 1, apart from rounding.
 
 One alternative read makes heterozygosity likely but not certain; the [[#Worked example]] adds reads and changes the prior.
 
@@ -126,6 +141,9 @@ One alternative read makes heterozygosity likely but not certain; the [[#Worked 
 Writing the theorem for $A$ and for $A^c$ and dividing cancels $P(B)$:[^blitz2]
 
 $$\underbrace{\frac{P(A \mid B)}{P(A^c \mid B)}}_{\text{posterior odds}} = \underbrace{\frac{P(B \mid A)}{P(B \mid A^c)}}_{\text{likelihood ratio}} \times \underbrace{\frac{P(A)}{P(A^c)}}_{\text{prior odds}}.$$
+
+> [!tip] In plain words
+> Odds compare a chance with its opposite: odds of 3 mean three chances for against one against. Take the odds before the evidence, and multiply by how many times more often $B$ occurs when $A$ is true than when it is false.
 
 For the screening test: prior odds $1/999$, likelihood ratio of a positive $0.99/0.01 = 99$, posterior odds $99/999 = 0.099$, probability $0.099/1.099 = 0.090$. The likelihood ratio summarizes the test, the prior odds the population. On a log scale the update is a sum, log posterior odds = log prior odds + log likelihood ratio, which is why evidence is often scored in log-odds.
 
@@ -158,6 +176,9 @@ $P(\text{evidence} \mid \text{innocent})$ can be tiny while $P(\text{innocent} \
 
 $$P(H_j \mid B \cap C) = \frac{P(C \mid H_j)\, P(H_j \mid B)}{\sum_i P(C \mid H_i)\, P(H_i \mid B)}.$$
 
+> [!tip] In plain words
+> Evidence can be used one piece at a time. What was believed after $B$ becomes the new starting point, and each hypothesis is reweighted by how well it predicts the next observation, $C$. Dividing by the total makes the chances add up to 1 again.
+
 *Proof.* $P(\cdot \mid B)$ is a probability ([[Conditional Probability]]); apply the partition form of the [[#Definition]] inside it, where the likelihood is $P(C \mid H_j \cap B)$, then use conditional independence.
 
 **Screening.** With prevalence $\pi$, sensitivity $s_e$ and specificity $s_p$: $\mathrm{PPV} = \frac{s_e\,\pi}{s_e\,\pi + (1 - s_p)(1 - \pi)}$, $\mathrm{NPV} = \frac{s_p (1 - \pi)}{s_p (1 - \pi) + (1 - s_e)\,\pi}$ and $\Lambda_+ = \frac{s_e}{1 - s_p}$.
@@ -167,6 +188,9 @@ $$P(H_j \mid B \cap C) = \frac{P(C \mid H_j)\, P(H_j \mid B)}{\sum_i P(C \mid H_
 $$P(g \mid b_{1:n}) = \frac{\pi_g \prod_{i=1}^{n} P(b_i \mid g, e_i)}{\sum_h \pi_h \prod_{i=1}^{n} P(b_i \mid h, e_i)}, \qquad P(b \mid g, e) = \frac12 \sum_{a \in g} \Big[(1 - e)\,\mathbb{1}(b = a) + \frac{e}{3}\,\mathbb{1}(b \ne a)\Big],$$
 
 where $a$ runs over the two alleles of $g$. With $\ell_g = \log \pi_g + \sum_i \log P(b_i \mid g, e_i)$, the posterior is $\exp\big(\ell_g - \log \sum_h e^{\ell_h}\big)$, computed with the log-sum-exp trick so that long products do not underflow ([[Log-Space Arithmetic]]).
+
+> [!tip] In plain words
+> For each genotype, multiply its prior chance by the chance of every read, then divide by the total over all genotypes. For one read, average over the two alleles: read correctly with chance $1 - e$, or as one particular wrong base with chance $e/3$.
 
 ## Computational representation
 

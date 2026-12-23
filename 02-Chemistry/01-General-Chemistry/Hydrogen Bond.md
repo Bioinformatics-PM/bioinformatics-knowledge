@@ -99,6 +99,8 @@ A **hydrogen bond** D–H···A forms when a hydrogen atom covalently bonded to
 
 - Positions $\mathbf{d}, \mathbf{h}, \mathbf{a} \in \mathbb{R}^3$ of donor, hydrogen and acceptor. Distance $r_{DA} = \lVert \mathbf{a} - \mathbf{d} \rVert$ and angle
 $$\theta = \angle(\mathbf{d}, \mathbf{h}, \mathbf{a}) = \arccos \frac{(\mathbf{d} - \mathbf{h}) \cdot (\mathbf{a} - \mathbf{h})}{\lVert \mathbf{d} - \mathbf{h} \rVert\, \lVert \mathbf{a} - \mathbf{h} \rVert}, \qquad \theta = 180° \text{ for a linear bond.}$$
+  > [!tip] In plain words
+  > Stand on the hydrogen and point one arrow at the donor, another at the acceptor. Multiply them coordinate by coordinate, add up, and divide by their two lengths: this is the cosine of the angle between them. The arccos turns it back into an angle.
 - A geometric criterion is a predicate $\mathrm{HB}(\mathbf{d}, \mathbf{h}, \mathbf{a}) = [r_{DA} \le r_{\max}] \wedge [\theta \ge \theta_{\min}]$ with chosen cut-offs ($r_{\max} = 3.5$ Å, $\theta_{\min} = 120°$ below: an illustrative convention).
 - **Helix pattern.** For a helical segment of residues $1, \dots, n$, the backbone bonds are $\{(i, i+4) : 1 \le i \le n - 4\}$: $n - 4$ bonds, with N–H of residues $1..4$ and C=O of residues $n-3..n$ free. The fraction of satisfied backbone N–H groups is $(n-4)/n$, which approaches 1 only for long helices.
 

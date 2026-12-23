@@ -204,6 +204,9 @@ A model of the behavior shown above. An image is a sequence of layers $L_1, \dot
 
 $$F_0 = \varnothing, \qquad F_i(p) = \begin{cases} L_i(p) & \text{if } L_i(p) \text{ is defined and } \neq \bot \\ \text{undefined} & \text{if } L_i(p) = \bot \\ F_{i-1}(p) & \text{otherwise} \end{cases}$$
 
+> [!tip] In plain words
+> Stack the layers like transparent sheets and look from above. For each path, the highest sheet that mentions it wins: it shows a file, or it hides the path. Where a sheet says nothing, the one below shows through.
+
 Stored bytes $S = \sum_i \sum_{p : L_i(p) \neq \bot} |L_i(p)|$ and visible bytes $V = \sum_{p \in \operatorname{dom} F_k} |F_k(p)|$ satisfy $S \ge V$, with equality only if no layer overwrites or deletes earlier content.
 
 Each layer is addressed by its content, $\operatorname{id}(L_i) = H(L_i)$ with $H$ = SHA-256. The build cache gives step $i$ (instruction $s_i$, reading input files $X_i$) the key
@@ -211,6 +214,9 @@ Each layer is addressed by its content, $\operatorname{id}(L_i) = H(L_i)$ with $
 $$\kappa_i = H\big(\kappa_{i-1},\ s_i,\ H(X_i)\big), \qquad \kappa_0 = \text{empty},$$
 
 and reuses the stored layer when $\kappa_i$ is unchanged. Editing an input of step $j$ changes $\kappa_j$ and therefore every $\kappa_i$ with $i \ge j$: rebuild cost is everything after the first changed step, so a recipe should order steps from the least to the most frequently changed.
+
+> [!tip] In plain words
+> The key of a step is a fingerprint of three things: the previous key, the instruction, and the content of the files it reads. Because each key contains the previous one, one change runs down the chain like falling dominoes.
 
 ## Computational representation
 

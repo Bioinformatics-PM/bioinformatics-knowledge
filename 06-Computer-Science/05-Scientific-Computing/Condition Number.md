@@ -52,6 +52,9 @@ $$\kappa(x) = \lim_{\delta \to 0}\ \sup_{\lVert \delta x \rVert \le \delta} \fra
 
 with $J$ the Jacobian when $f$ is differentiable (for a scalar function, $\kappa(x) = |x f'(x)/f(x)|$). For a nonsingular square matrix $A$, the **condition number of $A$** is $\kappa(A) = \lVert A \rVert\,\lVert A^{-1} \rVert$, which bounds the conditioning of solving $Ax = b$ and of multiplying by $A$; in the 2-norm it equals $\sigma_1/\sigma_m$, the ratio of the largest to the smallest singular value ($\kappa = \infty$ for a singular matrix).[^tb12] A problem is **well conditioned** if $\kappa$ is small (1, 10, 100) and **ill conditioned** if it is large; conditioning is a property of the problem, not of any algorithm or floating-point implementation.[^tb12]
 
+> [!tip] In plain words
+> Nudge the data by a tiny percentage and see by what percentage the result moves, in the worst direction. With a condition number of 100, an error of 0.01 % in the data can become about 1 % in the result.
+
 ## Why it matters
 
 - **Collinear covariates.** A [[Design Matrix]] with two nearly identical quality-control covariates, or a batch almost confounded with the condition, is ill conditioned: its coefficients jump when one sample changes ([[Multicollinearity]], [[QR Decomposition]]).

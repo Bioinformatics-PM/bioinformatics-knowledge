@@ -50,6 +50,9 @@ $$Y = f(X) + \varepsilon,$$
 
 where $f$ is a fixed but unknown function of the predictors and $\varepsilon$ is a random error term, independent of $X$, with mean zero.[^isl2] Problems with a **quantitative** response are **regression** problems; problems with a **qualitative** (categorical) response are **classification** problems.[^isl2] When no response is measured, the setting is [[Unsupervised Learning]].
 
+> [!tip] In plain words
+> The response is what an unknown rule $f$ makes of the predictors, plus a random part they cannot explain. Learning means guessing $f$ from examples. Even with the exact rule, predictions would still miss by $\varepsilon$.
+
 ## Why it matters
 
 - **Phenotypes and subtypes from expression.** The classic case: Golub and colleagues measured 6,817 genes in 38 bone marrow samples of two acute leukemias (27 ALL, 11 AML), built a predictor from 50 informative genes, and assessed it on an independent set of samples. They called this **class prediction**.[^golub]
@@ -111,11 +114,17 @@ a stand-in for the expected loss on new data, the **risk** $R(f) = E\big[L(Y, f(
 - With squared loss, the best possible predictor is the conditional mean $f^*(x) = E[Y \mid X = x]$ (derivation in Exercise 4).
 - With the 0-1 loss of classification, the best possible classifier is the **Bayes classifier**, which assigns each $x$ to its most probable class $\arg\max_k P(Y = k \mid X = x)$; its error rate, the **Bayes error rate**, is the lowest achievable.[^isl2]
 
+> [!tip] In plain words
+> Try the allowed functions, compute for each its average loss on the examples, and keep the one with the lowest: "arg min" means "the one that makes this smallest". A low loss on these examples does not guarantee a low loss on new ones.
+
 ### Reducible and irreducible error
 
 For a fixed $\hat f$ and $x$, the expected squared prediction error splits into two parts:[^isl2]
 
 $$E\big[(Y - \hat f(x))^2\big] = \underbrace{\big(f(x) - \hat f(x)\big)^2}_{\text{reducible}} + \underbrace{\operatorname{Var}(\varepsilon)}_{\text{irreducible}}.$$
+
+> [!tip] In plain words
+> The error has two sources: how far the model is from the true rule, and the noise. If the model is off by 3 at this point and the noise has variance 4, the average squared error is 9 + 4 = 13.
 
 A better method shrinks only the first term. In biology the second term is often large: two patients with identical expression profiles can still respond differently to a drug, and no model can predict what the features do not contain.
 

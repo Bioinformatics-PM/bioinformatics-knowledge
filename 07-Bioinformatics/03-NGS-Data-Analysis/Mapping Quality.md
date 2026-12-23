@@ -92,13 +92,22 @@ Let $u_1, \dots, u_m$ be the candidate placements (position and strand) found fo
 
 $$P(r \mid u) = \prod_{i=1}^{L} \begin{cases} 1 - \varepsilon_i & \text{if } r_i \text{ matches the reference at } u, \\ \varepsilon_i / 3 & \text{otherwise.} \end{cases}$$
 
+> [!tip] In plain words
+> Go through the read base by base and multiply the chances (Π): nearly 1 for a match, very small for a mismatch. With an error rate of 1 %, a mismatch makes the read about 300 times less likely than a match does.
+
 With a uniform prior over the candidates, Bayes' theorem gives the posterior of each placement, and the reported one is the most probable, $\hat u$:[^maq]
 
 $$P(u_j \mid r) = \frac{P(r \mid u_j)}{\sum_{k=1}^{m} P(r \mid u_k)}, \qquad \text{MAPQ} = -10 \log_{10}\bigl(1 - P(\hat u \mid r)\bigr).$$
 
+> [!tip] In plain words
+> Each candidate place gets a share, in proportion to how well it explains the read. MAPQ measures the doubt left about the best one: with a share of 99 %, the doubt is 1 % and MAPQ is 20.
+
 **Two candidates.** If the second candidate has $\Delta$ more mismatches, all at bases with the same $\varepsilon$, the common factors cancel and, with $\rho = \frac{\varepsilon/3}{1 - \varepsilon}$,
 
 $$P(\text{wrong}) = \frac{\rho^{\Delta}}{1 + \rho^{\Delta}}, \qquad \text{MAPQ} = 10 \log_{10}\bigl(1 + \rho^{-\Delta}\bigr) \approx 10\,\Delta \log_{10}(1/\rho).$$
+
+> [!tip] In plain words
+> Each extra mismatch in the second candidate divides its chances by the same factor, so MAPQ rises by about the same amount each time. With $\varepsilon = 0.01$, that is about 25 points per mismatch.
 
 **$n$ identical copies.** $P(\hat u \mid r) = 1/n$, so $\text{MAPQ} = 10 \log_{10} \frac{n}{n-1}$: 3.0 for $n = 2$, 1.8 for $n = 3$, 0.5 for $n = 10$. An exact repeat can never exceed MAPQ 3, which is why "MAPQ below 3" works as a multi-mapping flag.
 

@@ -55,6 +55,9 @@ $$\frac{dx_i}{dt} = \underbrace{u_i(t) + \sum_{j \ne i} F_{ij}}_{\text{in}} \;-\
 
 where $F_{ij}$ is the flow from compartment $j$ to $i$, $F_{0i}$ the loss from $i$ to outside, and $u_i$ an external input. In **linear** models every flow is first order, $F_{ij} = k_{ij}x_j$, with rate constants $k_{ij} \ge 0$. In pharmacokinetics the body is one or a few such compartments, a kinetic abstraction rather than an anatomical organ;[^pk] in epidemiology the compartments are disease states of individuals.[^kermack][^murray]
 
+> [!tip] In plain words
+> A pool changes like a bank balance: what comes in (from outside and from other pools) minus what goes out (to other pools and as losses). With 5 units in and 3 out per hour, it gains 2 per hour.
+
 ## Why it matters
 
 - **Dosing from data.** Half-life, clearance and volume of distribution, the numbers that set a dose and a dosing interval, are parameters of a compartmental model fitted to plasma concentrations.[^pk] Drug-development pipelines report them for every candidate ([[ADMET]]).
@@ -88,6 +91,9 @@ A dose $D$ injected into a single compartment of volume $V$ and eliminated by a 
 
 $$C(t) = \frac{D}{V}e^{-kt}, \qquad t_{1/2} = \frac{\ln 2}{k}.$$
 
+> [!tip] In plain words
+> Spreading the dose over the volume gives the starting concentration; then half of what is left disappears in each half-life. With 100 mg in 50 L and a half-life of 3 hours: 2 mg/L at the start, 1 after 3 hours, 0.5 after 6.
+
 This is exponential decay ([[Exponential Growth]] with negative rate): a straight line of slope $-k$ on a semi-log plot ([[Logarithm]]). The pharmacokinetic parameters are defined on this model:[^pk]
 
 - **Volume of distribution** $V = A/C$: the volume that would contain the amount in the body at the plasma concentration. It is a proportionality constant, not a physical space, and can exceed body volume for drugs concentrated in tissues.
@@ -108,11 +114,17 @@ $$C(t) = \frac{F D k_a}{V(k_a - k)}\left(e^{-kt} - e^{-k_at}\right), \qquad t_{\
 
 for $k_a \ne k$: a rise, a peak and a decline that ends parallel to the intravenous curve (Exercise 4).
 
+> [!tip] In plain words
+> At time 0 the two exponentials are equal, so there is no drug in the plasma. Then the drug enters faster than it leaves, and the level climbs. The peak comes at the moment when entry and elimination are exactly balanced.
+
 ### Epidemic compartments
 
 Kermack and McKendrick treated an epidemic as the course of infection after infected individuals are introduced into a community of susceptible ones.[^kermack] In its textbook form, susceptible individuals become infected at rate $\beta SI/N$ (mass action between the two compartments, as in predator-prey encounters, [[Lotka-Volterra Model]]) and infected ones recover at rate $\gamma I$:[^strogatz][^murray]
 
 $$\dot S = -\beta\frac{SI}{N}, \qquad \dot I = \beta\frac{SI}{N} - \gamma I, \qquad \dot R = \gamma I.$$
+
+> [!tip] In plain words
+> The dots mean "how fast it changes". People move from $S$ to $I$ to $R$, and what leaves one group enters the next, so the total never changes. An infection takes one susceptible and one infected person, which is why $S$ and $I$ are multiplied.
 
 The infection flow is **nonlinear**, which is what makes epidemics take off, peak and stop; its analysis (threshold, final size, herd immunity) is the [[SIR Model]] and [[Basic Reproduction Number]].
 
@@ -127,6 +139,11 @@ $$\frac{d}{dt}\begin{pmatrix}A_1\\A_2\end{pmatrix} = \begin{pmatrix}-(k_{10} + k
 a linear system whose solution is a combination of $e^{-\alpha t}$ and $e^{-\beta t}$, where $-\alpha$ and $-\beta$ are the eigenvalues of the matrix ([[Linear Differential Equation]], [[Eigenvalues and Eigenvectors]]). The plasma concentration is **biexponential**:[^pk]
 
 $$C(t) = Ae^{-\alpha t} + Be^{-\beta t}, \qquad \alpha + \beta = k_{10} + k_{12} + k_{21}, \quad \alpha\beta = k_{10}k_{21}.$$
+
+> [!tip] In plain words
+> Each row is the balance of one pool, and the matrix writes both at once. The plasma loses drug by elimination and by passing it to the tissues, and gets back what returns. The tissues gain what the plasma sends and lose what goes back.
+>
+> Two fading curves are added, one quick and one slow. Their speeds $\alpha$ and $\beta$ are not rate constants of single flows but mixtures of all three. The rate constants give their sum and their product, which is enough to find both.
 
 On a semi-log plot it shows a fast **distribution phase** ($\alpha$) and a slow **terminal phase** ($\beta$). The terminal half-life $\ln 2/\beta$ is longer than $\ln 2/k_{10}$, because drug stored in tissues returns slowly to the plasma.
 

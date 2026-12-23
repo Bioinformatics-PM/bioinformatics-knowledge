@@ -104,6 +104,8 @@ flowchart TD
 - **Bias and correction.** If the $2n$ sampled copies are independent, the counts $c_i$ are multinomial and $\hat p_i = c_i/2n$ satisfies $E[\hat p_i^2] = p_i^2 + p_i(1 - p_i)/2n$. Summing, $E\left[1 - \sum_i \hat p_i^2\right] = \left(1 - \frac{1}{2n}\right)H_E$, hence the unbiased estimator
 $$\hat H_E = \frac{2n}{2n - 1}\left(1 - \sum_i \hat p_i^2\right) = \frac{(2n)^2 - \sum_i c_i^2}{2n(2n - 1)},$$
 the proportion of the $2n(2n-1)$ ordered pairs of distinct copies that differ.[^nei]
+  > [!tip] In plain words
+  > Pick two different copies from the sample: how often do they differ? The plain calculation also compares each copy with itself, which never differs, so it comes out a little low. The factor in front repairs that, and matters most in small samples.
 - **Deficit.** $F = 1 - H_O/H_E$ is 0 at Hardy-Weinberg proportions.
 - **Drift.** $H_t = H_0(1 - 1/2N_e)^t \approx H_0 e^{-t/2N_e}$, so $H$ halves after $t_{1/2} = \ln 2 / -\ln(1 - 1/2N_e) \approx 2N_e \ln 2 \approx 1.39\,N_e$ generations.
 

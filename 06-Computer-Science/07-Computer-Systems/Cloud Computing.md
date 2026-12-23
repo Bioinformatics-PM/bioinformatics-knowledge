@@ -160,11 +160,17 @@ Let a project use $H$ instance-hours at price $p_h$ per hour, store $G$ gigabyte
 
 $$\text{cost} = p_h H + p_s G t + p_e E.$$
 
+> [!tip] In plain words
+> Quantity times price, three times. With invented prices: 100 hours at 0.5, 200 GB kept 3 months at 0.02, and 50 GB taken out at 0.1 cost $50 + 12 + 5 = 67$.
+
 Elasticity: running $N$ jobs of duration $\tau$ on $k$ machines takes about $\lceil N/k \rceil \tau$ but costs $p_h N \tau$ whatever $k$ (ignoring start-up time).
 
 **Compute here or download?** For input size $D$, result size $R$ and compute need $H$, computing in the cloud costs $p_h H + p_s G t + p_e R$, downloading costs $p_e D$ (counting only the cloud's charges). Computing in the cloud is cheaper when
 
 $$p_h < p^* = \frac{p_e (D - R) - p_s G t}{H}.$$
+
+> [!tip] In plain words
+> The top is what is saved by taking out the small result instead of the large input, minus the storage bill. Spread over the $H$ hours of computing, it gives the highest hourly price worth paying. Above $p^*$, downloading is cheaper.
 
 In the example, $D = 5000$, $R = 50$, $G t = 5050 \times 0.25$, $p_s = 0.25$, $H = 400$ and $p_e = 1$ give $p^* = (4950 - 315.6)/400 \approx 11.59$, the value printed above.
 

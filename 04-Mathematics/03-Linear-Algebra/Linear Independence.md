@@ -50,6 +50,9 @@ A list $v_1, \dots, v_k$ of vectors is **linearly independent** if
 $$c_1 v_1 + c_2 v_2 + \dots + c_k v_k = 0 \implies c_1 = c_2 = \dots = c_k = 0,$$
 and **linearly dependent** otherwise, that is, when some combination with coefficients not all zero gives the zero vector.[^axler][^strang] Equivalently: no $v_j$ is a combination of the others; with the vectors as the columns of $A = [\,v_1 \cdots v_k\,]$, the only solution of $Ac = 0$ is $c = 0$, and elimination finds a pivot in every column.[^strang][^1806]
 
+> [!tip] In plain words
+> Mix the vectors with some weights: the only way to get zero is to use none of them. So each one brings something the others cannot supply. (1, 2) and (2, 4) fail the test, since twice the first minus the second is zero.
+
 ## Why it matters
 
 - **Identifiability.** In a linear model $y = X\beta + \varepsilon$, dependent columns give a $c \ne 0$ with $Xc = 0$, so $\beta$ and $\beta + tc$ produce exactly the same fitted values for every $t$: no amount of data can choose between them ([[Parameter Identifiability]], [[Design Matrix]]). The classic genomic case is a batch fully confounded with the condition: when all treated samples were processed in one batch and all controls in another, the batch and treatment columns coincide and the two effects cannot be separated by any analysis. Design prevents it: process every condition in every batch.[^leek] ([[Batch Effect]], [[Confounding]], Worked example)
@@ -145,6 +148,9 @@ Linear independence is a yes-or-no property of fixed vectors; statistical indepe
 For $A = [\,v_1 \cdots v_k\,] \in \mathbb{R}^{n \times k}$:
 $$v_1, \dots, v_k \text{ independent} \iff N(A) = \{0\} \iff \operatorname{rank} A = k \iff A^\top A \text{ invertible},$$
 and, when $k = n$, $\iff \det A \ne 0$. If $k > n$ the list is dependent.[^strang]
+
+> [!tip] In plain words
+> Four ways to say the same thing: no vector is a mix of the others, only the zero input gives the zero output, each of the $k$ columns counts as a new direction, and the table of their dot products can be inverted.
 
 - **Non-identifiability**: $X\beta = X\beta' \iff \beta - \beta' \in N(X)$; the least-squares solutions form $\hat\beta + N(X)$.
 - **Estimability**: $a^\top\beta$ is constant on $\hat\beta + N(X)$ $\iff a \perp N(X) \iff a \in C(X^\top)$.

@@ -100,6 +100,9 @@ Let $x_1, \dots, x_{n_p}$ be the pilot measurements, assumed i.i.d. $\mathcal N(
 
 $$\frac{(n_p - 1)s^2}{\sigma^2} \sim \chi^2_{n_p - 1}.$$
 
+> [!tip] In plain words
+> By chance, the pilot's variance $s^2$ falls above or below the true one. Rescaled this way, it follows a known curve, the chi-square, whose shape depends only on the number of measurements. That tells how far off $s^2$ may be.
+
 Writing $\chi^2_{q;\,\nu}$ for the $q$ quantile of $\chi^2_\nu$, a two-sided $1 - \alpha$ confidence interval for $\sigma$ is
 
 $$\left[\, s\sqrt{\frac{n_p - 1}{\chi^2_{1-\alpha/2;\,n_p-1}}},\ \ s\sqrt{\frac{n_p - 1}{\chi^2_{\alpha/2;\,n_p-1}}} \,\right],$$
@@ -109,6 +112,11 @@ and the upper one-sided limit at level $\gamma$ is $s_\gamma = s\sqrt{(n_p - 1)/
 $$n = \left\lceil \frac{2(z_{1-\alpha/2} + z_{1-\beta})^2\, \hat\sigma^2}{\delta^2} \right\rceil, \qquad n_\text{collect} = \left\lceil \frac{n}{1 - f} \right\rceil,$$
 
 with $\hat\sigma$ the planning SD ($s$ or $s_\gamma$) and $f$ the failure rate observed in the pilot. The actual power of the plan is computed with the true $\sigma$, which the simulation knows and the lab does not.
+
+> [!tip] In plain words
+> The interval stretches farther above $s$ than below it. With 5 pilot measurements and $s = 10$, the 95 % interval runs from about 6.0 to 28.7: a small pilot pins down the spread poorly.
+>
+> Compute the number of units per group from the noise and the difference to detect, and round up (the half brackets). Then add a reserve for failures: if 18 are needed and 10 % fail, collect 20.
 
 ## Computational representation
 

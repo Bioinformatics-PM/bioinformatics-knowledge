@@ -85,7 +85,10 @@ Find every common ancestor $A$ of the two parents, and every path that goes up f
 
 $$F_I = \sum_{A}\ \sum_{\text{paths through } A} \left(\tfrac12\right)^{n}\,(1 + F_A).$$
 
-Each step of the path is one transmission, which passes a given allele with probability 1/2; the factor $1 + F_A$ accounts for the chance that the common ancestor's own two alleles were already IBD.
+> [!tip] In plain words
+> For each route that links the two parents through a common ancestor, halve once per individual on the route, then add up the routes. If the parents are half sibs, the route has 3 individuals: with a non-inbred ancestor, $F$ is 1/8.
+
+Each of the $n - 1$ individuals other than $A$ passes on the allele received along the path with probability 1/2. The two copies that leave $A$ are IBD with probability $\tfrac12(1 + F_A)$: half the time they copy the same allele, and otherwise they copy its two alleles, already IBD with probability $F_A$.
 
 ```mermaid
 flowchart TB
@@ -129,6 +132,9 @@ $$\bar w(F) = \bar w(0) - F\,pq\,s\,(1 - 2h),$$
 
 a linear decline with $F$ whenever the harmful allele is partly recessive ($h < 1/2$). With additive effects ($h = 1/2$), inbreeding changes nothing on average. Summed over many loci, small per-locus effects add up (Exercise 6).
 
+> [!tip] In plain words
+> Inbreeding replaces heterozygotes with equal numbers of the two homozygotes. If the heterozygote sits exactly halfway between them, gains and losses cancel. If it is closer to the healthy one, the losses win, and the mean falls in a straight line as $F$ rises.
+
 ## Advanced (L3)
 
 - **Kinship coefficients.** The kinship (coancestry) coefficient $\varphi_{XY}$ is the probability that an allele drawn at random from $X$ and one from $Y$ are IBD; the inbreeding coefficient of a child is the kinship of its parents, $F_I = \varphi_{PQ}$.[^hartl] Kinship obeys a recursion through parents that computes $F$ for any pedigree, including loops and inbred ancestors, without listing paths (Computational representation).
@@ -143,6 +149,8 @@ a linear decline with $F$ whenever the harmful allele is partly recessive ($h < 
 - **Kinship recursion.** With founders unrelated and not inbred, and $X$ not an ancestor of $Y$:
 $$\varphi_{XX} = \tfrac12(1 + F_X),\qquad \varphi_{XY} = \tfrac12\left(\varphi_{X_1Y} + \varphi_{X_2Y}\right),\qquad F_X = \varphi_{X_1X_2},$$
 where $X_1, X_2$ are the parents of $X$. Drawing "an allele of $X$" means drawing one of its parents' transmitted alleles with probability 1/2 each.
+  > [!tip] In plain words
+  > To compare $X$ with $Y$, step back to the two parents of $X$ and average their kinship with $Y$; repeat until the founders. The inbreeding of $X$ is the kinship between its parents. Comparing $X$ with itself gives 1/2, or more if $X$ is inbred.
 - **Inbreeding depression.** $\bar w(F) - \bar w(0) = Fpq\left[1 - 2(1 - hs) + (1 - s)\right] = -Fpq\,s(1 - 2h)$.
 
 ## Computational representation

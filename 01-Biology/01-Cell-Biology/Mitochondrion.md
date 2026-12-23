@@ -124,11 +124,17 @@ $$\Delta G = -\left(F\,\Delta\psi + 2.303\,RT\,\Delta\mathrm{pH}\right) = -F\,\D
 
 where $F = 96{,}485$ C mol⁻¹ is the Faraday constant, $R = 8.314$ J mol⁻¹ K⁻¹ the gas constant and $T$ the absolute temperature. At $T = 310$ K, $2.303\,RT/F \approx 61.5$ mV: one pH unit is worth about 61.5 mV of potential. The two terms are the electrical and the chemical parts of the gradient described in L2 ([[Membrane Potential]], [[Gibbs Free Energy]]).
 
+> [!tip] In plain words
+> Two things push protons back into the matrix: the voltage and the difference in acidity. The second formula converts the acidity part into volts, so that both add up to one number, $\Delta p$. The minus sign says that the return releases energy.
+
 **Copies per cell from coverage.** If the nuclear genome is diploid, sequencing depth is proportional to copy number, and $\bar d_{\mathrm{nuc}}$ and $\bar d_{\mathrm{mt}}$ are the mean depths on autosomes and on mtDNA, then
 
 $$c_{\mathrm{mt}} \approx 2\,\frac{\bar d_{\mathrm{mt}}}{\bar d_{\mathrm{nuc}}}$$
 
 mtDNA copies per cell (average over the sampled cells). The heteroplasmy fraction at a site is $h = a / (a + r)$, with $a$ and $r$ the counts of reads carrying the alternative and reference base.
+
+> [!tip] In plain words
+> Depth works as a scale. If the nuclear genome is read 30 times deep, those 30 stand for 2 copies, so one copy is worth 15. A mitochondrial depth of 3,000 then means about 200 copies.
 
 ## Computational representation
 

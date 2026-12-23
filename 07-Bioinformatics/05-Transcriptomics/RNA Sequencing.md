@@ -134,6 +134,8 @@ The Stage 2 path follows the reads-to-counts and counts-to-genes tutorials of th
 - **Depletion.** If rRNA is a fraction $f$ of the input RNA and a fraction $d$ of it is removed, the rRNA share of the library is
 $$r(d) = \frac{f (1 - d)}{f (1 - d) + (1 - f)}.$$
 With $f = 0.9$, $r < 0.1$ requires $d > 1 - \frac{0.01}{0.81} \approx 0.988$.
+  > [!tip] In plain words
+  > What remains of the rRNA, divided by everything that remains. With 90 % of rRNA at the start and 90 % of it removed, 9 parts of rRNA are left next to 10 parts of the rest: still 47 % of the library.
 - **Strand.** With $s$ the fraction of reads whose read 1 is sense to the gene, an unstranded library has $s \approx 1/2$, a dUTP library $s \approx 0$ ([[Reverse Transcription#Mathematical representation]]).
 
 ## Computational representation

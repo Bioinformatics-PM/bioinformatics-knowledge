@@ -57,6 +57,9 @@ $$F(t) = 1 - e^{-\lambda t}, \qquad P(T > t) = e^{-\lambda t}, \qquad E[T] = \fr
 
 and the median is $\ln 2/\lambda$. It is **memoryless**, $P(T > s + t \mid T > s) = P(T > t)$, and it is the only continuous distribution with this property.[^blitz5][^openstax5]
 
+> [!tip] In plain words
+> $e^{-\lambda t}$ is the chance of still waiting after a time $t$; it shrinks by the same proportion in every equal stretch of time. With a rate of 2 per hour, the average wait is half an hour, and waiting over an hour has chance 0.135.
+
 ## Why it matters
 
 - **Substitutions along a branch.** In continuous-time Markov models of sequence evolution, a site keeps its base for an exponentially distributed time whose rate is the total rate of leaving that base, then changes; branch lengths count the expected substitutions that result ([[Nucleotide Substitution Model]], [[Continuous-Time Markov Chain]]).[^yang]
@@ -100,11 +103,17 @@ and which event comes first is independent of when it comes (Mathematical repres
 - **Continuous-time Markov chains.** From base $i$, the substitutions to the other bases compete at rates $q_{ij}$: the site keeps base $i$ for an $\mathrm{Exp}\big(\sum_{j \ne i} q_{ij}\big)$ time, then changes to $j$ with probability $q_{ij}/\sum_{l \ne i} q_{il}$ ([[Continuous-Time Markov Chain]]).[^yang] Exercise 4 applies it to a transition-rich rate matrix.
 - **The Gillespie algorithm.** In a well-mixed reaction network, the time to the next reaction is exponential with rate equal to the total propensity of all reactions, and a second random number chooses which reaction fires, in proportion to the propensities.[^gillespie] Exercise 5 simulates mRNA synthesis and decay this way.
 
+> [!tip] In plain words
+> Several alarms are set, and the first to ring wins. The rates add up, so the first ring comes sooner on average than any single alarm would. Alarms win in proportion to their rates: with 3 and 1, the first wins 3 times in 4.
+
 ### From substitution events to observed differences
 
 In Felsenstein's 1981 model, substitution events at a site occur at a constant rate, and each event draws the new base from fixed base frequencies, possibly the same base as before.[^f81] With equal frequencies this is the Jukes-Cantor model:[^yang] replacement events at rate $u$, each producing any of the four bases with probability 1/4. Only three quarters of the events change the base, so substitutions occur at rate $3u/4$, and a branch of duration $t$ has length $d = 3ut/4$ expected substitutions per site. The two ends of the branch differ if at least one event occurred ($1 - e^{-ut}$) and the last event drew a different base (3/4):
 
 $$p = \frac{3}{4}\Big(1 - e^{-4d/3}\Big) \quad\Longleftrightarrow\quad d = -\frac{3}{4}\ln\Big(1 - \frac{4p}{3}\Big).$$
+
+> [!tip] In plain words
+> As the branch gets longer, the share of differing sites climbs, then levels off at 3/4: two random bases still match 1 time in 4. The second expression reads the curve backward, from the share $p$ to the length $d$. For $p = 0.3$, it gives $d = 0.38$.
 
 The proportion of differing sites $p$ underestimates $d$ because of multiple hits, and inverting $p(d)$ gives the Jukes-Cantor distance ([[Jukes-Cantor Model]], Exercise 3).
 
@@ -115,6 +124,9 @@ Looking backward in a population of $N$ diploids ($2N$ gene copies), two lineage
 $$E[T_{\mathrm{MRCA}}] = \sum_{j=2}^{n}\frac{2N}{\binom{j}{2}} = 4N\sum_{j=2}^{n}\Big(\frac{1}{j-1} - \frac{1}{j}\Big) = 4N\Big(1 - \frac{1}{n}\Big)$$
 
 generations. The last two lineages alone take $2N$ generations on average, more than half of the total (Exercise 6).
+
+> [!tip] In plain words
+> With many lineages, many pairs can meet, so the first meetings come quickly; the last two lineages wait longest. Added up, neighboring terms cancel in a chain, leaving a total that never reaches $4N$ generations, however large the sample.
 
 ## Mathematical representation
 
@@ -127,6 +139,9 @@ generations. The last two lineages alone take $2N$ generations on average, more 
 - **Maximum likelihood with censoring.** Observe $d$ lifetimes $t_1, \dots, t_d$, and $c$ molecules still present at times $s_1, \dots, s_c$ when observation stops. The likelihood $\prod_i \lambda e^{-\lambda t_i}\prod_j e^{-\lambda s_j}$ is maximized at
 
 $$\hat\lambda = \frac{d}{\sum_i t_i + \sum_j s_j} = \frac{\text{number of events}}{\text{total time at risk}}$$
+
+> [!tip] In plain words
+> Divide the number of events by all the time spent watching, including the time of the molecules still there at the end. With 4 events over a combined 20 hours of watching, the estimated rate is 0.2 per hour.
 
   ([[Maximum Likelihood Estimation]]). Dropping the censored molecules removes the longest lifetimes and overestimates $\lambda$.
 

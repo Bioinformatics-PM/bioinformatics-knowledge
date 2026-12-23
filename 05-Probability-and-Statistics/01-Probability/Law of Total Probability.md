@@ -49,6 +49,9 @@ Let $B_1, B_2, \dots, B_n$ be a **partition** of the sample space: pairwise disj
 
 $$P(A) = \sum_{i=1}^{n} P(A \mid B_i)\, P(B_i).$$
 
+> [!tip] In plain words
+> Split the situation into separate cases. For each, multiply its chance by the chance of $A$ in it, then add up. If 60 % of parts come from a machine with 1 % defects and 40 % from one with 5 %, then 2.6 % are defective (0.6 + 2).
+
 This is the **law of total probability**.[^blitz2][^1805-3] The same holds for a countable partition.
 
 ## Why it matters
@@ -82,6 +85,11 @@ and
 
 $$P(T) = \tfrac{e}{3}(1-q)^2 + \big(\tfrac12 - \tfrac{e}{3}\big)\, 2q(1-q) + (1 - e)\, q^2.$$
 
+> [!tip] In plain words
+> With CC, a T is a reading error that lands on T. With CT, the read comes half the time from the T copy, read correctly, and half the time from the C copy, misread as T. With TT, every correct reading shows T.
+>
+> Three routes lead to a T, one per genotype: how often the genotype shows a T, times how common it is. Add the three. If the T allele did not exist, $q = 0$, only the first would remain, and every T would be a reading error.
+
 With $q = 0.1$ and $e = 0.01$ (Q20), $P(T) = 0.0027 + 0.0894 + 0.0099 = 0.1020$ (see the [[#Worked example]]).
 
 ## Deeper (L2)
@@ -92,6 +100,9 @@ For an event $C$ with $P(C) > 0$ and a partition with $P(B_i \cap C) > 0$,
 
 $$P(A \mid C) = \sum_{i} P(A \mid B_i \cap C)\, P(B_i \mid C).$$
 
+> [!tip] In plain words
+> The same case-by-case sum, but in a world where $C$ is already known to have happened. Each case is weighted by its updated chance given $C$, and the chance of $A$ inside each case takes $C$ into account as well.
+
 It is the law applied inside the conditional probability $P(\cdot \mid C)$, which is itself a probability ([[Conditional Probability]]).[^blitz2] Typical use: $C$ = "the first read shows T", $B_i$ = the genotypes, $A$ = "the second read shows T".
 
 ### Two reads and a shared hidden cause
@@ -99,6 +110,9 @@ It is the law applied inside the conditional probability $P(\cdot \mid C)$, whic
 Reads are modelled as independent **given** the genotype. For two reads,
 
 $$P(T_1 \cap T_2) = \sum_{g} P(T \mid g)^2 \, P(g) = 0.0542 \quad \text{while} \quad P(T_1)\,P(T_2) = 0.102^2 = 0.0104$$
+
+> [!tip] In plain words
+> Two reads both showing T is about five times more frequent than for unrelated reads. For each genotype, both reads must show T, hence the square. The average of the squares exceeds the square of the average: that gap is the link between the reads.
 
 (Exercise 4). Summing over the hidden genotype turns conditional independence into marginal dependence: the reads are correlated through the genotype they share ([[Independence (Probability)]]).
 
@@ -122,6 +136,9 @@ Because $P(A)$ is a weighted average of the $P(A \mid B_i)$, a group can have a 
 
 $$P(A) = \sum_{i \in I} P(A \cap B_i) = \sum_{i \in I} P(A \mid B_i)\, P(B_i).$$
 
+> [!tip] In plain words
+> Cut $A$ into pieces, one per case $B_i$. The pieces do not overlap and leave nothing out, so their chances add up to the chance of $A$. Then write each piece as the chance of the case times the chance of $A$ inside it.
+
 **Proof.** $A = A \cap \Omega = \bigcup_i (A \cap B_i)$, and the sets $A \cap B_i$ are pairwise disjoint because the $B_i$ are. Countable additivity gives the first equality; the multiplication rule $P(A \cap B_i) = P(A \mid B_i) P(B_i)$ gives the second. $\square$
 
 **Conditional version.** Apply the statement to the probability $P_C = P(\cdot \mid C)$: $P(A \mid C) = \sum_i P_C(A \mid B_i)\, P_C(B_i)$, and $P_C(A \mid B_i) = P(A \cap B_i \cap C)/P(B_i \cap C) = P(A \mid B_i \cap C)$.
@@ -133,6 +150,9 @@ $$P(A) = \sum_{i \in I} P(A \cap B_i) = \sum_{i \in I} P(A \mid B_i)\, P(B_i).$$
 $$P(b \mid g) = \frac{1}{2} \sum_{a \in g} \Big[(1 - e)\,\mathbb{1}(b = a) + \frac{e}{3}\,\mathbb{1}(b \ne a)\Big], \qquad P(b) = \sum_g P(b \mid g)\, \pi_g,$$
 
 where the sum runs over the two alleles $a$ of $g$ and $\mathbb{1}$ is the indicator function.
+
+> [!tip] In plain words
+> Pick one of the two alleles at random, hence the half and the sum of two terms. The switch $\mathbb{1}$, 1 if its condition holds and 0 if not, selects "read correctly" or "misread". Then average over the genotypes, weighted by how common they are.
 
 ## Computational representation
 

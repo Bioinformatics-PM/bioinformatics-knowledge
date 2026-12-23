@@ -124,11 +124,17 @@ $$H_i = \frac{1}{w}\sum_{j=i}^{i+w-1} h(a_j), \qquad i = 1, \dots, n - w + 1,$$
 
 and residues $i \dots i + w - 1$ are flagged when $H_i > \theta$. Kyte and Doolittle used $w = 19$ and $\theta = 1.6$.[^kyte]
 
+> [!tip] In plain words
+> Slide a window of $w$ amino acids along the protein, one step at a time. At each stop, add up their hydropathy values (that is Σ) and divide by $w$ to get the average. Averaging hides isolated spikes and lets long stretches stand out.
+
 **Passive permeation.** The flux (moles per unit area per unit time) is $J = P\,(C_{\mathrm{out}} - C_{\mathrm{in}})$, with $P$ the permeability coefficient in cm/s.[^alberts-tr] For a spherical cell of radius $r$, area over volume is $3/r$, so
 
 $$\frac{dC_{\mathrm{in}}}{dt} = \frac{3P}{r}\left(C_{\mathrm{out}} - C_{\mathrm{in}}\right) \;\Rightarrow\; C_{\mathrm{in}}(t) = C_{\mathrm{out}}\left(1 - e^{-t/\tau}\right), \qquad \tau = \frac{r}{3P},$$
 
 starting from $C_{\mathrm{in}}(0) = 0$ with a constant outside concentration.
+
+> [!tip] In plain words
+> The inside fills at a speed proportional to the gap that remains: fast at first, then more and more slowly. After one time $\tau$ it has reached about 63 % of the outside level, after three about 95 %. A smaller cell fills faster.
 
 **Lateral diffusion.** In two dimensions, the mean squared displacement grows as $\langle r^2 \rangle = 4Dt$,[^pboc] so covering a distance $x$ takes about $t \approx x^2/(4D)$. Check: $x = 2$ µm $= 2 \times 10^{-4}$ cm and $D = 10^{-8}$ cm²/s give $t = 1$ s, as stated above.
 

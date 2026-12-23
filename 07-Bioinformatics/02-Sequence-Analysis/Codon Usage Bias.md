@@ -69,6 +69,9 @@ $$\mathrm{RSCU}_{ij} = \frac{X_{ij}}{\frac{1}{n_i}\sum_{j'} X_{ij'}},$$
 
 the observed count divided by the count expected under equal use. RSCU = 1 means no preference, above 1 preferred, below 1 avoided, 0 never used. The codon adaptation index builds on RSCU values.[^sharp]
 
+> [!tip] In plain words
+> The bottom is what each codon would get if all the synonyms were used equally. With 4 synonymous codons counted 50, 30, 15 and 5, the equal share is 25, so the first one gets 2 and the last one 0.2.
+
 ### Codon adaptation index (CAI)
 
 From a **reference set** of highly expressed genes of the same species, each codon gets a relative adaptiveness $w_{ij} = X_{ij} / \max_{j'} X_{ij'}$ (equivalently $\mathrm{RSCU}_{ij} / \max_{j'} \mathrm{RSCU}_{ij'}$): 1 for the reference's favourite synonym, less for the others. The CAI of a gene is the **geometric mean** of $w$ over its codons, between 0 and 1.[^sharp] A gene that always uses the reference's preferred codons scores 1.
@@ -119,11 +122,17 @@ $$\mathrm{RSCU}_{ij} = \frac{n_i X_{ij}}{\sum_{j'} X_{ij'}}, \qquad w_{ij} = \fr
 
 where $c_1, \dots, c_L$ are the gene's codons from multi-codon families (Met, Trp and stops excluded).[^sharp]
 
+> [!tip] In plain words
+> RSCU compares a codon with an equal share; $w$ compares it with the favorite codon of the reference set, which gets 1. CAI multiplies the weights along the gene and takes the $L$-th root, a kind of average that very rare codons pull down strongly.
+
 **ENC.** For amino acid $i$ observed $n$ times with codon frequencies $p_j$: $F_i = \dfrac{n \sum_j p_j^2 - 1}{n - 1}$. With $\bar F_k$ the mean of $F_i$ over amino acids with $k$ codons (standard code: 9 two-fold, 1 three-fold, 5 four-fold, 3 six-fold families),
 
 $$\mathrm{ENC} = 2 + \frac{9}{\bar F_2} + \frac{1}{\bar F_3} + \frac{5}{\bar F_4} + \frac{3}{\bar F_6},$$
 
 with range 20 to 61.[^wright] Sampling noise can push the estimate above 61 and an absent class must be imputed; the code below caps at 61 and replaces a missing $\bar F_3$ (no Ile) by the mean of $\bar F_2$ and $\bar F_4$. If every family uses one codon, all $F = 1$ and ENC $= 2 + 9 + 1 + 5 + 3 = 20$.
+
+> [!tip] In plain words
+> For each amino acid, $1/F$ is roughly the number of codons really in use: 1 if a single one serves, 4 if four serve equally. Add these numbers over all the families, plus 2 for the two amino acids that have a single codon.
 
 **Composition-only expectation.** $\mathrm{ENC}_{\exp}(s) = 2 + s + \dfrac{29}{s^2 + (1-s)^2}$, maximal (60.5) at $s = 0.5$.[^wright]
 

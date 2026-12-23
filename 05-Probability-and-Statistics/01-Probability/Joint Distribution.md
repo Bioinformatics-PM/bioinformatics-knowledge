@@ -62,6 +62,9 @@ For discrete random variables $X$ and $Y$, the **joint PMF** is $p_{X,Y}(x, y) =
 
 $$p_X(x) = \sum_y p_{X,Y}(x, y), \qquad p_{Y \mid X}(y \mid x) = \frac{p_{X,Y}(x, y)}{p_X(x)} \quad (p_X(x) > 0).$$
 
+> [!tip] In plain words
+> Picture a table with one row per value of $x$ and one column per value of $y$. Adding up a row gives the total chance of that $x$. Dividing its cells by this total gives the chances of $y$ once $x$ is known.
+
 For continuous variables, a **joint density** $f_{X,Y}$ gives $P((X, Y) \in A) = \iint_A f_{X,Y}(x, y)\,dx\,dy$, with sums replaced by integrals. $X$ and $Y$ are **independent** if and only if the joint factorizes, $p_{X,Y}(x, y) = p_X(x)\,p_Y(y)$ for all $x, y$ (or $f_{X,Y} = f_X f_Y$).[^blitz7][^1805-7a][^6041]
 
 ## Why it matters
@@ -112,6 +115,9 @@ flowchart LR
 ```
 
 $$P(R_1, \dots, R_n \mid q) = \prod_{i=1}^{n} \sum_{g=0}^{2} P(G_i = g \mid q)\,P(R_i \mid G_i = g).$$
+
+> [!tip] In plain words
+> For one person, the genotype $g$ is hidden, so add over the three possibilities, 0, 1 or 2 copies: how likely it is, times how well it explains the reads. Then multiply over the $n$ people (Π), who are independent once $q$ is given.
 
 Each factor marginalizes one hidden genotype; maximizing over $q$ estimates the allele frequency without calling any genotype, and conditioning on the reads gives each individual's genotype posterior.[^nielsen] At low depth, calling genotypes first and counting alleles afterwards throws away the uncertainty of each call (Exercise 5).
 

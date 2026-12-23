@@ -132,9 +132,15 @@ $$\tau_m \frac{dV}{dt} = -(V - V_\text{rest}) + R_m I(t), \qquad \tau_m = R_m C_
 
 with the rule: if $V \ge V_\text{th}$, record a spike and reset $V \leftarrow V_\text{reset}$. $V$ is the membrane potential, $I(t)$ the synaptic current, $\tau_m$ the membrane time constant.
 
+> [!tip] In plain words
+> The membrane is like a leaky bucket: the current fills it, and the leak pulls the voltage back toward rest, harder the farther away it is. $\tau_m$ says how slowly it reacts. A constant current holds it $R_m I$ above rest, unless it fires first.
+
 **Summation.** Model each EPSP as an instantaneous jump $\Delta V$ at time $t_k$. The equation is linear below threshold, so
 
 $$V(t) = V_\text{rest} + \sum_{t_k \le t} \Delta V\, e^{-(t - t_k)/\tau_m}.$$
+
+> [!tip] In plain words
+> Each input gives a small jump that then fades away. The voltage is the resting value plus what is left of all past jumps. Inputs close together pile up; inputs far apart have faded before the next one arrives.
 
 $n$ EPSPs spaced $\delta$ apart reach $\Delta V \sum_{j=0}^{n-1} e^{-j\delta/\tau_m}$ just after the last one, which never exceeds $\Delta V / (1 - e^{-\delta/\tau_m})$: input frequency, not only input number, decides whether threshold is reached.
 

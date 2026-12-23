@@ -46,6 +46,9 @@ $$\tau_a = \frac{C - D}{n(n-1)/2},$$
 
 with $C$ and $D$ the numbers of concordant and discordant pairs.[^kendall] Both lie between −1 and +1 and reach ±1 exactly when one variable is a strictly monotone function of the other.
 
+> [!tip] In plain words
+> Score every pair of observations: $+1$ if both variables agree on which one is larger, $-1$ if they disagree. The average score is $\tau_a$. With 4 observations there are 6 pairs; 5 agreements and 1 disagreement give $4/6$, about 0.67.
+
 ## Why it matters
 
 - **Robust co-expression.** Gene pairs in a [[Gene Co-Expression Network]] are often related nonlinearly (a target saturates as its regulator rises) and expression data carry outlier samples. Rank correlations measure monotone association and resist outliers, which can create a high Pearson correlation from unrelated data.[^ph525]
@@ -64,6 +67,9 @@ with $C$ and $D$ the numbers of concordant and discordant pairs.[^kendall] Both 
 $$\rho_s = 1 - \frac{6 \sum_i d_i^2}{n(n^2 - 1)},$$
 
 a shortcut that gives the same value as Pearson's $r$ on the ranks (derived in Mathematical representation). With ties, compute Pearson's $r$ on the midranks instead.
+
+> [!tip] In plain words
+> Identical rankings have only zero differences, so the result is 1. The larger the differences, the lower it goes, down to $-1$ when one ranking is the exact reverse of the other. Ranks 1, 2, 3 against 1, 3, 2 give 0.5.
 
 **Kendall's meaning.** For a random pair of observations, $\tau_a = P(\text{concordant}) - P(\text{discordant})$. With no ties, $\tau = 0.6$ means that a random pair of samples is ordered the same way by both genes 80 % of the time and oppositely 20 % of the time: a probability statement that Pearson's $r$ cannot offer.
 
@@ -85,9 +91,15 @@ $$\operatorname{Var}(\rho_s) = \frac{1}{n - 1}, \qquad \operatorname{Var}(\tau) 
 
 both checked exactly for $n = 5$ in Exercise 4. For large $n$, $\rho_s\sqrt{n-1}$ and $\tau / \sqrt{\operatorname{Var}(\tau)}$ are approximately standard normal. With $n = 5$ the smallest attainable one-sided p-value for $\rho_s = 1$ is $1/120$, and $\rho_s = 0.9$ gives $5/120 = 0.042$: rank tests on very few samples have coarse p-values.
 
+> [!tip] In plain words
+> Even with no association, a small sample rarely gives exactly 0. These variances say how far from 0 chance alone usually takes the result. With 26 observations, the standard deviation of $\rho_s$ is 0.2, so a value of 0.3 would not be surprising.
+
 **Relation to Pearson under normality.** Take two independent draws $(X_1, Y_1)$, $(X_2, Y_2)$ from a bivariate normal with correlation $\rho$ ([[Multivariate Normal Distribution]]). The differences $(U, V) = (X_1 - X_2, Y_1 - Y_2)$ are bivariate normal with the same correlation, and the pair is concordant when $U$ and $V$ have the same sign. Writing $V = \rho U' + \sqrt{1 - \rho^2}\, W$ with $U'$, $W$ independent standard normal (after scaling), the direction of $(U', W)$ is uniform on the circle, and the two half-planes $\{U > 0\}$ and $\{V > 0\}$ meet at an angle whose measure gives $P(UV > 0) = \frac12 + \frac{1}{\pi}\arcsin\rho$. Hence
 
 $$\tau = 2P(UV > 0) - 1 = \frac{2}{\pi}\arcsin\rho,$$
+
+> [!tip] In plain words
+> For bell-shaped data in two dimensions, $\tau$ and $\rho$ are tied by this curve; the arcsine is the angle whose sine is $\rho$. They agree at $-1$, 0 and 1. In between, $\tau$ stays closer to 0: for $\rho = 0.8$ it is 0.59.
 
 0.333 for $\rho = 0.5$, matched by simulation (0.333 on 200,000 draws, Computational representation). Under normality, $\tau$ is thus a fixed function of $\rho$: the rank coefficient adds robustness, not new information.
 
@@ -100,6 +112,8 @@ $$\tau = 2P(UV > 0) - 1 = \frac{2}{\pi}\arcsin\rho,$$
 - Ranks $R_i$ of $x_i$ and $S_i$ of $y_i$ in $\{1, \dots, n\}$ (midranks for ties). $\rho_s = \operatorname{corr}(R, S)$.
 - Without ties, $\bar R = \bar S = \frac{n+1}{2}$ and $\sum_i (R_i - \bar R)^2 = \frac{n(n^2 - 1)}{12}$. With $d_i = R_i - S_i$, $\sum_i d_i^2 = \sum (R_i - \bar R)^2 + \sum (S_i - \bar S)^2 - 2\sum (R_i - \bar R)(S_i - \bar S)$, so
 $$\rho_s = \frac{\sum (R_i - \bar R)(S_i - \bar S)}{n(n^2-1)/12} = 1 - \frac{6\sum_i d_i^2}{n(n^2 - 1)}.$$
+  > [!tip] In plain words
+  > The first form is Pearson's correlation computed on ranks. Without ties, the ranks are always the numbers from 1 to $n$, so their spread is known in advance. All that remains to measure is how much the two rankings differ, which the $d_i$ do.
 - Pairs $(i, j)$, $i < j$: $s_{ij} = \operatorname{sign}(x_i - x_j)\operatorname{sign}(y_i - y_j)$; $C = \#\{s_{ij} = 1\}$, $D = \#\{s_{ij} = -1\}$; $\tau_a = \frac{C - D}{n_0}$, $\tau_b = \frac{C - D}{\sqrt{(n_0 - T_x)(n_0 - T_y)}}$, $n_0 = \binom n2$.
 - Invariance: for strictly increasing $g$, $h$, the ranks of $g(x_i)$ and $h(y_i)$ equal those of $x_i$ and $y_i$, so $\rho_s$ and $\tau$ are unchanged.
 - Bivariate normal: $\tau = \frac{2}{\pi}\arcsin \rho$.

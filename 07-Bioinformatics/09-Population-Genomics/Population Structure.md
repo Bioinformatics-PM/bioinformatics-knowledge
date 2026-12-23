@@ -79,6 +79,9 @@ Code the $n \times m$ genotype matrix $G$ as 0/1/2 copies of an allele ([[Genoty
 
 $$X_{ij} = \frac{g_{ij} - 2\hat p_j}{\sqrt{2\hat p_j(1 - \hat p_j)}}, \qquad \Psi = \frac{1}{m}XX^\top.$$
 
+> [!tip] In plain words
+> For each SNP, subtract the average genotype and divide by its typical spread, which puts rare and common variants on one scale. $\Psi$ then averages the products of two individuals' values: positive when they tend to depart from the average on the same side.
+
 The denominator is the binomial standard deviation of a genotype under Hardy-Weinberg proportions, so every SNP has expected variance 1 whatever its frequency. $\Psi$ is an $n \times n$ **genetic relationship matrix**: $\Psi_{ij} > 0$ when $i$ and $j$ share more alleles than two random members of the sample, $\Psi_{ij} < 0$ when they share fewer, and its diagonal is about $1 + F_i$ for an individual with inbreeding coefficient $F_i$ (Mathematical representation). The principal components of the genotypes are the leading eigenvectors of $\Psi$, the Gram-matrix route of PCA that suits $n \ll m$ ([[Principal Component Analysis#Advanced (L3)]]).
 
 ### Reading the PCA

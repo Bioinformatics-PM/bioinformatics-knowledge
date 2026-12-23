@@ -104,6 +104,8 @@ The mean over the whole sequence summarizes its overall character; Kyte and Dool
 - **Window mean** with odd width $w = 2m + 1$, indexed by the centre residue $c$, for $m + 1 \le c \le n - m$:
 $$H_c = \frac{1}{w} \sum_{k = -m}^{m} h(a_{c + k}).$$
 This is a convolution of the per-residue values with a box of height $1/w$: a low-pass filter.
+  > [!tip] In plain words
+  > Center a window of $w$ amino acids on position $c$, take the average of their values, then slide by one. Averaging smooths out isolated residues, so a long hydrophobic stretch stands out like a hill.
 - **Candidate region.** $R = \bigcup_{c : H_c > \theta} [c - m, c + m]$, split into maximal runs of consecutive residues; $\theta = 1.6$ for $w = 19$.[^kyte]
 - **Noise.** If residues were independent with mean $\mu$ and standard deviation $s$ of $h$, then $\mathbb{E}[H_c] = \mu$ and $\mathrm{SD}(H_c) = s/\sqrt{w}$. Quadrupling $w$ halves the noise but blurs any feature shorter than $w$.
 - **Whole-sequence mean.** $\bar h = \frac{1}{n}\sum_{i=1}^n h(a_i)$; adding a segment of $\ell$ residues with mean $h_s$ to a protein of $n$ residues with mean $h_p$ gives $\frac{n h_p + \ell h_s}{n + \ell}$, a shift of only $\frac{\ell (h_s - h_p)}{n + \ell}$.

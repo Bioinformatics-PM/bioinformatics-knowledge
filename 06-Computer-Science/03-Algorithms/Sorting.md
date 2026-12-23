@@ -71,6 +71,9 @@ $$T(n) = T(\lceil n/2 \rceil) + T(\lfloor n/2 \rfloor) + \Theta(n), \qquad T(1) 
 
 which solves to $T(n) = \Theta(n \log n)$: $\lceil \log_2 n \rceil$ levels of halving, each doing $O(n)$ merge work in total ([[Recursion]], [[Master Theorem]]).[^clrs2]
 
+> [!tip] In plain words
+> Sorting $n$ keys costs as much as sorting each half, plus a merge whose cost is proportional to $n$. The two brackets round up and down, for odd sizes. With 8 keys: two halves of 4, four pairs, then single keys, already sorted.
+
 **Quicksort recurrences.** A pivot that lands at rank $q$ costs $n - 1$ comparisons and leaves subproblems of sizes $q - 1$ and $n - q$. Always extreme pivots give $T(n) = T(n - 1) + \Theta(n) = \Theta(n^2)$; balanced splits give the merge-sort recurrence. With a uniformly random pivot the expected cost is $O(n \log n)$ for every input, and the worst case stays $\Theta(n^2)$.[^clrs-quick]
 
 **Comparison lower bound.** A comparison sort is a decision tree: each internal node compares two keys, each leaf is an output order. To sort every input of $n$ distinct keys, the tree needs at least $n!$ leaves, so its height $h$ satisfies[^clrs-sort]
@@ -78,6 +81,9 @@ which solves to $T(n) = \Theta(n \log n)$: $\lceil \log_2 n \rceil$ levels of ha
 $$h \ \ge\ \log_2 (n!) \ \ge\ \log_2 \left( (n/2)^{n/2} \right) = \frac{n}{2} \log_2 \frac{n}{2} = \Omega(n \log n),$$
 
 using that the largest $n/2$ factors of $n!$ are each at least $n/2$ ([[Big O Notation]]). Merge sort and heapsort are therefore asymptotically optimal comparison sorts. The bound says nothing about algorithms that read the keys' digits: [[Radix Sort]] sorts DNA k-mers in linear time.
+
+> [!tip] In plain words
+> A yes-or-no comparison may leave half of the possible orders or more, and at the start there are $1 \times 2 \times \dots \times n$ of them. With 3 keys, 2 comparisons can tell only 4 cases apart, not 6, so 3 are needed in the worst case.
 
 ```mermaid
 flowchart TD

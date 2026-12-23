@@ -63,6 +63,9 @@ sources:
 
 $$\pi(i) = C(k_i) + |\{j < i : k_j = k_i\}|.$$
 
+> [!tip] In plain words
+> The place of a record is the number of records that go before it: those with a smaller key, plus those with the same key that came earlier. With keys 2, 0, 2, 1, the second 2 goes to place $2 + 1 = 3$, the last one.
+
 The map $\pi$ is a bijection onto $\{0, \dots, n - 1\}$ that sends smaller keys to smaller positions and keeps the input order among equal keys: a stable sort, in time $\Theta(n + \sigma)$ (a pass to count, a pass over the $\sigma$ counters, a pass to place) and extra space $\Theta(n + \sigma)$.
 
 **LSD radix sort is correct.** Write a key as digits $x_d \dots x_2 x_1$ (most significant first) and run stable passes on digits $1, 2, \dots, d$. **Invariant** ([[Loop Invariant]]): after pass $t$, the records are sorted by the number $x_t \dots x_1$ formed by their last $t$ digits.
@@ -76,6 +79,9 @@ Stability is used in the maintenance step and nowhere else; Exercise 1 breaks it
 **Cost and digit width.** $d$ passes of counting sort cost $\Theta(d(n + \sigma))$. For $b$-bit integers cut into $r$-bit digits, $d = \lceil b/r \rceil$ and $\sigma = 2^r$:[^clrs8]
 
 $$T(n) = \Theta\!\left(\frac{b}{r}\,\left(n + 2^r\right)\right).$$
+
+> [!tip] In plain words
+> The number of passes times the cost of one pass. Cutting $b$ bits into slices of $r$ gives about $b/r$ passes, each going through $n$ records and $2^r$ counters. With 32 bits and slices of 8: 4 passes, 256 counters.
 
 Wider digits mean fewer passes until the $2^r$ counters outweigh the $n$ records, so the best width is near $r \approx \lg n$, giving $\Theta(bn / \lg n)$. Keys bounded by a polynomial in $n$, $u = n^{c}$, have $b = c \lg n$ bits and sort in $\Theta(cn)$: linear. MIT 6.006 states the same result as $O(n + n \log_n u)$ for keys below $u$.[^6006-l5]
 

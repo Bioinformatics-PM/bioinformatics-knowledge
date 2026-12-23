@@ -97,6 +97,9 @@ For a group with acid dissociation constant $K_a$ ($pK_a = -\log_{10} K_a$), the
 
 $$f_{\text{base}} = \frac{1}{1 + 10^{\,pK_a - \mathrm{pH}}}.$$
 
+> [!tip] In plain words
+> This counts the molecules ready to attack: those that have lost their proton. When the pH equals the pKa, that is half of them; one unit lower, about 1 in 11; three units lower, about 1 in 1,000.
+
 If only the base form reacts, with intrinsic rate constant $k$, the observed rate at nucleophile concentration $[\mathrm{Nu}]_{\text{tot}}$ is proportional to $k\, f_{\text{base}}\, [\mathrm{Nu}]_{\text{tot}}$: reactivity times availability. Two nucleophiles compete according to the product of their concentrations and rate constants.
 
 ## Computational representation

@@ -54,6 +54,9 @@ $$\lambda_D = \sqrt{\frac{\varepsilon_0\varepsilon_r k_BT}{2e^2 N_A\, I}}, \qqua
 
 where $I$ is the **ionic strength** (in mol/m³ in this formula; $c_i$ and $z_i$ are the concentration and valence of each ion species). For a 1:1 salt in water at 25 °C, $\lambda_D \approx 0.3\ \text{nm}/\sqrt{I}$ with $I$ in mol/L: about 1 nm at 0.1 M.[^israel]
 
+> [!tip] In plain words
+> $I$ adds up all the ions, a doubly charged one counting four times as much as a singly charged one. More ions screen better, so a charge is felt less far away: four times more salt halves $\lambda_D$.
+
 ## Why it matters
 
 - **Every buffer is an electrostatic parameter.** Binding constants of charged partners, protein-DNA affinities in particular, depend steeply on salt, so a $K_d$ is meaningful only with its buffer ([[Ligand Binding]]).[^record]
@@ -70,6 +73,9 @@ Water already divides every Coulomb interaction by $\varepsilon_r \approx 80$, a
 $$\frac{U(r)}{k_BT} = z_1 z_2\, \frac{\ell_B}{r}\, e^{-r/\lambda_D}, \qquad \frac{1}{\lambda_D^2} = 8\pi\,\ell_B\, N_A\, I$$
 
 for a symmetric salt, with $I$ in mol/m³ (the second relation is the definition above rewritten with $\ell_B$).
+
+> [!tip] In plain words
+> The interaction in water weakens with distance, and salt multiplies it by a fading factor. That factor is about 0.37 at a distance of one $\lambda_D$ and 0.05 at three. Like charges give a positive energy (they repel), opposite charges a negative one.
 
 ![[debye-screened-coulomb-energy.svg]]
 
@@ -103,6 +109,9 @@ Each base pair carries two phosphate charges, one per strand, every 0.34 nm alon
 Poisson's equation ([[Gauss's Law]]) links the potential to the charge density, $\nabla^2\phi = -\rho/(\varepsilon_0\varepsilon_r)$. Each ion species follows the [[Boltzmann Distribution]] in the potential, $n_i = n_i^0 e^{-z_ie\phi/k_BT}$, so $\rho = \sum_i z_i e\, n_i^0 e^{-z_ie\phi/k_BT}$: this is the [[Poisson-Boltzmann Equation]]. Where $|z_ie\phi| \ll k_BT$, expand the exponential: the zeroth-order term vanishes by bulk neutrality ($\sum_i z_i n_i^0 = 0$), leaving
 
 $$\nabla^2\phi = \kappa^2\phi, \qquad \kappa^2 = \frac{e^2\sum_i z_i^2 n_i^0}{\varepsilon_0\varepsilon_r k_BT} = \frac{2e^2N_A I}{\varepsilon_0\varepsilon_r k_BT}.$$
+
+> [!tip] In plain words
+> Read $\nabla^2$ as the curvature of the potential, in all directions. Here the curvature is proportional to the potential itself, which adds an exponential fading as one moves away from a charge. More ions make $\kappa$ larger and the fading faster.
 
 In spherical symmetry, $\frac{1}{r^2}\frac{d}{dr}\left(r^2\frac{d\phi}{dr}\right) = \kappa^2\phi$ has the decaying solution $\phi = A\,e^{-\kappa r}/r$; matching the bare Coulomb potential at $r \to 0$ gives $\phi = \frac{q}{4\pi\varepsilon_0\varepsilon_r}\frac{e^{-r/\lambda_D}}{r}$ with $\lambda_D = 1/\kappa$.[^dill] Integrating the ion-cloud charge $-\varepsilon_0\varepsilon_r\kappa^2\phi$ over all space returns exactly $-q$: the cloud neutralizes the charge.
 

@@ -66,6 +66,9 @@ Two facts make the change cheap. A free *start* in a sequence means the path may
 Let $F(i, j)$ be the best score of an alignment of $s_1 \dots s_i$ and $t_1 \dots t_j$ in which the allowed leading overhang is free. The recurrence is the global one:[^durbin]
 $$F(i, j) = \max\begin{cases} F(i-1, j-1) + \sigma(s_i, t_j)\\ F(i-1, j) - d\\ F(i, j-1) - d\end{cases} \qquad 1 \le i \le n,\ 1 \le j \le m.$$
 
+> [!tip] In plain words
+> Inside the table, nothing changes: pair the two letters, or put one of them opposite a gap, and keep the best total. The freedom at the ends comes from elsewhere: the values on the borders and the cell where the final score is read.
+
 Only the borders and the end cell change:
 
 | Free part | Effect on the table |

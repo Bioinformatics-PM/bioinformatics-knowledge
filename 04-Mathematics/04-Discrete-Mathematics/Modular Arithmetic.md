@@ -94,6 +94,11 @@ $$H_{i+1} = \big((H_i - c(s_i) B^{k-1}) \cdot B + c(s_{i+k})\big) \bmod P,$$
 
 valid because reduction modulo $P$ commutes with $+$, $-$ and $\times$. Each hash costs $O(1)$ instead of $O(k)$. Rabin-Karp search compares window hashes with the pattern's hash and checks every equal-hash window character by character, because distinct strings can share a hash.[^clrs] With $B = 4$ and $P = 1{,}000{,}003$, the 12-mers `AAAAAAAAAAAA` and `AATTCAAGCAAT` collide: their base-4 values are $0$ and exactly $P$.
 
+> [!tip] In plain words
+> Read the $k$ letters as the digits of one number written in base $B$, then keep the remainder of its division by $P$. In base 10, CGT reads 123; divided by 7, it leaves 4.
+>
+> Think of a window sliding over digits. From 123 to 231: drop the leading 1, which leaves 23; shift, which gives 230; add the new digit 1. Then keep the remainder. The work is the same however long the window is.
+
 ### 2-bit codes: arithmetic modulo $4^k$ as a mask
 
 The base-4 value of a k-mer is below $4^k = 2^{2k}$ ([[K-mer]]). Appending base $x$ and dropping the oldest one is $(4 \cdot \text{code} + x) \bmod 4^k$, which in binary is a shift and a mask: `((code << 2) | x) & (4**k - 1)`. Reduction modulo a power of 2 keeps the low bits. The reverse complement can be updated at the same time: its new base, the complement $3 - x$, enters at the high end, `(rev >> 2) | ((3 - x) << 2*(k-1))`. The canonical k-mer $\min(\text{code}, \text{rev})$ then costs $O(1)$ per position.

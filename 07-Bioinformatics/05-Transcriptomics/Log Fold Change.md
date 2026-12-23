@@ -46,6 +46,10 @@ sources:
 
 The **fold change** of gene $g$ from condition $A$ to condition $B$ is the ratio $\mathrm{FC}_g = \mu_{gB} / \mu_{gA}$ of its normalized expression levels; the **log fold change** is
 $$\mathrm{LFC}_g = \log_2 \frac{\mu_{gB}}{\mu_{gA}} = \log_2 \mu_{gB} - \log_2 \mu_{gA}.$$
+
+> [!tip] In plain words
+> How many doublings from $A$ to $B$. From 10 to 40 there are two doublings, so 2; from 40 to 10, $-2$; no change gives 0. A rise and a fall by the same factor get the same number with opposite signs.
+
 Base 2 makes the unit a doubling ([[Logarithm]]).[^holmes] In count models of RNA-seq, the LFC is a model coefficient: with $\log_2 q_{gj} = x_j \cdot \beta_g$ and a design with an intercept and an indicator of condition $B$, the coefficient of the indicator is the LFC of gene $g$.[^love] Its two standard displays are the **MA plot** (LFC against mean log expression) and the **volcano plot** (evidence against LFC; [[Effect Size#Bio: the volcano plot]]).
 
 ## Why it matters
@@ -100,6 +104,10 @@ A volcano plot puts each gene at $x$ = LFC and $y = -\log_{10} p$ (often the adj
 
 For a count $X$ with mean $\mu$ and variance $\mathrm{Var}(X)$, the delta method gives $\mathrm{Var}(\log_2 X) \approx \mathrm{Var}(X) / (\mu \ln 2)^2$. With the negative binomial variance $\mu + \alpha\mu^2$ used for RNA-seq counts,[^love]
 $$\mathrm{SD}(\log_2 X) \approx \frac{1}{\ln 2}\sqrt{\frac{1}{\mu} + \alpha}.$$
+
+> [!tip] In plain words
+> Two sources of noise under the root: counting, which fades as the average count $\mu$ grows, and $\alpha$, which stays. With $\alpha = 0.04$, the noise does not go below about 0.29, however deep the sequencing.
+
 Two regimes follow: at low counts the Poisson term $1/\mu$ dominates and the noise falls with depth; at high counts it levels off at $\sqrt{\alpha}/\ln 2$, set by biological variation between replicates, which more sequencing cannot reduce. The simulation in the Computational representation checks this, and the funnel of the MA plot is its picture.
 
 ### Shrinkage
@@ -118,6 +126,8 @@ Filtering genes by $p$ and then by $|\mathrm{LFC}| \ge 1$ selects genes whose **
 - **Model.** $K_{gj} \sim \mathrm{NB}(\mu_{gj}, \alpha_g)$, $\mu_{gj} = s_j q_{gj}$, $\log_2 q_{gj} = \beta_{g0} + \beta_{g1} x_j$ with $x_j = 1$ in condition $B$: $\beta_{g1} = \log_2(q_{gB}/q_{gA})$ is the LFC.[^love]
 - **Noise of a two-group LFC.** With $n$ replicates per group and means $\mu_A$, $\mu_B$ (after normalization), the LFC of group means has, to first order,
 $$\mathrm{SD}(\widehat{\mathrm{LFC}}) \approx \frac{1}{\ln 2}\sqrt{\frac{1}{n}\left(\frac{1}{\mu_A} + \frac{1}{\mu_B} + 2\alpha\right)}.$$
+  > [!tip] In plain words
+  > Each group adds its own noise: a counting part, large when the average count is low, and a replicate part, $\alpha$. The number of replicates $n$ divides the whole: 4 times more replicates halve the uncertainty.
 - **qPCR.** $\mathrm{FC} = 2^{-\Delta\Delta C_T}$, hence $\mathrm{LFC} = -\Delta\Delta C_T$.[^livak]
 
 ## Computational representation

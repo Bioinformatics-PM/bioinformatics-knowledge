@@ -102,6 +102,9 @@ $$E = h\nu = \frac{hc}{\lambda} = hc\,\tilde{\nu}, \qquad E_{\text{molar}} = N_A
 
 with $h = 6.626 \times 10^{-34}$ J s, $c = 2.998 \times 10^8$ m/s, $N_A$ Avogadro's number, $k_B$ Boltzmann's constant, $\tilde\nu$ wavenumber, $T$ temperature.[^chem] Absorption occurs when $E = \Delta E$ between two allowed levels. For hydrogen, $1/\lambda = R_H(1/n_1^2 - 1/n_2^2)$ with $R_H = 1.097 \times 10^7$ m⁻¹.[^chem]
 
+> [!tip] In plain words
+> The shorter the wave, the more energy each photon carries: half the wavelength, twice the energy. Multiplying by $N_A$ goes from one photon to a mole. The last part compares two levels: the larger the gap, the fewer molecules in the upper one.
+
 ## Computational representation
 
 ```python

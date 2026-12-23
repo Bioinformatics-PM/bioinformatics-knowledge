@@ -140,6 +140,8 @@ Standard potentials assume 1 M reactants at pH 7. Actual free-energy changes dep
 - **Nutritional type.** A triple $T = (e, d, c) \in \{\text{photo}, \text{chemo}\} \times \{\text{organo}, \text{litho}\} \times \{\text{auto}, \text{hetero}\}$, $2^3 = 8$ combinations, named by concatenation plus "troph".
 - **Energy of an electron transfer.** For $n$ electrons from donor couple $D$ to acceptor couple $A$, with Faraday constant $F = 96.485$ kJ mol⁻¹ V⁻¹,[^berg]
 $$\Delta G^{\circ\prime} = -nF\left(E^{\circ\prime}_A - E^{\circ\prime}_D\right).$$
+  > [!tip] In plain words
+  > The energy change is proportional to the number of electrons and to the voltage difference between acceptor and donor. When electrons go to a higher potential, $\Delta G$ is negative and energy is released: about 193 kJ per mole for 2 electrons and 1 volt.
 - **ATP bound.** With $\Delta G_{ATP}$ the free energy needed per ATP (30.5 kJ/mol under standard conditions, about 57 kJ/mol in a living cell[^os64]), at most $N_{\max} = -\Delta G^{\circ\prime} / \Delta G_{ATP}$ ATP can be made per transfer.
 - **ATP accounting for glucose.** $Y = s + p_N N_{NADH} + p_F N_{FADH_2}$ with $s = 4$, $N_{NADH} = 10$, $N_{FADH_2} = 2$: $(p_N, p_F) = (3, 2)$ gives $Y = 38$, $(2.5, 1.5)$ gives $Y = 32$. Fermentation: $Y = 2$.
 - **Efficiency of the chain.** $\eta = p_N \Delta G_{ATP} / |\Delta G^{\circ\prime}_{NADH \to O_2}| = 2.5 \times 30.5 / 220 \approx 0.35$ with the standard ATP cost, about $0.65$ with the cellular one.

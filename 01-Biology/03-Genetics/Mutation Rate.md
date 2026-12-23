@@ -116,6 +116,9 @@ Let $L$ be the number of callable base pairs per haploid genome and $T$ the numb
 
 $$X \sim \mathrm{Binomial}(2LT, \mu) \approx \mathrm{Poisson}(\lambda = 2LT\mu), \qquad \hat\mu = \frac{X}{2LT}.$$
 
+> [!tip] In plain words
+> Each trio lets $2L$ transmitted bases be checked, and each has a tiny chance of being mutated. To estimate that chance, divide the mutations found by the bases checked: 60 mutations in 6 billion bases give 1 in 100 million.
+
 An exact $1 - \alpha$ interval for $\lambda$ is $\left[\tfrac12 \chi^2_{\alpha/2}(2X),\ \tfrac12 \chi^2_{1-\alpha/2}(2X + 2)\right]$, divided by $2LT$ for $\mu$; its relative width shrinks like $1/\sqrt{X}$ ([[Poisson Distribution]]).
 
 - **Missed parental heterozygote**: $P(\text{0 ALT reads} \mid \text{het}, d) = 2^{-d}$, ignoring sequencing errors.

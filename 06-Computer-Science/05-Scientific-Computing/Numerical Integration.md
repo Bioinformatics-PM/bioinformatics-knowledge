@@ -75,6 +75,9 @@ If $T_n \approx I + ch^2$, then $T_{2n} - T_n \approx -\frac34 ch^2 = -3(T_{2n} 
 
 $$I - T_{2n} \approx \frac{T_{2n} - T_n}{3}.$$
 
+> [!tip] In plain words
+> Doubling the number of slices divides the error by 4, so going from $T_n$ to $T_{2n}$ covers three quarters of the way. What is left is one third of that move. With $T_n = 10$ and $T_{2n} = 10.3$, the integral is about 10.4.
+
 Computing a rule twice gives an error estimate for free (Richardson), and adding the estimate to $T_{2n}$ gives $\frac{4T_{2n} - T_n}{3}$, which is exactly Simpson's rule $S_{2n}$ (the code checks it). Every serious integrator reports an estimate built this way: two approximations of different accuracy, compared.
 
 ### Gaussian quadrature
@@ -112,6 +115,8 @@ Its blind spot is the sampling itself: a feature narrower than the spacing of th
 - **Degree of exactness**: the largest $d$ with $E_n[p] = 0$ for every polynomial $p$ of degree $\le d$: 1 for the trapezoid, 3 for Simpson, $2n - 1$ for $n$-point Gauss.
 - Composite bounds with $h = (b - a)/n$:[^os2]
 $$|E^{T}_n| \le \frac{(b - a)M_2}{12}h^2, \qquad |E^{S}_n| \le \frac{(b - a)M_4}{180}h^4.$$
+  > [!tip] In plain words
+  > These are ceilings, not the errors themselves. Halving the slice width $h$ divides the trapezoid ceiling by 4 and the Simpson ceiling by 16. $M_2$ and $M_4$ bound the second and fourth derivatives: the more the curve bends and wiggles, the higher the ceiling.
 - **Richardson**: if $Q(h) = I + ch^p + O(h^{p+2})$, then $\frac{2^p Q(h/2) - Q(h)}{2^p - 1} = I + O(h^{p+2})$ and $I - Q(h/2) \approx \frac{Q(h/2) - Q(h)}{2^p - 1}$; $p = 2$ applied to $T$ gives Simpson.
 - **Bayes**: $Z = \int_0^1 L(p)\,\pi(p)\,dp$, $\ E[p \mid \text{data}] = \frac{1}{Z}\int_0^1 p\,L(p)\,\pi(p)\,dp$.[^gelman]
 

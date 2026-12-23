@@ -95,6 +95,9 @@ TTGCAAGT
 
 $$Q = -10 \log_{10} p \quad \Longleftrightarrow \quad p = 10^{-Q/10}, \qquad Q = \mathrm{ord}(c) - 33.$$
 
+> [!tip] In plain words
+> Every 10 points of quality divide the chance of error by 10. The file stores one character per base: subtract 33 from its code to read $Q$. The character B has code 66, hence $Q = 33$: about one error in 2,000.
+
 | Character | Code | $Q$ | $p$ (error) | Accuracy |
 |:---:|---:|---:|---:|---:|
 | `!` | 33 | 0 | 1 | 0 % |
@@ -145,6 +148,10 @@ A FASTQ file holds two characters per base (base and quality) plus titles, and i
 
 **Solexa and Phred scores.** From $Q_S = -10\log_{10}\frac{p}{1-p}$, $\frac{p}{1-p} = 10^{-Q_S/10}$, so $p = \frac{1}{1 + 10^{Q_S/10}}$ and
 $$Q_P = -10 \log_{10} p = 10 \log_{10}\left(1 + 10^{Q_S/10}\right).$$
+
+> [!tip] In plain words
+> A conversion from one scale to the other. Solexa compares the chance of being wrong with the chance of being right; Phred uses the chance of being wrong alone. A Solexa score of 0, one chance in two, is about 3 on the Phred scale.
+
 The two scores are nearly equal for high qualities and differ at low ones (Solexa can be negative, Phred cannot).[^cock]
 
 **Qualities are estimates.** A quality is the base caller's estimate of $p$, not a measurement, so whether $Q = 30$ really means one error in 1,000 depends on how well the estimate is calibrated. Checking and correcting that calibration is the subject of [[Base Quality Score Recalibration]]; [[Phred Quality Score]] develops the statistics.

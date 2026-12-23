@@ -79,6 +79,9 @@ With the margins fixed, $a$ determines the table and under independence
 
 $$P(a) = \frac{\binom{r_1}{a}\binom{r_2}{c_1 - a}}{\binom{n}{c_1}}, \qquad \max(0, r_1 + c_1 - n) \le a \le \min(r_1, c_1).$$
 
+> [!tip] In plain words
+> Count the ways to pick the $c_1$ members of the first column with exactly $a$ from the first row, and divide by all the ways. With two rows of 4 and $c_1 = 4$, all 4 come from the first row 1 time in 70.
+
 - **One-sided, enrichment** ($H_1$: positive association): $p = P(X \ge a)$.
 - **One-sided, depletion**: $p = P(X \le a)$.
 - **Two-sided**: the hypergeometric distribution is usually asymmetric, so "twice the smaller tail" is not used; the usual rule, followed by SciPy, adds the probabilities of all tables **no more probable** than the observed one (code below).
@@ -133,6 +136,9 @@ The same conditioning defines exact tests for larger $r \times c$ tables, where 
 Let $X_1 \sim \mathrm{Bin}(r_1, \theta)$ and $X_2 \sim \mathrm{Bin}(r_2, \theta)$ be independent (counts of factor B in the two rows, same probability under $H_0$). Then $X_1 + X_2 \sim \mathrm{Bin}(n, \theta)$ and, for $X_1 + X_2 = c_1$,
 
 $$P(X_1 = a \mid X_1 + X_2 = c_1) = \frac{\binom{r_1}{a}\theta^a(1-\theta)^{r_1 - a}\binom{r_2}{c_1 - a}\theta^{c_1 - a}(1-\theta)^{r_2 - c_1 + a}}{\binom{n}{c_1}\theta^{c_1}(1-\theta)^{n - c_1}} = \frac{\binom{r_1}{a}\binom{r_2}{c_1 - a}}{\binom{n}{c_1}}:$$
+
+> [!tip] In plain words
+> The unknown probability $\theta$ appears the same number of times on top and at the bottom. Once the total $c_1$ is fixed, only counting is left: in how many ways can $c_1$ items be split between the two rows, with $a$ in the first.
 
 $\theta$ cancels. **p-values**, with $f(x) = P(X = x)$ on the support $S$: $p_{\ge} = \sum_{x \ge a} f(x)$, $p_{\le} = \sum_{x \le a} f(x)$, $p_{2} = \sum_{x \in S:\ f(x) \le f(a)} f(x)$, and mid-p $= p_{\ge} - \tfrac12 f(a)$. **Size**: for a rejection region $R = \{(x_1, x_2) : p(x_1, x_2) \le \alpha\}$, the actual type I error at $\theta$ is $\sum_{R} \mathrm{Bin}(x_1; r_1, \theta)\,\mathrm{Bin}(x_2; r_2, \theta) \le \alpha$.
 

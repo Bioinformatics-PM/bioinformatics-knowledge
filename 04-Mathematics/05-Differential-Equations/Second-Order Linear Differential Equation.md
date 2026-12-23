@@ -64,6 +64,9 @@ $L[e^{rt}] = (r^2 + pr + q)\,e^{rt}$, which vanishes exactly when $r^2 + pr + q 
 
 $$r_{1,2} = -\frac{p}{2} \pm \sqrt{\frac{p^2}{4} - q}, \qquad \Delta = p^2 - 4q.$$
 
+> [!tip] In plain words
+> These are the two solutions of a quadratic equation: a middle value $-p/2$, and the same distance on each side of it. A positive $\Delta$ gives two real numbers, zero gives a single one, and a negative $\Delta$ gives complex numbers, which means oscillation.
+
 | Discriminant | Roots | General solution | Behaviour when $p > 0$, $q > 0$ |
 |---|---|---|---|
 | $\Delta > 0$ | real, $r_1 \neq r_2$ | $c_1e^{r_1t} + c_2e^{r_2t}$ | overdamped: decays without oscillating |
@@ -98,6 +101,9 @@ For $y'' + py' + qy = g$ with constant $g$ and $q \neq 0$, the constant $y_p = g
 
 $$\ddot e + k\,\dot e + k_i\,e = 0, \qquad p = k, \quad q = k_i.$$
 
+> [!tip] In plain words
+> Two equations become one, about the error alone. It is the equation of a weight on a spring moving through a liquid: $k$ is how thick the liquid is, $k_i$ how stiff the spring is. One dot is a speed, two dots an acceleration.
+
 Proportional gain acts as damping, integral gain as stiffness: the return is smooth if $k^2 > 4k_i$ and rings if $k^2 < 4k_i$. The example in [[Homeostasis]] ($k = 2$, $k_i = 1$) sits exactly at critical damping.
 
 ## Advanced (L3)
@@ -108,6 +114,9 @@ With $x_1 = y$ and $x_2 = y'$, the equation becomes $\dot{\mathbf x} = A\mathbf 
 
 $$A = \begin{pmatrix} 0 & 1 \\ -q & -p \end{pmatrix}, \qquad \operatorname{tr}A = -p, \quad \det A = q, \quad \det(A - \lambda I) = \lambda^2 + p\lambda + q.$$
 
+> [!tip] In plain words
+> One equation with a second derivative becomes two with first derivatives, by following position and speed as a pair. The first row says that the position changes at the current speed, the second how the speed changes. The eigenvalues solve the same quadratic as before.
+
 The characteristic equation is the eigenvalue equation, and the regime map is the trace-determinant plane of [[Phase Portrait]]: underdamped is a stable spiral, overdamped a stable node, $q < 0$ a saddle.[^u4] Conversely, by the Cayley-Hamilton theorem each component of any 2×2 system $\dot{\mathbf x} = A\mathbf x$ satisfies $y'' - (\operatorname{tr}A)\,y' + (\det A)\,y = 0$.
 
 ### Negative feedback through mRNA and protein
@@ -116,6 +125,9 @@ A protein that represses its own gene, with mRNA as the intermediate:[^gore] $\d
 
 $$\delta\ddot p + (1 + \beta)\,\delta\dot p + \beta(1 + g)\,\delta p = 0.$$
 
+> [!tip] In plain words
+> A small deviation $\delta p$ from the steady state behaves like a weight on a spring with friction. The middle term is the friction, and the last one the pull back to zero, stronger when the repression $g$ is stronger.
+
 Both coefficients are positive for every $g$ and $\beta$: this loop always returns to steady state, possibly with damped oscillations but never with sustained ones; self-sustained oscillations need a nonlinear mechanism ([[Limit Cycle]]). It rings when $g > (1 + \beta)^2/(4\beta) - 1$. For equal lifetimes ($\beta = 1$) any feedback makes it ring; for $\beta = 10$ or $0.1$ it takes $g > 2.025$. With the median half-lives measured in mouse fibroblasts, about 9 h for mRNA and 46 h for protein,[^schwan] $\beta \approx 0.2$ and ringing needs $g > 0.83$.
 
 ### Discrete second-order equations: the Verlet time step
@@ -123,6 +135,9 @@ Both coefficients are positive for every $g$ and $\beta$: this loop always retur
 Verlet's scheme integrates $\ddot x = a(x)$ with $x_{n+1} = 2x_n - x_{n-1} + h^2a(x_n)$.[^verlet] For a bond vibrating at angular frequency $\omega$, $a = -\omega^2x$, and the scheme is a linear recurrence. Trying $x_n = \rho^n$:
 
 $$\rho^2 - (2 - \omega^2h^2)\,\rho + 1 = 0.$$
+
+> [!tip] In plain words
+> Guess that each step multiplies the position by a fixed number $\rho$: a quadratic equation for $\rho$ remains. If its two solutions are different and both of size 1, the computed vibration stays bounded. If one has a size above 1, it blows up.
 
 The product of the roots is 1. If $\omega h < 2$, then $\lvert 2 - \omega^2h^2\rvert < 2$, the roots are complex conjugates on the unit circle and $x_n = \cos(n\theta)$ with $\cos\theta = 1 - \omega^2h^2/2$: a bounded oscillation. If $\omega h > 2$, the roots are real, one with $\lvert\rho\rvert > 1$, and the numerical solution explodes. The step must satisfy $h < 2/\omega = T/\pi$. For the C=O stretch, $T = 19.4$ fs ([[Harmonic Oscillator]]), so $h < 6.2$ fs for stability alone; accuracy demands much less, since at $\omega h = 1.9$ the scheme advances $\theta = 2.51$ rad per step instead of the true 1.9 ([[Molecular Dynamics Simulation]]). The fastest vibration of the system sets the step.
 
@@ -137,6 +152,9 @@ For $y'' + py' + qy = F\cos\Omega t$, try $y = \operatorname{Re}(Ye^{i\Omega t})
 $$A(\Omega) = \frac{F}{\sqrt{(q - \Omega^2)^2 + p^2\Omega^2}},$$
 
 which, for small $p$, peaks near $\Omega = \sqrt q$ (resonance).[^u2] A weakly damped loop driven by a periodic input responds most to inputs near its own frequency.
+
+> [!tip] In plain words
+> The size of the response is the push $F$ divided by the resistance of the system at that rhythm. It is like pushing a swing: with little friction $p$, pushes that come near the natural rhythm meet little resistance and give very large swings.
 
 ## Mathematical representation
 

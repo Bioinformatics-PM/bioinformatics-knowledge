@@ -110,6 +110,9 @@ $$C_m\frac{dV}{dt} = I_\text{ext} - \bar g_\text{Na}\, m^3 h\,(V - E_\text{Na}) 
 
 with maximal conductances 120, 36 and 0.3 mS/cm² and $C_m = 1$ µF/cm².[^hh][^dayan] The gating variables $m$ (fast Na⁺ activation), $h$ (slower Na⁺ inactivation) and $n$ (slow K⁺ activation) each relax towards a voltage-dependent steady state with first-order kinetics; their rate functions, the voltage clamp that measured them and the analysis of the model belong to the [[Hodgkin-Huxley Model]]. Here the model is a tool to see the action potential's properties: in the figure, $g_\text{Na}$ rises and collapses within 2 ms while $g_K$ rises later and decays over about 10 ms.
 
+> [!tip] In plain words
+> The voltage moves as long as the currents do not cancel. Each membrane current is a conductance times how far $V$ is from the value where that current stops. The gates $m$, $h$, $n$ (0 to 1) open and close the sodium and potassium paths.
+
 **Energy cost.** In this model at 6.3 °C, 13.5 times more Na⁺ enters than the minimum $c_m\Delta V$ (code below), because the Na⁺ and K⁺ currents overlap in time: charge enters and leaves at once. Every extra ion is work for the Na⁺-K⁺ pump, so the overlap measures the spike's metabolic inefficiency.
 
 ### Cable theory and conduction speed
@@ -117,6 +120,9 @@ with maximal conductances 120, 36 and 0.3 mS/cm² and $C_m = 1$ µF/cm².[^hh][^
 Below threshold, current spreading along an axon leaks through the membrane. With specific membrane resistance $R_m$ (Ω cm²), axial resistivity $R_i$ (Ω cm) and diameter $d$, the resistances per unit length are $r_m = R_m/(\pi d)$ and $r_i = 4R_i/(\pi d^2)$, and a steady voltage decays as $e^{-x/\lambda}$ with the **length constant**
 
 $$\lambda = \sqrt{\frac{r_m}{r_i}} = \sqrt{\frac{R_m\, d}{4R_i}}.$$
+
+> [!tip] In plain words
+> A signal below threshold travels far when current leaks out with difficulty (large $R_m$) and flows easily along the inside (small $R_i$). A thicker axon helps, but slowly: four times the diameter gives twice the distance.
 
 The membrane charges with the time constant $\tau_m = R_m c_m$, independent of area and typically 10 to 100 ms.[^dayan] With illustrative $R_m = 10^4$ Ω cm² and $R_i = 100$ Ω cm, $\tau_m = 10$ ms and $\lambda = 0.5$ mm for $d = 1$ µm. A spike advances by about $\lambda$ in a time set by the membrane kinetics, which do not depend on $d$, so for unmyelinated axons $v \propto \lambda \propto \sqrt d$: quadrupling the diameter only doubles the speed. Myelin instead thickens the insulating layer between nodes, which raises $R_m$ and lowers $c_m$ (a capacitor with a thicker dielectric, [[Capacitance]]), so the spread between nodes is both farther and faster.
 

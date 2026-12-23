@@ -51,6 +51,9 @@ $$c = \frac{LN}{G},$$
 
 with $L$ the read length, $N$ the number of reads and $G$ the haploid genome length.[^sims][^lander] "Coverage" is also used for **breadth**: the percentage of target bases sequenced at least a given number of times.[^sims]
 
+> [!tip] In plain words
+> All the bases sequenced, divided by the size of the genome. With 10 million reads of 150 bases and a genome of 50 million bases, $c = 30$: each base is covered 30 times on average, some more, some less.
+
 ## Why it matters
 
 - **Power to call variants.** A heterozygous site seen by 4 reads can show no alternative allele at all; depth sets what [[Variant Calling]] can detect, and breadth at a minimum depth says over how much of the genome. The Illumina chemistry paper resequenced a human genome at more than 30-fold average depth of paired 35-base reads.[^bentley]
@@ -69,6 +72,9 @@ Mean depth alone hides gaps: a genome at 30x mean can still have regions at dept
 If reads start at independent, uniformly random positions, the number covering a given base is binomial and, for large $N$, approximately Poisson with mean $c$ ([[Poisson Distribution]], derived there):[^lander]
 
 $$P(D = k) = e^{-c} \frac{c^k}{k!}, \qquad P(D = 0) = e^{-c}, \qquad E[B_t] = P(D \ge t) = 1 - \sum_{k=0}^{t-1} e^{-c} \frac{c^k}{k!}.$$
+
+> [!tip] In plain words
+> Knowing the average depth $c$, the first expression gives the chance that a base is covered exactly $k$ times. With $c = 5$, about 0.7 % of the bases are missed entirely. The last one is what remains after removing all the cases below $t$.
 
 The table (computed below) gives the expected fraction of bases **below** each threshold:
 

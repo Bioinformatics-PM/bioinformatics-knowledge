@@ -45,6 +45,9 @@ sources:
 A square $n \times n$ matrix $A$ is **invertible** (nonsingular) if there is a matrix $A^{-1}$ with $A^{-1}A = I$ and $AA^{-1} = I$; that matrix is unique. A square matrix without an inverse is **singular**. For $2 \times 2$ matrices:[^strang]
 $$\begin{pmatrix} a & b \\ c & d \end{pmatrix}^{-1} = \frac{1}{ad - bc}\begin{pmatrix} d & -b \\ -c & a \end{pmatrix}, \qquad \text{defined iff } ad - bc \ne 0.$$
 
+> [!tip] In plain words
+> Swap the two numbers of the main diagonal, change the sign of the other two, and divide everything by $ad - bc$. If $ad - bc$ is zero, the matrix flattens the plane onto a line or a point, and nothing can undo that.
+
 ## Why it matters
 
 - **Regression.** Least-squares coefficients of a linear model with design matrix $X$ (samples × predictors) and response $y$ satisfy the **normal equations** $X^\top X \hat\beta = X^\top y$; when the columns of $X$ are independent, $\hat\beta = (X^\top X)^{-1} X^\top y$.[^strang][^isl] Any least-squares linear fit, from a qPCR standard curve to a regression of expression on genotype, solves these equations ([[Linear Regression]], [[Least Squares]]).

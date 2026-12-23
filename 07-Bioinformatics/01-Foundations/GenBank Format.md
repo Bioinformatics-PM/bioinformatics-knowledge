@@ -182,11 +182,17 @@ $$\lambda = \big((a_1, b_1, \sigma_1), \dots, (a_m, b_m, \sigma_m)\big), \qquad 
 
 listed in reading order. Its sequence is the concatenation $x(\lambda) = x_1 x_2 \cdots x_m$ with $x_j = s[a_j..b_j]$ if $\sigma_j = +1$ and $x_j = \mathrm{rc}(s[a_j..b_j])$ otherwise. Complementing a location reverses the list and flips every strand, and $x(\mathrm{complement}(\lambda)) = \mathrm{rc}(x(\lambda))$.
 
+> [!tip] In plain words
+> A location is a list of pieces of the sequence. Each piece has a first base, a last base and a strand: $+1$ for the strand as written, $-1$ for the opposite one. Two exons, 100 to 200 and 300 to 350, make two entries.
+
 For a complete CDS, $\ell = \sum_j (b_j - a_j + 1) \equiv 0 \pmod 3$, and translating $x(\lambda)$ from offset $\texttt{codon\_start} - 1$ with table $\texttt{transl\_table}$ gives `/translation` followed by a stop.
 
 **Position mapping.** With cumulative lengths $L_0 = 0$, $L_j = \sum_{i \le j} (b_i - a_i + 1)$, CDS position $c$ (1-based) lies in the segment $j$ with $L_{j-1} < c \le L_j$, and maps to the record position
 
 $$p(c) = \begin{cases} a_j + (c - L_{j-1} - 1) & \sigma_j = +1 \\ b_j - (c - L_{j-1} - 1) & \sigma_j = -1. \end{cases}$$
+
+> [!tip] In plain words
+> Find the segment that contains position $c$, then count how far into it $c$ lies, from the right end on the minus strand. With plus-strand segments 100 to 149 and 200 to 260, position 60 is the 10th base of the second: 209.
 
 ## Computational representation
 

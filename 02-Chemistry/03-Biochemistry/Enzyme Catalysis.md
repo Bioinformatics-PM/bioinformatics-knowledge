@@ -69,6 +69,9 @@ $$\frac{k_{cat}}{k_{non}} = \frac{K_S}{K_T},$$
 
 where $K_S$ is the dissociation constant of the enzyme-substrate complex and $K_T$ that of the enzyme-transition-state complex ([[Ligand Binding]], [[Transition State Theory]]). **Rate enhancement is differential binding**: an enzyme speeds a reaction a millionfold only if it binds the transition state a million times more tightly than the substrate. An active site complementary to the transition state rather than to the substrate is the idea behind transition-state analogs, which bind far more tightly than substrates ([[Enzyme Inhibition]]).[^berg]
 
+> [!tip] In plain words
+> A smaller dissociation constant means a tighter grip. If the enzyme holds the transition state 1,000 times more tightly than it holds the substrate, the catalyzed reaction is 1,000 times faster than the uncatalyzed one.
+
 The required affinities are extreme because uncatalyzed reactions can be extremely slow. At neutral pH the half-life of a peptide bond's hydrolysis is estimated at 10 to 1000 years.[^berg9] Orotic acid decarboxylates spontaneously with a half-time of about 78 million years, and orotidine 5'-monophosphate decarboxylase accelerates its reaction by a factor of about $10^{17}$.[^radzicka]
 
 ### The four strategies
@@ -116,6 +119,9 @@ Steps 2 to 4 are acylation and steps 5 to 7 deacylation, two rounds of [[Nucleop
 
 $$[\mathrm{P_1}](t) = E_0\left(\frac{k_2}{k_2 + k_3}\right)^2\left(1 - e^{-(k_2 + k_3)t}\right) + E_0\frac{k_2k_3}{k_2 + k_3}\,t.$$
 
+> [!tip] In plain words
+> The first term is a quick burst that levels off: at the start, every enzyme molecule is ready to act. The second is a straight line in time $t$: the steady pace that follows, when each enzyme must first be freed from its previous round.
+
 When acylation is much faster than deacylation ($k_2 \gg k_3$), extrapolating the linear phase back to $t = 0$ gives an intercept close to $E_0$, the concentration of **active** enzyme, often lower than the protein concentration of a preparation ([[Protein Purification]], Exercise 5).
 
 **pH-rate profiles read ionization states.** If activity needs one group deprotonated (a general base, $\mathrm{p}K_1$) and another protonated ($\mathrm{p}K_2$), the active fraction is $1/(1 + 10^{\mathrm{p}K_1 - \mathrm{pH}} + 10^{\mathrm{pH} - \mathrm{p}K_2})$: a bell whose limbs sit at the two pKa values and whose top is at their mean (Exercise 4). The acidic limb of a serine protease reports the histidine that must be free to accept a proton.
@@ -129,6 +135,9 @@ Write formation constants around a cycle, with $K^\ddagger_N$ for $\mathrm{S} \t
 $$\frac{K^\ddagger_E}{K_S} = \frac{K^\ddagger_N}{K_T} \quad\Longrightarrow\quad \frac{k_{cat}}{k_{non}} = \frac{K^\ddagger_E}{K^\ddagger_N} = \frac{K_S}{K_T},$$
 
 using $k = (k_BT/h)K^\ddagger$ for both paths ([[Transition State Theory]]). In energies, $\Delta\Delta G^\ddagger = RT\ln(k_{cat}/k_{non}) = RT\ln(K_S/K_T)$.
+
+> [!tip] In plain words
+> Two roads lead to the same place: bind the substrate and then climb the barrier, or climb first and then bind. Their overall constants must be equal. Rearranged, the ratio of the two climbs, which is the speed-up, equals the ratio of the two grips.
 
 Burst kinetics: from $d[\mathrm{EA}]/dt = k_2(E_0 - [\mathrm{EA}]) - k_3[\mathrm{EA}]$ and $d[\mathrm{P_1}]/dt = k_2(E_0 - [\mathrm{EA}])$, integration gives the equation of Advanced: amplitude $E_0k_2^2/(k_2 + k_3)^2$, steady-state rate $E_0k_2k_3/(k_2 + k_3)$, burst rate constant $k_2 + k_3$.
 

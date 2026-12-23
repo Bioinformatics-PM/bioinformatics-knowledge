@@ -109,6 +109,8 @@ Let $s \in \Sigma^n$ (0-based positions) and $f \in \{0, 1, 2\}$.
 - **Minus frames on plus coordinates.** Codon $k$ of frame $f$ of $\mathrm{rc}(s)$ starts at offset $j = f + 3k$ and covers plus positions $[n - j - 3,\ n - j)$. Its plus-strand start is $n - f - 3(k+1) \equiv n - f \pmod 3$, so minus frame $f$ has the same codon boundaries as plus frame
 $$g = (n - f) \bmod 3,$$
 which gives the table of the Deeper section.
+  > [!tip] In plain words
+  > The word mod gives the remainder of a division. With $n = 100$ and minus frame $f = 0$, dividing 100 by 3 leaves 1, so this frame cuts the sequence at the same places as plus frame 1.
 - **Frameshift.** An indel of length $d$ (positive for insertions) at position $x$ moves the codon starts downstream of $x$ from residue class $r$ to $(r + d) \bmod 3$: the frame is preserved iff $d \equiv 0 \pmod 3$.
 
 ## Computational representation

@@ -95,8 +95,8 @@ GO terms are vertices and relations are edges from the more specific term (child
 flowchart LR
   fetch_reads --> qc --> report
   fetch_reads --> trim --> align
-  fetch_ref --> index --> align --> sort --> call --> report
-  fetch_ref --> call
+  fetch_ref --> index --> align --> sort --> variants[call] --> report
+  fetch_ref --> variants
 ```
 
 *Invented variant-calling pipeline: an edge $u \to v$ means that step $v$ reads a file written by step $u$.*
@@ -124,6 +124,9 @@ In a topological order, every edge $(u, v)$ is seen after the value of $u$ is fi
 $$L(v) = \max_{(u, v) \in E} \big(L(u) + w(u, v)\big), \qquad N(v) = \sum_{(u, v) \in E} N(u),$$
 
 the longest-path weight from a source $s$ (with $L(s) = 0$) and the number of paths from $s$ ($N(s) = 1$), in $O(|V| + |E|)$ time. Replacing max by min gives shortest paths, even with negative weights.[^clrs] In a graph **with** cycles, longest simple paths are a different story: a path of length $n - 1$ is a [[Hamiltonian Path]], so a fast general longest-path algorithm would solve a problem for which no efficient algorithm is known. Acyclicity is what makes the alignment recurrence polynomial. Counting with $N$ gives the number of possible alignments: 63 for two sequences of length 3 and 8,989 for length 6 (Exercise 4), the count found by enumeration in [[Sequence Alignment#Worked example]].
+
+> [!tip] In plain words
+> Take the vertices in order, so that everything before $v$ is already known. For the longest path, add each incoming edge to the best score of its start and keep the largest total. For the count, add up the paths that arrive by each edge.
 
 ### Dynamic programming is computation on a DAG
 

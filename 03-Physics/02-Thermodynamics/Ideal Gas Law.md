@@ -50,6 +50,9 @@ $$PV = nRT = N k_B T,$$
 
 where $n$ is the amount in moles, $N = n N_A$ the number of molecules, $R$ the molar gas constant and $k_B$ the Boltzmann constant.[^up21] The two constants are related by $R = N_A k_B = 8.314\,462\,618\ldots$ J mol⁻¹ K⁻¹, exact since the 2019 SI.[^nist]
 
+> [!tip] In plain words
+> Pressure times volume follows the amount of gas and its absolute temperature. At constant temperature, half the volume means twice the pressure; at constant volume, twice the kelvins also means twice the pressure. The right-hand forms count the gas in moles, then in molecules.
+
 ## Why it matters
 
 - **$RT$ is everywhere.** The factor $RT$ (2.48 kJ/mol at 25 °C) of $\Delta G^\circ = -RT\ln K$ is the same one that sets the pressure of a gas ([[Gibbs Free Energy]], [[Temperature]]).
@@ -84,6 +87,8 @@ where $n$ is the amount in moles, $N = n N_A$ the number of molecules, $R$ the m
 4. With no preferred direction, $\langle v^2\rangle = 3\langle v_x^2\rangle$, so $P = F/A = \frac{1}{3}\frac{N}{V} m\langle v^2\rangle$.
 5. Comparing with $PV = N k_B T$:
 $$\left\langle \tfrac{1}{2} m v^2 \right\rangle = \tfrac{3}{2} k_B T, \qquad v_{\text{rms}} = \sqrt{\langle v^2\rangle} = \sqrt{\frac{3 k_B T}{m}} = \sqrt{\frac{3RT}{M}}.$$
+   > [!tip] In plain words
+   > The angle brackets mean an average over all molecules. Every gas at the same temperature has the same average motion energy, so light molecules must move faster to reach it: a molecule four times heavier has a typical speed half as large.
 
 Temperature measures the mean translational kinetic energy of the molecules ([[Kinetic Energy]]).[^up2] At 37 °C, O₂ molecules move at about 490 m/s on average (root mean square).
 
@@ -101,6 +106,9 @@ Temperature measures the mean translational kinetic energy of the molecules ([[K
 $$W = -\int_{V_1}^{V_2} P\,dV = -nRT\int_{V_1}^{V_2}\frac{dV}{V} = -nRT\ln\frac{V_2}{V_1},$$
 and since $\Delta U = 0$, the gas absorbs $Q = nRT\ln(V_2/V_1)$. This result gives the entropy of expansion and of mixing ([[Thermodynamic Entropy]]).
 
+> [!tip] In plain words
+> The minus sign follows the convention: work is positive when the gas receives it. If the gas expands, $V_2/V_1$ is above 1 and its ln is positive, so $W$ comes out negative: the gas gives energy away. If it is compressed, $W$ is positive.
+
 **Why solutes behave like a gas.** In a dilute solution, solute particles are far apart and interact mostly with the solvent; their contribution to the free energy has the same logarithmic form as for an ideal gas, which leads to $\Pi = cRT$ ([[Chemical Potential]], [[Osmotic Pressure]]).
 
 ## Advanced (L3)
@@ -108,6 +116,8 @@ and since $\Delta U = 0$, the gas absorbs $Q = nRT\ln(V_2/V_1)$. This result giv
 - **Free energy of an ideal gas.** At constant $T$, $dG = V\,dP$ (from $G = H - TS$ and the fundamental relation, [[Gibbs Free Energy]]). With $V = nRT/P$, integration from a standard pressure $P^\circ$ gives
 $$G(P) = G^\circ + nRT\ln\frac{P}{P^\circ}.$$
 Replacing $P/P^\circ$ by $c/c^\circ$ for an ideal solute gives the chemical potential $\mu = \mu^\circ + RT\ln(c/c^\circ)$, the origin of the $RT\ln Q$ term in every reaction free energy ([[Chemical Potential]], [[Chemical Equilibrium]]).
+  > [!tip] In plain words
+  > ln reacts to multiplications: going from 1 to 10 bar adds exactly as much free energy as going from 10 to 100 bar. At the standard pressure the ratio is 1, its ln is 0, and $G$ equals $G^\circ$. Below it, $G$ is lower.
 - **Density in a field.** In a gravitational or centrifugal field an ideal gas, or a dilute suspension, is denser where its potential energy is lower, with a Boltzmann factor $e^{-\Delta E_p/k_B T}$ ([[Boltzmann Distribution]], [[Centrifugation]]).
 - **The ideal reference.** Because the ideal gas has no interactions, it is the natural reference state: subtracting the ideal term $RT\ln(c/c^\circ)$ from a chemical potential leaves the "excess" part, which isolates the effect of interactions such as solvation or binding ([[Binding Free Energy]]).
 

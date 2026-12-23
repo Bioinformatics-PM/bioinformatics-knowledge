@@ -108,6 +108,9 @@ $$
 
 the **containment** of $A$ in $B$ and their **resemblance** ([[Jaccard Index]]). Small $n$ matches common words between unrelated texts; large $n$ misses copies with small edits, because one changed word destroys the $n$ grams that contain it (exercise 3).
 
+> [!tip] In plain words
+> Cut both texts into overlapping $n$-word groups and count the shared ones. $C_n$ divides by the groups of the suspect text alone, so a short passage copied from a long book scores near 1; $J_n$ divides by the groups of both, and scores low.
+
 ## Computational representation
 
 A toy containment detector on four invented texts. It flags overlap; it does not decide whether plagiarism occurred.

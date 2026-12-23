@@ -128,6 +128,9 @@ $$N(t) = N_0\, 2^{t/\tau}, \qquad t_{\text{th}} = \tau \log_2 \frac{N_{\text{th}
 
 where $t_{\text{th}}$ is the time to reach an effective size $N_{\text{th}}$. Memory raises $N_0$; multiplying $N_0$ by a factor $m$ shortens the response by $\tau \log_2 m$. This ignores the activation lag, cell death and competition, so it explains the direction of the effect, not its exact size.
 
+> [!tip] In plain words
+> The clone doubles once per time $\tau$. The second form counts the doublings needed to reach the target, then multiplies by the time each one takes. Going from 100 cells to 100,000 takes about 10 doublings.
+
 ## Computational representation
 
 ```python

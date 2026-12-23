@@ -122,6 +122,9 @@ $$
 Q = \{x \in X : c_1(x) \wedge c_2(x) \wedge c_3(x) \wedge c_4(x)\}.
 $$
 
+> [!tip] In plain words
+> The qualified set holds the contributors who meet all four criteria at once ($\wedge$ means "and"). Someone who meets three out of four is not in it.
+
 A correct list has $L = Q$. **Gift authors** are $L \setminus Q$; **ghost authors** are substantial contributors in $X \setminus (L \cup A)$; and the people to **invite** are $\{x \notin L : c_1(x)\}$, who must be offered the chance to meet $c_2$ to $c_4$.
 
 ## Computational representation

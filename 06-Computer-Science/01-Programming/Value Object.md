@@ -255,6 +255,11 @@ and the constructor $c$ is the only way in. For `Interval`, $P(\text{chrom}, s, 
 
 $$[s, e) \cap [s', e') = [\max(s, s'),\ \min(e, e')) \quad \text{if } \max(s, s') < \min(e, e').$$
 
+> [!tip] In plain words
+> Among all the possible combinations of field values, keep only those that respect the rule $P$. The constructor $c$ is the guard at the door: a valid combination passes unchanged, an invalid one raises an error.
+>
+> Two stretches share what lies between the later of the two starts and the earlier of the two ends. For $[10, 50)$ and $[30, 80)$, that is $[30, 50)$, 20 bases. If the later start is not before the earlier end, they share nothing.
+
 Coordinates map as $[a, b]_{\text{1-based closed}} \mapsto [a - 1, b)$ and VCF $\text{POS} = p \mapsto p - 1$.
 
 **Canonical forms.** Let $R$ be raw representations and $\sim$ "means the same". A normalization $\nu : R \to R$ is **canonical** if $\nu(\nu(r)) = \nu(r)$ (idempotent) and $r \sim r' \iff \nu(r) = \nu(r')$. Then structural equality on normalized values *is* semantic equality, and hashing partitions $R$ into its equivalence classes: deduplicating a set is exact.

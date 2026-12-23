@@ -89,6 +89,9 @@ The **dominance coefficient** $h$ places the heterozygote: $h = 0$, $a$ is reces
 
 $$\bar w = p^2 + 2pq(1 - hs) + q^2(1 - s), \qquad q' = \frac{q\,[\,p(1 - hs) + q(1 - s)\,]}{\bar w}.$$
 
+> [!tip] In plain words
+> The mean fitness averages the three genotypes, each weighted by its frequency. The new share of $a$ is its old share, times the average fitness of its carriers, divided by the mean fitness: an allele that does worse than average shrinks.
+
 The bracket is the **marginal fitness** of allele $a$: the average fitness of the genotypes it sits in. A rare recessive allele sits almost only in heterozygotes, where it is invisible to selection, so it declines very slowly; this is one reason harmful recessive alleles persist ([[Mutation-Selection Balance]]).
 
 ### Only ratios matter
@@ -100,6 +103,9 @@ In the haploid model $p' = p W_A / (p W_A + q W_a)$. Dividing $W_A$ and $W_a$ by
 Iterating the haploid recursion ([[Natural Selection#Deeper (L2)]]) gives
 
 $$\ln\frac{p_t}{q_t} = \ln\frac{p_0}{q_0} + t\,\ln(1+s).$$
+
+> [!tip] In plain words
+> The ratio $p_t / q_t$ is the odds: how many copies of $A$ there are for each copy of $a$. Selection multiplies it by $1 + s$ every generation. Taking the logarithm turns repeated multiplication into repeated addition.
 
 The log-odds of $A$ are a straight line in $t$ with slope $\ln(1+s)$. Estimating $s$ is therefore a [[Linear Regression]] of observed log-odds on time, and two time points suffice for a rough estimate.
 
@@ -126,6 +132,9 @@ The log-odds of $A$ are a straight line in $t$ with slope $\ln(1+s)$. Estimating
 **Estimator of $s$ (haploid).** From frequencies $p_0$ and $p_t$ at generations 0 and $t$:
 
 $$\hat s = \exp\!\left(\frac{\operatorname{logit}(p_t) - \operatorname{logit}(p_0)}{t}\right) - 1, \qquad \operatorname{logit}(p) = \ln\frac{p}{1-p}.$$
+
+> [!tip] In plain words
+> Turn both frequencies into log-odds, take the distance between them, and divide by the number of generations to get the average step. The exponential undoes the logarithm. Odds going from 1 to 4 in two generations double each time, so $s = 1$.
 
 With $k$ time points $(t_i, y_i)$, $y_i = \operatorname{logit}(\hat p_{t_i})$, the least-squares slope is $b = \sum (t_i - \bar t)(y_i - \bar y) / \sum (t_i - \bar t)^2$ and $\hat s = e^{b} - 1$. Frequencies estimated from read counts $k_i$ out of $n_i$ reads give $y_i = \ln\frac{k_i}{n_i - k_i}$.
 

@@ -55,6 +55,9 @@ A random variable $X$ has the **normal distribution** with mean $\mu \in \mathbb
 
 $$f(x) = \frac{1}{\sigma\sqrt{2\pi}}\, \exp\!\left(-\frac{(x - \mu)^2}{2\sigma^2}\right), \qquad x \in \mathbb{R}.$$
 
+> [!tip] In plain words
+> The curve peaks at the center $\mu$, and its height depends on the distance to it counted in $\sigma$: 61 % of the peak at one $\sigma$, 14 % at two, 1 % at three. The fraction makes the total area 1: probabilities are areas, not heights.
+
 Then $E[X] = \mu$ and $\operatorname{Var}(X) = \sigma^2$. The **standard normal** $Z \sim \mathcal{N}(0, 1)$ has density $\varphi(z) = e^{-z^2/2}/\sqrt{2\pi}$ and CDF $\Phi(z) = \int_{-\infty}^{z} \varphi(t)\,dt$, which has no closed form and is read from tables or computed numerically.[^blitz5][^openstax6]
 
 ## Why it matters
@@ -77,6 +80,9 @@ The density is symmetric about $\mu$, highest at $\mu$, with inflection points a
 If $X \sim \mathcal{N}(\mu, \sigma^2)$, then $Z = (X - \mu)/\sigma \sim \mathcal{N}(0, 1)$, so
 
 $$P(X \le x) = \Phi\!\left(\frac{x - \mu}{\sigma}\right).$$
+
+> [!tip] In plain words
+> Turn $x$ into a number of standard deviations from the mean, then read the area to the left under the standard bell curve. With mean 50 and standard deviation 10, the value 70 is 2 steps above, and about 97.7 % of values are below it.
 
 The **z-score** $z = (x - \mu)/\sigma$ is the number of standard deviations between $x$ and the mean, positive above it and negative below.[^openstax6][^blitz5] It is why a single table of $\Phi$ serves every normal distribution ([[Standard Score]]).
 

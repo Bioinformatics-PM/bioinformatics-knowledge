@@ -78,11 +78,17 @@ The scores of the samples along a unit direction $w$ are $X_c w$, with variance 
 
 $$\max_{w} \; w^\top S w \quad \text{subject to} \quad w^\top w = 1.$$
 
+> [!tip] In plain words
+> Picture an oval cloud of points and an arrow of length 1 that can point anywhere. For each direction, measure how spread out the points are along it. PC1 is the direction with the largest spread: the long axis of the oval.
+
 Without the constraint the variance grows with $\lVert w \rVert$ forever. With a [[Lagrange Multiplier]] $\lambda$, set the gradient of $w^\top S w - \lambda (w^\top w - 1)$ to zero: $2Sw - 2\lambda w = 0$, i.e.
 
 $$S w = \lambda w,$$
 
 so a candidate must be an eigenvector of $S$ ([[Eigenvalues and Eigenvectors]]), and then $w^\top S w = \lambda w^\top w = \lambda$: the variance along an eigenvector is its eigenvalue. The maximum is reached at the eigenvector of the **largest** eigenvalue $\lambda_1$.
+
+> [!tip] In plain words
+> Multiplying by $S$ usually turns an arrow. The main axes of the cloud are the exceptions: $S$ only stretches them, by a factor $\lambda$. So the search for the best direction comes down to a short list of candidates, one per axis.
 
 ### The next components
 
@@ -103,6 +109,9 @@ Write the thin SVD of the centered data, $X_c = U D V^\top$ ($U$: $n \times r$ w
 $$S = \frac{1}{n-1} V D U^\top U D V^\top = V \, \frac{D^2}{n-1} \, V^\top,$$
 
 an eigen-decomposition of $S$: the right singular vectors are the loadings, $\lambda_j = d_j^2/(n-1)$, and the scores are $X_c V = U D$.[^18065][^strang][^alter] The SVD route is preferable because it never forms $S$ (for 20,000 genes, $4 \times 10^8$ entries, 3.2 GB in 64-bit floats) and because forming $X_c^\top X_c$ squares the singular values, which loses the precision of the small components. Both routes give the same answer up to the sign of each component (Computational representation).
+
+> [!tip] In plain words
+> The columns of $U$ have length 1 and are at right angles, so $U^\top U$ disappears. What is left shows the axes directly: $V$ holds the directions, and $D$ gives the variance along each. With $d_1 = 6$ and $n = 10$, that variance is 36/9 = 4.
 
 ### Scaling choices
 

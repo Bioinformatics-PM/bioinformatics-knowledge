@@ -109,9 +109,15 @@ One appraisal judges one paper. Several appraisals of studies on the same questi
 
 $$\mathrm{PPV} = \frac{(1-\beta)R}{(1-\beta)R + \alpha} = \frac{(1-\beta)R}{R - \beta R + \alpha}.$$
 
+> [!tip] In plain words
+> Both forms say the same thing: true findings divided by all findings. When true ideas are rare, false alarms take over: with one true idea for 100 false ones, 80 % power and a 5 % threshold, only 14 % of the findings are true.
+
 **Bias.** If a proportion $u$ of analyses that would not have been findings are reported as findings anyway (flexible analysis, selective reporting), true findings become $(1-\beta)R + u\beta R$ and false ones $\alpha + u(1-\alpha)$ (per $c/(R+1)$), so
 
 $$\mathrm{PPV} = \frac{(1-\beta)R + u\beta R}{R + \alpha - \beta R + u - u\alpha + u\beta R}.$$
+
+> [!tip] In plain words
+> Bias turns negative results into findings, for true and false ideas alike. When most ideas are false, it adds mostly false findings: with $R = 0.1$, 80 % power and a 5 % threshold, $u = 0.2$ takes PPV from 62 % to 26 %.
 
 Low power, low prior odds and bias each push PPV down: the formal version of the corollaries that smaller studies, smaller effects and greater flexibility make findings less likely to be true.[^ioannidis]
 

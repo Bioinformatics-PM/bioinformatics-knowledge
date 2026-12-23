@@ -88,6 +88,9 @@ Let $H$ be a universal claim ("every organism uses the standard code") with prio
 
 $$\frac{P(H \mid E_1, \dots, E_n)}{P(\neg H \mid E_1, \dots, E_n)} = \frac{\pi}{1 - \pi} \cdot \frac{1}{q^{n}}, \qquad P(H \mid E_{1..n}) = \frac{1}{1 + \frac{1 - \pi}{\pi} q^{n}} < 1.$$
 
+> [!tip] In plain words
+> Each case that agrees multiplies the odds in favor of $H$ by $1/q$. From even odds and $q = 0.5$, ten agreeing cases give odds of 1,024 to 1, a probability of 99.9 %: close to certain, never certain.
+
 The odds grow without bound but the probability stays below 1 for every finite $n$. A counterexample $E^*$ has $P(E^* \mid H) = 0$, so $P(H \mid E^*) = 0$: the asymmetry between confirmation and refutation.
 
 **Rule of succession.** Let $\theta \in [0, 1]$ be an unknown success probability with uniform prior. After $n$ successes in $n$ trials the posterior density is proportional to $\theta^n$, that is $(n+1)\theta^n$, and the probability that the next trial succeeds is $\int_0^1 \theta \,(n+1)\theta^n \, d\theta = \frac{n+1}{n+2}$.

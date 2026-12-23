@@ -52,6 +52,9 @@ A random variable $X$ has the **binomial distribution** with parameters $n \in \
 
 $$P(X = k) = \binom{n}{k} p^k (1 - p)^{n - k}, \qquad k = 0, 1, \dots, n.$$
 
+> [!tip] In plain words
+> One given order with $k$ successes and $n - k$ failures has chance $p^k(1 - p)^{n - k}$, and $\binom{n}{k}$ counts how many such orders there are. Two heads in 3 tosses of a fair coin: 3 orders, each with chance 1/8, so 3/8.
+
 Its mean is $np$ and its variance $np(1-p)$.[^blitz3][^1805-4a][^stat110] It is the basic generative model for counts of successes, the starting point for tests and intervals on proportions ([[Hypothesis Testing]], [[Confidence Interval]]).[^holmes1]
 
 ## Why it matters
@@ -100,6 +103,9 @@ A population of $N$ diploid individuals carries $2N$ gene copies. In the Wright-
 
 $$X_{t+1} \mid X_t \sim \mathrm{Bin}\!\left(2N, \frac{X_t}{2N}\right).$$
 
+> [!tip] In plain words
+> Each new gene copy picks its parent copy at random, like drawing a ball from a bag and putting it back. The chance of drawing allele A is its current share. From 6 copies out of 20, expect 6 again, plus or minus luck.
+
 With $p_t = X_t/2N$, the binomial mean and variance give the two laws of drift:
 
 - $E[p_{t+1} \mid p_t] = p_t$: **drift has no direction**; the expected frequency never changes, although each population wanders. A directional change needs selection, mutation or migration.[^hartl]
@@ -122,6 +128,9 @@ $$\operatorname{Var}(X) = n\mu(1-\mu)\,\big[1 + (n - 1)\rho\big],$$
 
 larger than the binomial by a factor that **grows with depth** (Exercise 4). Deep sequencing of variable samples is therefore far noisier than binomial sampling suggests: the same lesson as the negative binomial for counts ([[Beta-Binomial Model]], [[Overdispersion]]).
 
+> [!tip] In plain words
+> In front of the bracket is the usual variance for a success rate $\mu$. The bracket says how much the differences between units inflate it. With $\rho = 0.01$, the variance is multiplied by 1.1 at $n = 11$, and by 11 at $n = 1001$.
+
 ### Bayesian estimation of $p$
 
 A $\mathrm{Beta}(a, b)$ prior for $p$ and $k$ successes in $n$ trials give a $\mathrm{Beta}(a + k, b + n - k)$ posterior: the prior acts as $a$ pseudo-successes and $b$ pseudo-failures.[^blitz] This conjugacy makes allele-fraction or methylation estimates at low depth stable ([[Conjugate Prior]], [[Bayesian Inference]]).
@@ -133,6 +142,9 @@ If $X \sim \mathrm{Pois}(\lambda)$ and $Y \sim \mathrm{Pois}(\mu)$ are independe
 $$X \mid X + Y = m \;\sim\; \mathrm{Bin}\!\left(m, \frac{\lambda}{\lambda + \mu}\right),$$
 
 because $P(X = k \mid X + Y = m) = \frac{e^{-\lambda}\lambda^k/k! \cdot e^{-\mu}\mu^{m-k}/(m-k)!}{e^{-(\lambda+\mu)}(\lambda + \mu)^m/m!}$, which simplifies to the binomial PMF.[^blitz] Comparing two counts (mutations in two regions, reads in two samples) thus reduces to an exact binomial test on their split (Exercise 5). With covariates, binomial counts are modeled by [[Logistic Regression]], a [[Generalized Linear Model]].
+
+> [!tip] In plain words
+> Once the total $m$ is known, each event belongs to $X$ with a chance equal to the share of $X$ in the combined rate, like a loaded coin tossed $m$ times. With rates 3 and 1, each event comes from $X$ 3 times in 4.
 
 ## Mathematical representation
 

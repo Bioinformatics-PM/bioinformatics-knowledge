@@ -59,6 +59,9 @@ $$p(h + dh)\,A = p(h)\,A + \rho g A\,dh \quad\Rightarrow\quad \frac{dp}{dh} = \r
 
 for a fluid of constant density. Pressure depends only on depth, not on the shape of the container.[^up14] Ten meters of water add about one atmosphere.
 
+> [!tip] In plain words
+> Each thin layer carries everything above it, so the pressure rises by the same amount for every extra meter of depth. To get the pressure at depth $h$, start from the surface value $p_0$ and add density times gravity times depth.
+
 ![[hydrostatic-pressure-column.svg]]
 
 **Gauge versus absolute.** Gauges and clinical instruments report the **gauge pressure** $p - p_{atm}$, the excess over atmospheric pressure; the absolute pressure adds about 760 mmHg.[^up14] A blood pressure of 120/80 mmHg means 120 and 80 mmHg above atmospheric, 16.0 and 10.7 kPa.
@@ -70,6 +73,9 @@ for a fluid of constant density. Pressure depends only on depth, not on the shap
 **Kinetic origin of gas pressure.** A molecule of mass $m$ hitting a wall perpendicular to $x$ with velocity component $v_x$ bounces back and transfers momentum $2 m v_x$ ([[Momentum]]). In a box of length $L$ it returns every $2L/v_x$, so it pushes on the wall with average force $m v_x^2 / L$. Summing over $N$ molecules and dividing by the wall area $A = V/L$:
 
 $$p = \frac{N}{V}\,m\langle v_x^2\rangle.$$
+
+> [!tip] In plain words
+> Multiply how crowded the gas is (molecules per volume) by the mass of one molecule and by its average squared velocity toward the wall. Doubling the velocities gives four times the pressure: molecules hit twice as hard and also twice as often.
 
 Temperature fixes $\tfrac12 m\langle v_x^2 \rangle = \tfrac12 k_B T$,[^upv2] which gives $p = \frac{N}{V}k_B T$, the [[Ideal Gas Law]] ([[Temperature]]).
 

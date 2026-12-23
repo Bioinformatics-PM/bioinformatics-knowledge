@@ -131,6 +131,9 @@ For a sequence of independent bases with probabilities $p_A, p_C, p_G, p_T$, the
 $$H = -\sum_{x \in \{A, C, G, T\}} p_x \log_2 p_x \ \text{bits per base}$$
 is the lower bound on the average code length of any lossless compressor.[^mackay] Uniform bases give $H = 2$ bits, a quarter of the 8 bits of ASCII; an AT-rich source with $p_A = p_T = 0.4$, $p_C = p_G = 0.1$ gives $H = -2(0.4 \log_2 0.4 + 0.1 \log_2 0.1) \approx 1.722$ bits. Measured with CPython 3.13's `gzip` on 1,000,000 invented bases: 2.295 bits per base for the uniform source, 2.069 for the AT-rich one, both above $H$.
 
+> [!tip] In plain words
+> The rarer a base, the more bits it takes to announce it: 1 bit for a chance of one half, 2 bits for one quarter. Weigh each cost by how often the base comes up, then add up (Σ): the average cost per base.
+
 ## Computational representation
 
 Continuing the session above (`tmp`, `fasta`, `gzip`, `Path`): content-based opening, a multi-member gzip file, byte offsets, and a checksum.

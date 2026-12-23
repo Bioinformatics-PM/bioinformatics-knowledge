@@ -127,17 +127,26 @@ A PRNG is a tuple $(\mathcal S, h, f, g)$: a finite state space $\mathcal S$, a 
 
 $$u_k = g(s_k), \qquad k = 1, 2, \dots$$
 
+> [!tip] In plain words
+> The generator keeps a hidden state. At each draw it moves this state one step, always by the same rule, and shows a number computed from it. The same seed gives the same start, hence exactly the same sequence.
+
 Because $\mathcal S$ is finite, $s_k$ is eventually periodic; the **period** $P$ is the smallest $P > 0$ with $s_{k+P} = s_k$ on the cycle, and $P \le |\mathcal S|$. A **linear congruential generator** has $\mathcal S = \{0, \dots, m - 1\}$, $f(x) = (a x + c) \bmod m$ and $g(x) = x/m$. The requirement is that, for every $k$ up to some dimension, the tuples $(u_i, \dots, u_{i+k-1})$ are indistinguishable by practical tests from i.i.d. uniform vectors.
 
 **Overlap of streams.** If $m$ streams of length $L$ start at independent uniform positions on a cycle of length $P$, two given streams overlap with probability about $2L/P$, so by the union bound
 
 $$P(\text{some overlap}) \lesssim \binom{m}{2}\frac{2L}{P} \approx \frac{m^2 L}{P}.$$
 
+> [!tip] In plain words
+> The number of pairs of streams, times the chance that one given pair overlaps. There are about $m^2/2$ pairs, and that half cancels the 2. The result is a ceiling, because several overlaps can happen together and are then counted more than once.
+
 For PCG64 ($P = 2^{128}$), 1,000 workers drawing $2^{40} \approx 10^{12}$ numbers each give $m^2 L / P \approx 3 \times 10^{-21}$.
 
 **Seed collisions** (birthday problem). Drawing $m$ seeds uniformly among $2^b$ values,
 
 $$P(\text{two equal seeds}) = 1 - \prod_{i=1}^{m-1}\left(1 - \frac{i}{2^b}\right) \approx 1 - \exp\!\left(-\frac{m(m-1)}{2^{b+1}}\right).$$
+
+> [!tip] In plain words
+> Draw the seeds one after another: each must avoid all the previous ones. Multiply these chances of avoiding (Π) and subtract from 1. With only 256 possible seeds ($b = 8$), 20 draws already give about 53 % chance of a repeat.
 
 ## Computational representation
 

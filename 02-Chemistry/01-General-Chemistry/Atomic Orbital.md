@@ -83,6 +83,8 @@ A subshell is named by $n$ and the letter for $l$: 1s, 2p, 3d. Shell $n$ contain
 - Hydrogen 1s, with $\rho = r/a_0$: radial distribution $P(\rho) = 4\rho^2 e^{-2\rho}$ (in units of $1/a_0$) and cumulative probability
 $$F(R) = P(r < R a_0) = 1 - e^{-2R}\left(1 + 2R + 2R^2\right),$$
 obtained by integrating $P$ by parts.
+  > [!tip] In plain words
+  > This adds up the chance of finding the electron at every distance from the nucleus out to $R$ times the Bohr radius $a_0$. It starts at 0 and climbs toward 1 far away. At $R = 1$ it is about 0.32, roughly one chance in three.
 
 ## Computational representation
 

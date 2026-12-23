@@ -44,10 +44,13 @@ $$k = A\, e^{-E_a/RT},$$
 
 where $A$ is the frequency factor (how often molecules collide with a suitable orientation), $R = 8.314$ J mol⁻¹ K⁻¹ the gas constant and $T$ the absolute temperature. The factor $e^{-E_a/RT}$ is the fraction of collisions energetic enough to react.[^chem12]
 
+> [!tip] In plain words
+> Take the number of attempts, $A$, and multiply by the fraction that has enough energy. The barrier sits in the exponent, so doubling it squares this fraction: 1 in 100 becomes 1 in 10,000. Raising the temperature makes the fraction larger.
+
 ## Why it matters
 
 - **Temperature dependence of biology.** Reaction rates, hence enzyme activities and growth, rise with temperature until proteins unfold.[^os6] Arrhenius plots turn such measurements into barrier heights.
-- **Why catalysts and enzymes work.** Lowering the barrier is the only way to speed a reaction without heating it ([[Catalysis]], [[Enzyme]]).
+- **Why catalysts and enzymes work.** Lowering the barrier is the only way to raise the rate constant without heating the reaction ([[Catalysis]], [[Enzyme]]).
 - **Lab practice.** Keeping samples on ice and incubating at a fixed temperature are applications of the exponential dependence of $k$ on $T$ (Exercise 4).
 - **Models.** Temperature-dependent kinetic models, and the energy landscapes of structural biology, use the same exponential factor ([[Boltzmann Distribution]], [[Transition State Theory]]).
 
@@ -70,6 +73,11 @@ $$\ln k = \ln A - \frac{E_a}{R}\cdot\frac{1}{T},$$
 so a plot of $\ln k$ against $1/T$ (an **Arrhenius plot**) is a straight line of slope $-E_a/R$. With two temperatures, the two-point form gives the rate change directly:
 
 $$\ln\frac{k_2}{k_1} = \frac{E_a}{R}\left(\frac{1}{T_1} - \frac{1}{T_2}\right).$$
+
+> [!tip] In plain words
+> Taking the logarithm turns the multiplication into an addition and brings the exponent down. The curve becomes a straight line that goes down as $1/T$ grows, and its steepness gives the barrier: the steeper the line, the higher the barrier.
+>
+> Comparing the same reaction at two temperatures makes the unknown $A$ cancel. What is left grows with the barrier and the temperature gap. With 50 kJ/mol, going from 20 to 30 °C gives an ln of 0.68, so the rate is multiplied by about 1.97.
 
 **How much does temperature matter?** Computed with the code below:
 
@@ -98,6 +106,9 @@ With $x = 1/T$ and $y = \ln k$, the Arrhenius law is the line $y = \ln A - (E_a/
 $$\frac{d \ln k}{dT} = \frac{E_a}{RT^2},$$
 
 so a small change $\Delta T$ multiplies $k$ by about $\exp(E_a \Delta T/RT^2)$. Symbols: $k$ rate constant, $A$ frequency factor (same units as $k$), $E_a$ activation energy (J/mol), $R$ gas constant, $T$ temperature in kelvin ($T = \theta + 273.15$ for $\theta$ in °C).
+
+> [!tip] In plain words
+> This is the relative gain in rate per degree of warming. For a barrier of 50 kJ/mol at 300 K, it is about 0.067: close to 7 % faster per degree. Higher barriers make the reaction more sensitive to temperature, higher temperatures less.
 
 ## Computational representation
 

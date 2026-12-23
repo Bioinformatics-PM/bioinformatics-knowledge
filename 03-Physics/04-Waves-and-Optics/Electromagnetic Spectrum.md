@@ -80,6 +80,9 @@ Two different rules match a band to a probe:
 
 $$E\,[\text{eV}] \times \lambda\,[\text{nm}] = 1239.84, \qquad E\,[\text{keV}] \times \lambda\,[\text{Å}] = 12.398, \qquad \tilde\nu\,[\text{cm}^{-1}] = \frac{10^7}{\lambda\,[\text{nm}]}.$$
 
+> [!tip] In plain words
+> Divide the fixed number by the wavelength to get the energy of a photon: 620 nm gives about 2 eV. Twice the wavelength means half the energy. The last one counts how many wavelengths fit in one centimeter.
+
 **A logarithmic axis.** The bands in daily lab use cover more than nine orders of magnitude in wavelength, from 0.1 nm to 0.5 m, so the spectrum is drawn on a $\log_{10}\lambda$ axis ([[Logarithm]]). On that axis the visible range, 400 to 700 nm, is 0.24 decade wide: less than a factor of 2 in wavelength, about 2 % of the 13 decades drawn in the figure. Band limits are conventions: nothing physical changes at 400 nm, and books draw the UV/X-ray and microwave/radio boundaries differently.
 
 ## Mathematical representation

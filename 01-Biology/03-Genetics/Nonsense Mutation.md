@@ -117,11 +117,17 @@ Let $g$ be the genetic code and $S = g^{-1}(*) = \{TAA, TAG, TGA\}$. A substitut
 
 $$g(c) \ne * \quad \text{and} \quad c' \in S.$$
 
+> [!tip] In plain words
+> Two conditions together: before the change, the codon coded for an amino acid; after it, the codon is a stop. The sign ∈ means "is one of".
+
 - The sense codons one step from a stop are $N(S) \setminus S$, with $N$ the Hamming-1 neighbourhood; $|N(S) \setminus S| = 18$, and there are 23 nonsense substitutions among the $61 \times 9 = 549$ single-base changes of sense codons.
 - A PTC at codon $k$ leaves a protein of $k - 1$ residues if translated.
 - **NMD rule.** Let $J_1 < \dots < J_m$ be the transcript positions of the last base of each exon except the last, and $e$ the position of the last base of the PTC. With threshold $\theta \approx 50\text{-}55$,
 
 $$\text{NMD predicted} \iff m \ge 1 \ \text{and}\ J_m - e > \theta.$$
+
+> [!tip] In plain words
+> Measure how far the premature stop lies before the last exon junction. If the distance is above the threshold, the mRNA is predicted to be destroyed. A single-exon mRNA ($m = 0$) has no junction, so the prediction is never made.
 
 ## Computational representation
 

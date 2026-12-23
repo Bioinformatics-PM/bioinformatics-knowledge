@@ -244,6 +244,9 @@ Choosing `uint8` divides the result by 8, but the peak only by 3: the temporary 
 
 $$S = \frac{1}{(1 - p) + p/s} \le \frac{1}{1 - p}.$$
 
+> [!tip] In plain words
+> The untouched part still takes its full time, and only the other part shrinks. If 80 % of the run becomes 4 times faster, the new time is $0.2 + 0.2 = 0.4$ of the old: 2.5 times faster. Even with an infinite $s$, the limit is 5.
+
 With $p = 0.387/0.400$ and $s = 186.79/3.47$ (measured in the Worked example), $S \approx 19.8$; the measured pipeline speed-up is 26.2, larger because cProfile inflated the call-heavy rest of the pipeline (50,500 generator calls in `gc_content`). Profilers add overhead to Python-level calls but not to C functions, so they distort ratios between Python and C code: use them to locate, and `timeit` or clocks to quantify.[^profile] The same bound governs parallel speed-ups ([[Parallel Computing]]).
 
 **Profile at more than one size.** A profile is taken at one input size; complexity shows only when the size changes ([[Big O Notation]]). A doubling test on a list-based deduplication of read identifiers:

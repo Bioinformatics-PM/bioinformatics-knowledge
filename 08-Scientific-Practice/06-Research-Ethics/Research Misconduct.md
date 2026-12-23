@@ -106,6 +106,9 @@ $$
 r(a, b) = \frac{\sum_{i=1}^{n} (a_i - \bar a)(b_i - \bar b)}{\sqrt{\sum_{i=1}^{n} (a_i - \bar a)^2 \, \sum_{i=1}^{n} (b_i - \bar b)^2}} \in [-1, 1].
 $$
 
+> [!tip] In plain words
+> Remove the average brightness of each patch, then check whether the pixels go up and down together. The same pattern gives 1, unrelated patterns give about 0, and a photographic negative gives −1.
+
 By the Cauchy-Schwarz inequality, $r = 1$ exactly when $b_i = \alpha a_i + \beta$ for some $\alpha > 0$: a panel copied and then made brighter ($\beta$) or more contrasted ($\alpha$) still scores 1. Mirroring or shifting breaks the pixel correspondence, so a detector compares $a$ with transformed versions of $b$ (flipped, shifted) and keeps the best score.
 
 For data, the logic is probabilistic. Two independent Poisson counts with mean 50 are equal with probability $\sum_k P(K = k)^2 \approx 0.04$; 200 genes all equal by chance has probability about $0.04^{200}$, so two identical sample columns are copies, not coincidence (exercise 3).

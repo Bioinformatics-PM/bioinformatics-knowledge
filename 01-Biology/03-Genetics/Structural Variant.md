@@ -156,6 +156,9 @@ $$
 
 with $|x|$ or $|y| \ge 50$ for the event to count as structural.[^mahmoud] Each operation creates **novel adjacencies** (junctions absent from the reference): one for a deletion ($u|v$) and a tandem duplication ($x|x$), two for an insertion, an inversion and a reciprocal translocation. Split reads and discordant pairs observe junctions; depth observes copy number.
 
+> [!tip] In plain words
+> Cut the sequence into blocks and watch what happens to one of them: it disappears, is doubled, is added, or is flipped onto the other strand (that is $\mathrm{rc}$). In a translocation, two chromosomes swap their ends. The arrow goes from before to after.
+
 **Discordant spans.** Model fragment lengths as $F \sim \mathcal{N}(\mu, \sigma^2)$ (an assumption). For mates mapped at leftmost positions $x_1 < x_2$ with read length $\ell$, the implied span is $S = x_2 + \ell - x_1$, and the pair is concordant if $|S - \mu| \le k\sigma$. Across a deletion of length $D$, $S = F + D$, so a typical pair is flagged when $D > k\sigma$.
 
 **Expected support** at sequencing depth $c$ (reads per base), read length $\ell$, fragment length $F$ and minimal anchor $m$ bases. Pairs start at a rate $c/(2\ell)$ per base, and a pair brackets a junction with both mates clear of it when its start falls in a window of $F - 2\ell$ bases; a read splits usefully when its start falls in a window of $\ell - 2m$:
@@ -163,6 +166,9 @@ with $|x|$ or $|y| \ge 50$ for the event to count as structural.[^mahmoud] Each 
 $$\lambda_{\mathrm{RP}} = \frac{c\,(F - 2\ell)}{2\ell}, \qquad \lambda_{\mathrm{SR}} = \frac{c\,(\ell - 2m)}{\ell},$$
 
 each halved for a heterozygous SV, with Poisson-distributed counts.
+
+> [!tip] In plain words
+> The number of pairs (first) or split reads (second) expected to reveal the junction: how many start per base, times the number of starting places that work. At depth 30, with 100-base reads and an anchor of 20, 18 split reads are expected.
 
 **Depth.** For ploidy $p$, mean depth $\bar d$ and window depth $d_w$, the estimated copy number is $\widehat{\mathrm{CN}} = p\, d_w / \bar d$: 1 for a heterozygous deletion, 0 homozygous, 3 for a heterozygous duplication.
 

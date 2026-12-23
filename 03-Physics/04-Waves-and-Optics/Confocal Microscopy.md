@@ -70,6 +70,9 @@ A simple model shows why the pinhole sections and a camera does not. Treat the f
 
 $$S(z) = \int_0^\infty \frac{2}{\pi w^2}e^{-2r^2/w^2}\cdot\frac{w_0^2}{w^2}e^{-2r^2/w^2}\,2\pi r\,dr = \frac{w_0^2}{2\,w(z)^2}, \qquad \frac{S(z)}{S(0)} = \frac{1}{1 + (z/z_R)^2}.$$
 
+> [!tip] In plain words
+> Add up (∫) the light from every ring of the plane at height $z$. It is filtered twice, on the way in and on the way back, so planes out of focus fade. At $z = z_R$, half the signal is left; at $3z_R$, a tenth.
+
 The plane signal falls as a Lorentzian of full width $2z_R$, with tails in $1/z^2$: that is optical sectioning.
 
 ```python

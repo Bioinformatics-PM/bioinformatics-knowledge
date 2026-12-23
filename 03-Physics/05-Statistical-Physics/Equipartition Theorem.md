@@ -52,6 +52,9 @@ For a classical system in equilibrium at temperature $T$, each independent coord
 $$\langle a q^2\rangle = \tfrac12 k_BT,$$
 independent of $a$. A molecule with $f$ such terms has mean energy $\frac f2 k_BT$ and contributes $\frac f2 k_B$ to the heat capacity.[^up2]
 
+> [!tip] In plain words
+> Each way of holding energy as a square, such as a velocity squared or a stretch squared, gets the same average share: half of $k_BT$. An atom moving freely in three directions has three such terms, so its mean motion energy is $\frac{3}{2}k_BT$.
+
 ## Why it matters
 
 - **Temperature in molecular dynamics.** A simulation has no thermometer: its temperature is computed from the kinetic energy and the number of degrees of freedom, which constraints change ([[Molecular Dynamics Simulation]]).[^frenkel]
@@ -65,6 +68,10 @@ independent of $a$. A molecule with $f$ such terms has mean energy $\frac f2 k_B
 
 Take one coordinate with energy $aq^2$. Its [[Boltzmann Distribution]] is $p(q) \propto e^{-aq^2/k_BT}$, a [[Normal Distribution]] with variance $\sigma^2 = k_BT/2a$. Hence
 $$\langle aq^2\rangle = a\sigma^2 = \tfrac12 k_BT.$$
+
+> [!tip] In plain words
+> The mean energy is $a$ times the average of $q^2$, which is the variance $k_BT/2a$. The two $a$ cancel out. If $a$ is ten times larger, the average square is ten times smaller, and the product does not move.
+
 The stiffness cancels: a stiff spring has a smaller amplitude ($\sigma \propto a^{-1/2}$) but exactly the same mean energy. With $\beta = 1/k_BT$, the same result follows from the [[Partition Function]] $Z = \int e^{-\beta aq^2}dq = \sqrt{\pi/\beta a}$: $\langle aq^2\rangle = -\partial_\beta\ln Z = \frac{1}{2\beta}$. Independent terms add, so energy is shared equally among all quadratic degrees of freedom: hence "equipartition".
 
 ### Counting quadratic degrees of freedom
@@ -90,6 +97,10 @@ The gas rows are the kinetic-theory heat capacities, per mole $\frac32 R$ and $\
 
 A simulation knows only velocities. With $N$ atoms, $N_c$ holonomic constraints (fixed bond lengths, rigid water) and a conserved total momentum, the number of quadratic kinetic degrees of freedom is $N_{df} = 3N - N_c - 3$, and equipartition defines the **instantaneous kinetic temperature**[^frenkel]
 $$T_{\text{inst}} = \frac{2K}{N_{df}\,k_B}, \qquad K = \sum_i \tfrac12 m_i\lVert\mathbf v_i\rVert^2.$$
+
+> [!tip] In plain words
+> Add up the motion energy $K$ of all the atoms (Σ), double it, and share it among the $N_{df}$ independent ways to move. Dividing by $k_B$ turns the share into kelvins. The value wobbles around the temperature of the system.
+
 Its average is the temperature; its fluctuations, $\sqrt{2/N_{df}}$ in relative terms, are part of the canonical ensemble ([[Statistical Ensemble]], and for unconstrained atoms [[Temperature#Advanced (L3)]]). Counting $N_{df}$ wrongly biases every reported temperature: with rigid water, three of the nine atomic coordinates of each molecule are removed (Worked example).
 
 ### Bio: calibrating an optical trap
@@ -98,7 +109,11 @@ Its average is the temperature; its fluctuations, $\sqrt{2/N_{df}}$ in relative 
 
 A focused laser holds a dielectric bead near its focus with a restoring force that is linear for small displacements, $F = -\kappa x$: a harmonic potential $\frac12\kappa x^2$ on each axis ([[Hooke's Law]]).[^neuman] Recording the thermal positions of the bead and applying equipartition gives the stiffness without knowing the laser power, the bead size or the viscosity:
 $$\tfrac12\kappa\langle x^2\rangle = \tfrac12 k_BT \quad\Rightarrow\quad \kappa = \frac{k_BT}{\langle x^2\rangle}.$$
-Forces then follow from displacements, $F = \kappa x$. The method needs a position detector calibrated in nanometers: because $\kappa \propto 1/\langle x^2\rangle$, a 10 % error in the detector gain becomes a 21 % error in $\kappa$, and anything that removes variance (a detector that low-pass filters the signal) or adds it (drift, noise) biases $\kappa$ (Computational representation). The complementary power-spectrum method uses the dynamics of the bead as well ([[Langevin Equation]], [[Brownian Motion]]).[^neuman]
+
+> [!tip] In plain words
+> Let the bead jiggle, record its positions, average the squared distance to the center, and divide $k_BT$ by this average. A small jiggle reveals a stiff trap: if the bead wanders half as far, the trap is four times stiffer.
+
+Forces then follow from displacements, $F = \kappa x$. The method needs a position detector calibrated in nanometers: because $\kappa \propto 1/\langle x^2\rangle$, a 10 % error in the detector gain becomes an error of about 20 % in $\kappa$, and anything that removes variance (a detector that low-pass filters the signal) or adds it (drift, noise) biases $\kappa$ (Computational representation). The complementary power-spectrum method uses the dynamics of the bead as well ([[Langevin Equation]], [[Brownian Motion]]).[^neuman]
 
 ## Advanced (L3)
 

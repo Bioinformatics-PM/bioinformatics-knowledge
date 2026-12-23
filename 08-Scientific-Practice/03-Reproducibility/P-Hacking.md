@@ -124,6 +124,9 @@ $$\mathrm{FPR}(\Pi) = P_{H_0}\!\left(\min_{\pi \in \Pi} p_\pi \le \alpha\right) 
 
 bounded by $\alpha \le \mathrm{FPR}(\Pi) \le \min(1, |\Pi|\,\alpha)$. The lower bound is reached when all paths give the same p-value (perfect correlation); the value $1 - (1 - \alpha)^{|\Pi|}$ when they are independent. Real gardens lie in between: 36 correlated paths give 0.507, far from the bound $36 \times 0.05 = 1.8$. Sequential choices (stop or continue) make $\Pi$ data-dependent, which is the forking-paths case: what matters is not how many tests were run but how many would have been run across possible datasets.[^gelman]
 
+> [!tip] In plain words
+> Try every analysis and keep the smallest p-value. When there is no real effect, a false alarm occurs as soon as any one of the p-values falls to $\alpha$ or below, so adding analyses can raise the risk but never lower it.
+
 **p-curve.** For a one-sided test with noncentrality $\delta$ (a z-test), the density of $p$ given $p < \alpha$ is $f(p) \propto \exp\!\left(\delta z_p - \delta^2/2\right)$, where $z_p = \Phi^{-1}(1 - p)$: constant when $\delta = 0$ (uniform), decreasing in $p$ when $\delta > 0$ (right skew). A density increasing toward $\alpha$ is incompatible with any $\delta \ge 0$ in a single pre-specified test, hence the signature of selection within studies.
 
 ## Computational representation

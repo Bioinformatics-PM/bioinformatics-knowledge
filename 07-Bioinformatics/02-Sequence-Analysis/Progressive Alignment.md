@@ -76,6 +76,11 @@ and the Needleman-Wunsch recurrence runs on columns:
 
 $$F(i, j) = \max \begin{cases} F(i-1, j-1) + \sigma(P_i, Q_j) \\ F(i-1, j) + \sigma(P_i, g_Q) \\ F(i, j-1) + \sigma(g_P, Q_j) \end{cases}$$
 
+> [!tip] In plain words
+> Every letter of column $x$ meets every letter of column $y$, and all their scores are added up. With 2 rows on one side and 3 on the other, that makes 6 scores. A gap facing a gap counts 0.
+>
+> The same three choices as for two sequences, but the units are whole columns: put two columns face to face, or put a column of one alignment opposite a column made only of gaps. Keep the best total.
+
 Because inserting all-gap columns into $P$ or $Q$ leaves their internal pairs unchanged (gap against gap scores 0), $\mathrm{SP}(P \oplus Q) = \mathrm{SP}(P) + \mathrm{SP}(Q) + F(n, m)$: each merge is optimal **given** $P$ and $Q$ frozen, which is exactly the greedy step.
 
 ## Algorithm

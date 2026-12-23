@@ -115,6 +115,8 @@ Let $D(i, j)$ be the edit distance between the prefixes $u_1 \dots u_i$ and $v_1
 3. **Recurrence.** Combining the cases, with $\delta(x, y) = \mathbb{1}[x \ne y]$:
 $$D(i, j) = \min\big\{ D(i-1, j-1) + \delta(u_i, v_j),\ D(i-1, j) + 1,\ D(i, j-1) + 1 \big\},$$
 with $D(i, 0) = i$ and $D(0, j) = j$. Filling the table in increasing $i + j$ is correct by induction ([[Needleman-Wunsch Algorithm]]).
+   > [!tip] In plain words
+   > $D(i, j)$ is the fewest edits between the first $i$ letters of one sequence and the first $j$ of the other. Three endings are possible: pair the last two letters (free if they match, otherwise 1), or put either against a gap (1). Keep the cheapest.
 
 ## Advanced (L3)
 

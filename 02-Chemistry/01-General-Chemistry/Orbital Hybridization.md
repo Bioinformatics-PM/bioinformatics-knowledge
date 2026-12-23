@@ -93,6 +93,8 @@ sources:
 - An **sp^n hybrid** pointing along the unit vector $\mathbf{e}$ is $h = \dfrac{s + \sqrt{n}\, p_{\mathbf{e}}}{\sqrt{1 + n}}$, where $s$ is the normalized s orbital and $p_{\mathbf{e}}$ the normalized p orbital along $\mathbf{e}$; its **s character** is $\dfrac{1}{1 + n}$ (sp3: 25 %, sp2: 33 %, sp: 50 %).
 - Using $\langle s | s \rangle = 1$, $\langle s | p \rangle = 0$ and $\langle p_{\mathbf{e}_1} | p_{\mathbf{e}_2} \rangle = \cos\theta$, two equivalent hybrids at angle $\theta$ are orthogonal when
 $$\langle h_1 | h_2 \rangle = \frac{1 + n\cos\theta}{1 + n} = 0 \quad\Longleftrightarrow\quad \cos\theta = -\frac{1}{n}.$$
+  > [!tip] In plain words
+  > The bracket measures how much two hybrids overlap; zero means they are independent of each other. Setting the fraction to zero ties the recipe to the geometry: more p for each s (a larger $n$) means a smaller angle between the bonds.
 - $n = 1, 2, 3$ give $\theta = 180°$, $120°$, $109.47°$. Inverted, $n = -1/\cos\theta$: water's 104.5° gives $n \approx 3.99$, about 20 % s character in each O–H hybrid.
 - **Torsion angle.** For bonded atoms A-B-C-D, the torsion $\omega \in (-180°, 180°]$ is the angle between the planes ABC and BCD. Rotation about B–C changes $\omega$; a π bond between B and C pins $\omega$ near $0°$ (cis) or $180°$ (trans).
 - **Bond counts.** A molecule has one σ bond per bonded pair of atoms and $\sum_{\text{bonds}} (\text{order} - 1)$ π bonds.

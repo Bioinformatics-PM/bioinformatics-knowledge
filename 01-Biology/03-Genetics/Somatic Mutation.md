@@ -123,6 +123,9 @@ $$v = \frac{\pi\, c\, m}{\pi\, N_T + 2(1 - \pi)},$$
 
 with $\pi$ the purity, $c$ the cancer cell fraction, $m$ the number of mutated copies per tumour cell and $N_T$ the tumour copy number at the locus; for a copy-neutral heterozygous mutation ($N_T = 2$, $m = 1$), $v = \pi c / 2$. In a non-tumour mosaic, $v = f/2$ for a fraction $f$ of cells.
 
+> [!tip] In plain words
+> Mutated copies divided by all copies. Only a share $c$ of the cancer cells has the mutation, on $m$ copies each. With 80 % cancer cells, half of them mutated on 1 copy out of 2, that is 0.4 out of 2, or 20 %.
+
 - **Presence test**: with sequencing error rate $\varepsilon$, the variant is supported if $P(X \ge x \mid n, \varepsilon) < \alpha$.
 - **Germline-heterozygote test**: a variant is unlikely to be germline heterozygous if $P(X \le x \mid n, 1/2)$ is tiny.
 - **Signatures**: a catalogue $\mathbf{m} \in \mathbb{N}^{96}$ is modelled as $\mathbf{m} \approx S\mathbf{e}$, with $S \in \mathbb{R}_{\ge 0}^{96 \times K}$ (columns sum to 1) and exposures $\mathbf{e} \ge 0$. Fitting known $S$: $\min_{\mathbf{e} \ge 0} \lVert \mathbf{m} - S\mathbf{e} \rVert_2$. Extraction from many tumours: $M \approx S E$ with both unknown.

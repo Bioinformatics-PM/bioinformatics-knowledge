@@ -61,6 +61,11 @@ $$\frac{dx_i}{dt} = x_i\Big(\mu_i + \sum_{j=1}^{S} a_{ij}x_j\Big), \qquad i = 1,
 
 with growth rates $\mu_i$ and an **interaction matrix** $A = (a_{ij})$ whose signs encode competition, predation or mutualism.[^stein]
 
+> [!tip] In plain words
+> Prey multiply on their own and are lost in meetings with predators. Predators gain from the same meetings and die off on their own. Meetings are counted by the product $NP$: twice as many prey and twice as many predators mean four times more meetings.
+>
+> Each species has its own growth rate, corrected by all those present, itself included. For each one, multiply its abundance by its effect, positive if it helps and negative if it harms, and add up. Then multiply by the abundance of the species itself.
+
 ## Why it matters
 
 - **Interactions from dynamics.** In microbiome studies, gLV models fitted to time series of abundances estimate which taxa inhibit or promote others, and whether the community returns after a perturbation such as antibiotics.[^stein] Microbial communities contain both competitors and predator-prey pairs such as phages and their hosts ([[Microbial Ecology]]).
@@ -86,11 +91,17 @@ $$J = \begin{pmatrix} 0 & -bd/c \\ ac/b & 0 \end{pmatrix}, \qquad \lambda = \pm 
 
 purely imaginary eigenvalues ([[Complex Number]], [[Eigenvalues and Eigenvectors]]): small oscillations with angular frequency $\sqrt{ad}$, period $2\pi/\sqrt{ad}$.
 
+> [!tip] In plain words
+> The zeros say that, near the balance point, a small change in one population alters only the speed of the other. More predators push prey down, more prey push predators up. The $i$ in $\lambda$ signals turning in circles, without growth or decay.
+
 ### Cycles that never decay
 
 Dividing the two equations, $dP/dN = P(cN - d)/[N(a - bP)]$ separates into
 
 $$H(N, P) = cN - d\ln N + bP - a\ln P = \text{constant}.$$
+
+> [!tip] In plain words
+> Compute this number now and again later: it is the same, although both populations have changed. The prey terms are smallest at the balance point and grow on either side, and so do the predator terms, so neither population can drift to zero or infinity.
 
 Every orbit stays on a level curve of $H$, which is a closed curve around $(N^*, P^*)$: the populations oscillate forever, with an amplitude fixed by the starting point (figure, right).[^murray][^strogatz] Three properties follow:
 
@@ -130,6 +141,9 @@ Stein and colleagues extended gLV with external perturbations (antibiotic treatm
 $$\frac{\ln x_i(t_{k+1}) - \ln x_i(t_k)}{t_{k+1} - t_k} \approx \mu_i + \sum_j a_{ij}x_j(t_k) \;\big(+\ \varepsilon_i u(t_k)\big),$$
 
 which is **linear** in the unknowns $\mu_i$, $a_{ij}$ (and the perturbation susceptibility $\varepsilon_i$ for a perturbation $u$). Each taxon gives one regression; with few, noisy time points it is stabilized by Tikhonov (ridge) regularization ([[Ridge Regression]]).[^stein]
+
+> [!tip] In plain words
+> On the left is a measured growth rate: the change in log abundance between two samples, per unit of time. On the right, the species' own rate, plus the push or pull of every species present, plus any outside disturbance. Only the coefficients are unknown.
 
 Three conditions decide whether the result means anything:
 

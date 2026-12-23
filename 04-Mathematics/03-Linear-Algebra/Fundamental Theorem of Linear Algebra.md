@@ -94,6 +94,9 @@ If $Ax = 0$, each row $a_i^\top$ of $A$ satisfies $a_i^\top x = 0$: $x$ is ortho
 
 $$Ax = b \text{ has a solution} \iff b \in C(A) \iff y^\top b = 0 \text{ for every } y \in N(A^\top).$$
 
+> [!tip] In plain words
+> Three ways to say the same thing: the system can be solved, $b$ is a mix of the columns of $A$, and $b$ passes every test $y$. If the second row is twice the first, the second number of $b$ must be twice the first.
+
 One direction is one line: if $b = Ax$ and $A^\top y = 0$, then $y^\top b = y^\top Ax = (A^\top y)^\top x = 0$. The other follows from Part 2. So the left null space lists the **conditions** that a right-hand side must meet: $m - r$ independent checks.
 
 ### A toy network with a cofactor
@@ -101,6 +104,9 @@ One direction is one line: if $b = Ax$ and $A^\top y = 0$, then $y^\top b = y^\t
 Four metabolites ($A$, $B$, $\mathrm{NAD^+}$, $\mathrm{NADH}$) and four reactions (invented network): $v_1$ uptake of $A$; $v_2$: $A + \mathrm{NAD^+} \to B + \mathrm{NADH}$; $v_3$: $\mathrm{NADH} \to \mathrm{NAD^+}$ (reoxidation); $v_4$ secretion of $B$.
 
 $$S = \begin{pmatrix} 1 & -1 & 0 & 0 \\ 0 & 1 & 0 & -1 \\ 0 & -1 & 1 & 0 \\ 0 & 1 & -1 & 0 \end{pmatrix} \begin{matrix} A \\ B \\ \mathrm{NAD^+} \\ \mathrm{NADH} \end{matrix}$$
+
+> [!tip] In plain words
+> Read each column as one reaction: −1 for what it uses up, +1 for what it makes. Read each row as the account of one molecule: the last row says that reaction 2 makes NADH and reaction 3 uses it up.
 
 The $\mathrm{NADH}$ row is minus the $\mathrm{NAD^+}$ row, so $r = 3$ for $m = n = 4$.
 
@@ -132,6 +138,9 @@ Real networks have irreversible reactions, $v_j \ge 0$, and capacity bounds. The
 For $A \in \mathbb{R}^{m \times n}$ with $\operatorname{rank} A = r$:
 
 $$C(A) = \{Ax : x \in \mathbb{R}^n\}, \quad N(A) = \{x : Ax = 0\}, \quad C(A^\top) = \{A^\top y : y \in \mathbb{R}^m\}, \quad N(A^\top) = \{y : A^\top y = 0\}.$$
+
+> [!tip] In plain words
+> $C(A)$ gathers everything the matrix can output, and $N(A)$ every input that it turns into zero. The other two are the same ideas for the flipped matrix $A^\top$, whose columns are the rows of $A$.
 
 - **Part 1.** $\dim C(A) = \dim C(A^\top) = r$, $\dim N(A) = n - r$, $\dim N(A^\top) = m - r$.
 - **Part 2.** $N(A) = C(A^\top)^\perp$ and $N(A^\top) = C(A)^\perp$, so $\mathbb{R}^n = C(A^\top) \oplus N(A)$ and $\mathbb{R}^m = C(A) \oplus N(A^\top)$, orthogonal direct sums ([[Vector Space#Advanced (L3)]]).

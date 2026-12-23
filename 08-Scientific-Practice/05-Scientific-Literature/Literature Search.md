@@ -97,6 +97,9 @@ Let $D$ be the set of records and $R(t) \subseteq D$ the records matched by term
 
 $$R(a \text{ AND } b) = R(a) \cap R(b), \quad R(a \text{ OR } b) = R(a) \cup R(b), \quad R(a \text{ NOT } b) = R(a) \setminus R(b).$$
 
+> [!tip] In plain words
+> AND keeps the records found by both terms, OR those found by at least one, NOT those found by the first but not by the second. Adding AND or NOT can only narrow a search; adding OR can only widen it.
+
 With $G \subseteq D$ the (unknown) set of relevant records and $R$ the result, precision $= |R \cap G| / |R|$ and recall $= |R \cap G| / |G|$. Counts combine by inclusion-exclusion: $|R(a) \cup R(b)| = |R(a)| + |R(b)| - |R(a) \cap R(b)|$. Citations mostly point back in time, so the citation graph is nearly acyclic; companion papers and updated preprints can still create cycles, so a traversal keeps a set of visited papers.
 
 ## Computational representation

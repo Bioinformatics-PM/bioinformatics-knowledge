@@ -99,13 +99,19 @@ The caller picks the most probable base and reports its probability of being wro
 
 - **Posterior and quality.** For a signal $x$ and bases $b \in \{A, C, G, T\}$ with prior $\pi_b$ and likelihood $f(x \mid b)$:
 $$P(b \mid x) = \frac{\pi_b f(x \mid b)}{\sum_{b'} \pi_{b'} f(x \mid b')}, \qquad \hat{b} = \arg\max_b P(b \mid x), \qquad Q = -10 \log_{10}\big(1 - P(\hat{b} \mid x)\big).$$
+  > [!tip] In plain words
+  > For each base, multiply how likely it was beforehand by how well it explains the signal, then divide by the total so that the four results add up to 1. Keep the base with the largest share, and turn the remaining doubt into a quality.
 - **Toy four-channel model.** If $x \in \mathbb{R}^4$ and $x \mid b \sim \mathcal{N}(\mu e_b, \sigma^2 I)$, with $e_b$ the unit vector of channel $b$ and a uniform prior, then $\lVert x - \mu e_b \rVert^2 = \lVert x \rVert^2 - 2\mu x_b + \mu^2$, and the terms that do not depend on $b$ cancel:
 $$P(b \mid x) = \frac{\exp(\mu x_b / \sigma^2)}{\sum_{b'} \exp(\mu x_{b'} / \sigma^2)},$$
 a softmax of the intensities. The quality depends on the gaps between channels **scaled by** $\mu / \sigma^2$: the same intensities give a high or a low $Q$ depending on the assumed noise $\sigma$.
+  > [!tip] In plain words
+  > Each base gets a share that grows very fast with the brightness of its channel, and the four shares add up to 1. Four equally bright channels give 25 % each. The smaller the noise $\sigma$, the more a given gap in brightness settles the matter.
 - **Counting without a clock (toy model, an assumption of this note).** Suppose the signal level depends only on the $k$ bases inside the pore and each position produces one event of random duration with mean $m$. A run of $n \ge k$ identical bases yields $j = n - k + 1$ events with the same level, so their number must be estimated from their total duration $T$: $\hat{j} = \mathrm{round}(T / m)$. With independent durations of standard deviation $v$, $\mathrm{sd}(T) = v\sqrt{j}$ grows with the run, so long homopolymers are miscounted more often.
 - **Majority consensus.** With $n$ passes, independent errors of probability $e$, and an error counted whenever at least half the passes are wrong:
 $$P_{\text{cons}} = \sum_{w = \lceil n/2 \rceil}^{n} \binom{n}{w} e^w (1 - e)^{n - w}.$$
 A systematic error with probability $s$ per position is the same in all passes, so the consensus keeps error probability $s$.
+  > [!tip] In plain words
+  > Add up the chances of all the cases where at least half of the $n$ passes are wrong. With 3 passes and 10 % of errors, that means 2 or 3 wrong passes: 2.8 % instead of 10 %.
 
 ## Computational representation
 

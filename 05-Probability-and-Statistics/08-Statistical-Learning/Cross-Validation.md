@@ -136,11 +136,17 @@ Let the samples $\{1, \dots, n\}$ be partitioned into folds $F_1, \dots, F_k$ wi
 
 $$\mathrm{MSE}_j = \frac{1}{n_j} \sum_{i \in F_j} \ell\big(y_i, \hat f^{(-j)}(x_i)\big), \qquad \mathrm{CV}_{(k)} = \frac1k \sum_{j=1}^k \mathrm{MSE}_j.$$
 
+> [!tip] In plain words
+> Hide one fold, train on the others, and measure the average loss on the hidden one. Do this until each fold has been hidden once, then average the results. With three folds that give 2, 4 and 3, the answer is 3.
+
 With unequal fold sizes, weighting each fold by $n_j / n$ gives the average error per sample. The standard error used by the one-standard-error rule is $\mathrm{SE} = s / \sqrt{k}$, where $s$ is the standard deviation of $\mathrm{MSE}_1, \dots, \mathrm{MSE}_k$.
 
 **LOOCV for least squares.** With hat matrix $H$, fitted values $\hat y_i$ and leverages $h_i = H_{ii}$:[^isl5]
 
 $$\mathrm{CV}_{(n)} = \frac1n \sum_{i=1}^n \left(\frac{y_i - \hat y_i}{1 - h_i}\right)^2.$$
+
+> [!tip] In plain words
+> This gives the leave-one-out error without fitting the model $n$ times. Dividing a residual by $1 - h_i$ gives exactly the error on that point if the fit had not seen it. A residual of 2 with a leverage of 0.5 becomes 4.
 
 High-leverage points ($h_i$ close to 1) pull the fit toward themselves, so their training residual understates their prediction error; dividing by $1 - h_i$ inflates it accordingly.
 

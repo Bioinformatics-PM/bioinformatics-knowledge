@@ -56,9 +56,13 @@ The barcodes are codewords of a code; reading an index is sending a codeword thr
 - **Assignment with tolerance $k$.** For an observed index $x \in \Sigma^{\ell}$:
 $$f_k(x) = \begin{cases} b & \text{if } d_H(x, b) \le k \text{ and } d_H(x, b') > k \text{ for all } b' \ne b \\ \text{undetermined} & \text{otherwise.} \end{cases}$$
 If $2k < d_{\min}$, the balls are disjoint and the second condition is automatic; if $2k \ge d_{\min}$, some $x$ lie in two balls (**collisions**) and must be left undetermined.
+  > [!tip] In plain words
+  > Give the read to a barcode only if it is the single one within $k$ differences. If no barcode is close enough, or if two are, leave the read undetermined: no answer is better than a wrong one.
 - **Recovery under random errors.** With independent substitutions of probability $e$ per base, an index of length $\ell$ is recovered with probability
 $$P(\le k \text{ errors}) = \sum_{j=0}^{k} \binom{\ell}{j} e^{j} (1 - e)^{\ell - j},$$
 squared for two indexes of the same length ([[Binomial Distribution]]). A wrong assignment needs at least $d_{\min} - k$ errors placed toward another barcode, so its probability is of order $e^{d_{\min} - k}$.
+  > [!tip] In plain words
+  > Add up the chances of 0 errors, 1 error, and so on up to $k$. With 8 bases, 1 % of error per base and $k = 1$: 92.27 % without any error, plus 7.46 % with exactly one, makes 99.73 %.
 - **Index swaps.** If a read's i5 is replaced by another library's i5 with probability $h$: with unique dual indexes $(a_s, b_s)$, the swapped pair $(a_s, b_t)$ is not in the sheet and is detected; with combinatorial indexes, where every $(a, b)$ combination is a sample, it is another valid sample, so about a fraction $h$ of reads is misassigned silently.[^costello]
 
 ## Algorithm

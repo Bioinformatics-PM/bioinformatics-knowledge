@@ -92,6 +92,9 @@ $$\Delta G_\text{Born} = \frac{z^2 e^2}{8\pi\varepsilon_0 a}\left(\frac{1}{2} - 
 
 which is 66 $k_BT$ at 37 °C for a monovalent ion of radius 0.2 nm and 44 $k_BT$ for 0.3 nm (Computational representation; the electrostatics is in [[Dielectric Constant]]). The partition coefficient $K \sim e^{-\Delta G/k_BT}$ is then below $10^{-19}$. A water molecule, larger than a bare Na⁺ ion but neutral, crosses far faster: the barrier is electrical, not steric. The exact numbers are overestimates (the field of an ion in a 3 nm film reaches into the water on both sides), but the conclusion stands, and it is why cells need [[Ion Channel|ion channels]].
 
+> [!tip] In plain words
+> The bracket compares the cost of a charge in oil, 1/2, with its cost in water, 1/80, which is 40 times smaller. The price of the move grows as the square of the charge, and falls when the ion is bigger.
+
 ### Mechanics: soft to bend, hard to stretch
 
 Two elastic constants describe a fluid bilayer. Bending a sheet into curvature $C = 1/R$ (radius $R$) costs an energy per area $\frac{\kappa}{2}(C_1 + C_2)^2$, with $C_1, C_2$ the two principal curvatures and $\kappa$ the **bending modulus**; stretching its area by a fraction $\alpha$ costs $\frac{K_A}{2}\alpha^2$ per area, with $K_A$ the **area stretch modulus** ([[Hooke's Law]] in two dimensions).[^pboc]
@@ -111,6 +114,9 @@ Liposomes form when suitable lipids are dispersed in water; they enclose the sol
 Treat the hydrophobic core as a uniform elastic sheet of thickness $h$ whose area modulus is $K_A$. Bending to curvature $C$ stretches the material at height $z$ above the mid-plane by the strain $zC$ and compresses it below. The energy per area is $\int_{-h/2}^{h/2} \frac{K_A}{2h}(zC)^2 dz = \frac{K_A h^2}{24}C^2 = \frac{\kappa}{2}C^2$, so
 
 $$\kappa \approx \frac{K_A h^2}{12}.$$
+
+> [!tip] In plain words
+> Bending a sheet stretches one face and compresses the other, and the faces of a thick sheet are farther from the middle, so they are strained more. At equal $K_A$, a sheet twice as thick is four times harder to bend.
 
 With $K_A = 0.243$ N/m and $h = 2.5$ to 3 nm, $\kappa \approx 1.3$ to $1.8 \times 10^{-19}$ J, the right order of magnitude and within a factor of 2 to 3 of measured values.[^rawicz] The model explains why thicker bilayers (longer chains) are stiffer; real leaflets are softer than a uniform sheet because they can slide over each other and their chains are disordered.
 

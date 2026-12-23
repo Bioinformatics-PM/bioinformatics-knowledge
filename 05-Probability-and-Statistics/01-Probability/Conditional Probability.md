@@ -45,6 +45,9 @@ For events $A$ and $B$ with $P(B) > 0$, the **conditional probability of $A$ giv
 
 $$P(A \mid B) = \frac{P(A \cap B)}{P(B)}.$$
 
+> [!tip] In plain words
+> Keep only the cases where $B$ happens, and ask what share of them also have $A$. If 40 balls out of 100 are large, and 10 are both large and red, then a large ball is red 10 times in 40: a quarter.
+
 $P(A)$ is then called the **prior** (unconditional) probability of $A$ and $P(A \mid B)$ its probability updated by the evidence $B$.[^blitz2][^1805-3] Rearranged, the definition gives the **multiplication rule** $P(A \cap B) = P(B)\, P(A \mid B) = P(A)\, P(B \mid A)$.[^blitz2]
 
 ## Why it matters
@@ -83,6 +86,9 @@ The Phred scale defines the conditional error probability of a base call from it
 
 $$P(\text{error} \mid Q = q) = 10^{-q/10}, \qquad q = -10 \log_{10} P(\text{error} \mid Q = q).$$
 
+> [!tip] In plain words
+> Every 10 points of quality divide the chance of error by 10. The second expression goes the other way: count the divisions by 10 and multiply by 10. In between the round values, a quality of 25 means about one error in 316 calls.
+
 | $Q$ | $P(\text{error} \mid Q)$ | One wrong call in |
 |---:|---:|---:|
 | 10 | 0.1 | 10 |
@@ -103,6 +109,9 @@ For fixed $B$ with $P(B) > 0$, the function $A \mapsto P(A \mid B)$ satisfies th
 Applying the multiplication rule repeatedly gives, for events $A_1, \dots, A_n$ with $P(A_1 \cap \dots \cap A_{n-1}) > 0$,
 
 $$P(A_1 \cap A_2 \cap \dots \cap A_n) = P(A_1)\, P(A_2 \mid A_1)\, P(A_3 \mid A_1 \cap A_2) \cdots P(A_n \mid A_1 \cap \dots \cap A_{n-1}).$$
+
+> [!tip] In plain words
+> To make everything happen, go one step at a time: the chance of the first event, times the chance of the second once the first has happened, and so on. Drawing two aces from 52 cards: 4/52 times 3/51, so 1 in 221.
 
 For a read of $n$ bases, let $C_i$ be "base $i$ is called correctly". The chain rule gives $P(\text{read error-free}) = P(C_1) P(C_2 \mid C_1) \cdots$ exactly. Only if errors are assumed [[Independence (Probability)|independent]] given the qualities does this collapse to $\prod_i (1 - 10^{-Q_i/10})$ (Exercise 3); errors that cluster, for instance towards the end of a read, violate it.
 
@@ -129,13 +138,22 @@ Let $(\Omega, \mathcal{F}, P)$ be a probability space and $B \in \mathcal{F}$ wi
 
 $$P_B\Big(\bigcup_i A_i\Big) = \frac{P\big(\bigcup_i (A_i \cap B)\big)}{P(B)} = \sum_i \frac{P(A_i \cap B)}{P(B)} = \sum_i P_B(A_i).$$
 
+> [!tip] In plain words
+> Once $B$ is known to have happened, chances still add up as usual. For events that cannot happen together, keep the part of each inside $B$, add these parts, and divide by the chance of $B$. The sign $\bigcup$ means "at least one of them".
+
 **Chain rule, by induction.** True for $n = 2$ (multiplication rule). If it holds for $n - 1$, apply the multiplication rule to $A_n$ and $D = A_1 \cap \dots \cap A_{n-1}$: $P(D \cap A_n) = P(D)\, P(A_n \mid D)$, then expand $P(D)$.
 
 **Phred and Solexa scales**, for an error probability $p \in (0, 1]$ and a quality character $c$:
 
 $$Q_{\text{Phred}} = -10 \log_{10} p, \qquad p = 10^{-Q/10}, \qquad Q = \operatorname{ord}(c) - 33 \ \text{(Sanger FASTQ)};$$
 
+> [!tip] In plain words
+> Quality and chance of error say the same thing in two ways: 10 more points, 10 times fewer errors. The file stores each quality as one character: take its code number and subtract 33. The letter I has code 73, so it means 40.
+
 $$Q_{\text{Solexa}} = -10 \log_{10} \frac{p}{1 - p}, \qquad Q_{\text{Phred}} = 10 \log_{10}\big(10^{Q_{\text{Solexa}}/10} + 1\big).$$
+
+> [!tip] In plain words
+> The Solexa scale starts from the odds of an error, $p/(1 - p)$, instead of its chance $p$. The second expression converts one scale into the other. They nearly agree for good bases (20 becomes 20.04) and differ for bad ones (0 becomes 3.01).
 
 The last identity follows from $p = o/(1+o)$ with odds $o = 10^{-Q_{\text{Solexa}}/10}$.
 

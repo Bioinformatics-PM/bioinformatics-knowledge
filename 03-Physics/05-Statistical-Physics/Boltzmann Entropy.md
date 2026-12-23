@@ -47,6 +47,9 @@ The **Boltzmann entropy** of a macrostate is
 $$S = k_B \ln W,$$
 where $W$ is the multiplicity of the macrostate (the number of its [[Microstate|microstates]]) and $k_B$ is the Boltzmann constant, $1.380\,649 \times 10^{-23}$ J K⁻¹, exact since the 2019 revision of the SI.[^pboc6][^nist] It applies to an isolated system whose microstates are equally probable, and it coincides with the entropy of classical [[Thermodynamic Entropy|thermodynamics]].[^up]
 
+> [!tip] In plain words
+> Count the arrangements that look the same from outside, then take the ln, the power of $e$ that gives this count. Each time the count is multiplied by 10, the entropy goes up by the same amount, whatever the starting count.
+
 ## Why it matters
 
 - **Folding and binding pay an entropy cost.** A chain that folds, or a ligand that docks, gives up most of its conformations; that loss enters $\Delta G = \Delta H - T\Delta S$ ([[Gibbs Free Energy]]) and must be paid by favorable interactions ([[Protein Folding]], [[Binding Free Energy]]).
@@ -60,6 +63,10 @@ where $W$ is the multiplicity of the macrostate (the number of its [[Microstate|
 
 For two independent subsystems, multiplicities multiply, $W = W_A W_B$ ([[Microstate#Deeper (L2)]]); the logarithm turns the product into a sum, so entropy is additive (extensive): $S = S_A + S_B$. Only ratios of counts have meaning, and entropy differences inherit this:
 $$\Delta S = S_f - S_i = k_B \ln \frac{W_f}{W_i}.$$
+
+> [!tip] In plain words
+> Only the ratio of the two counts matters: going from 10 to 20 arrangements adds as much entropy as going from one million to two million. If the count shrinks, the ratio is below 1, its ln is negative, and entropy goes down.
+
 Per mole of independent units, $k_B$ becomes the molar gas constant $R = N_A k_B = 8.314\,462\,618$ J mol⁻¹ K⁻¹ (exact).[^nist] A system with a single microstate has $S = 0$: the statistical form of the third law for a perfect crystal at absolute zero.[^up]
 
 ### It is the thermodynamic entropy
@@ -81,6 +88,9 @@ flowchart LR
 Toy model (invented numbers): each of $N$ residues has $\nu$ backbone conformations in the unfolded chain and a single one in the native fold. Then $W_f/W_i = \nu^{-N}$ and
 $$\Delta S_{\text{conf}} = -N k_B \ln \nu, \qquad -T\Delta S_{\text{conf}} = N\,RT\ln\nu \text{ per mole.}$$
 
+> [!tip] In plain words
+> Each residue that goes from $\nu$ shapes to a single one loses $k_B \ln\nu$ of entropy, and $N$ residues lose $N$ times that. The second form expresses the loss as a free-energy cost, which grows with the chain length and with the temperature.
+
 | $N$ | $\nu$ | $\Delta S_{\text{conf}}$ (J mol⁻¹ K⁻¹) | $-T\Delta S$ at 37 °C (kJ/mol) |
 |---:|---:|---:|---:|
 | 10 | 3 | −91.3 | 28.3 |
@@ -95,6 +105,10 @@ The cost grows linearly with chain length, because $\ln W$ does ([[Microstate#Ad
 
 The lattice model of solutions:[^pboc] divide the solution into $\Omega$ cells of volume $v$ and place $L$ identical ligands, at most one per cell. $W = \binom{\Omega}{L}$ and, with Stirling's approximation and $x = L/\Omega$,
 $$\frac{S}{k_B} \approx -\Omega\left[x\ln x + (1-x)\ln(1-x)\right] \approx L\left[\ln\frac{\Omega}{L} + 1\right] \quad (x \ll 1).$$
+
+> [!tip] In plain words
+> The logarithm of the number of ways to place the ligands. The first bracket is zero when all cells are empty or full, and strongest at half filled. In the dilute form, each ligand brings more entropy when there are more cells per ligand.
+
 Adding one ligand raises $S$ by $\partial S/\partial L \approx k_B \ln(\Omega/L) = -k_B \ln(c/c_0)$, where $c = L/V$ is the concentration and $c_0 = 1/v$ a reference concentration set by the cell size. Removing a ligand from solution, as binding does, costs this translational entropy: the free energy of binding contains $+k_BT\ln(c_0/c)$, which is why binding depends on the logarithm of concentration and why $\Delta G^\circ$ refers to a standard concentration ([[Chemical Equilibrium]], [[Boltzmann Distribution]]). The code below checks the dilute formula against the exact count.
 
 ### From counts to probabilities
@@ -102,6 +116,9 @@ Adding one ligand raises $S$ by $\partial S/\partial L \approx k_B \ln(\Omega/L)
 When microstates have probabilities $p_i$ (a system at fixed temperature rather than isolated), entropy generalizes to the Gibbs form[^pboc6]
 $$S = -k_B \sum_i p_i \ln p_i,$$
 which reduces to $k_B \ln W$ when $p_i = 1/W$ for $W$ states and is smaller for any non-uniform distribution. Up to the unit, it is the [[Shannon Entropy]] $H = -\sum_i p_i \log_2 p_i$: $S = (k_B \ln 2)\, H$, so one bit corresponds to $k_B \ln 2 = 9.57 \times 10^{-24}$ J K⁻¹.
+
+> [!tip] In plain words
+> Multiply each probability by its ln, add up (Σ), and change the sign: the ln of a number below 1 is negative, so the result is positive. One certain state gives zero. The more evenly the probability is spread, the larger the entropy.
 
 ### Temperature from entropy
 

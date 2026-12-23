@@ -51,6 +51,9 @@ $$P(a \le X \le b) = \int_a^b f(x)\,dx,$$
 
 where $f(x) \ge 0$ for all $x$ and $\int_{-\infty}^{\infty} f(x)\,dx = 1$. Its [[Cumulative Distribution Function]] is then $F(x) = \int_{-\infty}^{x} f(t)\,dt$, and $f = F'$ wherever $f$ is continuous.[^blitz][^openstax][^stat110][^1805]
 
+> [!tip] In plain words
+> The chance of falling between $a$ and $b$ is the area under the curve between them (∫ adds up over a continuous range). The height is not a probability: a single exact value is a strip with no width, so its chance is 0.
+
 ## Why it matters
 
 - **Continuous measurements.** Fluorescence and mass-spectrometry intensities, qPCR cycle thresholds, fragment lengths and expression values on a log scale are modeled as continuous random variables with a density. High-throughput intensities and counts are usually analyzed after a log or variance-stabilizing transformation, and the transformation changes the density ([[Data Transformation]], [[Microarray]]).[^holmes]
@@ -71,6 +74,9 @@ where $f(x) \ge 0$ for all $x$ and $\int_{-\infty}^{\infty} f(x)\,dx = 1$. Its [
 **Summaries as integrals.** Sums over values become integrals weighted by the density ([[Expected Value]], [[Variance]]):[^blitz]
 
 $$E[X] = \int_{-\infty}^{\infty} x f(x)\,dx, \qquad \operatorname{Var}(X) = \int_{-\infty}^{\infty} (x - E[X])^2 f(x)\,dx.$$
+
+> [!tip] In plain words
+> The mean weights every value by the height of the curve there and adds up, which finds the balance point of the shape. The variance is the same weighted average, taken this time on the squared distance to that balance point.
 
 **Discrete versus continuous.**
 
@@ -97,6 +103,9 @@ With $n$ observations and bins of width $h$, the height $\hat f = \dfrac{\text{c
 If $Y = g(X)$ with $g$ strictly increasing and differentiable, then $F_Y(y) = P(g(X) \le y) = F_X(g^{-1}(y))$, and differentiating,
 
 $$f_Y(y) = f_X\big(g^{-1}(y)\big)\,\frac{d}{dy} g^{-1}(y).$$
+
+> [!tip] In plain words
+> Where values are stretched, the curve gets lower; where they are squeezed, it gets higher, so that areas stay the same. If $Y$ is twice $X$, every height is halved, because the same probability is spread over twice the width. The derivative supplies that factor.
 
 For a decreasing $g$ the derivative gets an absolute value.[^blitz] Two consequences:
 

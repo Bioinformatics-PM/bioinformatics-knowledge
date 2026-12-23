@@ -72,6 +72,9 @@ Start with one newborn pair. A pair is mature one month after birth, and from th
 
 $$F_n = F_{n-1} + k\,F_{n-2} \quad (n \ge 3), \qquad F_1 = F_2 = 1.$$
 
+> [!tip] In plain words
+> This month's pairs are last month's pairs, all still alive, plus the newborns. Only pairs that already existed two months ago are old enough to breed, and each adds $k$. With $k = 3$, after 1 and 4 comes 4 + 3 × 1 = 7.
+
 With $k = 1$ this is the Fibonacci sequence 1, 1, 2, 3, 5, 8, 13, …; with $k = 3$ it gives 1, 1, 4, 7, 19, 40, 97 (code below). The recipe is general: **choose the state** (here, the month), **split the objects by their last step** (survivors, newborns), **write each case in terms of smaller states**, and **state the base cases**.
 
 ```mermaid
@@ -87,11 +90,17 @@ Try $a_n = r^n$ in $a_n = c_1 a_{n-1} + \dots + c_k a_{n-k}$ and divide by $r^{n
 
 $$r^k = c_1 r^{k-1} + c_2 r^{k-2} + \dots + c_k.$$
 
+> [!tip] In plain words
+> Guess that each term is the one before multiplied by a fixed factor $r$. Put into the recurrence, the guess leaves one equation for $r$. Each $r$ that solves it gives a sequence that obeys the rule.
+
 Because the recurrence is linear, any combination of solutions is a solution. If the roots $r_1, \dots, r_k$ are distinct, the general solution is $a_n = \alpha_1 r_1^n + \dots + \alpha_k r_k^n$; a root $r$ of multiplicity $m$ contributes $(\alpha_0 + \alpha_1 n + \dots + \alpha_{m-1} n^{m-1})\,r^n$. The constants $\alpha_i$ are fixed by the $k$ initial conditions.[^lehman]
 
 For the rabbits, $r^2 = r + k$ gives $r_{1,2} = \frac{1 \pm \sqrt{1 + 4k}}{2}$, and $F_1 = F_2 = 1$ give
 
 $$F_n = \frac{r_1^n - r_2^n}{\sqrt{1 + 4k}}.$$
+
+> [!tip] In plain words
+> A shortcut to month $n$ that skips the months before. Two sequences, each multiplied by its own factor every month, are combined, and the larger factor $r_1$ ends up dominating. For $k = 1$ and $n = 6$, the square roots cancel and give exactly 8.
 
 Since $|r_2| < r_1$, $F_n$ grows like $r_1^n / \sqrt{1+4k}$: a growth factor of $\frac{1+\sqrt5}{2} \approx 1.618$ per month for $k = 1$ and $\frac{1+\sqrt{13}}{2} \approx 2.303$ for $k = 3$. The largest root sets the growth rate, the smaller ones fade.
 
@@ -100,6 +109,9 @@ Since $|r_2| < r_1$, $F_n$ grows like $r_1^n / \sqrt{1+4k}$: a growth factor of 
 Toy model (invented parameters): at each time step 20 % of the mRNA molecules of a gene are degraded and 50 new ones are made, so $m_{t+1} = 0.8\,m_t + 50$. The general solution is a particular solution plus the general solution of the homogeneous part.[^lehman] The constant particular solution $m^* = 0.8\,m^* + 50$ is the **steady state** $m^* = 250$, and the homogeneous part $m_{t+1} = 0.8\,m_t$ gives $C \cdot 0.8^t$:
 
 $$m_t = 250 + (m_0 - 250)\,0.8^t.$$
+
+> [!tip] In plain words
+> The level is 250 plus the starting gap, and 20 % of that gap closes at each step. Starting from 0, the gap is 250 below. After 5 steps, 33 % of it is left, and the level is about 168.
 
 From $m_0 = 0$ the pool approaches 250 geometrically; any starting value converges because $|0.8| < 1$. The same algebra gives the equilibrium of any first-order linear model, and its speed: the deviation shrinks by the factor 0.8 per step.
 
@@ -119,6 +131,9 @@ The alignment value recurrence has three terms, but a table stores each $F(i, j)
 
 $$N(i, j) = \max\begin{cases} N(i+1, j) \\ N(i, j-1) \\ N(i+1, j-1) + \delta(i, j) \\ \max_{i < k < j} \big[N(i, k) + N(k+1, j)\big] \end{cases}$$
 
+> [!tip] In plain words
+> To find the most pairs between positions $i$ and $j$, try every case: leave $i$ alone, leave $j$ alone, pair the two (one more pair if they fit), or cut the stretch in two and add both results. Keep the best.
+
 with $\delta(i, j) = 1$ if $x_i, x_j$ can pair, else 0, and $N(i, i) = 0$. Zuker's algorithm keeps this interval structure but minimizes a free energy built from stacking and loop terms.[^zuker] Each entry depends only on **shorter** intervals, which dictates the evaluation order:
 
 ![[recurrence-dependency-shapes.svg]]
@@ -133,6 +148,9 @@ A linear recurrence of order $k$ is a first-order recurrence on vectors. For the
 
 $$\begin{pmatrix} F_{n+1} \\ F_n \end{pmatrix} = \begin{pmatrix} 1 & k \\ 1 & 0 \end{pmatrix} \begin{pmatrix} F_n \\ F_{n-1} \end{pmatrix} = M^{n-1} \begin{pmatrix} F_2 \\ F_1 \end{pmatrix}.$$
 
+> [!tip] In plain words
+> Pack two months in a row into one column. One multiplication moves both forward by a month: the top line applies the rabbit rule, the bottom line copies the current month. Repeating it $n - 1$ times is a power of the table.
+
 The characteristic polynomial of $M$, $\det(M - rI) = r^2 - r - k$, is the characteristic equation of the recurrence, and diagonalizing $M = X \Lambda X^{-1}$ gives $M^n = X \Lambda^n X^{-1}$: the closed form is the eigenvalue decomposition in disguise ([[Eigenvalues and Eigenvectors]]).[^strang] Computing $M^{n-1}$ by repeated squaring takes $O(\log n)$ matrix products, with exact integers ([[Matrix Multiplication]]). The same vector form describes age-structured populations: the next exercise on mortal rabbits is a recurrence on the vector of age classes.
 
 ### Counting alignments
@@ -141,6 +159,9 @@ An alignment of sequences of lengths $m$ and $n$ ends with a column that pairs t
 
 $$A(m, n) = A(m-1, n) + A(m, n-1) + A(m-1, n-1), \qquad A(m, 0) = A(0, n) = 1.$$
 
+> [!tip] In plain words
+> Three cases for the last column, three counts to add. For two sequences of one letter each: 1 + 1 + 1 = 3 alignments. For two sequences of two letters: 5 + 5 + 3 = 13.
+
 This is the alignment-score recurrence with $\max$ replaced by $+$: the same case analysis counts objects or optimizes over them. The code below gives $A(n, n) = 1, 3, 13, 63, 321, \dots$; $A(100, 100)$ has 76 digits and the ratio $A(n+1, n+1)/A(n, n)$ approaches $3 + 2\sqrt2 \approx 5.83$. Enumerating alignments is hopeless; the dynamic program examines $(m+1)(n+1)$ cells.
 
 ### Non-linear recurrences: RNA structures
@@ -148,6 +169,9 @@ This is the alignment-score recurrence with $\max$ replaced by $+$: the same cas
 Let $S(n)$ count the secondary structures (sets of non-crossing base pairs, ignoring which bases can pair) on $n$ positions with at least $h$ unpaired positions inside every hairpin. The last position is unpaired, or paired with some $k$, which splits the chain into an independent outside part and inside part:
 
 $$S(n) = S(n-1) + \sum_{k=1}^{n-h-1} S(k-1)\,S(n-k-1), \qquad S(0) = 1.$$
+
+> [!tip] In plain words
+> If the last position is unpaired, count the structures on the others. If it pairs with $k$, multiply the count for the part before $k$ by the count for the part inside the pair: any choice on one side goes with any on the other.
 
 Products of earlier terms make it non-linear; such recurrences are solved with [[Generating Function|generating functions]], and the closely related count of non-crossing structures is the [[Catalan Number]] family ([[RNA Secondary Structure]]). Computed with $h = 3$: $S(20) = 2481$ and $S(200)$ has 69 digits, so folding algorithms must, like alignment, optimize over the recurrence rather than enumerate.
 

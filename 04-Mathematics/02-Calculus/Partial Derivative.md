@@ -47,6 +47,9 @@ $$\frac{\partial f}{\partial x}(a, b) = \lim_{h \to 0}\frac{f(a + h, b) - f(a, b
 
 and $\frac{\partial f}{\partial y}$ is defined in the same way, moving $y$ only. Other notations are $f_x$ and $\partial_x f$. It is computed with the ordinary rules of differentiation, treating every other variable as a constant. Geometrically, $f_x(a, b)$ is the slope at $x = a$ of the slice $z = f(x, b)$ of the surface ([[Multivariable Function]]). For $f(x_1, \dots, x_n)$, $\frac{\partial f}{\partial x_j}$ varies $x_j$ alone.[^os3][^1802]
 
+> [!tip] In plain words
+> Move $x$ by a small step $h$, keep $y$ frozen, and measure the change in $f$ per unit of step. On a hillside, it is the slope met when walking exactly east, whatever the ground does toward the north.
+
 ## Why it matters
 
 - **Sensitivity to one parameter.** $\frac{\partial y}{\partial p}$ tells how much a model output $y$ moves per unit change of the parameter $p$, the others fixed. The relative version $\frac{p}{y}\frac{\partial y}{\partial p}$ is unit-free, so parameters measured in different units can be ranked ([[Sensitivity Analysis]]).
@@ -61,6 +64,9 @@ and $\frac{\partial f}{\partial y}$ is defined in the same way, moving $y$ only.
 For $f(x, y) = x^3y^2 - 4xy + e^{xy}$:
 
 $$f_x = 3x^2y^2 - 4y + y\,e^{xy}, \qquad f_y = 2x^3y - 4x + x\,e^{xy}.$$
+
+> [!tip] In plain words
+> For $f_x$, treat $y$ as a fixed number and differentiate; for $f_y$, do the opposite. At $x = 1$, $y = 0$ they give 0 and −3: at that point the surface is level along $x$ and goes down along $y$.
 
 In $f_x$, $y^2$ is a constant factor and the chain rule on $e^{xy}$ brings out $\frac{\partial}{\partial x}(xy) = y$ ([[Differentiation Rules]]).
 
@@ -79,6 +85,9 @@ Differentiating again gives $f_{xx}$, $f_{yy}$ and the **mixed** partial derivat
 The Michaelis-Menten velocity $v = \frac{V_{max}S}{K_M + S}$ is a function of three variables: substrate concentration $S$, maximal velocity $V_{max}$ and Michaelis constant $K_M$ ([[Michaelis-Menten Kinetics]]).[^berg] [[Differentiation Rules]] computed $\frac{\partial v}{\partial S}$; the parameters give
 
 $$\frac{\partial v}{\partial V_{max}} = \frac{S}{K_M + S}, \qquad \frac{\partial v}{\partial K_M} = -\frac{V_{max}S}{(K_M + S)^2}.$$
+
+> [!tip] In plain words
+> The first slope is a number between 0 and 1, close to 1 when there is a lot of substrate. The second is negative: a larger $K_M$ means a slower reaction. That loss fades when $S$ is large, because of the square at the bottom.
 
 The relative sensitivities are $\frac{V_{max}}{v}\frac{\partial v}{\partial V_{max}} = 1$ and $\frac{K_M}{v}\frac{\partial v}{\partial K_M} = -\frac{K_M}{K_M + S}$. The velocity is always proportional to $V_{max}$, but it responds to $K_M$ only at low substrate: the relative sensitivity goes from $-1$ when $S \ll K_M$ to 0 when $S \gg K_M$. Measurements at saturating substrate therefore carry almost no information about $K_M$: an enzyme assay meant to estimate $K_M$ needs concentrations around and below it ([[Parameter Identifiability]], [[Nonlinear Least Squares]]).
 

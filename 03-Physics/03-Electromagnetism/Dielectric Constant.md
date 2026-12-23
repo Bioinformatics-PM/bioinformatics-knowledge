@@ -76,8 +76,15 @@ When an insulator fills the space between the plates of a capacitor, the capacit
 
 **The cost of a charge: the Born energy.** Model a charged group as a conducting sphere of radius $a$ carrying $Q = ze$. Outside it, the potential is that of a point charge, so the surface sits at $V = Q/(4\pi\varepsilon_0\varepsilon_r a)$: the sphere is a capacitor with $C = Q/V = 4\pi\varepsilon_0\varepsilon_r a$. Charging it stores ([[Capacitance]])
 $$U_\text{Born} = \frac{Q^2}{2C} = \frac{z^2 e^2}{8\pi\varepsilon_0\,\varepsilon_r\,a}.$$
+
+> [!tip] In plain words
+> The energy needed to pack a charge onto a small ball. The charge counts squared: doubling it costs four times more. A larger ball, or a medium that screens charges better, lowers the cost, because $a$ and $\varepsilon_r$ sit at the bottom.
+
 This self-energy of an ion in a continuous medium is the Born energy.[^isr] Moving the charge from medium 1 to medium 2 costs
 $$\Delta G_{1 \to 2} = \frac{z^2 e^2}{8\pi\varepsilon_0\,a}\left(\frac{1}{\varepsilon_2} - \frac{1}{\varepsilon_1}\right).$$
+
+> [!tip] In plain words
+> Take the cost of holding the charge in medium 2 and subtract the cost in medium 1. Moving from a medium that screens well (large $\varepsilon$) to one that screens poorly gives a positive number: energy must be paid, and more for a small ion.
 
 ![[dielectric-born-energy-curve.svg]]
 
@@ -101,6 +108,9 @@ $$\Delta G_{1 \to 2} = \frac{z^2 e^2}{8\pi\varepsilon_0\,a}\left(\frac{1}{\varep
 For a linear, isotropic dielectric, the polarization (dipole moment per volume) is proportional to the field, $\mathbf P = \varepsilon_0 \chi_e \mathbf E$, with $\varepsilon_r = 1 + \chi_e$ ($\chi_e$: electric susceptibility). The displacement field $\mathbf D = \varepsilon_0 \mathbf E + \mathbf P = \varepsilon_0\varepsilon_r \mathbf E$ has as its sources only the free charges ([[Gauss's Law]]). Consequences used above:
 
 $$U_{12} = \frac{q_1 q_2}{4\pi\varepsilon_0\varepsilon_r r}, \qquad U_\text{Born} = \frac{z^2 e^2}{8\pi\varepsilon_0\varepsilon_r a}, \qquad \Delta\text{p}K_a = \frac{\Delta G}{RT \ln 10} = \frac{\Delta G_\text{molecule}}{k_BT \ln 10}.$$
+
+> [!tip] In plain words
+> First the energy of a pair of charges, then that of one charge alone. The third turns an energy cost into a shift of $\text{p}K_a$: each $RT \ln 10$ moves it by one unit, a factor of ten on $K_a$.
 
 $q_1, q_2$: charges (C); $r$: distance (m); $z$: valence; $e$: elementary charge; $a$: radius of the charged sphere (m); $R$, $k_B$: gas and Boltzmann constants; $T$: temperature (K).
 

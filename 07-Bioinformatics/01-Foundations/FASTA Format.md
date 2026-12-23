@@ -156,6 +156,9 @@ The strict variant removes `blank` inside `record`. A file denotes a list of rec
 
 $$\mathrm{off}(i) = o + \left\lfloor \frac{i}{w} \right\rfloor (w + t) + (i \bmod w).$$
 
+> [!tip] In plain words
+> Skip the full lines before the base, each costing its letters plus its line ending, then add the position inside the current line. With lines of 60 letters, 1 byte per line ending and a start at byte 10, base 130 is at $10 + 2 \times 61 + 10 = 142$.
+
 Reading bases $[a, b)$ means reading bytes $[\mathrm{off}(a), \mathrm{off}(b))$ and removing the $t$-byte terminators in between.
 
 ## Computational representation

@@ -53,6 +53,9 @@ A **random walk** is the sequence of partial sums
 $$S_n = S_0 + \xi_1 + \xi_2 + \dots + \xi_n, \qquad n = 0, 1, 2, \dots$$
 of independent, identically distributed **steps** $\xi_i$, started at $S_0$. In the **simple** random walk each step is $+1$ with probability $p$ and $-1$ with probability $q = 1 - p$; it is symmetric when $p = 1/2$. A molecule kicked left or right by solvent collisions performs such a walk in space.[^pboc] The simple walk is a re-encoding of a [[Bernoulli Process]] ($\xi_i = 2X_i - 1$), and every random walk is a [[Markov Chain]] on its possible positions: the next position depends only on the current one.
 
+> [!tip] In plain words
+> The position is the starting point plus all the steps made so far. Picture a walker who tosses a coin, one step forward for heads, one step back for tails: from 0, the steps +1, +1, −1 lead to 1.
+
 ## Why it matters
 
 - **Molecular motion.** Diffusion of proteins, metabolites and labelled molecules is a random walk; its mean squared displacement grows linearly in time ([[Diffusion]], [[Brownian Motion]]).[^pboc]
@@ -68,18 +71,33 @@ With step mean $\mu = E[\xi]$ (the **drift**) and step variance $\sigma^2$:
 $$E[S_n] = S_0 + n\mu, \qquad \operatorname{Var}(S_n) = n\sigma^2,$$
 since variances of independent steps add ([[Variance]]). The drift grows like $n$ and the typical fluctuation like $\sigma\sqrt n$: they are equal when $n = \sigma^2/\mu^2$. Before that, a walk can wander against its drift; long after, the drift dominates. By the [[Central Limit Theorem]], $S_n$ is approximately normal with mean $n\mu$ and variance $n\sigma^2$. With $\mu = 0$, the mean square $E[(S_n - S_0)^2] = n\sigma^2$ grows linearly: the origin of $\langle x^2\rangle = 2Dt$ in [[Diffusion]].
 
+> [!tip] In plain words
+> Each step moves the walk by $\mu$ on average, so the average position follows a straight line. Around it, the spread grows more slowly, because steps partly cancel: after 100 steps, it is 10 times that of one step, not 100 times.
+
 ### Hitting probabilities: the gambler's ruin
 
 A simple walk starts at $a$, between absorbing barriers $0$ and $b$ ($0 < a < b$). Let $h_a$ be the probability of reaching $b$ before $0$. Conditioning on the first step (**first-step analysis**):
 $$h_a = p\,h_{a+1} + q\,h_{a-1}, \qquad h_0 = 0, \quad h_b = 1.$$
+
+> [!tip] In plain words
+> Picture a gambler with $a$ coins who stops at $b$ coins or at zero. The next bet leads to one coin more with chance $p$, or one less with chance $q$. The chance of success now is the average of the two, with these weights.
+
 The solution, with $\rho = q/p$, is
 $$h_a = \frac{1 - \rho^a}{1 - \rho^b} \quad (p \ne q), \qquad h_a = \frac{a}{b} \quad (p = q = 1/2).$$
+
+> [!tip] In plain words
+> With a fair coin, the chance of reaching the top is the share of the way already done: from 3 with a top at 10, it is 0.3. A slight bias changes a lot: with $p = 0.45$, the same start gives about 0.13.
+
 For the symmetric walk the expected time to hit either barrier is $a(b - a)$, also by first-step analysis. A small bias matters a lot: from $a = 5$ with $b = 10$, $h_5 = 0.5$ for $p = 0.5$ but $0.268$ for $p = 0.45$ and $0.004$ for $p = 0.25$ (Exercise 2).
 
 ### Negative drift: how high does the walk ever go?
 
 Take $p < q$ (drift $p - q < 0$), start at 0, and ask for the probability of ever reaching $h > 0$. Put the lower barrier at $-L$ and let $L \to \infty$: shifting by $L$, this is $h_L$ with $b = L + h$, and $\frac{1-\rho^L}{1-\rho^{L+h}} \to \rho^{-h}$ because $\rho > 1$. The maximum $M = \max_n S_n$ is therefore geometric:
 $$P(M \ge h) = \left(\frac{p}{q}\right)^h = e^{-\lambda h}, \qquad \lambda = \ln\frac{q}{p} > 0.$$
+
+> [!tip] In plain words
+> To reach level $h$, the walk must gain one level, $h$ times in a row, each time with the same chance $p/q$. So these chances multiply. With $p/q = 1/2$, reaching 3 has a chance of 1/8, and reaching 10 about 1/1000.
+
 The same $\lambda$ is the positive root of $E[e^{\lambda \xi}] = p\,e^{\lambda} + q\,e^{-\lambda} = 1$. A walk with negative drift climbs a little often, and a lot exponentially rarely.
 
 ### The score of an ungapped alignment
@@ -109,6 +127,9 @@ and that the expected number of segment pairs scoring at least $S$ between seque
 - Setting $E = 1$, the best score between random sequences is about $\ln(Kmn)/\lambda$: it grows only logarithmically with the search space (Exercise 5).
 - Doubling the database doubles $E$ for a fixed score, and costs $\ln 2/\lambda$ extra score units to compensate (Exercise 4).
 - Fluctuations of the maximum around $\ln(Kmn)/\lambda$ follow an [[Extreme Value Distribution]] (Gumbel type):[^durbin2] the maximum of many nearly independent excursions, each with an exponential tail.
+
+> [!tip] In plain words
+> Take every pair of letters, compute $e$ to the power $\lambda$ times its score, and average, each pair weighted by its chance $p_i p_j$. $\lambda$ is the positive number that makes this average exactly 1. The larger it is, the faster high scores become rare.
 
 The theory covers ungapped segments; gapped alignments break the simple random-walk picture and need further work ([[E-Value]]).
 

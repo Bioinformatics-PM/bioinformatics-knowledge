@@ -200,6 +200,9 @@ NoSQL schemas are designed **from the queries**: you duplicate data so that each
 
 $$P(\text{stale}) = \frac{\binom{N - W}{R}}{\binom{N}{R}} .$$
 
+> [!tip] In plain words
+> Among all the ways to choose $R$ replicas out of $N$, take the share that picks only replicas that missed the write. With 5 replicas, 2 up to date and 2 asked: 3 choices out of 10, a 30 % chance of a stale answer.
+
 For $N = 3$: $(R, W) = (1, 1)$ gives $2/3$, $(1, 2)$ gives $1/3$.
 
 **Rehashing cost.** With keys hashed uniformly and $n$ nodes, placement by $h(k) \bmod n$ keeps a key on the same node after adding one node only if $h \bmod n = h \bmod (n+1)$, which for $n = 4$ happens when $h \bmod 20 \in \{0, 1, 2, 3\}$: probability $4/20$, so 80 % of keys move. On a consistent-hashing ring, the new node takes over one arc, on average a fraction $1/(n + 1)$ of the keys, and only those move.

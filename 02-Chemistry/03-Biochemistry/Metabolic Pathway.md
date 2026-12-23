@@ -130,9 +130,15 @@ $$\Delta G_{\text{path}} = \sum_{i=1}^{k} \Delta G_{(m_{i-1} \to m_i)} < 0$$
 
 is required for net flux. With a threshold $\theta < 0$ (a modeling choice), step $i$ is **irreversible** if $\Delta G_i < \theta$. Writing $d^+(m)$ for the number of reactions consuming $m$, step $i$ is the **committed step** if it is the first irreversible step such that $d^+(m_j) = 1$ for every intermediate $m_j$, $i \le j < k$: after it, the material has nowhere else to go.
 
+> [!tip] In plain words
+> Add up the free-energy changes of all the steps (Σ). The total is the difference in level between the first molecule and the last, and it must go down. Steps of $-1$, $-20$ and $-4$ kJ/mol (invented) make $-25$ in all.
+
 **Over-representation.** With $N$ genes in total, $K$ of them in the pathway, and a list of $n$ genes containing $k$ pathway genes, the number of hits under random sampling is hypergeometric:
 
 $$P(X \ge k) = \sum_{i=k}^{\min(n, K)} \frac{\binom{K}{i}\binom{N-K}{n-i}}{\binom{N}{n}}, \qquad \mathbb{E}[X] = \frac{nK}{N}.$$
+
+> [!tip] In plain words
+> Imagine drawing $n$ genes blindly from a bag of $N$. The sum is the chance of getting $k$ pathway genes or more by luck alone. The second part is the number expected: with 50 pathway genes among 1,000 and a list of 100, 5.
 
 ## Computational representation
 

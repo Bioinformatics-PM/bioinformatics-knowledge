@@ -104,6 +104,8 @@ $$
 \operatorname{PS}(T) = \sum_{s=1}^{m} \; \min_{a \text{ extends } c_s} \; \sum_{\{u, v\} \in E} \mathbf{1}[a(u) \ne a(v)],
 $$
 and with costs, $\mathbf{1}[a(u) \ne a(v)]$ becomes $C(a(u), a(v))$. Because the sum runs over unordered edges, the score does not depend on where (or whether) the tree is rooted.
+  > [!tip] In plain words
+  > For each column, choose the bases of the ancestors so that as few branches as possible show a change, and count these changes. Then add up over the columns. $\mathbf{1}$ counts 1 for a branch whose two ends differ, 0 otherwise.
 - **MP trees**: $\arg\min_T \operatorname{PS}(T)$ over the $(2n - 5)!!$ unrooted binary trees.
 - **Bounds per column**: with $k_s$ distinct states and $f_s$ the count of the most frequent state, $k_s - 1 \le \text{cost}_s(T) \le n - f_s$ on every tree. The lower bound holds because each state absent from the root's assignment must appear by at least one change; the upper bound comes from giving every internal node the majority state. The excess $\operatorname{PS}(T) - \sum_s (k_s - 1)$ counts homoplastic changes.
 

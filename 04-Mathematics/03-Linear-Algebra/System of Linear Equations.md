@@ -44,6 +44,9 @@ A **system of $m$ linear equations in $n$ unknowns** is
 $$a_{i1} x_1 + a_{i2} x_2 + \dots + a_{in} x_n = b_i, \qquad i = 1, \dots, m,$$
 written compactly as $Ax = b$ with the coefficient [[Matrix]] $A \in \mathbb{R}^{m \times n}$, the unknown vector $x \in \mathbb{R}^n$ and the right-hand side $b \in \mathbb{R}^m$. A **solution** is any $x$ that satisfies all equations; the system is **consistent** if it has at least one. The system is **homogeneous** when $b = 0$.[^strang][^1806]
 
+> [!tip] In plain words
+> Each line is one condition: multiply each unknown by its coefficient, add up, and the total must equal $b_i$. The same values must satisfy every line. Two numbers with sum 5 and difference 1: two lines, solved by 3 and 2.
+
 ## Why it matters
 
 - **Steady-state metabolism.** Write a metabolic network as a stoichiometric matrix $S$ (metabolites × reactions) and the reaction rates as a flux vector $v$. At steady state, production and consumption of every compound balance: $Sv = 0$.[^orth] The solutions of this homogeneous system are the feasible flux distributions that [[Flux Balance Analysis]] then optimizes ([[Stoichiometric Matrix]]).
@@ -79,10 +82,17 @@ Never exactly two: if $x_1 \ne x_2$ both solve $Ax = b$, then every point $x_1 +
 $$\{x_p + x_n : Ax_n = 0\},$$
 a particular solution plus anything in the **null space** of $A$. A unique solution means the null space is $\{0\}$, i.e. the columns of $A$ are independent ([[Linear Independence]], [[Matrix Rank]]).[^strang]
 
+> [!tip] In plain words
+> Start from one solution and add anything that $A$ turns into zero: the result does not change, and every solution is found this way. For two numbers with sum 5, start from (5, 0) and move any amount from the first to the second.
+
 **Counting equations is not enough.** With fewer equations than unknowns ($m < n$), a consistent system always has infinitely many solutions (free variables remain after elimination), but it can still be inconsistent ($x + y + z = 1$, $x + y + z = 2$). With more equations than unknowns ($m > n$), as in deconvolution with many marker genes, exact solutions usually do not exist for noisy data and one solves for the $x$ that makes $Ax$ closest to $b$ instead ([[Least Squares]]).
 
 **A toy flux balance (invented network).** Reactions: $R_1$: $\to A$ (uptake), $R_2$: $A \to B$, $R_3$: $B \to$ (secretion), $R_4$: $A \to$ (secretion). Each column of $S$ lists what one reaction consumes ($-1$) or produces ($+1$):
 $$S = \begin{pmatrix} 1 & -1 & 0 & -1 \\ 0 & 1 & -1 & 0 \end{pmatrix} \begin{matrix} \leftarrow A \\ \leftarrow B \end{matrix}, \qquad Sv = 0 \iff v_1 = v_2 + v_4,\; v_2 = v_3.$$
+
+> [!tip] In plain words
+> Multiply the table by the speeds $v$ of the reactions: each row gives what is made minus what is used. Zero means that the stock does not move. For $A$, the uptake must equal the two ways out together.
+
 Two equations, four unknowns: two fluxes are free, and every steady state is $v = v_3\,(1, 1, 1, 0) + v_4\,(1, 0, 0, 1)$. The flux $v = (10, 6, 6, 4)$ balances; $(10, 6, 5, 4)$ does not ($B$ accumulates at rate 1). Genome-scale networks behave the same way: the steady-state equations alone leave a large space of solutions, and flux balance analysis adds bounds and an objective, solved by [[Linear Programming]].[^orth] The null space itself is the subject of [[Fundamental Theorem of Linear Algebra]].
 
 ## Advanced (L3)

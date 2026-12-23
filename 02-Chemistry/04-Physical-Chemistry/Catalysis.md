@@ -86,6 +86,9 @@ For $\mathrm{A} \rightleftharpoons \mathrm{B}$ with first-order rate constants $
 
 $$b(t) = b_{eq}\left(1 - e^{-(k_f + k_r)t}\right), \qquad b_{eq} = \frac{k_f}{k_f + k_r} = \frac{K}{1 + K}.$$
 
+> [!tip] In plain words
+> B builds up fast at first, then levels off at its equilibrium share $b_{eq}$. That share is the forward constant over the sum of the two: with 3 forward and 1 back, B ends at 75 %. The parenthesis climbs from 0 to 1 over time.
+
 A catalyst multiplies both constants by $f = e^{\Delta E/RT}$: $b_{eq}$ and $K$ are unchanged, and the relaxation time $1/(k_f + k_r)$ is divided by $f$. Symbols: $K$ equilibrium constant, $\Delta E$ barrier lowering, $R$ gas constant, $T$ temperature.
 
 ## Computational representation

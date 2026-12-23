@@ -102,6 +102,9 @@ flowchart LR
 $$I_{ij} = b_i + I_{\max}\,\theta_{ij} + \varepsilon_{ij},$$
 with $b_i$ the background, $I_{\max}$ the intensity at full occupancy and $\varepsilon_{ij}$ the noise.
 
+> [!tip] In plain words
+> The brightness of a spot is a sum: a background glow that is always there, a signal proportional to the share of probes occupied, and random noise. Once nearly all probes are taken, more target hardly makes it brighter.
+
 - **Linear range.** For $K_j x \ll 1$: $I_{ij} - b_i \approx I_{\max} K_j x_i$, so $\log_2(I_{ij} - b_i) \approx \log_2 I_{\max} + \log_2 K_j + \log_2 x_i$: a **probe effect** plus a **sample effect**, additive on the log scale. This is the structure of the RMA model, $y_{ij} = \mu_i + a_j + e_{ij}$ for one probe set, with $y_{ij}$ the log2 PM intensity, $\mu_i$ the expression on array $i$ and $a_j$ the affinity of probe $j$, fitted robustly (Exercise 3).[^irizarry]
 - **Compression.** Outside the linear range, a true ratio $x_2/x_1$ appears as $(I_2 - b)/(I_1 - b) = \dfrac{x_2 (1 + K x_1)}{x_1 (1 + K x_2)} < x_2/x_1$: fold changes of highly expressed genes are underestimated.
 - **Quantile normalization.** Let $q_{(r)i}$ be the $r$-th smallest value of array $i$ and $\bar q_{(r)} = \frac{1}{n}\sum_i q_{(r)i}$ over $n$ arrays. Each value of rank $r$ in its array is replaced by $\bar q_{(r)}$, so all arrays share the distribution $\bar q$.[^bolstad]

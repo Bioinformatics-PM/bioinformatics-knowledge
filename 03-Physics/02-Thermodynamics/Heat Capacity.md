@@ -73,6 +73,11 @@ $$\Delta H_u(T) = \Delta H_m + \Delta C_p (T - T_m), \qquad \Delta S_u(T) = \fra
 
 $$\Delta G_u(T) = \Delta H_m\left(1 - \frac{T}{T_m}\right) + \Delta C_p\left[T - T_m - T\ln\frac{T}{T_m}\right].$$
 
+> [!tip] In plain words
+> Start from the values at the melting temperature $T_m$, then correct for the distance to it. Each degree adds $\Delta C_p$ to the enthalpy. For the entropy, each degree adds $\Delta C_p$ divided by the temperature, and these pieces add up to a logarithm.
+>
+> The free energy needed to unfold the protein at each temperature. The first term is a straight line that reaches zero at $T_m$. With a positive $\Delta C_p$, the second term bends it downward on both sides, which draws a dome.
+
 ![[protein-stability-curve-heat-capacity.svg]]
 
 Consequences, for the invented protein of the figure ($T_m = 333.15$ K, $\Delta H_m = 300$ kJ/mol, $\Delta C_p = 8$ kJ mol⁻¹ K⁻¹; code below):

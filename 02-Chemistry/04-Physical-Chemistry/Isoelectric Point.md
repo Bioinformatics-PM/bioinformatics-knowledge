@@ -62,11 +62,17 @@ $$Z = \frac{1}{1 + 10^{\,\mathrm{pH} - \mathrm{p}K_2}} - \frac{1}{1 + 10^{\,\mat
 
 so $\mathrm{pI} = (2.34 + 9.60)/2 = 5.97$ for glycine.[^lehninger] With more groups the same idea gives a **bracketing rule**: list the groups by pKa, follow the charge of the dominant species as the pH rises (each deprotonation removes one unit), and find the two pKa values between which the neutral species dominates; the pI lies between them, close to their average when the other groups are far away (Worked example).
 
+> [!tip] In plain words
+> Zero net charge means that the plus on the amino group balances the minus on the carboxyl. The two fractions are equal when the pH is as far above the first pKa as it is below the second: exactly halfway between them.
+
 ### A protein: count, then solve
 
 For a protein, the ionizable groups are the N-terminus, the C-terminus and the side chains of Lys, Arg, His (basic) and Asp, Glu, Cys, Tyr (acidic). Typical pKa values in proteins are 8.0 (N-terminus), 10.8 (Lys), 12.5 (Arg), 6.0 (His), 3.1 (C-terminus), 4.1 (Asp, Glu), 8.3 (Cys) and 10.9 (Tyr),[^berg] the table of [[Amino Acid#Ionizable groups]]. With $n_j$ groups of type $j$,
 
 $$Z(\mathrm{pH}) = \sum_{j\,\text{basic}} \frac{n_j}{1 + 10^{\,\mathrm{pH} - \mathrm{p}K_j}} - \sum_{j\,\text{acidic}} \frac{n_j}{1 + 10^{\,\mathrm{p}K_j - \mathrm{pH}}}.$$
+
+> [!tip] In plain words
+> For each kind of group, multiply the number of copies by the chance of being charged at this pH. Add the basic groups, which carry a plus; subtract the acidic ones, which carry a minus. Ten basic groups charged 90 % of the time add 9.
 
 Two consequences shape every titration curve (figure, panel a):
 
@@ -98,6 +104,8 @@ Below its pI a protein is positive and drifts toward the cathode in an electric 
 - Sensitivity: since $\partial Z/\partial \mathrm{p}K_j = \ln 10\, n_j\theta_j(1-\theta_j)$ for acids and bases alike, implicit differentiation of $Z(\mathrm{pI}) = 0$ gives
 $$\frac{\partial\,\mathrm{pI}}{\partial\,\mathrm{p}K_j} = w_j = \frac{n_j\theta_j(1-\theta_j)}{\sum_k n_k\theta_k(1-\theta_k)}\Bigg|_{\mathrm{pH} = \mathrm{pI}}, \qquad \sum_j w_j = 1:$$
 shifting every pKa by $\delta$ shifts the pI by $\delta$.
+  > [!tip] In plain words
+  > If one pKa moves a little, the pI follows by a share $w_j$, between 0 and 1. Groups that are half protonated at the pI weigh the most; groups fully protonated or fully deprotonated there weigh almost nothing. The shares add up to 1.
 
 ## Computational representation
 

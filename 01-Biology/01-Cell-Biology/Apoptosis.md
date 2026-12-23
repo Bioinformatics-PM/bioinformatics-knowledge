@@ -121,10 +121,18 @@ Pathway and gene set analyses use the KEGG apoptosis map;[^kegg] single-cell pip
 
 **Tissue balance.** With division rate $b$ and death rate $a$ (per cell per unit time), a population of $N$ cells follows
 $$\frac{dN}{dt} = (b - a)\,N \;\Rightarrow\; N(t) = N_0\, e^{(b-a)t}.$$
+
+> [!tip] In plain words
+> Every cell divides at rate $b$ and dies at rate $a$, so the population changes in proportion to its size, at the net rate $b - a$. Positive, it grows faster and faster. Negative, it melts away. Zero, it stays at $N_0$.
+
 Homeostasis is $b = a$. A clone whose death rate falls to $a - \delta$ grows at rate $\delta$, doubling every $\ln 2/\delta$.
 
 **A commitment switch.** Let $C$ be the level of active executioner caspase, $s$ an input from the initiators, $\beta$ the maximal rate of self-activation, $K$ and $n$ the half-activation level and steepness of that feedback, and $\gamma$ the removal rate:
 $$\frac{dC}{dt} = s + \beta\,\frac{C^n}{K^n + C^n} - \gamma\, C.$$
+
+> [!tip] In plain words
+> The level $C$ changes through three flows: a constant push $s$, a self-boost that is weak at low $C$ and levels off at $\beta$, and a removal proportional to $C$. When more comes in than goes out, $C$ rises.
+
 With $s = 0$, $\beta = \gamma = 1$, $K = 0.5$, $n = 4$, the fixed points solve $\frac{C^4}{K^4 + C^4} = C$: $C = 0$ (stable, alive), $C = 0.5$ (unstable threshold) and $C \approx 0.92$ (stable, committed). The slope of the right-hand side, $\frac{\beta n K^n C^{n-1}}{(K^n + C^n)^2} - \gamma$, is $-1$ at 0 and $+1$ at 0.5, which confirms the stability of the first and the instability of the second.
 
 ## Computational representation

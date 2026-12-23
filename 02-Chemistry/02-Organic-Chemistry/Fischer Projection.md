@@ -88,6 +88,9 @@ $$\chi(f) = \operatorname{sign} \det\big[\mathbf{v}_{2} - \mathbf{v}_{1},\ \math
 
 where $\mathbf{v}_i$ is the position vector of the group of priority $i$. An oriented volume changes sign when two vertices are exchanged, so for a permutation $\sigma$ of the positions, $\chi(f \circ \sigma) = \operatorname{sgn}(\sigma)\, \chi(f)$. A 180° turn is $(t\,b)(l\,r)$, two transpositions, even: the **same molecule**. A 90° turn is the 4-cycle $(t\,r\,b\,l)$, three transpositions, odd: the **enantiomer**. One swap is odd, two swaps are even. A molecule with $k$ independent stereocenters has $2^k$ stereoisomers; fixing the reference center leaves $2^{k-1}$ of the D series.
 
+> [!tip] In plain words
+> Draw three arrows from the top-priority group to the other three. The determinant is the volume of the slanted box they span, with a sign set by the way they turn, right-handed or left-handed. Only that sign is kept: mirror images get opposite ones.
+
 ## Computational representation
 
 Map each position to a 3D direction (vertical bonds back, $z < 0$; horizontal bonds forward, $z > 0$) and take the sign of the triple product of the priority-1, -2 and -3 directions. Negative means clockwise seen with priority 4 away: R. A sugar's open chain can be stored as the tuple of OH sides at each stereocenter.

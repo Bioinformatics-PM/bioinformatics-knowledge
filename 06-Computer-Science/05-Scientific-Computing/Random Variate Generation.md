@@ -105,6 +105,9 @@ The normal CDF has no closed-form inverse, but a pair of normals does: if $Z_1, 
 
 $$Z_1 = \sqrt{-2\ln(1 - U_1)}\,\cos(2\pi U_2), \qquad Z_2 = \sqrt{-2\ln(1 - U_1)}\,\sin(2\pi U_2).$$
 
+> [!tip] In plain words
+> Pick a random direction with $U_2$ and a random distance from the center with $U_1$, then read off the horizontal and vertical positions of that point. The distance is drawn so that both positions follow the bell curve, independently of each other.
+
 Faster normal generators exist (the polar method avoids the trigonometric functions);[^devroye] the principle, a transformation of uniforms with the right law, is the same.
 
 ### Composition, tables and subsampling
@@ -125,6 +128,9 @@ $$P(Y \le x,\ A) = \int_{-\infty}^{x} g(y)\,\frac{f(y)}{M g(y)}\,dy = \frac{F(x)
 
 so $P(Y \le x \mid A) = F(x)$. Trials are independent with success probability $1/M$, so the number of proposals is geometric with mean $M$. If only $\tilde f = c f$ is known, use $\tilde M \ge \sup \tilde f / g$: the acceptance test is unchanged and $P(A) = c/\tilde M$.
 
+> [!tip] In plain words
+> Add up ($\int$), over all values $y$ up to $x$, the chance of proposing a value near $y$ times the chance of keeping it. The $g$ cancels, so the values kept follow $f$, scaled down by $M$. On average, one proposal in $M$ is kept.
+
 **Geometric by inversion.** With $q = 1 - p$ and $V = 1 - U$ uniform on $(0, 1]$, $G = \lfloor \ln V / \ln q \rfloor + 1$ satisfies $G > k \iff \ln V / \ln q \ge k \iff V \le q^k$, so $P(G > k) = q^k$, the geometric survival function.
 
 **Multinomial by conditional binomials.** If $X \sim \mathrm{Mult}(n; p_1, \dots, p_K)$, then $X_1 \sim \mathrm{Bin}(n, p_1)$ ([[Multinomial Distribution#Marginals and lumping]]), and given $X_1 = x_1$,
@@ -132,6 +138,9 @@ so $P(Y \le x \mid A) = F(x)$. Trials are independent with success probability $
 $$P(X_2 = x_2, \dots, X_K = x_K \mid X_1 = x_1) = \frac{(n - x_1)!}{x_2! \cdots x_K!} \prod_{j=2}^{K} \left(\frac{p_j}{1 - p_1}\right)^{x_j},$$
 
 a multinomial on the remaining $n - x_1$ trials with renormalized probabilities. Recursing gives $K - 1$ binomial draws.
+
+> [!tip] In plain words
+> Once the first count is known, the remaining $n - x_1$ trials fall among the other categories, whose chances are rescaled to add up to 1. With chances 0.5, 0.3 and 0.2, the last two become 0.6 and 0.4.
 
 **Wright-Fisher with $K$ alleles.** With counts $X^{(t)}$ and frequencies $p^{(t)} = X^{(t)}/2N$, $X^{(t+1)} \mid X^{(t)} \sim \mathrm{Mult}(2N; p^{(t)})$. The expected heterozygosity $H = 1 - \sum_i p_i^2$ obeys $E[H_{t+1} \mid p^{(t)}] = (1 - \frac{1}{2N}) H_t$, hence $E[H_t] = H_0 (1 - \frac{1}{2N})^t$, as for two alleles ([[Genetic Drift]]).[^hartl]
 

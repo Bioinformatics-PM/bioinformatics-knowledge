@@ -120,15 +120,24 @@ Two samples $x_1, \dots, x_{n_1}$ and $y_1, \dots, y_{n_2}$ with means $\bar x, 
 
 $$d = \frac{\bar y - \bar x}{s_p}, \qquad s_p^2 = \frac{(n_1 - 1)s_x^2 + (n_2 - 1)s_y^2}{n_1 + n_2 - 2}.$$
 
+> [!tip] In plain words
+> Divide the gap between the two means by the typical spread inside the groups. $s_p^2$ averages the two variances, the larger group counting more. With means of 10 and 14 and a spread of 8, $d$ is 0.5: half a standard deviation apart.
+
 The pooled t statistic is $t = (\bar y - \bar x)/(s_p\sqrt{1/n_1 + 1/n_2})$, so with $n$ per group
 
 $$t = d\,\sqrt{n/2}:$$
 
 at fixed $d$, $t$ grows like $\sqrt n$ and the p-value goes to 0. This is the algebra behind "significant is not important" ([[Hypothesis Testing#Significant is not important]]).
 
+> [!tip] In plain words
+> The test statistic mixes the size of the effect, $d$, with the amount of data, $n$. For the same small effect $d = 0.2$, 50 per group give $t = 1$ and 5,000 per group give $t = 10$.
+
 **Odds ratio.** For the table $\begin{pmatrix} a & b \\ c & d \end{pmatrix}$, $\widehat{\mathrm{OR}} = ad/(bc)$. Each count is approximately Poisson, and by the delta method $\mathrm{Var}(\ln a) \approx 1/a$ ([[Variance#Advanced (L3)]]); the four counts being approximately independent,
 
 $$\mathrm{SE}(\ln \widehat{\mathrm{OR}}) \approx \sqrt{\tfrac1a + \tfrac1b + \tfrac1c + \tfrac1d}, \qquad \text{CI} = \exp\!\left(\ln \widehat{\mathrm{OR}} \pm z_{1-\alpha/2}\,\mathrm{SE}\right),$$
+
+> [!tip] In plain words
+> The smallest count dominates the error: with cells of 100, 100, 100 and 4, the standard error is 0.53, mostly due to the 4. The interval is built on the log scale, where the error is roughly symmetric, then converted back with the exponential.
 
 Woolf's interval. **Odds and risk.** If the unexposed risk is $r_0$, multiplying the odds by OR gives $r_1 = \mathrm{OR}\,r_0/(1 - r_0 + \mathrm{OR}\,r_0)$; as $r_0 \to 0$, $r_1/r_0 \to \mathrm{OR}$.
 

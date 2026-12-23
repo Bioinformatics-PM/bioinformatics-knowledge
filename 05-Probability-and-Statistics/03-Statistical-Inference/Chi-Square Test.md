@@ -50,6 +50,9 @@ $$X^2 = \sum_j \frac{(O_j - E_j)^2}{E_j},$$
 
 which approximately follows a [[Chi-Square Distribution]] under $H_0$ when expected counts are large enough. In a **goodness-of-fit** test, $H_0$ specifies the category probabilities, with $k - 1 - m$ degrees of freedom for $k$ categories and $m$ parameters estimated from the data; in a **test of independence**, $H_0$ states that the row and column variables of an $r \times c$ [[Contingency Table]] are independent, with $(r-1)(c-1)$ degrees of freedom.[^os11][^18650][^1805]
 
+> [!tip] In plain words
+> In each category, square the gap between seen and expected, and divide by the expected count: a gap of 10 is large when 20 are expected, small when 1,000 are. Then add up. Seeing 60 and 40 where 50 and 50 are expected gives $2 + 2 = 4$.
+
 ## Why it matters
 
 - **Genotype quality control.** Genotype counts at a site are compared with [[Hardy-Weinberg Equilibrium]] proportions; strong departures flag genotyping problems or population structure ([[Genotype]]).[^hartl]
@@ -127,6 +130,9 @@ For a table with cells $a, b$ (first row) and $c, d$ (second row),
 $$X^2 = \frac{n\,(ad - bc)^2}{(a + b)(c + d)(a + c)(b + d)},$$
 
 and $X^2 = Z^2$, the square of the two-proportion z statistic with pooled standard error (Exercise 3). The chi-square test of a 2×2 table is therefore a two-sided test of two proportions, and the odds ratio $ad/(bc)$ is its natural effect size.
+
+> [!tip] In plain words
+> $ad$ and $bc$ are equal when both rows have the same proportions, so the top measures the departure from that. The bottom multiplies the four margins. With the same proportions but ten times more data, $X^2$ is ten times larger.
 
 ### Residuals show where the misfit is
 

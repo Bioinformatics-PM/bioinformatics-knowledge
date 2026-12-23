@@ -111,6 +111,11 @@ with $\mu$ the grand mean, $\tau_i$ the treatment effects, $\beta_j$ the block e
 
 $$\underbrace{\sum_{ij}(y_{ij} - \bar y_{\cdot\cdot})^2}_{\text{SST}} = \underbrace{b\sum_i(\bar y_{i\cdot} - \bar y_{\cdot\cdot})^2}_{\text{SS}_\text{treat},\ t-1} + \underbrace{t\sum_j(\bar y_{\cdot j} - \bar y_{\cdot\cdot})^2}_{\text{SS}_\text{block},\ b-1} + \underbrace{\sum_{ij}(y_{ij} - \bar y_{i\cdot} - \bar y_{\cdot j} + \bar y_{\cdot\cdot})^2}_{\text{SS}_\text{res},\ (t-1)(b-1)}$$
 
+> [!tip] In plain words
+> Each result is the overall mean, plus the effect of its treatment, plus the effect of its block, plus noise. The effects are counted above or below the mean, which is why each set adds up to zero.
+>
+> The total spread of the data splits exactly into three piles: differences between treatments, differences between blocks, and what is left. Setting the block pile aside keeps it from being counted as noise when the treatments are compared.
+
 The treatment test is $F = \dfrac{\text{SS}_\text{treat}/(t-1)}{\text{SS}_\text{res}/[(t-1)(b-1)]}$ on $(t - 1, (t-1)(b-1))$ degrees of freedom ([[F-Distribution]]). Dropping the block term merges $\text{SS}_\text{block}$ into the residual, on $t(b-1)$ degrees of freedom.
 
 **Precision.** $\bar y_{i\cdot} - \bar y_{k\cdot} = \tau_i - \tau_k + \bar\varepsilon_{i\cdot} - \bar\varepsilon_{k\cdot}$: the $\beta_j$ cancel and $\operatorname{Var} = 2\sigma^2/b$. If day effects are random with variance $\sigma_b^2$ and treatments ignore days (CRD), each unit carries noise of variance $\sigma^2 + \sigma_b^2$, and the variance of the same difference is about $2(\sigma^2 + \sigma_b^2)/b$. The ratio $1 + \sigma_b^2/\sigma^2 = 1/(1 - \rho)$, with $\rho = \sigma_b^2/(\sigma_b^2 + \sigma^2)$ the intraclass correlation, is the gain from blocking.

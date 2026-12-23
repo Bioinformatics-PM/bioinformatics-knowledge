@@ -114,6 +114,9 @@ Recombination alone would bring every pair to equilibrium, yet LD persists in re
 
 $$E[r^2] \approx \frac{1}{1 + 4Nc},$$
 
+> [!tip] In plain words
+> The average squared correlation between two sites falls when recombination between them ($c$) is more frequent or when the population ($N$) is larger. With $4Nc = 1$ it is about $1/2$; with $4Nc = 9$, about $1/10$.
+
 Sved's approximation, with $N$ read as the effective size.[^sved] The compound parameter $\rho = 4Nc$ plays for LD the role that $\theta = 4N_e\mu$ plays for diversity ([[Nucleotide Diversity]]). The Wright-Fisher simulation below (500 diploids, 101 loci, 1,000 generations, 200 sampled haplotypes) reproduces it:
 
 ![[ld-decay-drift-recombination.svg]]
@@ -139,6 +142,8 @@ The same two SNPs have different LD in populations with different histories: dif
 - **Bounds.** All four cells must stay in $[0, 1]$: $D \le D_{\max} = \min(p_Ap_b, p_ap_B)$ if $D > 0$ and $D \ge -\min(p_Ap_B, p_ap_b)$ if $D < 0$. $D' = D/D_{\max}$ with the matching bound, so $|D'| \le 1$.
 - **Correlation.** Code the alleles on a haplotype as $X = \mathbf 1[A]$, $Y = \mathbf 1[B]$. Then $\operatorname{Cov}(X, Y) = E[XY] - E[X]E[Y] = p_{AB} - p_Ap_B = D$ and $\operatorname{Var}(X) = p_Ap_a$ ([[Covariance]]), so
 $$r = \frac{D}{\sqrt{p_Ap_ap_Bp_b}}, \qquad r^2 = \frac{D^2}{p_Ap_ap_Bp_b}.$$
+  > [!tip] In plain words
+  > $D$ depends on how common the alleles are. Dividing by their two spreads turns it into a correlation, between $-1$ and 1. $r^2 = 1$ means that one allele tells exactly which other one sits next to it; 0 means that it tells nothing.
 - **$\chi^2 = nr^2$.** For a $2 \times 2$ table of $n$ haplotypes with cell frequencies $\hat p_{ij}$ and margins $\hat p_i$, $\hat q_j$, Pearson's statistic is $n\sum_{ij}(\hat p_{ij} - \hat p_i\hat q_j)^2/(\hat p_i\hat q_j)$. Each deviation is $\pm\hat D$, and $\sum_{ij} 1/(\hat p_i\hat q_j) = 1/(\hat p_A\hat p_a\hat p_B\hat p_b)$, so $\chi^2 = n\hat D^2/(\hat p_A\hat p_a\hat p_B\hat p_b) = n\hat r^2$. Under independence $\chi^2 \sim \chi^2_1$, mean 1, hence $E[\hat r^2] \approx 1/n$.
 - **Genotype dosages.** With dosages $g_A = X_1 + X_2$ and $g_B = Y_1 + Y_2$ over the two haplotypes of an individual, random union of gametes makes the cross terms vanish: $\operatorname{Cov}(g_A, g_B) = \operatorname{Cov}(X_1, Y_1) + \operatorname{Cov}(X_2, Y_2) = 2D$, and $\operatorname{Var}(g_A) = 2p_Ap_a$. The dosage correlation is $2D/\sqrt{4p_Ap_ap_Bp_b} = r$.
 - **Recombination.** $D_t = (1 - c)^t D_0$.[^hartl]

@@ -45,6 +45,9 @@ If $z = f(x, y)$ is differentiable and $x = x(t)$, $y = y(t)$ are differentiable
 
 $$\frac{dz}{dt} = \frac{\partial f}{\partial x}\frac{dx}{dt} + \frac{\partial f}{\partial y}\frac{dy}{dt}.$$
 
+> [!tip] In plain words
+> $t$ acts on $z$ through two routes. For each, multiply how fast the middle quantity moves by how strongly $z$ reacts to it, then add. If $x$ grows by 2 per second and each unit adds 3 to $z$, that route brings 6 per second.
+
 If instead $x = x(s, t)$ and $y = y(s, t)$, then $\frac{\partial z}{\partial s} = \frac{\partial z}{\partial x}\frac{\partial x}{\partial s} + \frac{\partial z}{\partial y}\frac{\partial y}{\partial s}$, and likewise for $t$. In general, if $z$ depends on $x_1, \dots, x_m$, each depending on $t_1, \dots, t_n$, then $\frac{\partial z}{\partial t_j} = \sum_{i=1}^{m}\frac{\partial z}{\partial x_i}\frac{\partial x_i}{\partial t_j}$. A **tree diagram** lists the dependencies: each path from $z$ down to $t_j$ contributes the product of the derivatives along its edges, and the contributions add.[^os3][^1802]
 
 ## Why it matters
@@ -63,6 +66,9 @@ Why a sum: for a small change $\Delta t$, $x$ and $y$ move by $\Delta x \approx 
 $$\frac{dz}{dt} = 2xy\cdot(-\sin t) + x^2\cdot\cos t = -2\cos t\sin^2 t + \cos^3 t,$$
 
 the same result as differentiating $z = \cos^2 t\,\sin t$ directly (Exercise 1).
+
+> [!tip] In plain words
+> The first product is the route through $x$: how $z$ reacts to $x$, times how fast $x$ moves. The second is the route through $y$. Then $x$ and $y$ are replaced by the cosine and the sine, so that only $t$ is left.
 
 ### Tree diagrams: sum over paths
 
@@ -84,6 +90,9 @@ In the Lotka-Volterra model $x' = ax - bxy$ (prey), $y' = -cy + dxy$ (predators)
 
 $$\frac{dV}{dt} = V_x x' + V_y y' = \Big(d - \frac{c}{x}\Big)x(a - by) + \Big(b - \frac{a}{y}\Big)y(dx - c) = (dx - c)(a - by) + (by - a)(dx - c) = 0.$$
 
+> [!tip] In plain words
+> The two final terms are the same product with opposite signs, so they cancel. The populations change all the time but $V$ does not, like a hiker who keeps moving along a contour line while the altitude stays the same.
+
 $V$ is conserved, so each trajectory stays on one level curve of $V$. $V$ is a sum of a convex function of $x$ and a convex function of $y$, minimal at the equilibrium $(c/d, a/b)$ and growing without bound toward the axes and infinity, so its level curves are closed loops around the equilibrium: the oscillations are closed cycles, a fact that the purely imaginary eigenvalues of the linearization suggest but cannot prove ([[Complex Number]]).
 
 ### Bio: backpropagation is the chain rule, layer by layer
@@ -93,6 +102,9 @@ A one-unit network computes $z = w_1x$, $h = \sigma(z)$ with $\sigma(z) = \frac{
 $$\frac{\partial L}{\partial w_2} = (\hat y - y)\,h, \qquad \frac{\partial L}{\partial w_1} = \underbrace{(\hat y - y)}_{\partial L/\partial\hat y}\;\underbrace{w_2}_{\partial\hat y/\partial h}\;\underbrace{h(1 - h)}_{\partial h/\partial z}\;\underbrace{x}_{\partial z/\partial w_1},$$
 
 using $\sigma' = \sigma(1 - \sigma)$. The factor $\partial L/\partial\hat y$ is computed once and reused for every parameter upstream; in a deep network, each layer receives the derivative of the loss with respect to its output, multiplies by its local derivatives, and passes the result on. That reuse is what makes backpropagation efficient.[^isl][^18065]
+
+> [!tip] In plain words
+> Walk back from the loss to each weight, multiplying the effects met on the way. Both products start with the gap between prediction and target. The weight $w_1$ sits further back than $w_2$, so its product has more factors, one per link of the chain.
 
 ```mermaid
 flowchart LR

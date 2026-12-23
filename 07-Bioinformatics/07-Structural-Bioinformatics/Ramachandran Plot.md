@@ -106,6 +106,8 @@ Three regularities organize the plot:
 
 - **Torsion angle** of four points $p_0, p_1, p_2, p_3$: with $\hat b = (p_2 - p_1)/\lVert p_2 - p_1 \rVert$ and $v$, $w$ the components of $p_0 - p_1$ and $p_3 - p_2$ perpendicular to $\hat b$,
 $$\tau(p_0, p_1, p_2, p_3) = \operatorname{atan2}\big((\hat b \times v) \cdot w,\; v \cdot w\big) \in (-180°, 180°].$$
+  > [!tip] In plain words
+  > Look along the middle bond, as along an arrow, and measure the angle between the first and last bonds seen from there: 0° when they point the same way, 180° when they point in opposite directions. The sign gives the direction of the turn.
 - **Backbone angles** of residue $i$: $\varphi_i = \tau(\mathrm{C}_{i-1}, \mathrm{N}_i, \mathrm{C}\alpha_i, \mathrm{C}_i)$ and $\psi_i = \tau(\mathrm{N}_i, \mathrm{C}\alpha_i, \mathrm{C}_i, \mathrm{N}_{i+1})$. A chain of $n$ residues gives $n - 2$ complete points.
 - **The plot is a torus** $T^2 = S^1 \times S^1$. The signed difference of two angles is $\Delta(a, b) = \big((a - b + 180°) \bmod 360°\big) - 180°$, and the distance between two residues is $d = \sqrt{\Delta(\varphi, \varphi')^2 + \Delta(\psi, \psi')^2}$. Euclidean distance on the cut-open square overestimates it near the edges.
 - **Circular mean** of angles $\theta_1, \dots, \theta_n$: $\bar\theta = \operatorname{atan2}\left(\sum_k \sin\theta_k, \sum_k \cos\theta_k\right)$. The arithmetic mean of 178° and −176° is 1°, the opposite of the true mean, 180°.

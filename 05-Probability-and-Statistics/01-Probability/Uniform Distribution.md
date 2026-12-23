@@ -80,6 +80,9 @@ Let $T$ be a test statistic whose null distribution has a continuous CDF $F$, wi
 
 $$P(p \le \alpha) = \alpha \quad \text{for every } \alpha \in [0, 1].$$
 
+> [!tip] In plain words
+> Under a true null hypothesis, p-values are spread evenly between 0 and 1, like the position of a dart thrown at random on a ruler. The chance of landing below a mark is the position of the mark: below 0.2, 20 % of the time.
+
 At $\alpha = 0.05$, 5 % of the true null hypotheses are rejected whatever the test: 10,000 null genes give about 500 false positives. The p-value histogram of a screen mixes a flat part (the nulls) with mass concentrated near 0 (the real effects):
 
 ![[p-value-histogram-null-uniform.svg]]

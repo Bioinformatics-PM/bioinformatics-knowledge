@@ -53,6 +53,9 @@ The **freely jointed chain** (FJC) is the simplest model of a flexible polymer: 
 
 $$\langle R^2 \rangle = N b^2 .$$
 
+> [!tip] In plain words
+> The segments point in random directions, so most of the contour is spent going back and forth. With 100 segments of length 1, the contour is 100, but the typical distance between the two ends is only 10.
+
 A real polymer is mapped onto an equivalent FJC by choosing the segment length, the **Kuhn length** $b$, so that both have the same contour length and the same $\langle R^2 \rangle$.[^pboc]
 
 ## Why it matters
@@ -70,6 +73,9 @@ Write the chain as segment vectors $\mathbf{b}_1, \dots, \mathbf{b}_N$, so $\mat
 
 $$\langle R^2 \rangle = \sum_{i}\sum_{j} \langle \mathbf{b}_i \cdot \mathbf{b}_j \rangle = N b^2 .$$
 
+> [!tip] In plain words
+> Every segment is compared with every other. Two different segments point in unrelated directions, so their products average to zero. Only the $N$ products of a segment with itself survive, each worth $b^2$.
+
 This is the algebra of a diffusing molecule ([[Diffusion#Core (L1)]], [[Random Walk]]) with time replaced by the segment index: a polymer conformation is a frozen random-walk trajectory. Consequences:
 
 - $R_\text{rms} = b\sqrt{N}$ while $L = Nb$, so $R_\text{rms}/L = 1/\sqrt{N}$: a chain of $10^4$ segments spans 1 % of its contour.
@@ -83,9 +89,15 @@ Each component of $\mathbf{R}$ is a sum of $N$ independent contributions of vari
 
 $$P(\mathbf{R}) = \left(\frac{3}{2\pi N b^2}\right)^{3/2} \exp\!\left(-\frac{3R^2}{2Nb^2}\right).$$
 
+> [!tip] In plain words
+> Put one end of the chain at the center. The density for the other end is highest right there and falls off like a bell in every direction. It must be multiplied by a small volume to give a probability.
+
 $P(\mathbf{R})$ is proportional to the number of conformations ([[Microstate|microstates]]) with that end-to-end vector, so the entropy is $S(\mathbf{R}) = k_B \ln P(\mathbf{R}) + \text{const}$ ([[Boltzmann Entropy]]). Straight conformations are a vanishing fraction of all conformations ([[Microstate#Bio: the conformations of a chain]]). The ideal chain has no energy, so its free energy is purely entropic:
 
 $$F(R) = -TS = F_0 + \frac{3 k_B T}{2 N b^2} R^2 \quad\Longrightarrow\quad f = \frac{dF}{dR} = \frac{3 k_B T}{N b^2}\, R .$$
+
+> [!tip] In plain words
+> Pulling the ends apart leaves the chain fewer shapes to choose from, and this costs free energy. The cost grows as the square of the distance $R$, and its slope is the force: twice the distance, twice the pull.
 
 Holding the ends apart takes a force proportional to their separation: [[Hooke's Law]] with stiffness $k = 3k_BT/(Nb^2)$, an **entropic spring**. It softens as the chain gets longer and stiffens when heated, because the force comes from the loss of conformations, not from stretched bonds. Check with [[Equipartition Theorem|equipartition]]: $\tfrac{1}{2} k \langle x^2 \rangle = \tfrac{1}{2} k_B T$ gives $\langle x^2 \rangle = Nb^2/3$, the variance of one component.
 
@@ -103,6 +115,9 @@ Two monomers $s$ segments apart are the ends of an ideal subchain of $s$ segment
 
 $$P_c(s) \approx \frac{4\pi a^3}{3} \left(\frac{3}{2\pi s b^2}\right)^{3/2} \propto s^{-3/2}.$$
 
+> [!tip] In plain words
+> The first factor is the volume of the small sphere in which two points count as touching. The second makes contacts rarer as the stretch of chain between the points gets longer: four times longer, eight times rarer.
+
 The first genome-wide Hi-C maps measured an average contact probability decaying as about $s^{-1.08}$ between 0.5 and 7 Mb, close to the slope of about $-1$ of a fractal globule and not the $-3/2$ of an equilibrium globule.[^lieberman] At the megabase scale, chromatin is not an equilibrium ideal coil: contacts fall off more slowly with distance than a random walk allows (Exercise 6).
 
 ## Advanced (L3)
@@ -112,6 +127,9 @@ The first genome-wide Hi-C maps measured an average contact probability decaying
 Real segments cannot overlap, which swells the chain ([[Microstate#Advanced (L3)]] counts the effect exactly on a lattice). A mean-field estimate captures the exponent. A chain of size $R$ pays the entropic term $3k_BT R^2/(2Nb^2)$ and a repulsion of about $k_BT\, v N^2 / R^3$ ($N^2/2$ pairs of segments, each overlapping with probability of order $v/R^3$, where $v$ is the excluded volume of a segment). Minimizing over $R$:
 
 $$\frac{3R}{Nb^2} = \frac{3 v N^2}{R^4} \quad\Longrightarrow\quad R = (v b^2)^{1/5} N^{3/5}.$$
+
+> [!tip] In plain words
+> Two tendencies compete: entropy pulls the chain back together, and segments that cannot overlap push it apart. The preferred size is where the two forces balance. It grows faster with $N$ than the square root found for an ideal chain.
 
 The estimate $\nu = 3/5$ is close to the 0.588 of more exact theory.[^kohn] In a poor solvent, attraction between segments collapses the chain into a compact globule of constant density: its volume grows as $N$, so $R \propto N^{1/3}$. The exponent therefore reads the regime: 1/3 (globule), 1/2 (ideal), about 0.59 (swollen coil), 1 (rod).
 
@@ -123,6 +141,9 @@ $$\frac{\langle x \rangle}{L} = \langle \cos\theta \rangle = \coth u - \frac{1}{
 
 (the Langevin function). At small force it reduces to $u/3$, the entropic spring above; at large force it saturates at full extension. For DNA the linear regime ends below 0.1 pN (Exercise 5). Bending in DNA is continuous rather than concentrated at free joints, and the model fitted to DNA stretching data is the [[Worm-Like Chain]], which gave a persistence length of about 53 nm in 10 mM Na⁺.[^bustamante]
 
+> [!tip] In plain words
+> Heat turns each segment at random, while the force lines them up; $u$ compares the pull with the heat. At $u = 1$ the chain reaches about 31 % of its full length, at $u = 10$ about 90 %.
+
 ## Mathematical representation
 
 - **Chain**: segment vectors $\mathbf{b}_i \in \mathbb{R}^3$, $i = 1, \dots, N$, independent and uniform on the sphere of radius $b$; joint positions $\mathbf{r}_k = \sum_{i \le k} \mathbf{b}_i$ ($\mathbf{r}_0 = \mathbf{0}$); $\mathbf{R} = \mathbf{r}_N$; $L = Nb$.
@@ -130,6 +151,8 @@ $$\frac{\langle x \rangle}{L} = \langle \cos\theta \rangle = \coth u - \frac{1}{
 - **Distribution** (large $N$): $R_x, R_y, R_z$ independent, each $\mathcal{N}(0, Nb^2/3)$, giving $P(\mathbf{R})$ above.
 - **Radius of gyration** of the $N+1$ joints: $R_g^2 = \frac{1}{(N+1)^2} \sum_{k<l} |\mathbf{r}_k - \mathbf{r}_l|^2$. Since $\langle |\mathbf{r}_k - \mathbf{r}_l|^2 \rangle = |k - l|\, b^2$ and $\sum_{0 \le k < l \le N} (l - k) = N(N+1)(N+2)/6$,
 $$\langle R_g^2 \rangle = \frac{N(N+2)}{6(N+1)}\, b^2 \;\longrightarrow\; \frac{Nb^2}{6}.$$
+  > [!tip] In plain words
+  > $R_g$ is the typical distance between a joint and the center of mass of the chain. For a long chain, its square is one sixth of the mean squared end-to-end distance: 10 between the ends gives an $R_g$ of about 4.1.
 - **Free energy and force**: $F(R) = F_0 + 3k_BT R^2/(2Nb^2)$; $f = 3k_BT R/(Nb^2)$.
 - **Force-extension**: $\langle x \rangle / L = \coth u - 1/u$, $u = fb/k_BT$.
 - **Contact probability**: $P_c(s) \approx \frac{4\pi a^3}{3}\left(\frac{3}{2\pi s b^2}\right)^{3/2}$ for $a \ll b\sqrt{s}$.

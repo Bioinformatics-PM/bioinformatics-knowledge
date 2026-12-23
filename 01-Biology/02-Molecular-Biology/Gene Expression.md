@@ -160,6 +160,9 @@ The kinetic model behind such studies is two linear [[Ordinary Differential Equa
 **Units** (RPKM as introduced with the first mouse RNA-seq transcriptomes,[^mortazavi] TPM as advocated to replace it[^wagner]):
 $$\mathrm{CPM}_{gj} = \frac{x_{gj}}{N_j}\,10^6, \qquad \mathrm{RPKM}_{gj} = \frac{x_{gj}}{(\ell_g/10^3)\,(N_j/10^6)}, \qquad \mathrm{TPM}_{gj} = \frac{x_{gj}/\ell_g}{\sum_k x_{kj}/\ell_k}\,10^6.$$
 
+> [!tip] In plain words
+> All three correct for the number of reads in the sample. CPM stops there. RPKM also divides by the gene's length, because longer genes collect more reads. TPM divides by length first, then by the sample's total, so each sample adds up to one million.
+
 Derivations: $\mathrm{TPM}_{gj} = 10^6\,\mathrm{RPKM}_{gj} / \sum_k \mathrm{RPKM}_{kj}$, so $\sum_g \mathrm{TPM}_{gj} = 10^6$ in every sample, whereas $\sum_g \mathrm{RPKM}_{gj} = 10^9 \sum_g (x_{gj}/\ell_g) / N_j$ depends on the sample. If fragments are drawn uniformly along transcripts, $\mathbb{E}[x_{gj}] \propto m_{gj}\,\ell_g$ where $m_{gj}$ is the number of molecules, hence $\mathrm{TPM}_{gj} \approx 10^6\, m_{gj} / \sum_k m_{kj}$: TPM estimates molar proportions.
 
 **Fold change.** With normalized values $y_{gA}, y_{gB}$ and pseudocount $c > 0$, $\mathrm{LFC}_g = \log_2 \dfrac{y_{gB} + c}{y_{gA} + c}$.
@@ -171,6 +174,9 @@ Derivations: $\mathrm{TPM}_{gj} = 10^6\,\mathrm{RPKM}_{gj} / \sum_k \mathrm{RPKM
 **Kinetics.** With $m$ mRNAs and $p$ proteins per cell, transcription rate $k_m$, translation rate $k_p$ per mRNA and degradation rate constants $\delta_m, \delta_p$:
 $$\frac{dm}{dt} = k_m - \delta_m m, \qquad \frac{dp}{dt} = k_p m - \delta_p p,$$
 with steady state $m^* = k_m/\delta_m$ and $p^* = k_p k_m / (\delta_m \delta_p)$, and half-lives $t_{1/2} = \ln 2 / \delta$. This is the type of model used to estimate synthesis and degradation rates at genome scale.[^schwan] The protein level depends on four rates; RNA-seq measures $m^* = k_m/\delta_m$, which combines only two of them.
+
+> [!tip] In plain words
+> mRNAs are made at a constant rate and lost in proportion to their number. Each mRNA in turn yields proteins at a steady pace, and these are lost in the same way. Each level settles where losses balance production.
 
 ## Computational representation
 

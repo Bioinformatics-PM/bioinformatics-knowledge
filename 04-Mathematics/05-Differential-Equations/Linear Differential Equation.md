@@ -53,6 +53,9 @@ $$y' + p(t)\,y = q(t),$$
 
 with $p$ and $q$ functions of $t$ only; it is **homogeneous** if $q \equiv 0$.[^os45] Multiplying by the **integrating factor** $\mu(t) = e^{\int p(t)\,dt}$ turns the left side into an exact derivative, $(\mu y)' = \mu q$, which is integrated directly.[^os45][^1803] Linear equations of higher order, $a_n(t)y^{(n)} + \dots + a_0(t)y = g(t)$, share the superposition structure below; the second-order case is [[Second-Order Linear Differential Equation]].
 
+> [!tip] In plain words
+> The slope of $y$, plus $y$ times a factor $p$, equals a given input $q$. Factor and input may change with time, but $y$ and its slope only appear multiplied by such factors and added: never squared, never inside another function.
+
 ## Why it matters
 
 - **Production and degradation.** An mRNA transcribed at rate $k$ and degraded at rate $\gamma$, a protein translated from its mRNA, a drug infused into plasma, a label washing out of a compartment: all obey $y' + \gamma y = q(t)$ ([[Messenger RNA]], [[Compartmental Model]]). Per-gene synthesis and degradation models of this kind were fitted genome-wide by Schwanhäusser and colleagues.[^schwan]
@@ -68,9 +71,15 @@ Start from $y' + p\,y = q$ and choose $\mu$ with $\mu' = p\,\mu$, i.e. $\mu = e^
 
 $$(\mu y)' = \mu y' + \mu' y = \mu\,(y' + p\,y) = \mu\,q.$$
 
+> [!tip] In plain words
+> Multiplying by the well-chosen $\mu$ turns the left side into the derivative of one single product, $\mu y$. Its rate of change is then known at every moment, so undoing one derivative is enough to find $y$.
+
 Integrating ([[Integral]]) and dividing by $\mu > 0$:
 
 $$y(t) = e^{-P(t)}\left(\int e^{P(t)}q(t)\,dt + C\right).$$
+
+> [!tip] In plain words
+> Multiply the input by the factor $e^{P(t)}$ and add it up over time (∫), add a constant $C$ that the starting value will fix, then divide by the factor. This last division is the $e^{-P(t)}$ in front.
 
 Recipe: (1) put the equation in standard form, coefficient of $y'$ equal to 1; (2) compute $\mu = e^{\int p}$ (any antiderivative works); (3) integrate $\mu q$; (4) divide by $\mu$; (5) fix $C$ with $y(t_0)$.[^os45]
 
@@ -88,6 +97,9 @@ Superposition fails for nonlinear equations: the sum of two logistic curves is n
 For constant $p = \gamma$ and $q = k$, $\mu = e^{\gamma t}$ and
 
 $$m' + \gamma m = k \quad\Longrightarrow\quad m(t) = m^* + (m_0 - m^*)e^{-\gamma t}, \qquad m^* = \frac{k}{\gamma}.$$
+
+> [!tip] In plain words
+> The level starts at $m_0$ and closes its gap to the final value $m^*$, fast at first, then more and more slowly. With $k = 10$ and $\gamma = 2$, it settles at 5, whatever the start.
 
 | Quantity | Set by | Meaning |
 |---|---|---|
@@ -108,6 +120,9 @@ For constant $\gamma$ and any input $q(t)$, the integrating factor gives
 
 $$m(t) = m_0e^{-\gamma t} + \int_0^t e^{-\gamma(t - s)}\,q(s)\,ds.$$
 
+> [!tip] In plain words
+> Two parts to add: what is left of the starting stock, and what is left of everything made since (∫ adds up all past moments). Old production counts little. With $\gamma = 0.1$ per hour, molecules made 10 hours ago count for 37 %.
+
 Reading: the $q(s)\,ds$ molecules made around time $s$ each survive to $t$ with probability $e^{-\gamma(t - s)}$ (first-order decay has exponential lifetimes, [[Exponential Distribution]]). The level today is the sum of past production weighted by survival: recent production counts fully, production older than a few $1/\gamma$ is forgotten.
 
 ## Advanced (L3)
@@ -118,17 +133,26 @@ Reading: the $q(s)\,ds$ molecules made around time $s$ each survive to $t$ with 
 
 $$c' = \frac{n'}{V} - \frac{n V'}{V^2} = \frac{k}{V} - (\gamma + \mu)\,c.$$
 
+> [!tip] In plain words
+> A concentration falls for two reasons: molecules are destroyed, and the cell grows, so the same molecules fill more space. The two rates add up. With $\gamma = 0.1$ and $\mu = 0.4$ per hour, the total removal rate is 0.5 per hour.
+
 The effective removal rate is $\gamma + \mu$. For a stable protein ($\gamma \ll \mu$), dilution dominates and the response time is about one doubling time $\ln 2/\mu$ (Exercise 4).
 
 **A two-stage cascade.** A protein translated from the mRNA above, $p' + \alpha p = \beta m(t)$, is again linear, with the mRNA as input. After induction from zero ($m_0 = p_0 = 0$, $\alpha \neq \gamma$):
 
 $$p(t) = p^*\left[1 - \frac{\alpha e^{-\gamma t} - \gamma e^{-\alpha t}}{\alpha - \gamma}\right], \qquad p^* = \frac{\beta k}{\gamma\alpha}.$$
 
+> [!tip] In plain words
+> The protein climbs from zero to its final level $p^*$, and the bracket says what fraction of the way is done: 0 at the start, close to 1 once both decays have had time to act. The slower decay sets the pace.
+
 The protein starts with zero slope (no mRNA yet) and lags both its own decay time and that of its mRNA (Exercise 5).
 
 **Rhythmic input.** For $m' + \gamma m = k_0 + k_1\cos\omega t$, try $m_p = k_0/\gamma + \operatorname{Re}(Ce^{i\omega t})$: $(i\omega + \gamma)C = k_1$, so
 
 $$m_p(t) = \frac{k_0}{\gamma} + \frac{k_1}{\sqrt{\gamma^2 + \omega^2}}\cos(\omega t - \varphi), \qquad \tan\varphi = \frac{\omega}{\gamma}.$$
+
+> [!tip] In plain words
+> The input goes up and down like a wave. The level follows at the same rhythm around its average $k_0/\gamma$, but late and with softened swings. The faster the rhythm $\omega$ compared with the decay $\gamma$, the smaller the swings.
 
 Every solution converges to $m_p$ (the homogeneous part decays). Compared with an instantly equilibrating molecule (amplitude $k_1/\gamma$), the relative amplitude is $\gamma/\sqrt{\gamma^2 + \omega^2}$ and the delay is $\varphi/\omega$. For a 24 h rhythm ($\omega = 2\pi/24$ h⁻¹): half-life 1 h gives relative amplitude 0.935 and delay 1.38 h; 9 h gives 0.282 and 4.91 h; 46 h gives 0.057 and 5.78 h. Stable transcripts flatten a transcriptional rhythm and delay it by up to a quarter period (6 h).
 
@@ -138,6 +162,9 @@ Every solution converges to $m_p$ (the homogeneous part decays). Compared with a
 
 $$u' = \alpha - \beta u, \qquad s' = \beta u - \gamma s.$$
 
+> [!tip] In plain words
+> Splicing takes $\beta u$ out of the unspliced pool and puts it into the spliced pool, so the term appears twice with opposite signs. If more arrives than is degraded, $s'$ is positive: spliced mRNA is rising. The prime means "how fast it changes".
+
 This is the two-stage cascade above with $u$ in the role of the mRNA and $s$ in that of the protein. At steady state $u^* = \alpha/\beta$ and $s^* = \alpha/\gamma$, so $u^* = (\gamma/\beta)\,s^*$: cells at equilibrium lie on a line through the origin in the $(s, u)$ plane. The velocity $v = s' = \beta u - \gamma s$ is positive for a cell above that line (more unspliced RNA than equilibrium predicts: the gene is being induced) and negative below it (being repressed). Unspliced reads, 15-25 % of the reads in the protocols the authors examined, make this estimable from a single snapshot, and combining genes extrapolates each cell's expression a few hours ahead.[^lamanno] The inference rests on the model's assumptions (rates constant per gene and shared across the cells compared), which is where its known failures come from ([[RNA Velocity]], [[Single-Cell RNA Sequencing]]).
 
 ## Mathematical representation
@@ -145,6 +172,9 @@ This is the two-stage cascade above with $u$ in the role of the mRNA and $s$ in 
 Let $p, q$ be continuous on an interval $I$, $t_0 \in I$, $y_0 \in \mathbb{R}$, and $P(t) = \int_{t_0}^{t}p(s)\,ds$. The unique solution of $y' + p(t)y = q(t)$, $y(t_0) = y_0$ on $I$ is
 
 $$y(t) = e^{-P(t)}\left(y_0 + \int_{t_0}^{t}e^{P(s)}q(s)\,ds\right).$$
+
+> [!tip] In plain words
+> Start from $y_0$, add up all the input received since $t_0$, each bit with its own weight, then multiply by $e^{-P(t)}$. At time $t_0$, nothing has been added yet and this factor is 1, so $y$ is exactly $y_0$.
 
 With $L[y] = y' + p\,y$, the solution set of $L[y] = q$ is the affine set $y_p + \{Ce^{-P} : C \in \mathbb{R}\}$. For constant $p = \gamma$ and $t_0 = 0$ the formula is the convolution $y = y_0e^{-\gamma t} + (G * q)(t)$ with kernel $G(t) = e^{-\gamma t}$, $t \geq 0$: the response to a unit impulse of production.
 

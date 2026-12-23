@@ -104,8 +104,15 @@ sources:
 $$n(L) = \begin{cases} 0 & L < c \\ 1 + \left\lfloor \dfrac{L - c}{R} \right\rfloor & L \ge c \end{cases}$$
 nucleosomes: $n = 0$ is a nucleosome-free fragment. This is a toy rule; analysis tools choose their own length thresholds.
 
+> [!tip] In plain words
+> Below the length of one core, count none. From there, count one, plus one more for each full repeat $R$ that fits in the remaining length: the half brackets mean "round down". With $c = 146$ and $R = 200$, a 400 bp fragment counts 2.
+
 **Site exposure.** Let a buried site be wrapped (W) or exposed (E), with unwrapping free energy $\Delta G$ (in units of $k_B T$), and let a factor at concentration $C$ with dissociation constant $K_d$ bind only E. With $x = C/K_d$ and the [[Boltzmann Distribution|Boltzmann weights]] $1$ (W), $K = e^{-\Delta G}$ (E) and $Kx$ (E with factor bound):
 $$p_{\text{exp}} = \frac{K}{1 + K} = \frac{1}{1 + e^{\Delta G}}, \qquad \theta = \frac{Kx}{1 + K + Kx} = \frac{p_{\text{exp}}\, x}{1 + p_{\text{exp}}\, x}.$$
+
+> [!tip] In plain words
+> Without the factor, the site is open only a fraction $p_{\text{exp}}$ of the time. The usual occupancy curve applies, with $x$ scaled down by that fraction: a site open 1 % of the time needs 100 times more factor for the same occupancy.
+
 The nucleosome acts as if it divided the factor's affinity by $1/p_{\text{exp}}$.
 
 ## Computational representation

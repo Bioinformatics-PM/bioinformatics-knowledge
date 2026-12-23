@@ -78,6 +78,9 @@ $$M = \log_2 \frac{y}{x}, \qquad A = \frac{\log_2 x + \log_2 y}{2},$$
 
 the log ratio against the mean log level: a 45° rotation of panel A (up to axis scaling) that turns the identity line into the horizontal line $M = 0$ and makes fold changes readable on the vertical axis.[^holmes] Both panels show the same 600 genes.
 
+> [!tip] In plain words
+> $M$ counts how many doublings separate $y$ from $x$, and $A$ is their average level, also counted in doublings. With $x = 4$ and $y = 16$: $M = 2$, since 16 is 4 doubled twice, and $A = 3$.
+
 ### Overplotting
 
 With 20,000 genes, points pile up and the densest regions look no darker than sparse ones. Use small points with transparency (as in the figure), two-dimensional binning (counting points per hexagon or square and coloring by count) or density contours.
@@ -89,6 +92,9 @@ With 20,000 genes, points pile up and the densest regions look no darker than sp
 Panel B narrows from left to right even though both replicates come from the same library. If a gene has expected count $\mu$ in each replicate and the counts vary like Poisson variables (reads sampled at random, as `random.choices` does below), the delta method gives $\operatorname{Var}(\log_2 X) \approx 1/(\mu (\ln 2)^2)$, and for the difference of two independent replicates
 
 $$\operatorname{sd}(M) \approx \frac{\sqrt{2/\mu}}{\ln 2}.$$
+
+> [!tip] In plain words
+> The typical spread of the log ratio when nothing differs but the luck of counting. It falls with the square root of the expected count $\mu$: four times more reads cut it in half. Dividing by $\ln 2$ converts to powers of 2.
 
 The prediction is 0.72 at $\mu = 8$ ($A \approx 3$), 0.18 at $\mu = 128$ ($A \approx 7$) and 0.045 at $\mu = 2048$ ($A \approx 11$); the simulation below gives 0.70, 0.20 and 0.047 in the corresponding bins. A twofold difference ($M = 1$) is therefore ordinary for a gene with a handful of reads and exceptional for a gene with thousands. Biological replicates add their own variation on top, which is why count models for differential expression include an extra dispersion term (Exercise 3).[^holmes]
 

@@ -55,11 +55,17 @@ Let $f$ be continuous on $[a, b]$.[^os1][^mit]
 
 $$\int_0^2 x^2\,dx = \left[\frac{x^3}{3}\right]_0^2 = \frac{8}{3}, \qquad \int_0^{12} e^{-0.25t}\,dt = \left[-4 e^{-0.25t}\right]_0^{12} = 4\,(1 - e^{-3}) \approx 3.80 .$$
 
+> [!tip] In plain words
+> The square brackets mean "value at the top number minus value at the bottom one". Each answer is an area: the second curve starts at height 1 and fades over 12 units, covering as much as a rectangle 1 high and 3.80 wide.
+
 The constant $C$ of the antiderivative cancels in the subtraction, which is why any antiderivative works.[^os1]
 
 **Part 1: the accumulation function.** $G(x) = \int_a^x f$ is the area from $a$ up to a moving right edge. Moving the edge from $x$ to $x + h$ adds a thin strip of width $h$ and height close to $f(x)$, so
 
 $$\frac{G(x + h) - G(x)}{h} \approx f(x) \quad\Longrightarrow\quad G'(x) = f(x).$$
+
+> [!tip] In plain words
+> Think of a tank: $f$ is the flow of the tap, $G$ the water collected so far. At any moment, the amount grows exactly as fast as the water flows in. The ratio on the left measures this over a short time $h$.
 
 The rate at which area accumulates equals the height of the curve at the edge.
 
@@ -77,11 +83,17 @@ $$F(t) = \int_0^t \lambda e^{-\lambda s}\,ds = \left[-e^{-\lambda s}\right]_0^t 
 
 and Part 1 confirms $F'(t) = \lambda e^{-\lambda t} = f(t)$ (Worked example).
 
+> [!tip] In plain words
+> $F(t)$ is the chance that a molecule is already gone at time $t$, found by adding up the density from 0 to $t$. It starts at 0 and climbs toward 1, fast at first, then more and more slowly.
+
 ## Deeper (L2)
 
 **Variable limits.** Combining Part 1 with the chain rule, for differentiable $u$ and $v$:
 
 $$\frac{d}{dx} \int_{v(x)}^{u(x)} f(t)\,dt = f\big(u(x)\big)\,u'(x) - f\big(v(x)\big)\,v'(x).$$
+
+> [!tip] In plain words
+> The area can change at both edges, which move at speeds $u'$ and $v'$. A right edge moving to the right adds strips as tall as the curve there, and a left edge moving to the right removes some: gain minus loss.
 
 This is how the density of a transformed variable is obtained from its CDF: if $Y = e^X$, then $F_Y(y) = F_X(\ln y)$ and $f_Y(y) = f_X(\ln y) / y$ ([[Integration by Substitution]], [[Transformation of Random Variables]]).
 

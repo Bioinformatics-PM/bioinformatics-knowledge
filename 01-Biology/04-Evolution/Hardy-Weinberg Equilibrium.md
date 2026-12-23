@@ -115,6 +115,8 @@ Estimate $\hat p$ by gene counting, compute the expected counts $n\hat p^2$, $2n
 - **Exact distribution.** For $n$ individuals carrying $n_a$ copies of the minor allele, the number of heterozygotes $n_{Aa}$ has the same parity as $n_a$, and under Hardy-Weinberg proportions[^wigginton]
 $$P(n_{Aa} \mid n, n_a) = \frac{n!}{n_{AA}!\,n_{Aa}!\,n_{aa}!}\; 2^{n_{Aa}}\; \frac{n_a!\,(2n - n_a)!}{(2n)!},$$
 with $n_{aa} = (n_a - n_{Aa})/2$ and $n_{AA} = n - n_{Aa} - n_{aa}$. The exact p-value is the sum of $P(k \mid n, n_a)$ over all heterozygote counts $k$ with $P(k \mid n, n_a) \le P(n_{Aa}^{\text{obs}} \mid n, n_a)$.[^wigginton]
+  > [!tip] In plain words
+  > Put all allele copies in a bag, shuffle, and deal them out in pairs. This is the chance of getting exactly that many heterozygotes. The exclamation mark multiplies all whole numbers up to $n$; the power of 2 counts Aa and aA separately.
 - **Heterozygote deficit.** $\hat F = 1 - n_{Aa}/(2n\hat p\hat q)$ is 0 at equilibrium, positive for a deficit and negative for an excess ([[Inbreeding]]).
 
 ## Computational representation

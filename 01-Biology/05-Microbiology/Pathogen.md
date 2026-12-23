@@ -116,18 +116,26 @@ A simple, standard model of infection assumes each organism in the inoculum acts
 
 $$P(\text{infection} \mid d) = 1 - e^{-r d}.$$
 
+> [!tip] In plain words
+> The chance that at least one organism gets through is 1 minus the chance that all fail. When $r d$ equals 1, that is about 63 %. For small doses the risk is nearly proportional to the dose; for large ones it levels off near 100 %.
+
 This is the exponential dose-response model. Two consequences:
 
 - **There is no threshold.** Any dose has a non-zero probability of infecting, which is why "a few organisms" can suffice for a highly virulent agent.
 - **The median infectious dose** follows from $P = 1/2$:
 $$\mathrm{ID}_{50} = \frac{\ln 2}{r},$$
 so virulence in this model is one parameter, and comparing two organisms means comparing their $r$.
+  > [!tip] In plain words
+  > The dose that infects half of the exposed hosts. As ln 2 is about 0.69, a 1 in 1,000 chance per organism gives a dose of about 690 organisms. An organism ten times better at establishing itself needs ten times fewer.
 
-Given $k_i$ infected hosts out of $n_i$ exposed at dose $d_i$, the log-likelihood of $r$ is
+Given $k_i$ infected hosts out of $n_i$ exposed at dose $d_i$, the log-likelihood of $r$ is, up to a constant that does not depend on $r$,
 
 $$\ell(r) = \sum_i \left[ k_i \ln\!\left(1 - e^{-r d_i}\right) - (n_i - k_i)\, r d_i \right],$$
 
 maximized numerically (Computational representation). The model is deliberately minimal: it ignores interaction between organisms, host heterogeneity and the route of entry, all of which real data show to matter.
+
+> [!tip] In plain words
+> A score for how well a given $r$ explains the experiment. Each infected host adds the logarithm of its chance of infection, each spared host the logarithm of its chance of escape, which is $-r d_i$. The best $r$ has the highest total.
 
 ## Computational representation
 

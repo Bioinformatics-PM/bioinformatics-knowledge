@@ -110,9 +110,13 @@ Summaries of a process are functions of the index: the **mean function** $m(t) =
 - **Chain rule** for a discrete-index, discrete-state path:
 $$P(X_1 = x_1, \dots, X_n = x_n) = P(X_1 = x_1)\prod_{t=2}^{n} P(X_t = x_t \mid X_1 = x_1, \dots, X_{t-1} = x_{t-1}).$$
 Independence replaces each factor by $P(X_t = x_t)$; the Markov property by $P(X_t = x_t \mid X_{t-1} = x_{t-1})$.
+  > [!tip] In plain words
+  > Build the chance of a whole path one value at a time: the chance of the first value, times the chance of each next value given everything before it (Π means "multiply"). This holds for any process, but each factor may need the entire past.
 - **Wright-Fisher as a process.** With $X_t$ copies of an allele among $2N$ and $p_t = X_t/2N$, $q_t = 1 - p_t$: $X_{t+1} \mid X_t \sim \mathrm{Bin}(2N, p_t)$.[^hartl] Hence $E[p_{t+1} \mid p_t] = p_t$ and $E[p_{t+1}^2 \mid p_t] = p_t^2 + p_tq_t/2N$, so $E[p_{t+1}q_{t+1} \mid p_t] = p_tq_t\,(1 - \tfrac{1}{2N})$. Taking expectations and iterating:
 $$m(t) = E[p_t] = p_0, \qquad v(t) = \operatorname{Var}(p_t) = p_0q_0\left[1 - \left(1 - \tfrac{1}{2N}\right)^t\right] \xrightarrow[t \to \infty]{} p_0q_0,$$
 the variance of a variable equal to 1 with probability $p_0$ and 0 otherwise: in the limit, each population has fixed or lost the allele.
+  > [!tip] In plain words
+  > Averaged over many populations, the allele frequency stays at $p_0$. But the populations drift apart: the variance starts at 0, rises, and levels off at $p_0 q_0$. With $p_0 = 0.5$, that ceiling is 0.25. A small $N$ gets there faster.
 
 ## Computational representation
 

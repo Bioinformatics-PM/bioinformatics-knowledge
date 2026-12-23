@@ -114,15 +114,25 @@ Let $s_1, \dots, s_t$ be the sequences, $a = (a_1, \dots, a_t)$ the chosen start
 **Combinatorial score.** With $c_{i,b}(a)$ the count of base $b$ in column $i$ of the motif matrix,
 $$\mathrm{Score}(a) = \sum_{i=1}^{k} \Big( t - \max_b c_{i,b}(a) \Big), \qquad \text{consensus}_i = \arg\max_b c_{i,b}(a).$$
 
+> [!tip] In plain words
+> In each column, find the most common base: it goes into the consensus, and every other letter counts as one mismatch. Add up over the $k$ columns. With 10 sequences, a column of 7 A, 2 G and 1 T adds 3.
+
 **Profile.** $p_{i,b} = (c_{i,b} + \beta)/(t + 4\beta)$ with pseudocount $\beta$, and $\Pr(x \mid p) = \prod_{i=1}^{k} p_{i, x_i}$.
 
 **Gibbs step.** Choose $j$ uniformly; build $p^{(-j)}$ from the sites of all sequences except $j$; draw
 $$P(a_j = m) = \frac{\Pr\big(s_j[m .. m+k-1] \mid p^{(-j)}\big)}{\sum_{m'} \Pr\big(s_j[m' .. m'+k-1] \mid p^{(-j)}\big)}.$$
+
+> [!tip] In plain words
+> Score every possible start in the sequence by its resemblance to the motif built from the other sequences, then draw one at random in proportion to these scores. Good places are chosen often but not always, which helps the search out of dead ends.
+
 (With a non-uniform background $q$, the probabilities are divided by $\prod_i q_{x_i}$, a likelihood ratio.)
 
 **EM, one occurrence per sequence.** With a uniform background, the E-step computes the posterior of each start,
 $$Z_{j,m} = \frac{\Pr(s_j[m .. m+k-1] \mid p) / 4^{-k}}{\sum_{m'} \Pr(s_j[m' .. m'+k-1] \mid p) / 4^{-k}},$$
 and the M-step sets $p_{i,b} \propto \beta + \sum_{j,m} Z_{j,m}\, \mathbb{1}[s_j[m + i - 1] = b]$. The log-likelihood ratio against pure background, $\sum_j \log \big( \frac{1}{L - k + 1} \sum_m \Pr(s_j[m..] \mid p) / 4^{-k} \big)$, does not decrease from one iteration to the next.
+
+> [!tip] In plain words
+> For each possible start, measure how much better the motif explains these $k$ letters than chance does, then divide by the total over all starts to get shares. With values 6, 3 and 1, the shares are 60 %, 30 % and 10 %.
 
 ## Computational representation
 

@@ -53,6 +53,9 @@ $$\operatorname{Cov}(X, Y) = E\big[(X - \mu_X)(Y - \mu_Y)\big] = E[XY] - E[X]\,E
 
 and the **correlation** is $\operatorname{Corr}(X, Y) = \rho = \dfrac{\operatorname{Cov}(X, Y)}{\sigma_X\,\sigma_Y}$, which always lies in $[-1, 1]$. $\operatorname{Cov}(X, X) = \operatorname{Var}(X)$. Independent variables have covariance 0, but zero covariance does not imply independence.[^blitz7][^1805-7] For the descriptive version computed from paired data, $r$, see [[Correlation]].
 
+> [!tip] In plain words
+> Multiply how far $X$ is from its mean by how far $Y$ is from its own: positive when both are on the same side, negative otherwise. Then average. The shortcut gives the same number: the average product minus the product of the averages.
+
 ## Why it matters
 
 - **Co-expression.** Genes whose expression levels rise and fall together across samples have a positive correlation; Stuart and colleagues linked gene pairs co-expressed across 3,182 microarrays from humans, flies, worms and yeast and found 22,163 such relationships conserved across evolution, which they used as evidence of shared function ([[Gene Co-Expression Network]]).[^stuart]
@@ -69,6 +72,9 @@ Take the invented haplotype table of [[Joint Distribution]] and let $X = 1$ if a
 $$\operatorname{Cov}(X, Y) = 0.40 - 0.5 \times 0.6 = 0.10 = D, \qquad \rho = \frac{0.10}{\sqrt{0.5 \times 0.5 \times 0.6 \times 0.4}} = 0.408,$$
 
 using the Bernoulli variances $p(1-p)$ ([[Bernoulli Distribution]]). In general $\operatorname{Cov}(I_A, I_B) = P(A \cap B) - P(A)P(B)$ for indicators: covariance is the departure of a joint probability from the product of the marginals.
+
+> [!tip] In plain words
+> If the two alleles were unrelated, they would be found together with chance $0.5 \times 0.6 = 0.30$. They are together 0.40 of the time, so the excess is 0.10. Dividing by the two standard deviations puts it on a scale from $-1$ to 1.
 
 ### Rules
 
@@ -87,6 +93,9 @@ All follow from the definition and linearity of expectation ([[Expected Value]])
 Expanding $(X + Y - \mu_X - \mu_Y)^2$:
 
 $$\operatorname{Var}(X \pm Y) = \operatorname{Var}(X) + \operatorname{Var}(Y) \pm 2\operatorname{Cov}(X, Y), \qquad \operatorname{Var}\Big(\sum_i X_i\Big) = \sum_i \operatorname{Var}(X_i) + 2\sum_{i<j}\operatorname{Cov}(X_i, X_j).$$
+
+> [!tip] In plain words
+> With variances 4 and 9 and a covariance of 2, the sum has variance $4 + 9 + 4 = 17$ and the difference $4 + 9 - 4 = 9$. For many variables, add all the variances, then twice the covariance of each pair.
 
 Positive covariance inflates the variance of a sum and deflates that of a difference.[^blitz7][^1805-7] This is why paired designs work: a tumour and its matched normal tissue share the patient's background, so their measurements covary, and the difference between them is much less variable than the difference between unrelated samples (Exercise 4). The same formula gave the exact variance of overlapping k-mer counts in [[Variance]].
 
@@ -111,6 +120,9 @@ If $X$ is symmetric about 0 and $Y = X^2$, then $\operatorname{Cov}(X, Y) = E[X^
 Conditioning on a third variable $Z$ splits a covariance into a within-group and a between-group part, the **law of total covariance**:
 
 $$\operatorname{Cov}(X, Y) = E\big[\operatorname{Cov}(X, Y \mid Z)\big] + \operatorname{Cov}\big(E[X \mid Z],\ E[Y \mid Z]\big).$$
+
+> [!tip] In plain words
+> First part: inside each group, how $X$ and $Y$ move together, averaged over the groups. Second part: whether the groups with a high average of $X$ also have a high average of $Y$. The two parts can have opposite signs, and the total mixes them.
 
 Two genes that are independent within each tissue, but both higher in one tissue, are strongly correlated in a data set that mixes tissues (Worked example). The same happens with batches, sex, or cell-type composition: a co-expression network built without accounting for them partly shows these groupings rather than regulation ([[Confounding]], [[Batch Effect]], [[Conditional Expectation]]).
 

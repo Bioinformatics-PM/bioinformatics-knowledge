@@ -127,6 +127,8 @@ The position of the centromere is one of the features used to identify chromosom
 - The **centromere** is an interval $[a, b]$ of $C_i$. The arms are $p = [1, a-1]$ and $q = [b+1, L_i]$, with lengths $\ell_p = a - 1$ and $\ell_q = L_i - b$. By convention $\ell_p \le \ell_q$. The **centromeric index** is
 $$\mathrm{CI} = \frac{\ell_p}{\ell_p + \ell_q} \in \left[0, \tfrac{1}{2}\right],$$
 close to $\tfrac12$ when the centromere is central and close to 0 for an acrocentric chromosome.
+  > [!tip] In plain words
+  > The length of the short arm divided by the length of both arms. Arms of 40 and 60 give 0.4. Because $\ell_p$ is the shorter arm, the result cannot exceed one half.
 - A **circular** chromosome of length $L$ has positions in $\mathbb{Z}/L\mathbb{Z}$: an interval may wrap around the origin, e.g. $[L - 99, L] \cup [1, 100]$ for a 200 bp feature crossing position 1.
 - A diploid human cell contains the multiset $\{1, 1, 2, 2, \dots, 22, 22\} \cup \{X, X\}$ or $\{X, Y\}$: $2 \times 22 + 2 = 46$ chromosomes.
 

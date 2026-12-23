@@ -47,6 +47,9 @@ $$f'(a) = \lim_{h \to 0} \frac{f(a + h) - f(a)}{h},$$
 
 when this limit exists; $f$ is then **differentiable** at $a$. The fraction is the slope of the secant line through $(a, f(a))$ and $(a + h, f(a + h))$; its limit is the slope of the **tangent line** at $a$. The function $x \mapsto f'(x)$ is the derivative of $f$, also written $\frac{dy}{dx}$ or $\frac{df}{dx}$; a time derivative is often written $\dot x = \frac{dx}{dt}$.[^calc1][^1801]
 
+> [!tip] In plain words
+> Take a small step $h$, see how much the function changes, and divide by $h$: this is the change per unit of step. Then let the step shrink toward zero. The value the ratio settles on is the slope at that exact point.
+
 ## Why it matters
 
 - **Rates are the language of models.** Growth ($dN/dt$), reaction velocity ($d[P]/dt$), mRNA production and decay ($dm/dt$): an [[Ordinary Differential Equation]] is a statement about a derivative.
@@ -88,6 +91,9 @@ $$f'(c) = \frac{f(b) - f(a)}{b - a}:$$
 
 the average rate is attained as an instantaneous rate somewhere.[^calc1] Consequences: $f' > 0$ on an interval implies $f$ strictly increasing; $f' = 0$ implies $f$ constant, which is why two antiderivatives differ by a constant ([[Antiderivative]]); $|f'| \le M$ implies $|f(x) - f(y)| \le M|x - y|$, the bound used to certify root searches in [[Continuity#Advanced (L3)]].
 
+> [!tip] In plain words
+> A trip of 120 km in 2 hours has an average speed of 60 km/h, and at some moment the speedometer showed exactly 60. The same holds for a smooth curve: somewhere, its own slope equals the average slope between the two ends.
+
 **Specific rates are slopes on a log scale.** By the chain rule ([[Differentiation Rules]]), $\frac{d}{dt}\ln N(t) = \frac{N'(t)}{N(t)}$. The per-capita growth rate is the slope of $\ln N$ against $t$: exponential growth is a straight line on a log plot, with slope $r$ ([[Logarithm]]). This is how growth rates are read from optical-density curves (Exercise 5).
 
 ## Advanced (L3)
@@ -97,6 +103,9 @@ the average rate is attained as an instantaneous rate somewhere.[^calc1] Consequ
 $$\frac{f(x + h) - f(x)}{h} = f'(x) + \frac{h}{2}f''(\xi), \qquad \frac{f(x + h) - f(x - h)}{2h} = f'(x) + \frac{h^2}{6}f'''(\eta),$$
 
 for some $\xi, \eta$ near $x$: the forward difference has error of order $h$, the central difference of order $h^2$. But $f$ is computed with a relative error near machine epsilon $\varepsilon \approx 2.2 \times 10^{-16}$, and dividing that by $h$ adds a rounding error of order $\varepsilon|f|/h$ that grows as $h$ shrinks ([[Rounding Error]]). Balancing the two puts the best $h$ near $\sqrt{\varepsilon} \approx 10^{-8}$ for the forward difference and near $\varepsilon^{1/3} \approx 10^{-5}$ for the central one, as the table below shows.
+
+> [!tip] In plain words
+> Each ratio gives the true slope plus an error. Stepping forward only, the error shrinks like $h$. Stepping equally on both sides cancels the main error, and the rest shrinks like $h^2$: rounding aside, a step 10 times smaller gives about 100 times less error.
 
 **Derivatives of noisy data.** If each measurement carries independent noise of standard deviation $\sigma$, the difference of two measurements has standard deviation $\sqrt 2\,\sigma$ ([[Variance]]), so a forward difference over a step $h$ carries noise $\sqrt 2\,\sigma/h$: the finer the time grid, the noisier the estimated rate. Rates from noisy time courses are therefore estimated by fitting a line to several points (for example $\ln$ OD over a window, [[Linear Regression]]) or a model, not by differencing neighbouring points.
 

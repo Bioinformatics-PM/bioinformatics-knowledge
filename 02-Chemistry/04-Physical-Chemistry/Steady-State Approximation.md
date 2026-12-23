@@ -49,6 +49,9 @@ A **reaction mechanism** is a sequence of elementary steps; an **intermediate** 
 
 $$\frac{d[\mathrm{I}]}{dt} \approx 0.$$
 
+> [!tip] In plain words
+> The left side is how fast the amount of intermediate changes. Close to zero does not mean that nothing happens: the intermediate is made and used up at almost the same rate, like a sink with the tap running and the drain open.
+
 The resulting algebraic equation gives [I] in terms of reactants, and substituting it into the rate of product formation gives the rate law of the mechanism. Briggs and Haldane applied it to an enzyme-substrate complex in 1925, the derivation of [[Michaelis-Menten Kinetics]] used today.[^briggs]
 
 ## Why it matters
@@ -73,6 +76,9 @@ The resulting algebraic equation gives [I] in terms of reactants, and substituti
 
 $$[\mathrm{I}](t) = [\mathrm{A}]_0\,\frac{k_1}{k_2 - k_1}\left(e^{-k_1 t} - e^{-k_2 t}\right).$$
 
+> [!tip] In plain words
+> The amount of I is a difference between two fading curves, both starting at 1, so it starts at zero. It rises while A supplies it, reaches a peak, then dies away as the supply runs out. A faster second step keeps the peak low.
+
 The SSA gives $k_1[\mathrm{A}] = k_2[\mathrm{I}]$, so $[\mathrm{I}]_{ss} = k_1[\mathrm{A}]/k_2$ and $d[\mathrm{P}]/dt = k_1[\mathrm{A}]$: the product forms at the rate of the first step. Dividing the two expressions, $[\mathrm{I}]/[\mathrm{I}]_{ss} = \frac{k_2}{k_2 - k_1}\big(1 - e^{-(k_2 - k_1)t}\big)$: after a transient of a few $1/k_2$, the ratio settles at $1 + k_1/(k_2 - k_1)$. The approximation needs $k_2 \gg k_1$, an intermediate destroyed much faster than it is made, hence present at low concentration.
 
 ![[steady-state-intermediate-transient.svg]]
@@ -80,6 +86,9 @@ The SSA gives $k_1[\mathrm{A}] = k_2[\mathrm{I}]$, so $[\mathrm{I}]_{ss} = k_1[\
 **A reversible first step.** For $\mathrm{A} + \mathrm{B} \underset{k_{-1}}{\overset{k_1}{\rightleftharpoons}} \mathrm{I} \xrightarrow{k_2} \mathrm{P}$, setting $k_1[\mathrm{A}][\mathrm{B}] - (k_{-1} + k_2)[\mathrm{I}] = 0$ gives
 
 $$v = k_2[\mathrm{I}] = \frac{k_1 k_2}{k_{-1} + k_2}\,[\mathrm{A}][\mathrm{B}].$$
+
+> [!tip] In plain words
+> I forms at a rate set by $k_1$, then either falls back or goes on to P. The fraction contains the share that goes on, $k_2$ over the sum: with $k_2 = 1$ and $k_{-1} = 9$, one in ten. The rest returns to A and B.
 
 Its two limits are the shortcuts taught in general chemistry:[^chem12]
 
@@ -94,6 +103,9 @@ The steady-state law contains both and interpolates between them, so it is the s
 
 $$v_0 = \frac{k_{cat}[\mathrm{E}]_T[\mathrm{S}]}{K_M + [\mathrm{S}]}, \qquad K_M = \frac{k_{-1} + k_{cat}}{k_1}.$$
 
+> [!tip] In plain words
+> The speed is the total enzyme, times its pace $k_{cat}$, times the share that is busy. $K_M$ compares the ways out of the complex (top) with the way in (bottom): the larger it is, the more substrate it takes to keep the enzyme busy.
+
 Michaelis and Menten (1913) had instead assumed that ES is in rapid equilibrium with E and S;[^mm1913] Briggs and Haldane (1925) replaced this with the steady state of the complex.[^briggs][^berg] The two agree when $k_{cat} \ll k_{-1}$, the pre-equilibrium limit, where $K_M$ reduces to the dissociation constant $K_S = k_{-1}/k_1$. In general $K_M = K_S + k_{cat}/k_1 \geq K_S$: reading $K_M$ as an affinity is only safe in that limit.
 
 ## Advanced (L3)
@@ -102,7 +114,10 @@ Michaelis and Menten (1913) had instead assumed that ES is in rapid equilibrium 
 
 $$\frac{t_c}{t_s} = \frac{k_{cat}[\mathrm{E}]_T}{k_1([\mathrm{S}]_0 + K_M)^2} \leq \frac{[\mathrm{E}]_T}{[\mathrm{S}]_0 + K_M},$$
 
-using $k_{cat} \leq k_1 K_M$ (from the definition of $K_M$). The SSA is accurate when $[\mathrm{E}]_T \ll [\mathrm{S}]_0 + K_M$: scarce enzyme, or substrate far below saturation. Murray treats the same problem as a singular perturbation in the small parameter $\varepsilon = e_0/s_0$, initial enzyme over initial substrate, with a fast inner solution (the transient) matched to a slow outer one (the steady state).[^murray] The numerical test below shows the reduction failing when the criterion is violated.
+using $k_{cat} \leq k_1 K_M$ (from the definition of $K_M$). The SSA is accurate when $[\mathrm{E}]_T \ll [\mathrm{S}]_0 + K_M$: enzyme scarce compared with the substrate, or at least with $K_M$. Murray treats the same problem as a singular perturbation in the small parameter $\varepsilon = e_0/s_0$, initial enzyme over initial substrate, with a fast inner solution (the transient) matched to a slow outer one (the steady state).[^murray] The numerical test below shows the reduction failing when the criterion is violated.
+
+> [!tip] In plain words
+> Two clocks are compared: how long the complex takes to settle, and how long the substrate lasts. If the first is much shorter, the approximation is good. With 1 of enzyme for 100 of $[\mathrm{S}]_0 + K_M$, the ratio is at most 1 %.
 
 **Steady state is not equilibrium.** At equilibrium every step has zero net flux ([[Chemical Equilibrium]]). In a steady state the intermediate's concentration is constant **because** a nonzero net flux passes through it, in from A and out to P. Living cells are full of such states ([[Nonequilibrium Steady State]]).
 
@@ -115,6 +130,9 @@ A model with slow variables $\mathbf{x}$ and fast variables $\mathbf{y}$ (the in
 $$\frac{d\mathbf{x}}{dt} = \mathbf{f}(\mathbf{x}, \mathbf{y}), \qquad \frac{d\mathbf{y}}{dt} = \mathbf{g}(\mathbf{x}, \mathbf{y}),$$
 
 where $\mathbf{y}$ relaxes much faster than $\mathbf{x}$ changes. The SSA solves $\mathbf{g}(\mathbf{x}, \mathbf{y}) = \mathbf{0}$ for $\mathbf{y} = \mathbf{h}(\mathbf{x})$ (the slow manifold) and keeps the reduced system $d\mathbf{x}/dt = \mathbf{f}(\mathbf{x}, \mathbf{h}(\mathbf{x}))$: fewer variables, no fast time scale.
+
+> [!tip] In plain words
+> Slow quantities $\mathbf{x}$ and fast ones $\mathbf{y}$ each change at a speed that depends on both. Picture a person walking a lively dog: wherever the person is, the dog quickly settles into place around them, so following the person is enough to describe both.
 
 | Mechanism | Steady-state rate law |
 |---|---|

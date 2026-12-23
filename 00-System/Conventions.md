@@ -155,11 +155,18 @@ A concept is written **once**, deepening level by level, instead of one note per
 | `> [!success]-` | Solution, **folded** by default (`-`) so you try first |
 | `> [!warning]` | Misconception, pitfall, or model limitation |
 | `> [!tip]` | Study advice, mnemonic |
+| `> [!tip] In plain words` | What a display formula does, for a reader who has forgotten the maths |
 | `> [!info]` | Side fact, history, context |
 
 ### Mathematics
 
 LaTeX: inline `$GC = \frac{G + C}{N}$`, display `$$ ... $$`. Define every symbol the first time.
+
+A display formula is followed by its `> [!tip] In plain words` box, after the sentence it belongs to:
+
+- 1 to 3 short sentences, 45 words at most: what the formula does, in everyday words, then a tiny example, or what makes the result big or small.
+- True as well as simple. A number example is invented and computed. A new fact about the world belongs in the text, with its source.
+- No box when it would add nothing: a list of notations, a substitution of numbers, an equation the text already tells.
 
 ### Diagrams and images
 

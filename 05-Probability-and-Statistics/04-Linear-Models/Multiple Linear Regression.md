@@ -51,6 +51,9 @@ $$Y = \beta_0 + \beta_1 x_1 + \beta_2 x_2 + \dots + \beta_p x_p + \varepsilon,$$
 
 with coefficients estimated by least squares. $\beta_j$ is the average effect on $Y$ of a one-unit increase in $x_j$, **holding all other predictors fixed**.[^isl3] The model is linear in the coefficients, not necessarily in the measured variables: a predictor can be a transformation or a power of another, as in polynomial regression.[^isl3][^slp]
 
+> [!tip] In plain words
+> Start from a base value, add one contribution per predictor (its value times its coefficient), then a random gap. With base 5, coefficients 2 and −1, and predictors 3 and 4, the model expects 5 + 6 − 4 = 7.
+
 ## Why it matters
 
 - **Adjusted association tests.** Quantitative-trait association and eQTL tests regress the trait on genotype dosage together with covariates such as sex and ancestry; linear-regression eQTL software includes covariates for population stratification and gender.[^shabalin] Ancestry is summarized by principal components of genome-wide genotypes; without that adjustment, ancestry differences produce spurious associations.[^price] See [[Genome-Wide Association Study]], [[Population Stratification]].
@@ -75,6 +78,9 @@ The $t$ test examines one coefficient. The overall $F$ test of $H_0: \beta_1 = \
 $$F = \frac{(\mathrm{TSS} - \mathrm{RSS})/p}{\mathrm{RSS}/(n - p - 1)},$$
 
 and a group of $q$ coefficients (age and age², or ten ancestry components) is tested by comparing the model without them ($\mathrm{RSS}_0$) to the full model: $F = \frac{(\mathrm{RSS}_0 - \mathrm{RSS})/q}{\mathrm{RSS}/(n - p - 1)}$ with $q$ and $n - p - 1$ degrees of freedom.[^isl3] This comparison of nested models is the logic of [[Analysis of Variance]] ([[F-Distribution]]).
+
+> [!tip] In plain words
+> Above, the variation the model explains, per predictor. Below, the variation it leaves, per remaining degree of freedom. If no predictor matters, the two are of similar size and $F$ is around 1. A much larger $F$ suggests that some coefficient is not zero.
 
 ### Polynomial terms
 
@@ -124,6 +130,8 @@ The crude association is spurious: carriers of the allele are more often from th
 - **Partialling out.** Split $X = [\mathbf{x}_j \; Z]$ and let $M_Z = I - Z(Z^\top Z)^{-1}Z^\top$, the symmetric idempotent matrix that returns residuals on $Z$ ($M_Z Z = 0$). The fit is $\mathbf{y} = \mathbf{x}_j\hat\beta_j + Z\hat{\boldsymbol\gamma} + \mathbf{e}$ with $Z^\top\mathbf{e} = \mathbf{0}$ and $\mathbf{x}_j^\top\mathbf{e} = 0$. Applying $M_Z$: $M_Z\mathbf{y} = M_Z\mathbf{x}_j\hat\beta_j + \mathbf{e}$. Multiplying by $\mathbf{x}_j^\top$:
 $$\hat\beta_j = \frac{\mathbf{x}_j^\top M_Z\mathbf{y}}{\mathbf{x}_j^\top M_Z\mathbf{x}_j} = \frac{(M_Z\mathbf{x}_j)^\top (M_Z\mathbf{y})}{\lVert M_Z\mathbf{x}_j\rVert^2},$$
 the slope of $M_Z\mathbf{y}$ on $M_Z\mathbf{x}_j$, with the same residuals $\mathbf{e}$. Its variance is $\sigma^2/\lVert M_Z\mathbf{x}_j\rVert^2 = \sigma^2/\big(S_{jj}(1 - R_j^2)\big)$ ([[Orthogonal Projection]]).
+  > [!tip] In plain words
+  > $M_Z$ removes from a list everything the other predictors can explain. Do this to $x_j$ and to $y$, then fit a line between the two leftovers: its slope is exactly the coefficient. This is what "holding the other predictors fixed" means.
 - **Tests.** $t_j \sim t_{n-p-1}$; overall and partial $F$ as above, with $(p, n-p-1)$ and $(q, n-p-1)$ degrees of freedom.
 - **Quadratic.** $E[Y] = \beta_0 + \beta_1 x + \beta_2 x^2$: $dE[Y]/dx = \beta_1 + 2\beta_2 x$, extremum at $x^* = -\beta_1/(2\beta_2)$ (a maximum if $\beta_2 < 0$).
 

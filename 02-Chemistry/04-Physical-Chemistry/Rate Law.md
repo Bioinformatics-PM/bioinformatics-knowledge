@@ -111,6 +111,9 @@ $$[\mathrm{A}]^{1-n} = [\mathrm{A}]_0^{1-n} + (n-1)\,k\,t, \qquad t_{1/2} = \fra
 
 and $n = 1$ is the limit $[\mathrm{A}] = [\mathrm{A}]_0 e^{-kt}$, $t_{1/2} = \ln 2/k$. Hence $t_{1/2} \propto [\mathrm{A}]_0^{\,1-n}$: independent of $[\mathrm{A}]_0$ only for first order, which is the experimental test. Symbols: $[\mathrm{A}]$ concentration, $t$ time, $k$ rate constant (units M$^{1-n}$ time⁻¹), $n$ order.
 
+> [!tip] In plain words
+> The first part tells how much A is left after a time $t$, the second how long half of it takes to disappear. For $n = 2$, starting twice as concentrated halves the half-life: molecules that must meet in pairs meet more often.
+
 ## Computational representation
 
 ```python

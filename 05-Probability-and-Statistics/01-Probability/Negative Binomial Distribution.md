@@ -55,11 +55,17 @@ $$P(X = k) = \binom{k + r - 1}{k} p^r (1-p)^k, \qquad k = 0, 1, 2, \dots$$
 
 with mean $r(1-p)/p$ and variance $r(1-p)/p^2$. For $r = 1$ it is the geometric distribution counted in failures ([[Geometric Distribution]]).
 
+> [!tip] In plain words
+> The last trial is the $r$-th success; before it come $k$ failures and $r - 1$ successes in any order, and $\binom{k + r - 1}{k}$ counts the orders. The second six of a die after exactly one failure: 2 orders, each with chance 5/216, about 0.046.
+
 **Gamma-Poisson form.** If $X \mid \Lambda \sim \mathrm{Pois}(\Lambda)$ and $\Lambda$ follows a gamma distribution with shape $r$ and mean $\mu$, then $X$ is negative binomial with $p = r/(r + \mu)$, and $r$ may be any positive real.[^blitz][^holmes] Count models write it with the mean $\mu$ and the **dispersion** $\alpha = 1/r$:
 
 $$E[X] = \mu, \qquad \operatorname{Var}(X) = \mu + \alpha\mu^2,$$
 
 the form used by RNA-seq differential expression tools.[^holmes][^love]
+
+> [!tip] In plain words
+> The variance has two parts: counting noise, equal to the mean, and real variation of the rate, which grows with the square of the mean. With $\alpha = 0.1$, a mean of 10 gives a variance of 20, and a mean of 1,000 gives 101,000.
 
 ## Why it matters
 
@@ -107,6 +113,9 @@ For one gene with counts $x_1, \dots, x_m$ in replicates of equal depth, the log
 
 $$\ell(\mu, \alpha) = \sum_{j=1}^{m}\Big[\ln\Gamma(x_j + r) - \ln\Gamma(r) - \ln x_j! + r\ln\frac{r}{r+\mu} + x_j\ln\frac{\mu}{r+\mu}\Big], \qquad r = \frac{1}{\alpha}.$$
 
+> [!tip] In plain words
+> Take the logarithm of the negative binomial chance of each count, and add over the replicates. The total says how well $\mu$ and $\alpha$ together explain all the counts; the best pair makes it as high as possible. $\Gamma$ extends factorials to numbers between integers.
+
 Its maximum in $\mu$ is the sample mean whatever $\alpha$ (Mathematical representation); $\alpha$ is then maximized numerically ([[Maximum Likelihood Estimation]]). The method of moments, $\hat\alpha = (s^2 - \bar x)/\bar x^2$, is simpler ([[Method of Moments]], [[Variance#Estimating a variance from a few replicates]]). With 3 replicates any per-gene estimate is very noisy: for a true $\alpha = 0.1$, the method-of-moments estimate of simulated genes ranges from 0.007 to 0.22 between its 10th and 90th percentiles and is negative 5 % of the time (Exercise 3).
 
 ### The negative binomial GLM of DESeq2
@@ -114,6 +123,9 @@ Its maximum in $\mu$ is the sample mean whatever $\alpha$ (Mathematical represen
 DESeq2 models the count $K_{ij}$ of gene $i$ in sample $j$ as[^love]
 
 $$K_{ij} \sim \mathrm{NB}(\mu_{ij}, \alpha_i), \qquad \mu_{ij} = s_j\, q_{ij}, \qquad \log_2 q_{ij} = \sum_r x_{jr}\,\beta_{ir}.$$
+
+> [!tip] In plain words
+> The expected count is a product: how deeply the sample was sequenced, $s_j$, times how abundant the gene is in it, $q_{ij}$. The last part builds this abundance on a log scale, as a sum of effects: an effect of 1 doubles it.
 
 - $s_j$ is the **size factor** of sample $j$, its sequencing depth relative to the other samples, estimated by DESeq's median-of-ratios method ([[Size Factor Estimation]]).[^anders]
 - $q_{ij}$ is proportional to the true concentration of the gene's fragments in sample $j$; $x_{jr}$ are the entries of the design matrix (condition, batch) and $\beta_{ir}$ the gene's coefficients, so the coefficient of a condition is a **log2 fold change**.
@@ -139,6 +151,10 @@ Why fold changes need shrinkage shows in the variance of a log mean. By the delt
 $$P(X = k) = \int_0^\infty \frac{e^{-\lambda}\lambda^k}{k!}\cdot\frac{\beta^r \lambda^{r-1} e^{-\beta\lambda}}{\Gamma(r)}\,d\lambda = \frac{\Gamma(k+r)}{\Gamma(r)\,k!}\Big(\frac{\beta}{1+\beta}\Big)^r\Big(\frac{1}{1+\beta}\Big)^k,$$
 
   which is $\mathrm{NB}(r, p)$ with $p = \beta/(1+\beta)$. With mean $\mu = r/\beta$, $p = r/(r + \mu) = 1/(1 + \alpha\mu)$.
+
+> [!tip] In plain words
+> The rate $\lambda$ is unknown, so every possible rate is considered: the chance of $k$ events at that rate, weighted by the gamma density of the rate, added up over a continuous range (∫). The sum can be done exactly, and gives the negative binomial.
+
 - **Generating function and the Poisson limit.** $G_X(s) = \Big(\dfrac{p}{1 - (1-p)s}\Big)^r = \big(1 + \alpha\mu(1 - s)\big)^{-1/\alpha} \to e^{-\mu(1-s)}$ as $\alpha \to 0$, the generating function of $\mathrm{Pois}(\mu)$ ([[Limit]]). At $s = 0$, $P(X = 0) = (1 + \alpha\mu)^{-1/\alpha}$, which exceeds $e^{-\mu}$ for every $\alpha > 0$ because $\ln(1 + x) < x$.
 - **Sums.** Independent $\mathrm{NB}(r_1, p)$ and $\mathrm{NB}(r_2, p)$ add to $\mathrm{NB}(r_1 + r_2, p)$: failures before $r_1$ successes, then before $r_2$ more (or multiply generating functions). The common $p$ is essential: two independent counts with the same mean $\mu$ and dispersion $\alpha$ sum to a count with mean $2\mu$ and dispersion $\alpha/2$ ($r$ doubles).
 - **Maximum likelihood in $\mu$.** $\partial\ell/\partial\mu = \sum_j \big(x_j/\mu - (x_j + r)/(r + \mu)\big) = 0$ gives $(r + \mu)\sum_j x_j = \mu\big(\sum_j x_j + mr\big)$, that is $\hat\mu = \bar x$ for any $r$.

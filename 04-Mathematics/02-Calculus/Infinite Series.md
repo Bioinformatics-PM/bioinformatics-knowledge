@@ -51,6 +51,9 @@ Given numbers $a_1, a_2, \dots$, the **partial sums** are $S_n = \sum_{k=1}^{n} 
 
 $$\sum_{k=0}^{\infty} r^k = \frac{1}{1 - r} \quad\text{if } \lvert r \rvert < 1, \qquad\text{and the series diverges if } \lvert r \rvert \ge 1 .$$
 
+> [!tip] In plain words
+> Each term is the previous one times $r$. When $r$ is between −1 and 1, the terms shrink so fast that the endless sum settles on a number. With $r = 1/2$, 1 + 1/2 + 1/4 + 1/8 and so on creeps up to 2.
+
 More generally $\sum_{k=m}^{\infty} c\,r^k = \frac{c\,r^m}{1 - r}$: first term over $1 - r$.
 
 **Divergence test.** If $a_k \not\to 0$, the series diverges. The converse is false.[^os2]
@@ -87,6 +90,9 @@ For series with positive terms:[^os2]
 In a hidden Markov model, a state that loops back to itself with probability $a$ and leaves with probability $1 - a$ at each position produces a run of length $L$ with[^durbin3]
 
 $$P(L = \ell) = (1 - a)\,a^{\ell - 1}, \qquad \ell = 1, 2, \dots$$
+
+> [!tip] In plain words
+> To get a run of exactly $\ell$, stay $\ell - 1$ times, then leave once, and multiply these chances. With $a = 0.9$, a run of 3 has probability 0.9 × 0.9 × 0.1 = 0.081. Each extra position multiplies by $a$, so a longer run is always rarer.
 
 - **Probabilities sum to 1:** $\sum_{\ell \ge 1} (1 - a)a^{\ell - 1} = (1 - a) \cdot \frac{1}{1 - a} = 1$.
 - **Mean length:** by the tail-sum formula ([[Expected Value]]), $E[L] = \sum_{\ell \ge 1} P(L \ge \ell) = \sum_{\ell \ge 1} a^{\ell - 1} = \frac{1}{1 - a}$.

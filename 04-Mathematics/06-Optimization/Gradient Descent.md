@@ -59,9 +59,15 @@ The gradient points in the direction of steepest increase, so $-\nabla f$ is the
 
 $$\boldsymbol\beta_{k+1} = \boldsymbol\beta_k - \eta_k\,\nabla f(\boldsymbol\beta_k), \qquad \eta_k > 0.$$
 
+> [!tip] In plain words
+> From the current point, move against the direction in which $f$ rises fastest, and start again. For the square of a number, starting at 10 with $\eta = 0.1$, the slope is 20, so the step is 2: the next points are 8, then 6.4.
+
 **Why a small step decreases $f$.** Suppose the curvature of $f$ is bounded, $\nabla^2 f \preceq MI$ ([[Hessian Matrix]]). Taylor's theorem then gives the quadratic upper bound $f(\mathbf{z}) \le f(\boldsymbol\beta) + \nabla f(\boldsymbol\beta)^\top(\mathbf{z} - \boldsymbol\beta) + \frac M2\lVert\mathbf{z} - \boldsymbol\beta\rVert^2$. With $\mathbf{z} = \boldsymbol\beta - \eta\mathbf{g}$ and $\mathbf{g} = \nabla f(\boldsymbol\beta)$:
 
 $$f(\boldsymbol\beta - \eta\mathbf{g}) \le f(\boldsymbol\beta) - \eta\left(1 - \frac{M\eta}{2}\right)\lVert\mathbf{g}\rVert^2.$$
+
+> [!tip] In plain words
+> This guarantees a minimum descent. A longer step gains more at first, but the bend of the ground, at most $M$, eats part of the gain. With $M = 2$, $\eta = 0.5$ and a gradient of size 4, $f$ drops by at least 4.
 
 Any $0 < \eta < 2/M$ guarantees a decrease; $\eta = 1/M$ guarantees the largest one in this bound, $\lVert\mathbf{g}\rVert^2/(2M)$.
 
@@ -71,11 +77,17 @@ $$f(\boldsymbol\beta_{k+1}) - f^* \le \left(1 - \frac mM\right)\bigl(f(\boldsymb
 
 with $\kappa = M/m$ the [[Condition Number]] of the problem. The error falls geometrically (**linear convergence**: a straight line on a log scale), and about $\kappa\ln(1/\varepsilon)$ iterations reduce it by a factor $\varepsilon$.[^boyd]
 
+> [!tip] In plain words
+> At each step, the gap to the best value $f^*$ shrinks by at least a fixed fraction. With $\kappa = 10$, at least 10 % of the remaining gap disappears each time, so after 22 steps less than 10 % of the first gap is left.
+
 **Logistic regression.** For the mean negative log-likelihood $f(\boldsymbol\beta) = \frac1n\sum_i[\ln(1 + e^{\eta_i}) - y_i\eta_i]$, $\eta_i = \mathbf{x}_i^\top\boldsymbol\beta$:
 
 $$\nabla f = \frac1n X^\top(\mathbf{p} - \mathbf{y}), \qquad \nabla^2 f = \frac1n X^\top WX, \quad W = \operatorname{diag}(p_i(1 - p_i)),$$
 
 with $p_i = \sigma(\eta_i)$ ([[Gradient#Advanced (L3)]]). Since $p(1 - p) \le 1/4$, $M = \lambda_{max}(X^\top X)/(4n)$ bounds the curvature everywhere, which gives a safe step $\eta = 1/M$ computed from the design matrix alone.
+
+> [!tip] In plain words
+> For each case, $\mathbf{p} - \mathbf{y}$ is the predicted probability minus what happened (0 or 1). The gradient averages these gaps, each weighted by the value of the variable. The weights in $W$ are largest for undecided cases, where $p_i$ is near one half.
 
 ## Algorithm
 

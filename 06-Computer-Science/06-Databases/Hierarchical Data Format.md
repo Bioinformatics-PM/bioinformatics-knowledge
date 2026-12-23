@@ -105,11 +105,17 @@ $$K = \left(\left\lceil \frac{r_1}{a} \right\rceil - \left\lfloor \frac{r_0}{a} 
 
 each chunk decodes $ab$ values, and the **read amplification** is $\alpha = K a b / \big((r_1 - r_0)(c_1 - c_0)\big)$. For one full row ($b$ dividing $n_2$): $K = n_2 / b$, $\alpha = a$. For one full column: $K = n_1 / a$, $\alpha = b$.
 
+> [!tip] In plain words
+> Count the chunk rows touched, then the chunk columns, and multiply. The brackets round down to the start of the first chunk and up to the end of the last one. Rows 5 to 24, with chunks of 10 rows, touch 3 chunk rows.
+
 **Weighted design.** If a fraction $f$ of reads are rows and $1 - f$ columns, with a fixed chunk size $ab = C$, the expected amplification $f a + (1 - f) b = f a + (1 - f) C / a$ is minimal at
 
 $$a^* = \sqrt{\frac{(1 - f)\,C}{f}}, \qquad b^* = \sqrt{\frac{f\,C}{1 - f}},$$
 
 so equal frequencies give square chunks.
+
+> [!tip] In plain words
+> The more often rows are read, the flatter and wider the best chunk: few rows $a$, many columns $b$. With 80 % of row reads and 10,000 values per chunk, it is 50 rows by 200 columns.
 
 ## Computational representation
 

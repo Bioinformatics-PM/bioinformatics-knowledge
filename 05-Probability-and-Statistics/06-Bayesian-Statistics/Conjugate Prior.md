@@ -85,11 +85,17 @@ $$\pi(\lambda \mid x) \propto \underbrace{\lambda^{\alpha - 1}e^{-\beta\lambda}}
 
 the kernel of $\mathrm{Gamma}(\alpha + \sum x_i, \beta + \sum t_i)$.[^gelman][^blitz] Posterior mean: $\frac{\alpha + \sum x_i}{\beta + \sum t_i} = \frac{\beta}{\beta + T}\cdot\frac{\alpha}{\beta} + \frac{T}{\beta + T}\cdot\frac{\sum x_i}{T}$ with $T = \sum t_i$. Example: mutations counted in several sequencing batches of known sizes (in Mb) update a mutation rate per Mb.
 
+> [!tip] In plain words
+> When the prior curve is multiplied by the chance of each count, the powers of $\lambda$ add up, and so do the exponents of $e$. The shape is kept and only its two numbers change: the total count joins $\alpha$, the total exposure joins $\beta$.
+
 ### Normal-normal (known variance)
 
 With $\mu \sim \mathcal{N}(m_0, \tau_0^2)$ and $n$ observations $x_i \sim \mathcal{N}(\mu, \sigma^2)$ of mean $\bar x$ ([[Normal Distribution]]):
 
 $$\frac{1}{\tau_n^2} = \frac{1}{\tau_0^2} + \frac{n}{\sigma^2}, \qquad m_n = \tau_n^2\left(\frac{m_0}{\tau_0^2} + \frac{n\bar x}{\sigma^2}\right).$$
+
+> [!tip] In plain words
+> Precision is 1 divided by the variance: sharp information has a high precision. With a prior mean of 0 (precision 1) and data averaging 10 (precision 4), the new precision is 5 and the new mean is 40/5 = 8.
 
 Precisions (inverse variances) add, and the posterior mean is the precision-weighted average of the prior mean and $\bar x$.[^1805-15][^gelman]
 
@@ -103,6 +109,8 @@ For one gene in one condition, biological replicates differ in their true expres
 2. **The posterior of each replicate's true expression.** After seeing count $x_j$, $\lambda_j \mid x_j \sim \mathrm{Gamma}(1/\alpha + x_j,\; 1/(\alpha\mu) + 1)$, with mean
 $$\mathbb{E}[\lambda_j \mid x_j] = \frac{1}{1 + \alpha\mu}\,\mu + \frac{\alpha\mu}{1 + \alpha\mu}\,x_j.$$
 The weight on the observed count is $\alpha\mu/(1 + \alpha\mu)$: when $\alpha\mu$ is large (highly expressed gene, biological variation dominates) the count is trusted; when $\alpha\mu$ is small (weakly expressed gene, Poisson noise dominates) it is shrunk toward the gene mean. With $\alpha = 0.2$: at $\mu = 20$ a count of 35 becomes 32.0; at $\mu = 2$ a count of 6 becomes 3.14 (code below).
+   > [!tip] In plain words
+   > The estimate lies between the expected level $\mu$ and the observed count, and the two weights add up to 1. With $\mu = 100$ and $\alpha = 0.04$, the count weighs 0.8: seeing 150 gives 0.2 × 100 + 0.8 × 150 = 140.
 
 ## Advanced (L3)
 
@@ -118,6 +126,8 @@ The weight on the observed count is $\alpha\mu/(1 + \alpha\mu)$: when $\alpha\mu
 - **Gamma-Poisson marginal by the "candidate's formula".** Bayes' theorem rearranged gives, for any $\lambda > 0$, $m(x) = f(x \mid \lambda)\,\pi(\lambda)/\pi(\lambda \mid x)$. With the closed forms:
 $$m(x) = \frac{\frac{\lambda^x e^{-\lambda}}{x!}\cdot\frac{\beta^r \lambda^{r-1}e^{-\beta\lambda}}{\Gamma(r)}}{\frac{(1+\beta)^{r+x}\lambda^{r+x-1}e^{-(1+\beta)\lambda}}{\Gamma(r+x)}} = \frac{\Gamma(r+x)}{\Gamma(r)\,x!}\cdot\frac{\beta^r}{(1+\beta)^{r+x}},$$
 in which every $\lambda$ cancels: a negative binomial with size $r$ and success probability $p = \beta/(1+\beta)$, mean $r/\beta$ and variance $r/\beta + r/\beta^2$. Setting $r = 1/\alpha$, $\beta = 1/(\alpha\mu)$ gives mean $\mu$ and variance $\mu + \alpha\mu^2$.
+  > [!tip] In plain words
+  > Instead of adding up over all values of $\lambda$, divide: likelihood times prior, over posterior. The powers of $\lambda$ and the exponentials cancel, and the overall probability of the count $x$ is left. Γ extends the factorial to numbers that are not whole.
 - **Normal-normal derivation.** $\ln\pi(\mu \mid x) = -\frac{(\mu - m_0)^2}{2\tau_0^2} - \sum_i\frac{(x_i - \mu)^2}{2\sigma^2} + c$ is a quadratic in $\mu$ with leading coefficient $-\frac12\big(\frac{1}{\tau_0^2} + \frac{n}{\sigma^2}\big)$, hence a normal with the precision and mean given above.
 - **Mixture posterior weights.** $w_c' = \dfrac{w_c\,m_c(x)}{\sum_d w_d\,m_d(x)}$, $m_c(x) = \int f(x \mid \theta)\,\pi_c(\theta)\,d\theta$.
 

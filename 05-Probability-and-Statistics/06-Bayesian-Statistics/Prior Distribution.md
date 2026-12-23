@@ -82,6 +82,9 @@ A prior on $\theta$ and a model for $x$ together predict data before any are col
 
 $$m(x) = \int f(x \mid \theta)\,\pi(\theta)\,d\theta.$$
 
+> [!tip] In plain words
+> Take the chance of the data $x$ under each value of $\theta$, weight it by the plausibility of that value, and add up (∫). It is an average prediction. If two values are equally plausible and give 0.2 and 0.6, the answer is 0.4.
+
 Simulating from it (draw $\theta$ from the prior, then $x$ from the model) is the simplest check that a prior makes sense.[^gelman] Example: a flat prior on the allele fraction $p$ of a site read $n$ times predicts that every alternative read count $k = 0, \dots, n$ is equally likely, $m(k) = 1/(n+1)$ (Exercise 3). For a site known to be heterozygous this is absurd, since counts near $n/2$ are expected; for a tumour sample of unknown purity it may be reasonable.
 
 ### Bio: population allele frequencies as priors
@@ -89,6 +92,9 @@ Simulating from it (draw $\theta$ from the prior, then $x$ from the model) is th
 At a site where $k$ of the $N$ chromosomes of a reference panel carry the alternative allele, the obvious prior is Hardy-Weinberg with $\hat q = k/N$: $(1 - \hat q)^2$, $2\hat q(1 - \hat q)$, $\hat q^2$ ([[Hardy-Weinberg Equilibrium]]).[^hartl] Two problems: $\hat q$ is itself uncertain, and $k = 0$ gives zero prior mass to RA and AA, so no number of reads could ever call a variant. The Bayesian fix treats $q$ as unknown: give it a [[Beta Distribution]] prior $\mathrm{Beta}(a_0, b_0)$, update it with the panel to $\mathrm{Beta}(a, b) = \mathrm{Beta}(a_0 + k, b_0 + N - k)$, and average the Hardy-Weinberg probabilities over it:
 
 $$P(RA) = \mathbb{E}[2q(1-q)] = \frac{2ab}{(a+b)(a+b+1)}, \qquad P(AA) = \mathbb{E}[q^2] = \frac{a(a+1)}{(a+b)(a+b+1)}.$$
+
+> [!tip] In plain words
+> Instead of trusting one guess for $q$, average the Hardy-Weinberg chances over all its plausible values. As $a$ is never zero, no genotype is ruled out in advance. With $a = 1$ and $b = 9$, RA gets about 0.16 and AA about 0.02.
 
 The choice of $(a_0, b_0)$ is itself a prior, and it matters exactly where the panel is uninformative. A flat $\mathrm{Beta}(1, 1)$ implies $\mathbb{E}[2q(1-q)] = 1/3$: a random site would be heterozygous with probability one third, 300 times the human genome-wide value. $\mathrm{Beta}(0.001, 1)$ puts almost all its mass near $q = 0$ and implies $\mathbb{E}[2q(1-q)] = 0.001$, matching $\theta$ ([[Bayesian Inference#Core (L2)]]). With the panel's $N = 5{,}008$ chromosomes (code below):
 

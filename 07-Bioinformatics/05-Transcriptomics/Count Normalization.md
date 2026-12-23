@@ -93,6 +93,10 @@ $\mathrm{RPKM}_{gj} = \dfrac{K_{gj}}{(\ell_g / 10^3)(N_j / 10^6)}$.[^mortazavi] 
 
 CPM and TPM are shares of a total. In the invented matrix below, one gene (G1) has eight times more molecules in the treated samples and nothing else changes; G1 then takes a larger share of each library, and all other genes lose CPM and TPM although their molecules did not change. Size factors estimated as the median of ratios to a per-gene geometric mean (DESeq's estimator) use the many unchanged genes as the reference instead of the total, and recover the truth as long as most genes do not change:[^anders2010][^holmes]
 $$\hat s_j = \operatorname{median}_g \frac{K_{gj}}{\left(\prod_{v=1}^{m} K_{gv}\right)^{1/m}}.$$
+
+> [!tip] In plain words
+> For each gene, divide its count in the sample by its typical count across samples, then take the middle ratio: a few genes that change a lot barely move it. If most genes sit 1.5 times above their typical count, it is about 1.5.
+
 In a count model the size factor enters the mean, $\mu_{gj} = s_j q_{gj}$, rather than dividing the data.[^love] The estimator and its alternatives (TMM) are the subject of [[Size Factor Estimation]]; the general theory of shares is [[Compositional Data Analysis]].
 
 The computation on the invented matrix is at the end of the Computational representation.
@@ -111,10 +115,15 @@ Notation: $K_{gj}$ raw count, $N_j = \sum_g K_{gj}$, $\ell_g$ length (bp), $m_{g
 
 $$\mathrm{CPM}_{gj} = \frac{10^6 K_{gj}}{N_j}, \qquad \mathrm{RPKM}_{gj} = \frac{10^9 K_{gj}}{\ell_g N_j}, \qquad \mathrm{TPM}_{gj} = \frac{10^6\, K_{gj}/\ell_g}{\sum_k K_{kj}/\ell_k}.$$
 
+> [!tip] In plain words
+> CPM: out of a million reads, how many fall on this gene. RPKM also divides by the length of the gene, in thousands of bases. TPM divides by the length first, then rescales so that the values of a sample add up to one million.
+
 - **Identities.** $\mathrm{RPKM}_{gj} = 10^3\, \mathrm{CPM}_{gj} / \ell_g$ and $\mathrm{TPM}_{gj} = 10^6\, \mathrm{RPKM}_{gj} / \sum_k \mathrm{RPKM}_{kj}$.
 - **Sum of RPKM.** With $\mathbb{E}[K_{gj}] = N_j m_{gj}\ell_g / \sum_k m_{kj}\ell_k$,
 $$\sum_g \mathrm{RPKM}_{gj} \approx \frac{10^9 \sum_g m_{gj}}{\sum_k m_{kj} \ell_k} = \frac{10^9}{\bar\ell_j}, \qquad \bar\ell_j = \frac{\sum_k m_{kj}\ell_k}{\sum_k m_{kj}},$$
 the molecule-weighted mean transcript length: the RPKM scale of a sample depends on what it expresses.
+  > [!tip] In plain words
+  > Adding up the RPKM of a sample gives no fixed total: the longer its molecules are on average, the smaller the sum. With a mean length of 2,000 bases it is about 500,000; with 1,000 bases, about a million.
 - **TPM estimates molar shares.** $\mathrm{TPM}_{gj} \approx 10^6\, m_{gj} / \sum_k m_{kj}$, so $\sum_g \mathrm{TPM}_{gj} = 10^6$ exactly.
 - **Composition.** $\mathrm{CPM}_{gj} \approx 10^6\, m_{gj}\ell_g / \sum_k m_{kj}\ell_k$ depends on every other gene through the denominator: if gene 1 changes by a factor $a$ and the others do not, every other gene's CPM is multiplied by $\sum_k m_k \ell_k / (\sum_k m_k \ell_k + (a - 1) m_1 \ell_1)$.
 - **Effective length.** For a fixed fragment length $f$, $\tilde\ell_g = \ell_g - f + 1$ (for $\ell_g \ge f$), and TPM uses $K_{gj}/\tilde\ell_g$.

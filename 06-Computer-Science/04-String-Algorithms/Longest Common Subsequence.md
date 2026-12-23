@@ -53,6 +53,9 @@ Look at the last letters. If $s_n = t_m$, some LCS ends with that common letter:
 
 $$L(i, j) = \begin{cases} L(i-1, j-1) + 1 & \text{if } s_i = t_j,\\ \max\big(L(i-1, j),\ L(i, j-1)\big) & \text{otherwise.}\end{cases}$$
 
+> [!tip] In plain words
+> If the two last letters are equal, pair them and add 1 to the best of what comes before. If not, they cannot be paired together, so drop one or the other and keep the better result. For AGC and AC, the length is 2.
+
 **Why taking a common last letter is safe** (exchange argument). Let $s_i = t_j = c$ and let $U$ be an LCS of the two prefixes. If $U$ does not use both $s_i$ and $t_j$ as its last letter, then either $U$ ends before one of them, and appending $c$ makes it longer (impossible), or its last letter $c$ is matched to an earlier copy of $c$ in $s$ or $t$, and re-matching it to $s_i$ and $t_j$ gives another LCS that does. So some LCS ends with the pair $(s_i, t_j)$, and $L(i, j) = L(i-1, j-1) + 1$.
 
 **As a path.** In the grid of [[Sequence Alignment]], horizontal and vertical edges weigh 0 and a diagonal edge into $(i, j)$ exists only when $s_i = t_j$ and weighs 1: $\mathrm{LCS}(s, t)$ is the heaviest path from $(0, 0)$ to $(n, m)$ in this [[Directed Acyclic Graph]].[^compeau] Equivalently, it is the [[Needleman-Wunsch Algorithm]] score with match 1, mismatch $-\infty$ (forbidden) and gap 0.
@@ -60,6 +63,9 @@ $$L(i, j) = \begin{cases} L(i-1, j-1) + 1 & \text{if } s_i = t_j,\\ \max\big(L(i
 **Relation to edit distances.** In an alignment without substitution columns, each of the $L$ matched pairs uses one letter of each string and every other letter is an insertion or a deletion. So the **indel distance** (insertions and deletions only) is
 
 $$d_{ID}(s, t) = n + m - 2\,\mathrm{LCS}(s, t).$$
+
+> [!tip] In plain words
+> Every letter outside the common subsequence is deleted or inserted. The 2 is there because each shared letter is counted once in each string. With lengths 5 and 6 and 4 shared letters: $5 + 6 - 8 = 3$ operations.
 
 A substitution can be replaced by one deletion and one insertion, and an indel-only script is a valid edit script, so the edit distance satisfies $d_{ID}/2 \le d \le d_{ID}$ (Exercise 2).
 

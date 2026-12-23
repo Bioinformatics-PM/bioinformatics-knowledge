@@ -49,6 +49,9 @@ A **buffer solution** contains a weak acid and its conjugate base (or a weak bas
 
 $$\mathrm{pH} = \mathrm{p}K_a + \log_{10}\frac{[\mathrm{A^-}]}{[\mathrm{HA}]}.$$
 
+> [!tip] In plain words
+> The logarithm turns large changes of the ratio into small changes of pH. If a buffer goes from equal parts of base and acid to 60 parts of base for 40 of acid, the ratio rises to 1.5 but the pH by only 0.18.
+
 **Choosing a buffer.** Pick a weak acid whose pKa is close to the target pH; a buffer works best within about one pH unit of its pKa.[^chem14][^leh] Then choose the concentration from the load it must absorb (capacity, below).
 
 | Buffer pair | pKa | Typical use |
@@ -76,6 +79,9 @@ flowchart LR
 $$\beta = \frac{db}{d\mathrm{pH}} = \ln 10 \; C \,\alpha(1 - \alpha),$$
 
 maximal at $\mathrm{pH} = \mathrm{p}K_a$ ($\beta_{\max} = 0.576\, C$), and at one unit from the pKa already down to $\ln 10 \cdot C \cdot 0.083 = 0.19\, C$ (one third of the maximum). The expression ignores water's own contribution, which matters only near pH 2 or 12.
+
+> [!tip] In plain words
+> $\beta$ is the amount of strong base needed per unit of pH gained: the larger it is, the better the buffer resists. It grows with concentration and with the balance of the two forms: 0.5 times 0.5 is 0.25, but 0.9 times 0.1 is 0.09.
 
 **Dilution keeps the pH, not the capacity.** Diluting a buffer leaves the ratio $[\mathrm{A^-}]/[\mathrm{HA}]$, hence the pH, unchanged, but divides $C$ and $\beta$ by the dilution factor (Worked example).
 

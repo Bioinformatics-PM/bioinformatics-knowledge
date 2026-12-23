@@ -126,6 +126,9 @@ Model an analysis as a function
 $$R = f(D, C, \theta, E, s, Z),$$
 where $D$ is the raw data, $C$ the code version (a commit), $\theta$ the parameters, $E$ the environment (interpreter, libraries, references), $s$ the seed, and $Z$ the **hidden inputs** (clock, hash salt, thread schedule, directory order). A run records $(h(D), C, \theta, E, s)$, with $h$ = SHA-256.
 
+> [!tip] In plain words
+> An analysis is like a recipe: the same ingredients in the same kitchen give the same dish. If two runs give different results, at least one of the six inputs has changed, and the hidden ones, $Z$, are the hardest to spot.
+
 - **Bitwise reproducibility:** rerunning with the same recorded inputs gives $R'$ with $h(R') = h(R)$. This holds for every value of $Z$ only if $f$ does not depend on $Z$: the rules (seed, sort, no timestamps in results) remove $Z$ from $f$.
 - **Why digests suffice:** if $R' = R$ byte for byte then $h(R') = h(R)$; conversely, two different files share a 256-bit digest with negligible probability, so equal digests are taken as equal files ([[Hash Function]]).
 - **Tolerance reproducibility:** $\lVert R' - R \rVert_\infty \le \varepsilon$ for numeric outputs, with $\varepsilon$ stated in advance.

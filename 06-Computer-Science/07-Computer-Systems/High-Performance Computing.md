@@ -146,6 +146,11 @@ $$T = \left\lceil \frac{N}{S} \right\rceil t,$$
 
 ignoring queue waiting. The reservation they cost is $N c t$ **core-hours** (cores times hours reserved), the unit in which many allocations are counted. If a job's walltime with $c$ cores is $t(c)$, more cores per job shorten $t$ but, for imperfectly parallel tools ([[Parallel Computing]]), raise $c\,t(c)$, and they lower the number of simultaneous jobs.
 
+> [!tip] In plain words
+> A node is full as soon as its cores or its memory run out. With 64 cores and 256 GB, jobs of 8 cores and 60 GB fit 8 times by cores but 4 times by memory: 4 jobs, and half the cores stay idle.
+>
+> Group the jobs into waves of $S$, round up because an incomplete wave takes as long as a full one, and multiply by the time of one job. With 100 jobs, 30 at a time, 2 hours each: 4 waves, 8 hours.
+
 ## Computational representation
 
 ```python

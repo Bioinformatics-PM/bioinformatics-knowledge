@@ -88,6 +88,8 @@ Log2 expression of a gene in three replicates: 7.9, 8.6, 8.2 (invented). $\bar x
 - **Density**: for $t \in \mathbb R$,
 $$f_\nu(t) = \frac{\Gamma\!\left(\frac{\nu+1}{2}\right)}{\sqrt{\nu\pi}\,\Gamma\!\left(\frac{\nu}{2}\right)}\left(1 + \frac{t^2}{\nu}\right)^{-\frac{\nu+1}{2}},$$
 where $\Gamma$ is the gamma function. For $\nu = 1$: $f_1(t) = \frac{1}{\pi(1 + t^2)}$, the Cauchy density.[^blitz]
+  > [!tip] In plain words
+  > A bell centered on 0, with a lower top and thicker tails than the normal curve. As $\nu$ grows, it turns into the normal bell. A value above 3 has chance 0.029 with 3 degrees of freedom, against 0.0013 for the normal curve.
 - **Studentized mean**: for i.i.d. $\mathcal N(\mu, \sigma^2)$ data, $Z = \frac{\bar X - \mu}{\sigma/\sqrt n} \sim \mathcal N(0, 1)$, $V = \frac{(n-1)S^2}{\sigma^2} \sim \chi^2_{n-1}$, independent of $Z$, so $\frac{Z}{\sqrt{V/(n-1)}} = \frac{\bar X - \mu}{S/\sqrt n} \sim t_{n-1}$: $\sigma$ cancels.[^blitz]
 - **Variance**: $\mathrm{Var}(T) = E[Z^2]\,E[\nu/V] = \nu\,E[1/V]$, and $E[1/V] = \frac{1}{\nu - 2}$ for $V \sim \chi^2_\nu$, $\nu > 2$, so $\mathrm{Var}(T) = \frac{\nu}{\nu-2}$.
 - **Normal limit**: $\left(1 + \frac{t^2}{\nu}\right)^{-\frac{\nu+1}{2}} \to e^{-t^2/2}$ as $\nu \to \infty$, since $\nu \ln(1 + t^2/\nu) \to t^2$. Notation: $t_{\nu,\,q}$ is the quantile with $P(T \le t_{\nu,\,q}) = q$.

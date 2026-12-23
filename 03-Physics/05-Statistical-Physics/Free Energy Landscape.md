@@ -58,6 +58,9 @@ $$F(q) = -k_BT \ln P(q) + \text{const},$$
 
 the [[Boltzmann Distribution]] read backwards: $F(q)$ is the energy that would produce the observed distribution of $q$. When $q$ is the distance between two molecules, the profile is called the **potential of mean force**.[^frenkel] A **free energy landscape** is this function viewed as terrain: **basins** around minima, **barriers** between them, a **transition state** at the top of the lowest pass.
 
+> [!tip] In plain words
+> Common values of $q$ get a low free energy, rare ones a high one. Each time a value becomes ten times rarer, $F$ climbs by the same step, about 2.3 $k_BT$: the valleys mark where the molecule spends its time.
+
 ## Why it matters
 
 - **Reading simulations.** A [[Molecular Dynamics Simulation]] produces millions of frames; projected on one or two coordinates, they become a free energy surface whose basins are the conformational states and whose barriers say how hard it is to switch.
@@ -88,6 +91,9 @@ The potential energy $U(\mathbf{x})$ belongs to one configuration of all $3N$ co
 $$F(q) = \langle U \rangle_q - T\,S(q),$$
 
 where $\langle U\rangle_q$ is the average energy at fixed $q$ and $S(q)$ the entropy of the configurations compatible with $q$. A broad, shallow basin can outweigh a deep, narrow one. An unfolded chain has a higher energy than the native one but vastly more conformations, which is why unfolding wins at high temperature. Because $T$ multiplies $S$, the landscape changes shape with temperature, and with solvent, pH or ligand concentration: it is a property of the molecule in given conditions, not of the molecule alone.
+
+> [!tip] In plain words
+> Two things lower the free energy of a value of $q$: a low average energy, and many different ways for the molecule to have that value. The second counts more as the temperature $T$ rises.
 
 ### The potential of mean force
 

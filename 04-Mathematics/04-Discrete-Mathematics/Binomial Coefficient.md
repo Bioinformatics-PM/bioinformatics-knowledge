@@ -48,6 +48,9 @@ For integers $0 \le k \le n$, the **binomial coefficient** $\binom{n}{k}$ ("$n$ 
 
 $$\binom{n}{k} = \frac{n!}{k!\,(n-k)!}, \qquad \binom{n}{k} = 0 \text{ if } k < 0 \text{ or } k > n.$$
 
+> [!tip] In plain words
+> Line up all $n$ objects and keep the first $k$. The order inside each group does not matter: divide it out. For 2 out of 5: 120 line-ups (5 × 4 × 3 × 2 × 1), divided by 2 and by 6, give 10.
+
 The **multinomial coefficient** $\binom{n}{k_1, \dots, k_r} = \dfrac{n!}{k_1! \cdots k_r!}$, with $k_1 + \dots + k_r = n$, counts the ways to split $n$ positions into labelled groups of sizes $k_1, \dots, k_r$; for $r = 2$ it is $\binom{n}{k_1}$.[^lehman][^mcs]
 
 ## Why it matters
@@ -67,6 +70,9 @@ There are $n!/(n-k)!$ ordered selections of $k$ distinct items ([[Permutation]])
 
 $$\binom{n}{k} = \binom{n-1}{k-1} + \binom{n-1}{k}, \qquad n \ge 1.$$
 
+> [!tip] In plain words
+> In Pascal's triangle, each number is the sum of the two above it. The row for 4 objects reads 1, 4, 6, 4, 1, so there are 4 + 6 = 10 ways to choose 2 objects out of 5.
+
 **Proof.** Fix one element $x$ of the $n$-set. A $k$-subset either contains $x$ (choose its other $k - 1$ elements among the remaining $n - 1$) or does not (choose all $k$ among the $n - 1$). The two cases are disjoint, so the sum rule gives the identity. $\square$
 
 Each row of **Pascal's triangle** is computed from the previous one by this rule:
@@ -84,6 +90,9 @@ n=6    1   6  15  20  15   6   1
 ### Binomial theorem
 
 $$(x + y)^n = \sum_{k=0}^{n} \binom{n}{k} x^k y^{n-k}.$$
+
+> [!tip] In plain words
+> Add up one term for each number $k$ of times that $x$ is picked. The coefficient counts the ways to do it. For the power 2: one way to pick $y$ twice, two ways to pick one of each, one way to pick $x$ twice.
 
 **Proof.** Expanding $(x + y)(x + y)\cdots(x + y)$ picks $x$ or $y$ in each of the $n$ factors. The product equals $x^k y^{n-k}$ exactly when $x$ was picked in $k$ factors, and there are $\binom{n}{k}$ ways to choose those factors. $\square$ With $x = y = 1$: $\sum_k \binom{n}{k} = 2^n$, the number of subsets ([[Set]]).[^lehman]
 
@@ -118,6 +127,8 @@ Align $v$ of length $n$ with $w$ of length $m$. Each alignment is a path from $(
 - **Alignment paths.** A path with $d$ diagonal steps has $n - d$ down and $m - d$ right steps, $n + m - d$ steps in all, so
 $$D(n, m) = \sum_{d=0}^{\min(n, m)} \binom{n + m - d}{d,\ n - d,\ m - d}.$$
 For $n = 3$, $m = 2$: $10 + 12 + 3 = 25$.
+  > [!tip] In plain words
+  > Sort the paths by their number $d$ of diagonal steps. For each $d$, count the orders in which the diagonal, down and right steps can follow each other, then add up all the cases (Σ).
 
 ## Computational representation
 

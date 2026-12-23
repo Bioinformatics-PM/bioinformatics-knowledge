@@ -60,6 +60,9 @@ $$\hat\theta \pm z_{1-\alpha/2}\,\mathrm{SE}$$
 
 has coverage close to $1 - \alpha$, where $z_{1-\alpha/2}$ is the normal quantile: 1.645 for 90 %, 1.96 for 95 %, 2.576 for 99 % ([[Normal Distribution]]).[^os8] The half-width $z_{1-\alpha/2}\,\mathrm{SE}$ is the **margin of error**.
 
+> [!tip] In plain words
+> Start from the estimate and go the same distance on both sides. With an estimate of 20 and a standard error of 2, the 95 % interval runs from 16.1 to 23.9. The 95 % is how often the recipe captures the true value over repeated samples.
+
 | Parameter | Interval | Condition |
 |---|---|---|
 | Mean, $\sigma$ known | $\bar x \pm z_{1-\alpha/2}\,\sigma/\sqrt n$ | normal data, or large $n$ |
@@ -110,6 +113,9 @@ $$\left\{p : |\hat p - p| \le z\sqrt{p(1-p)/n}\right\},$$
 
 a quadratic inequality in $p$ whose solution is given in the Mathematical representation. This **score interval** has exact coverage 0.967 and 0.948 at the same frequencies, never collapses to a point, and costs nothing extra to compute.
 
+> [!tip] In plain words
+> Try every possible $p$, and keep those whose gap with the observed share is no more than $z$ standard errors. With 0 copies among 200 and $z = 1.96$, the values kept run from 0 to about 0.019, while the Wald recipe keeps 0 alone.
+
 ### Intervals and tests are dual
 
 A $1 - \alpha$ interval contains exactly the parameter values $\theta_0$ that a two-sided level-$\alpha$ test of $H_0: \theta = \theta_0$ does not reject.[^1805-ci] So a 95 % interval for a mean log2 fold change that excludes 0 is the same statement as a two-sided [[Student's t-Test|t-test]] with $p < 0.05$, plus the information about how large the effect may be. The duality also builds intervals where no "± SE" formula exists, by inverting a test (Advanced).
@@ -132,6 +138,8 @@ For a difference between two groups, the same recipe applies to $\bar x_1 - \bar
 - **Wald interval for a proportion**: $\hat p \pm z\sqrt{\hat p(1-\hat p)/n}$, with $\hat p = x/n$ and $z = z_{1-\alpha/2}$.
 - **Score interval**: squaring $|\hat p - p| \le z\sqrt{p(1-p)/n}$ gives a quadratic in $p$ whose roots are
 $$\frac{\hat p + \frac{z^2}{2n}}{1 + \frac{z^2}{n}} \pm \frac{z}{1 + \frac{z^2}{n}}\sqrt{\frac{\hat p(1-\hat p)}{n} + \frac{z^2}{4n^2}}.$$
+  > [!tip] In plain words
+  > The center is the observed share $\hat p$ pulled slightly toward 1/2, as if about two successes and two failures had been added (for 95 %). The part after ± stays above 0 even when no success is seen. With a large $n$, both corrections fade.
 - **Sample size** for margin $m$: $n = z^2\sigma^2/m^2$ for a mean, $n = z^2 p(1-p)/m^2$ for a proportion.
 - **Exact coverage** of a proportion interval $I(x)$: $C(p) = \sum_{x=0}^{n} \binom{n}{x}p^x(1-p)^{n-x}\,\mathbf 1[p \in I(x)]$.
 

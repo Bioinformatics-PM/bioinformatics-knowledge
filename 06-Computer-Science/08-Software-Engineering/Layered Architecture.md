@@ -231,6 +231,9 @@ Let $M$ be the set of modules and $E \subseteq M \times M$ the import relation (
 
 $$\forall (u, v) \in E:\quad \ell(u) \ge \ell(v).$$
 
+> [!tip] In plain words
+> An import may go down or stay at the same level, never up. Read $\forall$ as "for every". With the interface at level 2 and the storage at level 0, the interface may import the storage, not the other way round.
+
 (A strict variant requires $\ell(u) - \ell(v) \in \{0, 1\}$: no skipping of layers.) **Claim**: if the import graph restricted to each layer is acyclic, the whole graph is acyclic. Proof: along any cycle $u_1 \to u_2 \to \dots \to u_1$, $\ell$ never increases and returns to its start, so it is constant: the cycle lies inside one layer, a contradiction. The import graph is then a [[Directed Acyclic Graph]], and a [[Topological Sort]] of it is a valid initialization order.
 
 ## Computational representation

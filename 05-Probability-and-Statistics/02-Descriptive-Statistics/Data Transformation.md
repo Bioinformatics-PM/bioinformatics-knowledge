@@ -87,6 +87,9 @@ $\log(x + 1)$ stabilizes only the high end: at low means its SD falls toward 0, 
 
 $$\operatorname{Var}[g(X)] \approx g'(\mu)^2 \operatorname{Var}(X).$$
 
+> [!tip] In plain words
+> Near the mean, the curve $g$ is almost a straight line of slope $g'(\mu)$, so a small gap in $X$ is multiplied by that slope. Variances work with squared gaps: a slope of 3 multiplies the variance by 9.
+
 Setting $\operatorname{Var}(X) = v(\mu)$, the variance of $g(X)$ is constant (say 1) when $g'(\mu) = 1/\sqrt{v(\mu)}$, that is $g(\mu) = \int^{\mu} \frac{dt}{\sqrt{v(t)}}$. Poisson, $v = \mu$: $g = 2\sqrt\mu$. Constant CV, $v = c^2\mu^2$: $g = \log(\mu)/c$. Negative binomial, $v = \mu + \alpha\mu^2$: $g = \frac{2}{\sqrt\alpha}\operatorname{arsinh}\sqrt{\alpha\mu}$ (Exercise 4). The approximation needs $g$ nearly linear over the spread of $X$, which fails for small counts: discreteness and the pile of zeros cannot be transformed away, as the rising curves of panel B below $\mu \approx 5$ show. For the exact distribution of $g(X)$, see [[Transformation of Random Variables]].
 
 **Transforming changes the summary.** The mean of logs is the log of the **geometric** mean, not of the arithmetic mean: for replicates of 100 and 400, the mean of $\log_2$ is 7.64, i.e. $2^{7.64} = 200$, while the arithmetic mean is 250 ([[Measure of Central Tendency]]). By Jensen's inequality, $E[\log X] \le \log E[X]$ for any positive $X$; for log-normal data, $E[X] = e^{\mu + \sigma^2/2}$ where $\mu$ and $\sigma^2$ are the mean and variance of $\log X$ (from the normal moment generating function). Back-transforming an average of logs therefore underestimates the mean, and a log fold change compares geometric means.

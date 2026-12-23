@@ -65,6 +65,9 @@ In the mitochondrial matrix the pyruvate dehydrogenase complex catalyzes an oxid
 
 $$\text{pyruvate} + \mathrm{CoA} + \mathrm{NAD^+} \rightarrow \text{acetyl-CoA} + \mathrm{CO_2} + \mathrm{NADH}.$$
 
+> [!tip] In plain words
+> Pyruvate has three carbons. One leaves as carbon dioxide; the other two are attached to coenzyme A, which makes acetyl-CoA. The electrons released on the way go to NAD⁺, which becomes NADH.
+
 Three enzymes and five coenzymes do it: **E1** (pyruvate dehydrogenase, TPP), **E2** (dihydrolipoyl transacetylase, lipoamide, CoA) and **E3** (dihydrolipoyl dehydrogenase, FAD, NAD⁺); the carrier-by-carrier mechanism is the worked example of [[Cofactor]].[^berg] The reaction is irreversible: in animals, acetyl-CoA cannot be turned back into pyruvate, so carbon that passes this step cannot become glucose.[^berg]
 
 **Regulation of the complex.** Its products NADH and acetyl-CoA inhibit it directly. A kinase inactivates E1 by phosphorylation when NADH/NAD⁺, acetyl-CoA/CoA and ATP/ADP are high; a phosphatase reactivates it.[^berg]
@@ -101,6 +104,9 @@ flowchart LR
 **Net reaction per turn:**[^berg]
 
 $$\text{acetyl-CoA} + 3\,\mathrm{NAD^+} + \mathrm{FAD} + \mathrm{GDP} + \mathrm{P_i} + 2\,\mathrm{H_2O} \rightarrow 2\,\mathrm{CO_2} + 3\,\mathrm{NADH} + \mathrm{FADH_2} + \mathrm{GTP} + 2\,\mathrm{H^+} + \mathrm{CoA}.$$
+
+> [!tip] In plain words
+> Two carbons enter with acetyl-CoA, and two leave as carbon dioxide. What the cell gains is electrons, loaded onto three NADH and one FADH₂, plus one GTP. Coenzyme A is handed back, ready to carry another acetyl group.
 
 Oxaloacetate is regenerated, so it acts catalytically: one molecule can process many acetyl groups.[^berg] With the estimates of [[Oxidative Phosphorylation]] (about 2.5 ATP per NADH and 1.5 per FADH₂), one turn is worth about 10 ATP.[^berg]
 

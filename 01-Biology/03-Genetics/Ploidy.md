@@ -81,6 +81,9 @@ With $k$ copies and $A$ possible alleles, a genotype is an unordered choice of $
 $$N(k, A) = \binom{A + k - 1}{k}$$
 genotypes: 3 for a diploid biallelic site, 6 for a diploid site with three alleles, 5 for a tetraploid biallelic site (see the code below). The allele **dosage**, the number of copies of the alternative allele, runs from 0 to $k$.
 
+> [!tip] In plain words
+> Count the ways to pick $k$ alleles among $A$ kinds when repeats are allowed and order does not matter, like scoops of ice cream. Two scoops among three flavors make 6 cups: 3 with a single flavor and 3 mixed.
+
 ### Reading ploidy from sequencing data
 
 If a locus has $k$ copies, $j$ of them carrying the alternative allele, reads sample copies at random, so the number of ALT reads among $d$ is approximately **binomial** with probability $j/k$ ([[Binomial Distribution]]). The same observation, say 12 ALT reads out of 40, supports different dosages depending on $k$ (Worked example): ploidy is a prior assumption of the genotype model, not something the reads at one site reveal.
@@ -91,6 +94,8 @@ If a locus has $k$ copies, $j$ of them carrying the alternative allele, reads sa
 - **Mixtures of cells.** A tissue sample can mix cells with different copy numbers, as in a tumour sample containing normal cells ([[Somatic Mutation]]). If a fraction $\pi$ of cells has $P$ copies of a locus, $m$ of them carrying a variant, and the rest are normal diploid cells without it, the expected ALT fraction is
 $$\mathrm{VAF} = \frac{\pi m}{\pi P + 2(1 - \pi)}.$$
 Purity $\pi$ and local ploidy $P$ are confounded in this expression, which is why copy-number and purity estimation come before interpreting allele fractions ([[Copy Number Variation]], [[Somatic Variant Calling]]).
+  > [!tip] In plain words
+  > Variant copies divided by all copies, tumor and normal cells together. If half the cells are tumor cells with 2 copies, 1 of them variant, that is 0.5 out of 1 + 1: a quarter of the reads.
 - **Beyond the nucleus.** Mitochondrial calls are written as haploid in VCF;[^hts] how variation among mitochondrial DNA copies is described is a separate topic ([[Mitochondrial DNA]]).
 
 ## Mathematical representation

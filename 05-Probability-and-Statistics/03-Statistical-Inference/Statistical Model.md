@@ -146,6 +146,8 @@ No model is exactly true; the useful question is whether it is wrong in ways tha
 - **Read count model**: for gene $i$, sample $j$ in condition $c(j)$, with size factor $s_j > 0$,
 $$K_{ij} \sim \mathrm{NB}(\mu_{ij}, \alpha_i), \quad \mu_{ij} = s_j\, q_{i, c(j)}, \quad \mathrm{Var}(K_{ij}) = \mu_{ij} + \alpha_i \mu_{ij}^2,$$
 with $K_{ij}$ independent across samples; $\alpha_i = 0$ gives back the Poisson model. Parameter space: $q > 0$, $\alpha \ge 0$, $s > 0$ with one scale constraint.
+  > [!tip] In plain words
+  > A count varies around an expected value: the depth of the sample, $s_j$, times the level of the gene in that condition, shared by all its samples. With $\alpha_i$ above 0, the counts scatter more than pure counting noise would explain.
 - **Dispersion index** (a Poisson check): for $n$ counts with mean $\bar k$ and sample variance $s^2$, $D = (n-1)s^2/\bar k$ is approximately $\chi^2_{n-1}$ when the counts are Poisson ([[Chi-Square Distribution]]); overdispersion inflates it.
 
 ## Computational representation

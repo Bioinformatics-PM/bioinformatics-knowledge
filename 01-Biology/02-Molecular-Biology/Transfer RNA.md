@@ -144,6 +144,8 @@ Let $\kappa$ be Watson-Crick complementation on $\{A, C, G, U\}$ and let a codon
 - **Minimum tRNA set.** For an amino acid with codon set $C_x$, one needs a smallest set $S$ of anticodons with $\bigcup_{a \in S} R(a) = C_x$ and $R(a) \subseteq C_x$: a small instance of set cover, NP-hard in general but trivial here because $|C_x| \le 6$.[^cormen] All codons read by one tRNA share their first two bases and $|R(a)| \le 3$, so if $n_{x,p}$ codons of $x$ start with the dinucleotide $p$,
 $$|S_x| \ \ge\ \sum_{p} \left\lceil \frac{n_{x,p}}{3} \right\rceil .$$
 For leucine (UUA, UUG and the four CUN codons) the bound is $1 + 2 = 3$. Summed over the 20 amino acids the bound is 31, and the rules above reach it (Exercise 4).
+  > [!tip] In plain words
+  > The brackets mean "round up to a whole number". One tRNA reads at most 3 codons, so a group of 4 codons needs at least 2 tRNAs, and a group of 2 needs at least 1. Add up over the groups.
 
 ## Computational representation
 

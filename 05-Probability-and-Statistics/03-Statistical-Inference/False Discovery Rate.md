@@ -75,6 +75,9 @@ Under the null, p-values are uniform ([[Uniform Distribution#p-values are unifor
 
 $$\widehat{\mathrm{FDP}}(t) = \frac{m\,\hat\pi_0\,t}{R(t)}.$$
 
+> [!tip] In plain words
+> False alarms expected on top, calls made at the bottom. With 10,000 tests, all counted as null to be safe, a threshold of 0.001 gives about 10 false alarms. If 100 tests pass it, about 10 % of that list is estimated to be false.
+
 $\hat\pi_0$ comes from the flat floor of the p-value histogram ([[P-Value#Reading the four shapes]]); taking $\pi_0 = 1$ is the conservative choice. Choosing the largest $t$ with $\widehat{\mathrm{FDP}}(t) \le q$ and $\pi_0 = 1$ is exactly the Benjamini-Hochberg procedure (see its note for the step-up formulation).
 
 ### Bio: two ways to get an FDR

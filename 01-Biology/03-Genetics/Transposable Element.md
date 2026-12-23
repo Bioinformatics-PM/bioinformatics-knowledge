@@ -125,6 +125,9 @@ All copies of a family descend from one source sequence, approximated by the fam
 
 $$A_{t+1} = A_t\,(1 + r - \delta), \qquad D_{t+1} = D_t + \delta A_t.$$
 
+> [!tip] In plain words
+> Each generation, active copies gain $r$ new ones per copy and lose a share $\delta$, like an account with interest and fees. The lost ones are not erased: they join the pile of inactive copies, which never shrinks.
+
 Active copies grow if $r > \delta$; the total $A_t + D_t$ never decreases. When activity stops ($r = 0$), $A_t$ decays geometrically while $D_t$ plateaus: a genome full of dead copies (Exercise 4). For cut and paste, each event moves a copy; if the donor site is restored with probability $q$, the expected gain is $q$ per event.
 
 **Target-site duplication.** If the target is $x\,s\,y$ and the cut is staggered by $n = |s|$ bases, the insertion of element $E$ gives $x\,s\,E\,s\,y$.
@@ -136,6 +139,9 @@ Active copies grow if $r > \delta$; the total $A_t + D_t$ never decreases. When 
 $$K = -\tfrac{3}{4}\ln\!\left(1 - \tfrac{4}{3}p\right),$$
 
 and with a substitution rate $\mu$ per site per year, the age is $t = K/\mu$. There is no factor 2, unlike the divergence of two sampled sequences, because the consensus stands for the ancestral source rather than a second evolving lineage.
+
+> [!tip] In plain words
+> Some sites have changed more than once, so the differences seen today undercount the changes. The logarithm adds back the hidden ones. With 20 % of sites different, the estimate is about 0.23 changes per site.
 
 ## Computational representation
 

@@ -119,6 +119,10 @@ Testing for differences between clusters found on the same data uses the data tw
 $$\min_{C_1, \dots, C_K} \sum_{k=1}^{K} \frac{1}{|C_k|} \sum_{i, i' \in C_k} \lVert x_i - x_{i'} \rVert^2 = \min_{C_1, \dots, C_K} \sum_{k=1}^{K} 2 \sum_{i \in C_k} \lVert x_i - \bar x_k \rVert^2,$$
 
 where $\bar x_k$ is the centroid of cluster $k$. The equality follows from expanding $x_i - x_{i'} = (x_i - \bar x_k) - (x_{i'} - \bar x_k)$ and using $\sum_{i \in C_k} (x_i - \bar x_k) = 0$.
+
+> [!tip] In plain words
+> Two scores for a grouping: compare the members of each cluster with each other and divide by their number, or compare them with their center and double. The totals are always equal. For a cluster with points 0 and 4, both give 16.
+
 - **Dimensionality reduction.** Find $W \in \mathbb R^{p \times q}$, $q \ll p$, and scores $\mathbf Z = \mathbf X W$. PCA chooses orthonormal columns of $W$ that successively maximize the variance of the scores, computed from the singular value decomposition of the centered $\mathbf X$ ([[Principal Component Analysis]]).
 - **Density estimation.** Estimate $p(x)$; a mixture model writes $p(x) = \sum_{k=1}^{K} \pi_k\, p_k(x)$ with weights $\pi_k \ge 0$, $\sum_k \pi_k = 1$.
 

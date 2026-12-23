@@ -58,6 +58,9 @@ Let $N_k(x_0)$ be the indices of the $k$ reference points closest to $x_0$ under
 
 $$\hat P(Y = j \mid X = x_0) = \frac1k \sum_{i \in N_k(x_0)} \mathbf 1(y_i = j), \qquad \hat y(x_0) = \arg\max_j \hat P(Y = j \mid X = x_0).$$
 
+> [!tip] In plain words
+> The $k$ closest known points vote. The estimated probability of a class is its share of the votes, and the class with the most votes wins: 3 votes out of 5 give 0.6. The bold 1 counts 1 when the condition holds, else 0.
+
 For regression, $\hat f(x_0) = \frac1k \sum_{i \in N_k(x_0)} y_i$. A distance-weighted variant replaces each vote by a weight $w_i = 1 / d(x_i, x_0)$.
 
 The ideal classifier, the **Bayes classifier**, assigns $x_0$ to the class with the largest true conditional probability $P(Y = j \mid X = x_0)$; k-NN estimates those probabilities locally and, despite its simplicity, can come surprisingly close to the Bayes classifier.[^isl2]
@@ -223,6 +226,9 @@ Cover and Hart proved that, as the reference grows without limit, the error rate
 $$P(\text{error at } x_0) = \eta(1 - \eta) + (1 - \eta)\eta = 2\eta(1 - \eta) \le 2\min(\eta, 1 - \eta),$$
 
 and $\min(\eta, 1 - \eta)$ is the Bayes error at $x_0$. One neighbour captures half of the information an infinite sample contains about the label.[^cover] Larger $k$ moves the vote toward the majority label, closer to the Bayes decision, provided the neighbourhood stays small; the bounds say nothing about finite references, where $k$ must be tuned.
+
+> [!tip] In plain words
+> The new point and its neighbor are like two tosses of the same loaded coin, and the rule fails when they differ. With $\eta = 0.9$, that is 2 × 0.9 × 0.1 = 0.18, against 0.1 for the best possible rule: less than twice as much.
 
 ### Vote fractions are rough probabilities
 

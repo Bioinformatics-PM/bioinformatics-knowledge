@@ -115,6 +115,8 @@ flowchart LR
 - **Cross-layer links** are relations: $R_{GT} \subseteq \text{Genes} \times \text{Transcripts}$ and $R_{TP} \subseteq \text{Transcripts} \times \text{Proteins}$. Gene-to-protein is their composition
 $$R_{GP} = R_{TP} \circ R_{GT} = \{(g, p) : \exists t,\ (g, t) \in R_{GT} \wedge (t, p) \in R_{TP}\},$$
 which is in general neither a function (one gene, several proteins) nor total (a non-coding gene has no protein).
+  > [!tip] In plain words
+  > A gene is linked to a protein as soon as at least one transcript connects them: a chain of two links, gene to transcript, then transcript to protein. Read $\exists t$ as "there is a transcript" and $\wedge$ as "and".
 - **Relative abundance**: $\pi_i = x_i / \sum_k x_k$. Since $\sum_i \pi_i = 1$, an increase of one $\pi_i$ forces a decrease of the others: shares are compositional.
 
 ## Computational representation

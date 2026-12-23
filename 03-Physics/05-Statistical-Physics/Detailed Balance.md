@@ -57,6 +57,9 @@ $$\pi_i\,k_{ij} = \pi_j\,k_{ji} \qquad (\text{or } \pi_i P_{ij} = \pi_j P_{ji}):
 
 the probability flux from $i$ to $j$ equals the flux from $j$ to $i$. Detailed balance implies that $\pi$ is stationary; it is stronger than stationarity, which only requires the total flux into each state to equal the total flux out. A Markov chain whose stationary distribution satisfies it is called **reversible**: its statistics are the same run forward or backward in time.[^blitz] For a physical system at thermal equilibrium, $\pi_i \propto e^{-E_i/k_BT}$, so every pair of rates obeys $k_{ij}/k_{ji} = e^{-(E_j - E_i)/k_BT}$; Monte Carlo methods use this condition to build moves that sample the Boltzmann distribution.[^frenkel]
 
+> [!tip] In plain words
+> Picture a crowd moving between rooms. The traffic from room $i$ to room $j$ is the share of people in $i$ times how readily each of them leaves for $j$. Detailed balance says traffic is equal both ways, for each pair of rooms separately.
+
 ## Why it matters
 
 - **Designing samplers.** A Monte Carlo move is correct if it satisfies detailed balance with respect to the target; the Metropolis acceptance rule is built that way, for molecular simulation and for Bayesian [[Markov Chain Monte Carlo]] alike ([[Metropolis-Hastings Algorithm]]).[^frenkel][^gelman]
@@ -80,6 +83,9 @@ When states form a loop, detailed balance on each edge implies a constraint on t
 
 $$\frac{k_{12}k_{23}k_{31}}{k_{21}k_{32}k_{13}} = \frac{\pi_2}{\pi_1}\cdot\frac{\pi_3}{\pi_2}\cdot\frac{\pi_1}{\pi_3} = 1.$$
 
+> [!tip] In plain words
+> Multiply the rates around the loop one way and divide by the rates the other way. Each population $\pi$ appears once on top and once below, so all cancel and 1 is left. Once five of the rates are known, the sixth is fixed.
+
 The product of rate constants clockwise equals the product counterclockwise; equivalently, the free energy changes around the loop sum to zero, as they must for a state function. Conversely, if every cycle of a connected network balances, the chain is reversible: define $\pi_j$ by multiplying rate ratios along any path from a reference state; balanced cycles make the result independent of the path. A common biological loop is a receptor that changes conformation and binds a ligand:
 
 ```mermaid
@@ -100,6 +106,9 @@ $$\frac{A_{ij}}{A_{ji}} = \frac{\pi_j}{\pi_i} = e^{-(E_j - E_i)/k_BT},$$
 
 and the **Metropolis rule** $A_{ij} = \min\left(1, e^{-(E_j - E_i)/k_BT}\right)$ satisfies it: downhill moves are always accepted, uphill moves with probability $e^{-\Delta E/k_BT}$.[^frenkel] Check: if $E_j > E_i$, $A_{ij} = e^{-\Delta E/k_BT}$ and $A_{ji} = 1$, ratio $e^{-\Delta E/k_BT}$ as required. Two properties make it practical: only energy **differences** enter, so the partition function is never needed ([[Partition Function]]); and any other rule with the same ratio (such as $A_{ij} = 1/(1 + e^{\Delta E/k_BT})$) is equally correct, only less or more efficient (Exercise 3). The chain must also be able to reach every state (irreducible) for its stationary distribution to be unique ([[Stationary Distribution]]).
 
+> [!tip] In plain words
+> Moves must be accepted in the same proportion as the states are probable. If state $j$ is 3 times less probable than state $i$, the move from $i$ to $j$ must be accepted 3 times less often than the move back.
+
 ## Advanced (L3)
 
 ### The proposal matters: the Hastings correction
@@ -109,6 +118,9 @@ If proposals are not symmetric, the acceptance must compensate:
 $$A_{ij} = \min\left(1, \frac{\pi_j\,q_{ji}}{\pi_i\,q_{ij}}\right),$$
 
 the Metropolis-Hastings rule.[^gelman] Asymmetry creeps in unnoticed. On a ladder of states, "if the proposed move falls off the end, move to the only neighbour instead" makes $q_{0 \to 1} = 1$ but $q_{1 \to 0} = 1/2$. The resulting chain still satisfies detailed balance, but with respect to the **wrong** distribution: in the Computational representation it samples state 0 with probability 0.27 instead of 0.42. Adding the ratio $q_{ji}/q_{ij}$ restores the target exactly. Detailed balance must be checked against the intended $\pi$, not merely verified to hold.
+
+> [!tip] In plain words
+> Compare the return trip with the outward one: the probability of the starting state times the chance of proposing the move. If the ratio is 1 or more, always accept; otherwise accept with that probability, 3 times out of 10 for a ratio of 0.3.
 
 ### Sufficient, not necessary
 

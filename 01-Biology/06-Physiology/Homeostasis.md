@@ -92,11 +92,17 @@ Let $x(t)$ be the regulated variable, $x^*$ its set point, $e = x - x^*$ the err
 
 $$\frac{dx}{dt} = d - k\,(x - x^*) \quad\Longrightarrow\quad x(t) = x^* + \frac{d}{k} + \Big(x_0 - x^* - \frac{d}{k}\Big)e^{-kt}.$$
 
+> [!tip] In plain words
+> The load pushes the variable away; the feedback pulls it back in proportion to the error. They balance at a distance $d/k$ from the set point: stronger feedback, smaller error. The exponential is the starting distance to that balance point, fading away.
+
 A deviation decays exponentially with half-time $t_{1/2} = \ln 2 / k$, and the steady state keeps an offset $d/k$. **Positive feedback** reverses the sign: $\dot e = +k e$ gives $e(t) = e_0 e^{kt}$, which grows without bound until something else stops it.
 
 **Integral feedback** adds the accumulated error $I(t) = \int_0^t e(s)\,ds$:
 
 $$\frac{de}{dt} = d - k e - k_i I, \qquad \frac{dI}{dt} = e.$$
+
+> [!tip] In plain words
+> A second correction keeps a running total of the error (∫ means "add up over time") and keeps changing as long as any error remains. The system can come to rest only when the error is exactly zero.
 
 At a steady state both derivatives vanish; $\dot I = 0$ forces $e = 0$ whatever $d$: zero offset. **Stability**: for $\dot x = f(x)$ with $f(x^*) = 0$, the set point is stable if $f'(x^*) < 0$; here $f'(x^*) = -k$.[^strogatz]
 

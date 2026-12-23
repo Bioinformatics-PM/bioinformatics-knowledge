@@ -111,6 +111,8 @@ Arylamines and the heterocyclic amines are much weaker bases than alkylamines.[^
 - **Protonated fraction.** For a ring nitrogen whose protonated form has acid dissociation constant $K_a$ ($\mathrm{p}K_a = -\log_{10} K_a$), the fraction protonated at a given pH is
 $$\theta(\mathrm{pH}) = \frac{1}{1 + 10^{\,\mathrm{pH} - \mathrm{p}K_a}}$$
 ([[Henderson-Hasselbalch Equation]]). Far above both pKa values, two rings differ in protonated fraction by about $10^{\mathrm{p}K_{a,1} - \mathrm{p}K_{a,2}}$.
+  > [!tip] In plain words
+  > The higher the pH, the scarcer the protons, and the fewer ring nitrogens carry one. When the pH equals the pKa, half of them do. Two units higher, only about 1 in 100 does.
 - **π count.** With $e_j$ the π electrons supplied by ring atom $j$ (1 for a carbon of a C=C or a pyridine-like N, 2 for a pyrrole-like N–H), $n_\pi = \sum_j e_j$, and a planar, fully conjugated ring is aromatic when $n_\pi = 4n + 2$ ([[Aromaticity#Mathematical representation]]). Imidazole: $3 \times 1 + 1 + 2 = 6$; purine: 5 carbons, 3 pyridine-like N and 1 N–H give $5 + 3 + 2 = 10$.
 - **Microstates.** For $m$ independent sites with fractions $\theta_i$, the microstate $\sigma \in \{0, 1\}^m$ (1 = protonated) has probability $\prod_i \theta_i^{\sigma_i} (1 - \theta_i)^{1 - \sigma_i}$. For $m$ identical sites the number protonated follows a binomial distribution $\mathrm{Bin}(m, \theta)$ with mean $m\theta$ ([[Binomial Distribution]]). Real neighbouring sites interact, so independence is a first approximation.
 

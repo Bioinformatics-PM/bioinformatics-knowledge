@@ -71,6 +71,9 @@ $$\pi[q] = \max\{k < q : P[0..k) = P[q-k..q)\},$$
 
 the length of the longest border of $P[0..q)$.[^clrs32] Gusfield writes $sp_q$ for the same value.[^gus2] A border of length $k$ is equivalent to a **period** $q - k$ of $P[0..q)$, so $m - \pi[m]$ is the smallest period of $P$ (Exercise 1), the minimum distance between two overlapping occurrences.
 
+> [!tip] In plain words
+> The length of the longest beginning of $P[0..q)$ that is also its ending, the whole word excluded. For ABCAB it is 2, because AB opens and closes it. After a mismatch, those letters are known to match already and need not be read again.
+
 **Borders of borders.** Every border of $P[0..q)$ is $P[0..q)$'s longest border, or a border of it: the borders are exactly $\pi[q], \pi[\pi[q]], \dots, 0$. Following failure links therefore enumerates all candidate fallback states, longest first.
 
 **Invariant of the matcher.** After reading $T[0..i]$, the state $q$ is the length of the longest prefix of $P$ that is a suffix of $T[0..i]$. On the next letter $c$: if $P[q] = c$, then $q + 1$; otherwise the longest prefix of $P$ ending at the new letter extends a border of $P[0..q)$, and the chain $\pi[q], \pi[\pi[q]], \dots$ visits them longest first, so the first one followed by $c$ gives the new state.[^clrs32] When $q = m$, an occurrence ends at $i$; continuing from $\pi[m]$ keeps overlapping occurrences. This is the invariant of [[State Machine#The string-matching automaton behind KMP]], so no occurrence is missed ([[Loop Invariant]]).

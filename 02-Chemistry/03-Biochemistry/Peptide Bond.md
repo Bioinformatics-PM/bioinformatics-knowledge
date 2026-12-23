@@ -90,6 +90,8 @@ As for a C=C double bond, rotation would break the π overlap, which locks the s
 - **Torsion angle.** For four atoms $p_0, p_1, p_2, p_3$, let $\hat b = (p_2 - p_1)/\lVert p_2 - p_1 \rVert$, and $v$, $w$ the components of $p_0 - p_1$ and $p_3 - p_2$ perpendicular to $\hat b$. Then
 $$\theta = \operatorname{atan2}\big((\hat b \times v) \cdot w,\; v \cdot w\big) \in (-180°, 180°].$$
 With $(p_0, \dots, p_3) = (\text{C}\alpha_i, \text{C}_i, \text{N}_{i+1}, \text{C}\alpha_{i+1})$ this is ω: $\pm 180°$ for trans, $0°$ for cis. The same formula gives φ from $(\text{C}_{i-1}, \text{N}_i, \text{C}\alpha_i, \text{C}_i)$ and ψ from $(\text{N}_i, \text{C}\alpha_i, \text{C}_i, \text{N}_{i+1})$.
+  > [!tip] In plain words
+  > Look along the middle bond, as down an axle: $v$ points toward the first atom and $w$ toward the last. The torsion is the angle from one arrow to the other, and atan2 gives it with a sign for the direction of the turn.
 - **Conformational count.** If each of the $2n$ free angles had only $k$ allowed values, a chain would have $k^{2n}$ backbone conformations: $3^{200} \approx 2.7 \times 10^{95}$ for $n = 100$ and $k = 3$, the combinatorial problem discussed in [[Protein Folding]].
 
 ## Computational representation

@@ -147,6 +147,10 @@ True 12
 
 A pure function is a mathematical function $f : X \to Y$: equal inputs give equal outputs, so any call $f(x)$ can be replaced by its value (referential transparency), and composition is $(g \circ f)(x) = g(f(x))$. A fold with operation $\oplus$ and initial value $e$ computes
 $$\mathrm{reduce}(\oplus, [x_1, \dots, x_n], e) = (\cdots((e \oplus x_1) \oplus x_2) \cdots) \oplus x_n.$$
+
+> [!tip] In plain words
+> Start from $e$, combine it with the first item, combine the result with the second, and so on to the end. With addition, a start of 0 and the list 3, 5, 2, the running result goes 0, 3, 8, 10.
+
 If $\oplus$ is associative with identity $e$ (a **monoid**), the fold of a concatenation is the combination of the folds: $\mathrm{fold}(u \mathbin{+\!\!+} v) = \mathrm{fold}(u) \oplus \mathrm{fold}(v)$, so chunks can be folded independently and in parallel, then combined. Pairs $(g, n)$ of (G+C count, ACGT count) under componentwise addition form a monoid with identity $(0, 0)$; the ratio $g/n$ does not, which is why it is computed only at the end. Counters (multisets) under addition are a monoid too.
 
 ## Worked example

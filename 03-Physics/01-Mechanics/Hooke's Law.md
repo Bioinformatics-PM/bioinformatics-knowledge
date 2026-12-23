@@ -46,6 +46,9 @@ $$F = -kx,$$
 
 where $k > 0$ is the **stiffness** or **force constant**, in N/m.[^up151] The work done to stretch it is stored as elastic potential energy $U = \tfrac{1}{2} k x^2$.[^up8]
 
+> [!tip] In plain words
+> Pull the spring twice as far and it pulls back twice as hard. The minus sign says the force always points back to the rest position. With a stiffness of 2 N/m, a stretch of 0.1 m gives a pull of 0.2 N.
+
 ## Why it matters
 
 - **Force fields are made of springs.** Biomolecular force fields model bond stretching and angle bending with harmonic terms $K(r - r_{eq})^2$, whose parameters were fitted to vibrational frequencies and structures.[^cornell] A [[Molecular Dynamics Simulation]] of a protein integrates thousands of such springs ([[Force Field]]).
@@ -75,6 +78,9 @@ Within 1 % of the equilibrium distance the linear law is within about 10 %; beyo
 **Thermal fluctuations.** At temperature $T$ the displacement of a spring has the Boltzmann density $p(x) \propto e^{-kx^2 / 2k_B T}$ ([[Boltzmann Distribution]]), a normal distribution of variance
 
 $$\langle x^2 \rangle = \frac{k_B T}{k}, \qquad \text{equivalently} \qquad \left\langle \tfrac12 k x^2 \right\rangle = \tfrac12 k_B T.$$
+
+> [!tip] In plain words
+> The angle brackets mean an average. The average squared displacement is the thermal energy divided by the stiffness: a spring four times stiffer typically moves half as far. The average stored energy is half of $k_B T$, whatever the stiffness.
 
 Stiff springs barely move, soft ones wander. Inverting gives the **equipartition calibration** $k = k_B T / \langle x^2 \rangle$: record a trapped bead's positions, compute their variance, divide.
 

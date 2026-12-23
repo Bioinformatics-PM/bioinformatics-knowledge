@@ -60,10 +60,18 @@ An **RC circuit** contains a resistance $R$ and a capacitance $C$. When the volt
 
 **The equation.** In a loop with a source $V_0$, a resistor and a capacitor in series, the voltages add up to $V_0$ (Kirchhoff's loop rule): $V_0 = IR + q/C$, with $I = dq/dt$ the current that charges the capacitor ([[Ohm's Law]], [[Capacitance]]).[^uprc] Hence the first-order linear [[Ordinary Differential Equation]]
 $$R\,\frac{dq}{dt} + \frac{q}{C} = V_0, \qquad \text{or} \qquad \tau\,\frac{dV_C}{dt} = V_0 - V_C.$$
+
+> [!tip] In plain words
+> The source's voltage is shared between the resistor, which lets the current through, and the capacitor, which stores the charge. As the capacitor fills, less is left to push the current, so filling slows down, like a tank whose level approaches that of its supply.
+
 The capacitor voltage moves toward $V_0$ at a speed proportional to the remaining gap.
 
 **Solutions.** With $V_C(0) = 0$, separating variables gives $\ln\!\big(1 - V_C/V_0\big) = -t/\tau$ ([[Exponential Function]]):
 $$V_C(t) = V_0\big(1 - e^{-t/\tau}\big), \qquad I(t) = \frac{V_0}{R}\, e^{-t/\tau}.$$
+
+> [!tip] In plain words
+> The exponential is the part of the gap still to fill. After one $\tau$, the capacitor is at 63 % of $V_0$; after three $\tau$, at 95 %. The current fades along the same curve, because the remaining gap is what drives it.
+
 The current is largest at the start, when the empty capacitor offers no opposing voltage, and dies out as it fills. Removing the source and closing the loop through $R$ discharges it: $V_C(t) = V_0\,e^{-t/\tau}$.[^uprc]
 
 | $t$ | 0.5 $\tau$ | $\tau$ | $2\tau$ | $3\tau$ | $5\tau$ |
@@ -75,6 +83,10 @@ The half-time is $\tau\ln 2 = 0.693\,\tau$. Only $R$ and $C$ set the speed; the 
 
 **Bio: the membrane time constant.** A membrane patch of area $A$ has capacitance $C_m = c_m A$ and resistance $R_m = r_m/A$, where $c_m$ (F/m²) and $r_m$ (Ω m²) are the specific capacitance and resistance (conductances in parallel add with area, [[Ohm's Law]]). The leak branch also contains a battery, the resting potential $E_L$ (figure). Injecting a current $I$ into the cell: the current either charges the capacitor or leaks through the channels,
 $$C_m\,\frac{dV}{dt} = -\frac{V - E_L}{R_m} + I \quad\Longrightarrow\quad V(t) = E_L + I R_m\big(1 - e^{-t/\tau_m}\big), \qquad \tau_m = R_m C_m = r_m c_m.$$
+
+> [!tip] In plain words
+> The injected current splits: part charges the membrane, part leaks out. At the start all of it charges; at the end all of it leaks, and the voltage settles $I R_m$ away from its resting value. After one $\tau_m$, 63 % of the way is done.
+
 The area cancels: $\tau_m$ is a property of the membrane, independent of cell size; it typically lies between 10 and 100 ms.[^dayan] With $c_m = 1\ \mu\text{F/cm}^2$,[^phillips] that range means $r_m$ between $10^4$ and $10^5\ \Omega\,\text{cm}^2$ (derived: $r_m = \tau_m/c_m$).
 
 ![[rc-circuit-membrane-step-response.svg]]
@@ -90,6 +102,9 @@ The area cancels: $\tau_m$ is a property of the membrane, independent of cell si
 ## Mathematical representation
 
 $$\tau\,\frac{dV}{dt} = V_\infty - V, \qquad V(t) = V_\infty + \big(V(0) - V_\infty\big)\,e^{-t/\tau}, \qquad \tau = RC.$$
+
+> [!tip] In plain words
+> The voltage always heads for $V_\infty$, at a rate proportional to the distance left. From 0 toward 10 mV, it reaches 6.3 mV after one $\tau$ and 8.6 mV after two. A larger resistance or capacitance slows the trip.
 
 $V$: capacitor (membrane) voltage (V); $V_\infty$: the voltage it relaxes to ($V_0$ when charging, 0 when discharging, $E_L + IR_m$ for a current step); $R$: resistance (Ω); $C$: capacitance (F); $I$: current (A); $c_m$, $r_m$: specific capacitance (F/m²) and resistance (Ω m²). One general formula covers every case: start, target, and $\tau$.
 

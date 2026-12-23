@@ -59,6 +59,9 @@ A **functional dependency** (FD) $X \to Y$ holds on a relation when any two tupl
 
 $$\texttt{sample\_id} \to \texttt{condition}, \qquad \texttt{gene\_id} \to \texttt{symbol}, \texttt{chrom}, \qquad (\texttt{sample\_id}, \texttt{gene\_id}) \to \texttt{count}.$$
 
+> [!tip] In plain words
+> Read each arrow as "determines": knowing the left side is enough to know the right side. The sample alone gives its condition, the gene alone gives its symbol and chromosome, but a count needs both the sample and the gene.
+
 Its key is `(sample_id, gene_id)`, and it suffers the three classic anomalies:
 
 - **update**: renaming a gene must touch one row per sample, and a partial update leaves two symbols;

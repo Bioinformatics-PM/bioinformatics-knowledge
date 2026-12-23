@@ -52,6 +52,9 @@ Given a prior $\pi(\theta)$ and a sampling model $f(x \mid \theta)$, the **poste
 
 $$\pi(\theta \mid x) = \frac{f(x \mid \theta)\,\pi(\theta)}{\int f(x \mid t)\,\pi(t)\,dt} \;\propto\; \text{likelihood} \times \text{prior}.$$
 
+> [!tip] In plain words
+> Each candidate value gets a score, likelihood times prior. Dividing by the total of all scores (∫) makes them sum to 1. The sign ∝ means "proportional to". If there are two candidates with scores 0.06 and 0.02, they end at 0.75 and 0.25.
+
 For a discrete parameter (a genotype, a tree topology) the integral is a sum and $\pi(\theta \mid x)$ is a **posterior probability**.[^gelman][^1805] Its common point summaries are the posterior mean, median and mode; the posterior probability of any statement about $\theta$ is the posterior mass of the set where it holds.[^6041][^gelman]
 
 ## Why it matters
@@ -104,6 +107,9 @@ At a site with 2 alternative reads out of 6 (Q30, heterozygosity prior $\theta =
 With tree topologies $\tau$ as the parameter, the posterior probability of a clade $C$ is the total posterior mass of the trees that contain it:
 
 $$P(C \mid \text{data}) = \sum_{\tau \ni C} P(\tau \mid \text{data}).$$
+
+> [!tip] In plain words
+> Go through all the trees, keep those in which the group $C$ appears, and add up their probabilities (Σ). If the trees that contain it have probabilities 0.5, 0.2 and 0.1, the clade gets 0.8.
 
 The number of topologies explodes with the number of taxa, so the sum cannot be enumerated; MCMC samples trees in proportion to their posterior, and the posterior probability of a clade is estimated by the fraction of sampled trees that contain it.[^huelsenbeck][^felsenstein] Two consequences: a clade can have a high posterior even when no single tree does, because it collects mass from many trees; and the estimate carries Monte Carlo error, larger than the binomial formula suggests because successive MCMC samples are correlated (see the [[#Worked example]]).
 

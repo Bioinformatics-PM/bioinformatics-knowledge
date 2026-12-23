@@ -57,6 +57,9 @@ For a system in equilibrium with a heat bath at temperature $T$, with microstate
 $$Z = \sum_i e^{-E_i/k_BT} = \sum_\ell g_\ell\, e^{-E_\ell/k_BT},$$
 the second sum running over energy levels $\ell$ of degeneracy $g_\ell$. It normalizes the [[Boltzmann Distribution]], $p_i = e^{-E_i/k_BT}/Z$, and its logarithm is the [[Helmholtz Free Energy]], $F = -k_BT\ln Z$.[^pboc6][^dill]
 
+> [!tip] In plain words
+> Give each state a weight that shrinks as its energy grows, then add up all the weights. The second form groups the states of equal energy and multiplies their common weight by their number $g_\ell$.
+
 ## Why it matters
 
 - **Occupancy from a table.** The probability that a promoter carries RNA polymerase, or a site a [[Transcription Factor]], is a ratio of sums of weights: the "states and weights" bookkeeping of physical biology turns copy numbers and binding energies into occupancies.[^pboc6] Thermodynamic models of [[Gene Regulation]] are built this way (Advanced).
@@ -84,16 +87,27 @@ With $\beta = 1/k_BT$, differentiating $Z = \sum_i e^{-\beta E_i}$ brings down a
 $$\langle E\rangle = -\frac{\partial \ln Z}{\partial\beta}, \qquad \operatorname{Var}(E) = \langle E^2\rangle - \langle E\rangle^2 = \frac{\partial^2 \ln Z}{\partial\beta^2} = k_BT^2\, C_V,$$
 where $C_V = \partial\langle E\rangle/\partial T$ is the [[Heat Capacity]] per molecule (per mole, replace $k_B$ by $R$). The trick works for any variable that enters the weights: if state $s$ has $n_s$ bound ligands and weight $\propto x^{n_s}$ with $x = c/K_d$, then $\langle n\rangle = \partial\ln Z/\partial\ln x$ and $\operatorname{Var}(n) = \partial^2\ln Z/\partial(\ln x)^2$. $Z$ is a [[Generating Function]]: a binding curve is its first logarithmic derivative, and the steepness of that curve is the second.
 
+> [!tip] In plain words
+> Once $\ln Z$ is known as a function of $\beta$, no average has to be computed state by state. Its slope, with the sign flipped, gives the average energy; the way the slope itself changes gives the spread of the energy around that average.
+
 ### The free energy is ln Z
 
 From $\ln p_i = -\beta E_i - \ln Z$, the entropy $S = -k_B\sum_i p_i\ln p_i$ equals $k_B(\beta\langle E\rangle + \ln Z)$, hence
 $$F = \langle E\rangle - TS = -k_BT\ln Z, \qquad S = -\frac{\partial F}{\partial T}.$$
+
+> [!tip] In plain words
+> A system can lower $F$ by lowering its energy or by raising its entropy, and $\ln Z$ contains both effects. The last relation reads the entropy as the speed at which $F$ drops when the temperature rises.
+
 For $g$ states all of energy 0, $Z = g$ and $F = -k_BT\ln g = -TS$ with $S = k_B\ln g$, the [[Boltzmann Entropy]]. In general $Z$ is the **effective number of accessible states**, each discounted by its Boltzmann factor, and $F$ is that number on a logarithmic energy scale.
 
 ### Macrostates have partial partition functions
 
 Grouping microstates into a macrostate $A$ (folded, bound, open) gives a partial sum $Z_A = \sum_{i\in A} w_i$, a free energy $F_A = -k_BT\ln Z_A$, and
 $$p_A = \frac{Z_A}{Z}, \qquad \frac{p_B}{p_A} = \frac{Z_B}{Z_A} = e^{-(F_B - F_A)/k_BT}.$$
+
+> [!tip] In plain words
+> Add up the weights of all the microstates that count as $A$ and compare with the grand total: this share is the probability of $A$. If folded states weigh 90 and unfolded ones 10, the molecule is folded 90 % of the time.
+
 This is why the [[Two-State Model]] uses free energies rather than energies: each of its two states is a sum over many microstates. An equilibrium constant is a ratio of partial partition functions ([[Chemical Equilibrium]]).
 
 ### Independent parts multiply
@@ -108,12 +122,19 @@ Add a repressor that excludes the polymerase from the promoter. The states are: 
 $$p_{\text{bound}} = \frac{x_P}{1 + x_P + x_R}, \qquad \text{fold-change} = \frac{p_{\text{bound}}(R)}{p_{\text{bound}}(0)} = \frac{1 + x_P}{1 + x_P + x_R} \approx \frac{1}{1 + \frac{R}{N_{NS}}e^{-\Delta\varepsilon_R/k_BT}}$$
 for a weak promoter ($x_P \ll 1$). Such models predict expression from repressor copy numbers and binding energies,[^pboc] and a [[Position Weight Matrix]] score can stand in for $-\Delta\varepsilon$ ([[Boltzmann Distribution#Exercises]]). Exercise 3 computes one.
 
+> [!tip] In plain words
+> The probability is the weight of the wanted state divided by the weight of all states. A repressor adds a term at the bottom, so binding drops. At a weak promoter, a repressor weight of 99 makes polymerase binding 100 times rarer.
+
 ### What a calorimeter measures
 
 ![[two-state-unfolding-heat-capacity.svg]]
 
 For two-state unfolding, $Z = 1 + e^{-\Delta G(T)/RT}$ per mole of protein, with $\Delta G = \Delta H(1 - T/T_m)$ when $\Delta C_p = 0$. The enthalpy is either 0 or $\Delta H$, so $\operatorname{Var}(H) = p_U(1 - p_U)\,\Delta H^2$ and
 $$C_{\text{ex}}(T) = \frac{\operatorname{Var}(H)}{RT^2} = \frac{\Delta H^2}{RT^2}\,p_U(1 - p_U), \qquad C_{\max} \approx \frac{\Delta H^2}{4RT_m^2}.$$
+
+> [!tip] In plain words
+> The excess heat capacity is high where the protein hesitates between folded and unfolded: $p_U(1 - p_U)$ peaks at one quarter, when half are unfolded. That puts the summit near $T_m$, and doubling $\Delta H$ makes it four times higher.
+
 The peak area is $\int C_{\text{ex}}\,dT = \Delta H$, the calorimetric enthalpy, while the height grows as $\Delta H^2$. The enthalpy deduced from the shape, $\Delta H_{vH} = 4RT_m^2 C_{\max}/\Delta H_{\text{cal}}$ (van 't Hoff, see [[Van 't Hoff Equation]]), equals the area only if the whole molecule melts as one unit: smaller independent units give the same area but a lower, broader peak (Exercise 4; measurement in [[Heat Capacity#Advanced (L3)]]).
 
 ### Sums over chains are matrix products
@@ -127,6 +148,9 @@ A chain of $N$ two-state units has $2^N$ states, but when each unit interacts on
 The $Z$ of a protein in water is never computed; ratios are, because a ratio is an average. For two potential energies $U_0$ and $U_1$ over the same configurations (ligand coupled or not, wild type or mutant),
 $$\frac{Z_1}{Z_0} = \frac{\int e^{-\beta U_1}}{\int e^{-\beta U_0}} = \left\langle e^{-\beta(U_1 - U_0)}\right\rangle_0 \quad\Rightarrow\quad \Delta F = -k_BT\ln\left\langle e^{-\beta\,\Delta U}\right\rangle_0,$$
 an exact identity (free energy perturbation): sample state 0, average the exponential of the energy change. The free-energy methods of molecular simulation, such as perturbation in small steps and thermodynamic integration, refine this ratio;[^frenkel] applied to a ligand in a binding site and in solution, they give relative [[Binding Free Energy|binding free energies]]. The weakness is statistical: the average is dominated by rare configurations of state 0 that resemble state 1, and in one direction the estimator has infinite variance (Exercise 5).
+
+> [!tip] In plain words
+> Sample configurations of system 0 only. For each one, compute how much the energy would change in system 1, turn this change into a Boltzmann weight, and average the weights. The logarithm of the average gives the free-energy difference.
 
 ## Mathematical representation
 

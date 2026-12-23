@@ -46,6 +46,9 @@ $$\hat f_h(x) = \frac{1}{n h} \sum_{i=1}^{n} K\!\left(\frac{x - x_i}{h}\right),$
 
 where $K$ is a symmetric probability density, most often the standard normal density. $\hat f_h$ is itself a probability density: an average of $n$ bumps of area $1/n$, each centred on an observation and of width proportional to $h$.
 
+> [!tip] In plain words
+> To get the height at $x$, each observation adds a little, depending on how close it is: the most when it sits at $x$, almost nothing when it is many bandwidths away. The curve is therefore high where observations crowd together.
+
 ## Why it matters
 
 - **Violin plots.** A violin plot draws a density estimate mirrored on both sides of an axis, with box-plot summaries inside, to compare the shape of distributions across groups.[^hintze] In [[Single-Cell RNA Sequencing]] analyses, violins of a marker gene across cell clusters show where the gene is expressed, and every one of them is a KDE with a bandwidth someone chose.
@@ -70,6 +73,9 @@ The kernel shape matters much less than $h$.[^silverman]
 
 $$h = 0.9\, \min\!\Big(s,\ \frac{\mathrm{IQR}}{1.34}\Big)\, n^{-1/5}.$$
 
+> [!tip] In plain words
+> Measure the spread of the data in two ways, keep the smaller, and shrink it slowly as $n$ grows. With a spread of 10 and 100 observations, $h$ is about 3.6; halving it takes 32 times more data.
+
 The 1.34 converts an interquartile range into a standard deviation for normal data ($\mathrm{IQR} = 1.349\,\sigma$, [[Normal Distribution]]). Both rules assume roughly unimodal data: with strongly multimodal data they oversmooth, so always look at a smaller $h$ too.
 
 **Bio: violins of single-cell expression (panel B).** In an invented cluster where 40 % of cells have zero counts, the values after $\log(1 + x)$ ([[Data Transformation]]) are a spike at 0 plus a bump near 2. The Gaussian KDE has no idea that expression cannot be negative: it spreads each exact zero into a bump that extends below 0, so about 20 % of the estimated density lies on impossible values (code below). It also turns "40 % exact zeros" into a fat foot that is easy to misread as low expression. Read violins of sparse data with the fraction of zero cells next to them, or show the points themselves.
@@ -85,6 +91,11 @@ with $\mu_2(K) = \int u^2 K(u)\, du$ and $R(K) = \int K(u)^2\, du$. Smoothing fl
 $$\mathrm{AMISE}(h) = \frac{h^4}{4}\, \mu_2(K)^2\, R(f'') + \frac{R(K)}{n h},$$
 
 minimized at $h^* = \big[R(K) / (\mu_2(K)^2 R(f'')\, n)\big]^{1/5} \propto n^{-1/5}$, where the error decreases as $n^{-4/5}$. The same trade-off for a histogram ([[Histogram#A histogram is a density estimator]]) has bias proportional to $h$ and gives only $n^{-2/3}$: smooth kernels use the data more efficiently. This is the [[Bias-Variance Tradeoff]] in its simplest form.
+
+> [!tip] In plain words
+> The first expression is the error that remains on average, the second the wobble from one sample to the next. $f''$ measures how sharply the density bends at $x$. Doubling $h$ multiplies the first by 4 and halves the second.
+>
+> The total error is the sum of two costs. The first grows quickly with the bandwidth $h$ (too much smoothing), the second falls with it (too much noise). Drawn against $h$, the sum makes a valley, and the best bandwidth is at the bottom.
 
 **Where 1.06 comes from.** For a normal $f$ with standard deviation $\sigma$, $R(f'') = 3/(8\sqrt\pi\,\sigma^5)$; for the Gaussian kernel, $\mu_2 = 1$ and $R(K) = 1/(2\sqrt\pi)$. Then $h^* = (4/3)^{1/5}\sigma n^{-1/5} = 1.059\,\sigma n^{-1/5}$. The rule is optimal only when the data are normal, which is exactly when a density estimate is least needed.
 

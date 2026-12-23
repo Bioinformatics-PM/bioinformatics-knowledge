@@ -54,6 +54,9 @@ The **kinetic energy** of a body of mass $m$ moving at speed $v$ is $K = \frac{1
 
 $$W_{\text{net}} = \int_{x_i}^{x_f} F\,dx = \int m\frac{dv}{dt}\,v\,dt = \int_{v_i}^{v_f} m v\,dv = \tfrac{1}{2}mv_f^2 - \tfrac{1}{2}mv_i^2.$$
 
+> [!tip] In plain words
+> Add up force times distance along the path (∫ is that sum). The total depends only on the two ends: motion energy after, minus motion energy before. Bringing 2 kg from rest to 3 m/s takes 9 J of net work, whatever the way.
+
 Positive net work speeds an object up, negative net work slows it down, and a force perpendicular to the motion changes only the direction ([[Work (Physics)]]).[^up7] A stopping distance follows without solving for the motion: $d = K_i / F$ for a constant braking force.
 
 **Relation to momentum.** $K = \frac{p^2}{2m}$ with $p = mv$ ([[Momentum]]). In a collision momentum is always conserved, kinetic energy only if the collision is elastic.[^up9]
@@ -63,6 +66,9 @@ Positive net work speeds an object up, negative net work slows it down, and a fo
 $$\langle K \rangle = \tfrac{1}{2}m\langle v^2 \rangle = \tfrac{3}{2}k_BT, \qquad v_{\text{rms}} = \sqrt{\langle v^2\rangle} = \sqrt{\frac{3k_BT}{m}} = \sqrt{\frac{3RT}{M}},$$
 
 with $M$ the molar mass in kg/mol. The average depends on temperature only: at the same $T$, a water molecule and a protein have the same mean kinetic energy, and the heavier one moves more slowly.
+
+> [!tip] In plain words
+> A molecule's average motion energy follows the absolute temperature. $v_{\text{rms}}$ is a typical speed: square the speeds, average, take the square root. For speeds 1 and 7, the squares average 25, so it is 5, while the plain average is 4.
 
 ```mermaid
 flowchart LR

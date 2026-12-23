@@ -50,6 +50,9 @@ Let $V$ and $W$ be vector spaces. A map $T : V \to W$ is **linear** if for all $
 
 $$T(u + v) = T(u) + T(v), \qquad T(cv) = c\,T(v).$$
 
+> [!tip] In plain words
+> Adding and then transforming gives the same result as transforming and then adding. Doubling is linear. Squaring is not: the square of 1 + 1 is 4, but adding the two squares gives 2.
+
 Every linear map $\mathbb{R}^n \to \mathbb{R}^m$ is $x \mapsto Ax$ for exactly one $m \times n$ matrix $A$, whose $j$-th column is $T(e_j)$.[^strang] More generally, given a basis $b_1, \dots, b_n$ of $V$ and a basis $c_1, \dots, c_m$ of $W$, the **matrix of $T$** in these bases has as $j$-th column the coordinates of $T(b_j)$ in the basis $c$.[^axler] Linear transformations, their matrices and change of basis are part of Unit III of MIT 18.06SC.[^1806]
 
 ## Why it matters
@@ -83,6 +86,9 @@ $$FR = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}, \qquad RF = \begin{pmatrix
 
 two different reflections (across the $x$-axis and across the $y$-axis).
 
+> [!tip] In plain words
+> The matrix on the right acts first. Take the point (1, 0). Turned, it becomes (0, 1), and flipping brings it back to (1, 0). Flipped first, it becomes (0, 1), and the turn then sends it to (−1, 0).
+
 ### Kernel, image, invertibility
 
 The **kernel** of $T$ is the null space $N(A)$ and the **image** is the column space $C(A)$; their dimensions add up to $n$ ([[Fundamental Theorem of Linear Algebra]]). $T$ is one-to-one exactly when $N(A) = \{0\}$, onto exactly when $\operatorname{rank} A = m$, and invertible exactly when both hold, which forces $m = n$; the inverse map has matrix $A^{-1}$ ([[Inverse Matrix]]).[^axler]
@@ -92,6 +98,9 @@ The **kernel** of $T$ is the null space $N(A)$ and the **image** is the column s
 Put the new basis vectors in the columns of $B$, so that $x = Bc$ ([[Basis and Dimension#Coordinates and change of basis]]). If $y = Ax$ and $y = Bd$, then $Bd = ABc$, so
 
 $$d = B^{-1}AB\,c.$$
+
+> [!tip] In plain words
+> Read it from right to left: $B$ translates the new coordinates $c$ into the usual ones, $A$ applies the map, and $B^{-1}$ translates the answer back. It is the same movement, described with other axes.
 
 In the basis $B$, the map has the matrix $B^{-1}AB$. For an orthonormal basis $Q$ ($Q^\top Q = I$), this is $Q^\top A Q$ and the coordinates are $c = Q^\top x$. Example: the projection onto the line $y = x$ has the full matrix $\frac12 \begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}$ in the standard basis, but in the basis $(1, 1), (-1, 1)$ it is $\begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}$: keep the first coordinate, drop the second (Exercise 5). A well-chosen basis makes the map transparent.
 
@@ -114,6 +123,9 @@ Differentiation is linear on polynomials of degree $\le 2$. In the basis $1, x, 
 An affine map $x \mapsto Ax + t$ is not linear when $t \ne 0$, but it becomes linear one dimension up:
 
 $$\begin{pmatrix} x' \\ 1 \end{pmatrix} = \begin{pmatrix} A & t \\ 0^\top & 1 \end{pmatrix} \begin{pmatrix} x \\ 1 \end{pmatrix}.$$
+
+> [!tip] In plain words
+> Add a 1 at the bottom of the list. The top line of the product then reads $Ax$ plus one times $t$, so a single matrix does the shift too. The last row keeps the 1 in place, ready for the next move.
 
 Composing rigid motions (rotation $R$, then translation $t$) is then a product of $(n+1) \times (n+1)$ matrices (Exercise 6).
 

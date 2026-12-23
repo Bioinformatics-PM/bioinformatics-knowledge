@@ -47,6 +47,9 @@ A function $f : C \to \mathbb{R}$ on a convex set $C \subseteq \mathbb{R}^n$ (on
 
 $$f(\theta\mathbf{x} + (1 - \theta)\mathbf{y}) \le \theta f(\mathbf{x}) + (1 - \theta) f(\mathbf{y}) \qquad \text{for all } \mathbf{x}, \mathbf{y} \in C,\ \theta \in [0, 1].$$
 
+> [!tip] In plain words
+> Pick two points on the curve and join them with a tight string: the curve never passes above it, like a bowl. The number $\theta$ slides along the string: at $\theta = 0.5$, the height at the midpoint is at most the average of the two heights.
+
 It is **strictly convex** if the inequality is strict whenever $\mathbf{x} \ne \mathbf{y}$ and $0 < \theta < 1$, and **concave** if $-f$ is convex. A log-likelihood that is concave has a negative log-likelihood that is convex: the two statements are the same.
 
 ## Why it matters
@@ -66,6 +69,8 @@ It is **strictly convex** if the inequality is strict whenever $\mathbf{x} \ne \
 2. **Tangent test (first order).** For differentiable $f$ on a convex domain, $f$ is convex iff the graph lies above all its tangents:[^boyd-theory]
 $$f(\mathbf{y}) \ge f(\mathbf{x}) + \nabla f(\mathbf{x})^\top(\mathbf{y} - \mathbf{x}) \quad \text{for all } \mathbf{x}, \mathbf{y}.$$
 Read at a point where $\nabla f(\mathbf{x}^*) = \mathbf{0}$: $f(\mathbf{y}) \ge f(\mathbf{x}^*)$ for every $\mathbf{y}$. A critical point of a convex function is a global minimum.
+   > [!tip] In plain words
+   > Lay a ruler along the curve so that it touches at one point $\mathbf{x}$ with the same slope. A bowl never dips below that ruler. So the height and slope measured at a single place give a floor for the whole function.
 3. **Curvature test (second order).** For twice-differentiable $f$ on an open convex domain, $f$ is convex iff its [[Hessian Matrix]] is positive semidefinite everywhere; in one variable, $f''(x) \ge 0$.[^boyd-theory] A Hessian that is positive definite everywhere ($f'' > 0$) gives strict convexity (the converse fails: $x^4$ is strictly convex with $f''(0) = 0$).
 
 ### A catalogue to recognize

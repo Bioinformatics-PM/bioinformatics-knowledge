@@ -96,6 +96,9 @@ A reflex arc is a directed path of segments $i = 1, \dots, m$ with lengths $L_i$
 
 $$T = \sum_{i=1}^{m} \frac{L_i}{v_i} + n\,\delta.$$
 
+> [!tip] In plain words
+> Travel time is distance divided by speed, added up over the segments (Σ), plus a fixed stop at each synapse. With 1 m at 50 m/s and 2 synapses of 1 ms, that is 20 + 2 = 22 ms.
+
 This is a model of travel time only (receptor activation and muscle contraction add more); the values below are illustrative, not measurements.
 
 ## Computational representation

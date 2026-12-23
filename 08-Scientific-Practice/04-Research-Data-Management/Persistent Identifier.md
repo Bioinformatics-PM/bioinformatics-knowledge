@@ -108,6 +108,9 @@ The identifier in the paper never changes; the resolver record does.
 
 $$\sum_{i=1}^{15} d_i\, 2^{16-i} + c \equiv 1 \pmod{11}.$$
 
+> [!tip] In plain words
+> Each digit is multiplied by its own power of 2, and the last character is chosen so that the total leaves a remainder of 1 when divided by 11. If a digit is mistyped, the remainder is no longer 1.
+
 **What it detects.** Changing $d_k$ into $d_k'$ changes the left side by $(d_k' - d_k)\, 2^{16-k}$. Since 11 is prime, $0 < |d_k' - d_k| \le 9$ and $2^{16-k} \not\equiv 0 \pmod{11}$, the product is not $0 \bmod 11$: **every single-digit error is detected**. Swapping adjacent $d_k \neq d_{k+1}$ changes it by $(d_{k+1} - d_k)(2^{16-k} - 2^{15-k}) = (d_{k+1} - d_k)\, 2^{15-k} \not\equiv 0$: **every adjacent transposition is detected**. This is why the modulus is the prime 11, at the price of an eleventh symbol, `X` ([[Modular Arithmetic]]).
 
 ## Computational representation

@@ -47,6 +47,9 @@ The **cumulative distribution function** (CDF) of a [[Random Variable]] $X$ is t
 
 $$F_X(x) = P(X \le x).$$
 
+> [!tip] In plain words
+> The chance of getting $x$ or less. Moving $x$ to the right can only add chance, so the curve climbs from 0 to 1. With a fair die, $F_X(4)$ is 4/6, and it stays there until $x$ reaches 5.
+
 Every CDF is non-decreasing, right-continuous, tends to 0 as $x \to -\infty$ and to 1 as $x \to +\infty$; conversely, the CDF determines the distribution of $X$. Unlike the PMF it is defined for every random variable, discrete or continuous.[^blitz3][^mit4a] For a discrete $X$ with PMF $p$ ([[Probability Distribution]]), $F(x) = \sum_{k \le x} p(k)$.
 
 ## Why it matters
@@ -86,6 +89,9 @@ At a site sequenced 30 times, 4 reads show a non-reference base. Null hypothesis
 
 $$p = P(X \ge 4) = 1 - F(3) \approx 2.2 \times 10^{-4}.$$
 
+> [!tip] In plain words
+> The chance of 4 or more is everything except the chance of 3 or fewer, so subtract $F(3)$ from 1. If errors alone were at work, about 2 sites in 10,000 would show this many such reads or more.
+
 Four error reads out of 30 are rare under the null, so the site deserves attention. Real callers model errors per read from base qualities and weigh genotypes rather than testing one null ([[Genotype Likelihood]], [[Variant Calling]]).[^nielsen]
 
 ## Deeper (L2)
@@ -96,6 +102,9 @@ A discrete $F$ has no ordinary inverse (it is flat, then jumps), so one uses the
 
 $$Q(u) = F^{-1}(u) = \min\{x : F(x) \ge u\}, \qquad 0 < u < 1.$$
 
+> [!tip] In plain words
+> Read the CDF backward: start from a probability $u$, and find the smallest value $x$ whose cumulative chance reaches it. With a fair die, $Q(0.5)$ is 3, because getting 3 or less has a chance of exactly one half.
+
 $Q(0.5)$ is a median. For $\mathrm{Bin}(10, 1/2)$, $Q(0.025) = 2$, $Q(0.5) = 5$, $Q(0.975) = 8$: at a heterozygous site with depth 10, from 2 to 8 alternative reads is the typical range, and $P(2 \le X \le 8) = 1 - 2 \cdot 11/1024 = 0.9785$ ([[Quantile]]).
 
 ### Inverse transform sampling
@@ -105,6 +114,9 @@ The key property of $Q$ is $Q(u) \le x \iff u \le F(x)$. If $U$ is uniform on $(
 $$P(Q(U) \le x) = P(U \le F(x)) = F(x),$$
 
 so $Q(U)$ has CDF $F$. This turns any CDF into a sampler (code below: 100,000 draws give mean 4.99 and $P(X \ge 8) \approx 0.0551$, against 5 and 0.0547 exactly).
+
+> [!tip] In plain words
+> Picture the CDF as a staircase. Pick a random height between 0 and 1, and read off the value whose jump covers that height. A tall jump is hit more often, in proportion to its height, so each value comes out with the right chance.
 
 ### Discrete p-values are conservative
 

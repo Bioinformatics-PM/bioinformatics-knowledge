@@ -52,6 +52,9 @@ $$k = \frac{k_B T}{h}\, e^{-\Delta G^\ddagger/RT},$$
 
 where $k$ is the rate constant (s⁻¹ for a unimolecular step), $k_B$ the Boltzmann constant, $h$ the Planck constant (both exact in the SI),[^nist] $T$ the absolute temperature, $R$ the gas constant and $\Delta G^\ddagger$ the **activation free energy**, the molar free energy of the transition state minus that of the reactants.
 
+> [!tip] In plain words
+> The first factor is the pace at which complexes at the top turn into products: about $6 \times 10^{12}$ per second at 25 °C, whatever the reaction. The second says how rare these complexes are: the higher the barrier, the fewer there are.
+
 ## Why it matters
 
 - **The quantitative language of enzymes.** A rate enhancement is a free-energy difference: $k_{cat}/k_{uncat} = e^{\Delta\Delta G^\ddagger/RT}$. Enzyme mechanisms, mutant effects and designed enzymes are discussed in kJ/mol of transition-state stabilization ([[Enzyme Catalysis]]).
@@ -81,6 +84,9 @@ A 20 kJ/mol change in barrier moves a reaction from seconds to hours.
 
 $$\ln\frac{k}{T} = \ln\frac{k_B}{h} + \frac{\Delta S^\ddagger}{R} - \frac{\Delta H^\ddagger}{R}\,\frac{1}{T}.$$
 
+> [!tip] In plain words
+> Taking the ln turns the product into a sum and splits the barrier in two. Plotted against $1/T$, the points fall on a straight line: its steepness gives the heat part of the barrier, and its starting height gives the entropy part.
+
 An **Eyring plot** of $\ln(k/T)$ against $1/T$ is a line of slope $-\Delta H^\ddagger/R$ and intercept $\ln(k_B/h) + \Delta S^\ddagger/R$. Comparing with the empirical Arrhenius law $k = Ae^{-E_a/RT}$:[^chem12] $E_a = RT^2\,d\ln k/dT = \Delta H^\ddagger + RT$, and $A = (e\,k_BT/h)\,e^{\Delta S^\ddagger/R}$. Arrhenius's $E_a$ is essentially the activation enthalpy (they differ by $RT = 2.6$ kJ/mol at 37 °C); the pre-exponential factor hides the activation entropy. A negative $\Delta S^\ddagger$ means an ordered transition state, for example two molecules that must meet in a precise orientation.
 
 **Bio: enzymes stabilize the transition state.** A catalyst lowers $\Delta G^\ddagger$ without changing the free energies of reactants and products ([[Catalysis]]). For enzymes, the central idea is that the active site binds the transition state more tightly than the substrate; catalytic strategies such as acid-base, covalent and metal-ion catalysis are ways of achieving that preferential binding.[^berg] A thermodynamic cycle makes it quantitative:
@@ -96,6 +102,9 @@ flowchart LR
 Both paths from E + S to ES‡ must cost the same free energy. With dissociation constants $K_S$ and $K_T$ and Eyring's $k = (k_BT/h)K^\ddagger$ for each step, this gives
 
 $$K_T = K_S\,\frac{k_{uncat}}{k_{cat}}.$$
+
+> [!tip] In plain words
+> Take the grip on the substrate and tighten it by the speed-up. With $K_S = 1$ mM and a reaction made one million times faster, $K_T$ is 1 nM: a smaller dissociation constant means a tighter grip.
 
 An enzyme that accelerates a reaction $10^{12}$-fold must bind the transition state $10^{12}$ times more tightly than it binds the substrate.
 

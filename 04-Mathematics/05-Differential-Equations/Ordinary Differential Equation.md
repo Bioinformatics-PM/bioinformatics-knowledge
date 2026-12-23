@@ -70,6 +70,9 @@ Most biological ODEs are a **balance**: rate of change = what comes in − what 
 
 $$\frac{dm}{dt} = k - \gamma m.$$
 
+> [!tip] In plain words
+> Picture a sink: the tap adds $k$ per hour, and the drain flows faster the more there is, at $\gamma$ times the level. The level stops moving when both flows are equal. With $k = 20$ and $\gamma = 0.5$, that happens at 40 molecules.
+
 Units check ([[Dimensional Analysis]]): $k$ and $\gamma m$ are both in molecules/h, and $\gamma$ is a per-molecule rate with half-life $t_{1/2} = \ln 2/\gamma$ ([[Rate Law]]). In mouse NIH3T3 fibroblasts, measured median half-lives were about 9 h for mRNAs and 46 h for proteins.[^schwan] The [[Messenger RNA]] note writes the same model with $k_s$ and $k_d$.
 
 The pattern generalizes: per-capita processes give terms proportional to the quantity, constant sources give constant terms, saturable processes give terms such as $V_{\max} S/(K_m + S)$, and a time-varying input (a circadian transcription rate $k(t)$) gives explicit dependence on $t$.

@@ -52,6 +52,9 @@ Let $X_1, X_2, \dots$ be independent and identically distributed (i.i.d.) random
 
 $$Z_n = \frac{S_n - n\mu}{\sigma\sqrt{n}} = \frac{\sqrt{n}\,(\bar X_n - \mu)}{\sigma} \xrightarrow{\ d\ } \mathcal{N}(0, 1), \qquad \text{i.e. } P(Z_n \le z) \to \Phi(z) \text{ for every } z.$$
 
+> [!tip] In plain words
+> Take a sum of many independent draws, subtract the expected total, divide by its typical spread. Whatever the shape of the original values (with finite variance), the result gets closer to the standard bell curve as $n$ grows. $\Phi(z)$ is the area left of $z$.
+
 In practice: for large $n$, $S_n \approx \mathcal{N}(n\mu,\, n\sigma^2)$ and $\bar X_n \approx \mathcal{N}(\mu,\, \sigma^2/n)$.[^os7]
 
 ## Why it matters
@@ -107,11 +110,17 @@ $$M_{Z_n}(t) = M\!\left(\frac{t}{\sqrt n}\right)^{n} = \left(1 + \frac{t^2}{2n} 
 
 the MGF of $\mathcal{N}(0,1)$. Convergence of MGFs implies convergence in distribution, which ends the proof; this is the route taught in Stat 110.[^blitz][^stat110] The proof shows where the normal comes from: only the first two moments survive the $1/\sqrt n$ scaling, so every distribution with the same mean and variance gives the same limit.
 
+> [!tip] In plain words
+> The moment generating function $M$ works like a signature of a distribution, and adding independent variables multiplies their signatures. Here $n$ identical factors, each very close to 1, multiply to $e^{t^2/2}$ in the limit, which is the signature of the standard bell curve.
+
 ### How fast: skewness and tails
 
 Cumulants of independent variables add. If $X$ has skewness $\gamma = E[(X-\mu)^3]/\sigma^3$, the third central moment of $S_n$ is $nE[(X-\mu)^3]$ and its variance $n\sigma^2$, so
 
 $$\gamma(S_n) = \frac{n\,\gamma\sigma^3}{(n\sigma^2)^{3/2}} = \frac{\gamma}{\sqrt n}.$$
+
+> [!tip] In plain words
+> Skewness measures how lopsided a distribution is. The lopsidedness of the sum grows like $n$, but it is compared with the spread cubed, which grows faster, like $n^{3/2}$. So the sum gets more and more symmetric: with 100 terms, its skewness is 10 times smaller.
 
 Quadrupling $n$ only halves the skewness. The exponential has $\gamma = 2$, so a sum of 32 waits still has skewness 0.35, the asymmetry visible in the figure. The practical consequence: the more skewed the data and the further into the tail you read, the larger $n$ must be. For tail probabilities far below the conventional 0.05, prefer exact distributions, permutation or simulation.
 
@@ -120,6 +129,9 @@ Quadrupling $n$ only halves the skewness. The exponential has $\gamma = 2$, so a
 If $\bar X_n \approx \mathcal{N}(\mu, \sigma^2/n)$ and $g$ is differentiable with $g'(\mu) \neq 0$, a first-order Taylor expansion $g(\bar X_n) \approx g(\mu) + g'(\mu)(\bar X_n - \mu)$ gives
 
 $$g(\bar X_n) \approx \mathcal{N}\!\left(g(\mu),\ g'(\mu)^2 \frac{\sigma^2}{n}\right).$$
+
+> [!tip] In plain words
+> Near $\mu$, the curve $g$ is almost a straight line with slope $g'(\mu)$. A straight line keeps the bell shape and multiplies the spread by the slope, so the variance by the slope squared. A steep $g$ amplifies the noise, a flat one dampens it.
 
 Bio: for a Poisson count with mean $\mu$ (variance $\mu$) and $g(x) = \log_2 x$, $\mathrm{Var}(\log_2 X) \approx \frac{1}{\mu (\ln 2)^2}$. Low counts give noisy log ratios, which is why a [[Log Fold Change]] between two genes with 10 reads each is far less reliable than one between genes with 1,000 reads (Exercise 4).
 
@@ -131,6 +143,9 @@ Bio: for a Poisson count with mean $\mu$ (variance $\mu$) and $g(x) = \log_2 x$,
 - **Approximations used in practice** ($\approx$ means "for large $n$"):
 
 $$P(S_n \le s) \approx \Phi\!\left(\frac{s - n\mu}{\sigma\sqrt n}\right), \qquad P\big(|\bar X_n - \mu| \le 1.96\,\sigma/\sqrt n\big) \approx 0.95.$$
+
+> [!tip] In plain words
+> On the left, count how many standard deviations separate $s$ from the expected total, then read the area under the bell curve up to there. On the right: about 95 times in 100, the sample average lands within 1.96 standard errors of the true mean.
 
 - **Integer-valued sums**: when $S_n$ only takes integer values, $P(S_n \ge s) \approx 1 - \Phi\big((s - 0.5 - n\mu)/(\sigma\sqrt n)\big)$ (continuity correction).
 

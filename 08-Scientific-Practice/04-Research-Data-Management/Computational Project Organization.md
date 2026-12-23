@@ -86,8 +86,16 @@ Hierarchical output, from a summary down to per-sample details, makes results in
 
 Let $F$ be the files of the project, partitioned into raw data $D$, code $S$, results $R$ and documentation. Provenance is a directed acyclic graph on $F$: an edge $u \to f$ means $u$ was an input of the step that produced $f$. Write $\mathrm{pa}(f)$ for the parents of $f$ and define its **roots**
 $$\rho(f) = \begin{cases} \{f\} & \text{if } \mathrm{pa}(f) = \varnothing,\\ \bigcup_{u \in \mathrm{pa}(f)} \rho(u) & \text{otherwise.} \end{cases}$$
+
+> [!tip] In plain words
+> To find where a file comes from, look at the files it was made from, then at what those were made from, and so on. Files made from nothing else are the roots; $\bigcup$ gathers those found along every branch.
+
 The layout is sound when every result is traceable:
 $$\forall f \in R:\ \rho(f) \subseteq D \cup S.$$
+
+> [!tip] In plain words
+> For every result file ($\forall$ means "for every"), go back to its starting points. All of them must be raw data or code of the project; $\subseteq$ means "is contained in".
+
 A root outside $D \cup S$ (a hand-edited spreadsheet on a desktop, a file downloaded without a record) is a break in provenance ([[Data Provenance]]). Dated names make a second property checkable: if names are $d$-$s$ with $d$ a zero-padded date, lexicographic order on names equals chronological order on $d$.
 
 ## Computational representation

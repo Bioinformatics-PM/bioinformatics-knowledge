@@ -69,6 +69,11 @@ $$D(i, j) = \min\begin{cases} D(i-1, j) + 1 & \text{delete } s_i\\ D(i, j-1) + 1
 
 and $d(s, t) = D(n, m)$, with $[\cdot]$ equal to 1 if the condition holds and 0 otherwise. The correctness proof is the induction on $i + j$ given for [[Needleman-Wunsch Algorithm#Mathematical formulation|Needleman-Wunsch]], with min instead of max; indeed $d(s, t) = -F(n, m)$ for the Needleman-Wunsch score with $\sigma(a, a) = 0$, $\sigma(a, b) = -1$ for $a \neq b$ and gap penalty 1.
 
+> [!tip] In plain words
+> Turning $i$ letters into nothing takes $i$ deletions, and building $j$ letters from nothing takes $j$ insertions. These two borders of the table are the starting point for all the other cells.
+>
+> The best edit ends in one of three ways: delete a letter, insert a letter, or pair the two last letters, free when they are equal. Add that cost to a smaller problem already solved, and keep the cheapest. CAT to CUT costs 1.
+
 **Traceback.** From $(n, m)$, step to a predecessor that achieves the minimum: diagonal (M if $s_i = t_j$, R otherwise), up (D, deletion of $s_i$), left (I, insertion of $t_j$). The string of operations read from $(0, 0)$ to $(n, m)$ is the edit transcript.[^gusfield] Ties give co-optimal transcripts.
 
 **Properties** (each proved in Exercise 2).
@@ -81,6 +86,9 @@ and $d(s, t) = D(n, m)$, with $[\cdot]$ equal to 1 if the condition holds and 0 
 **Linear space for the alignment.** Split $s$ at $h = \lfloor n/2 \rfloor$. Any path from $(0, 0)$ to $(n, m)$ leaves row $h$ at some column $j$, so
 
 $$d(s, t) = \min_{0 \le j \le m} \Big[ d(s_{1..h},\ t_{1..j}) + d(s_{h+1..n},\ t_{j+1..m}) \Big].$$
+
+> [!tip] In plain words
+> Cut $s$ in the middle. Its first half must be aligned with some beginning of $t$, and its second half with the rest. Try every cutting point $j$ of $t$, add the two distances, and keep the smallest total.
 
 The first terms for all $j$ form the last row of a forward table; the second terms form the last row of the table of the two reversed suffixes. Both need only $O(m)$ memory. Fix the minimizing $j^*$, recurse on $(s_{1..h}, t_{1..j^*})$ and $(s_{h+1..n}, t_{j^*+1..m})$, and concatenate the two alignments: Hirschberg's divide-and-conquer method, introduced for the longest common subsequence and used for alignment in linear space ([[Hirschberg Algorithm]]).[^hirschberg][^jones]
 

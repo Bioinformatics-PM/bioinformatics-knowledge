@@ -55,10 +55,15 @@ A **predicate** $P(x)$ is a statement whose truth depends on a variable $x$ rang
 - **Bounded quantifiers** abbreviate: $\forall x \in D,\ P(x)$ means $\forall x\,(x \in D \to P(x))$, while $\exists x \in D,\ P(x)$ means $\exists x\,(x \in D \land P(x))$. The connective differs: $\to$ under $\forall$, $\land$ under $\exists$.
 - **Finite domains.** For $D = \{d_1, \dots, d_n\}$, $\forall$ is a big AND and $\exists$ a big OR:
 $$\forall x \in D,\ P(x) \equiv P(d_1) \land \dots \land P(d_n), \qquad \exists x \in D,\ P(x) \equiv P(d_1) \lor \dots \lor P(d_n).$$
+  > [!tip] In plain words
+  > Check the items one by one. "For all" ($\forall$) means the first passes, and the second, and so on to the last: one failure breaks it. "There exists" ($\exists$) means the first passes, or the second, or another: one success is enough.
 
 ### Negating quantified statements
 
 $$\neg\,\forall x \in D,\ P(x) \;\equiv\; \exists x \in D,\ \neg P(x), \qquad \neg\,\exists x \in D,\ P(x) \;\equiv\; \forall x \in D,\ \neg P(x).$$
+
+> [!tip] In plain words
+> The opposite of "everyone passed" is "someone failed", not "everyone failed". The opposite of "someone passed" is "everyone failed". Denying a statement swaps "all" and "some", and moves the "not" onto the property.
 
 On a finite domain this is De Morgan's law applied to the big AND and the big OR; in general it is the definition read backwards: "$P$ holds everywhere" is false exactly when some $x$ fails $P$. **Recipe**: move $\neg$ inward, flip every quantifier it crosses ($\forall \leftrightarrow \exists$), keep the domains, finish with the propositional rules.
 
@@ -71,9 +76,17 @@ On a finite domain this is De Morgan's law applied to the big AND and the big OR
 ### Bio: the definition of an ORF
 
 Fix a frame with codons $c_0, c_1, \dots$, start codons $S$ and stop codons $T$ ([[Open Reading Frame#Mathematical representation]]). The pair $(a, b)$ is an ORF iff
-$$c_a \in S \;\land\; c_b \in T \;\land\; \forall k\,\big(a \le k < b \to c_k \notin T\big).$$
+$$a < b \;\land\; c_a \in S \;\land\; c_b \in T \;\land\; \forall k\,\big(a \le k < b \to c_k \notin T\big).$$
+
+> [!tip] In plain words
+> Four checks, all required. The end comes after the beginning, the first codon is a start, the last one is a stop, and no codon from the first up to the one before the end is a stop.
+
 With the recipe, its negation is
-$$c_a \notin S \;\lor\; c_b \notin T \;\lor\; \exists k\,\big(a \le k < b \land c_k \in T\big).$$
+$$a \ge b \;\lor\; c_a \notin S \;\lor\; c_b \notin T \;\lor\; \exists k\,\big(a \le k < b \land c_k \in T\big).$$
+
+> [!tip] In plain words
+> A pair is rejected as soon as one check fails: the end does not come after the beginning, the first codon is not a start, the last one is not a stop, or a stop already appears before the end.
+
 The implication under $\forall$ became an AND under $\exists$, as the bounded-quantifier rule predicts. In `ATG AAA TAG CCC TGA` (invented), $(0, 4)$ is not an ORF, with witness $k = 2$ (`TAG`); $(0, 2)$ is one.
 
 ## Deeper (L2)
@@ -122,7 +135,7 @@ def codons(seq: str, frame: int = 0) -> list[str]:
 
 def is_orf(c: list[str], a: int, b: int) -> bool:
     """c[a] is ATG, c[b] is a stop, and for all k with a <= k < b, c[k] is not a stop."""
-    return c[a] == "ATG" and c[b] in STOPS and all(c[k] not in STOPS for k in range(a, b))
+    return a < b and c[a] == "ATG" and c[b] in STOPS and all(c[k] not in STOPS for k in range(a, b))
 
 def witness(c: list[str], a: int, b: int):
     """Some k with a <= k < b and c[k] a stop (a counterexample to the 'for all'), else None."""

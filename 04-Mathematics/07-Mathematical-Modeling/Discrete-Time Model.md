@@ -65,6 +65,9 @@ A fixed point is where the graph of $f$ crosses the diagonal $x_{t+1} = x_t$. To
 
 $$u_{t+1} = f(x^* + u_t) - x^* \approx f'(x^*)\,u_t \quad\Longrightarrow\quad u_t \approx \lambda^t u_0, \qquad \lambda = f'(x^*).$$
 
+> [!tip] In plain words
+> Each step multiplies a small gap by $\lambda$. With 0.5, a gap of 0.08 becomes 0.04, then 0.02, and dies out; with −0.5 it also changes side each time. With 2 it doubles at every step and runs away.
+
 | Multiplier $\lambda = f'(x^*)$ | Behaviour near $x^*$ |
 |---|---|
 | $0 < \lambda < 1$ | stable, monotone approach |

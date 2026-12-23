@@ -94,6 +94,9 @@ For continuous variables the law of total covariance splits the pooled covarianc
 
 $$\operatorname{Cov}(A, B) = \mathbb{E}\big[\operatorname{Cov}(A, B \mid G)\big] + \operatorname{Cov}\big(\mathbb{E}[A \mid G], \mathbb{E}[B \mid G]\big).$$
 
+> [!tip] In plain words
+> Within each batch, B falls as A rises, so the first term is negative. Between batches, those with more A on average also have more B, so the second is positive, and much larger here. The pooled data show a rise that no batch shows.
+
 In the figure the within part is $-0.255$ and the between part $+2.768$ (Computational representation): the batch means dominate. Regressing B on A with one intercept per batch (`~ batch + A`) estimates the common within-batch slope ($-0.55$ instead of $+0.66$ pooled); a [[Linear Mixed Model]] treats the batch intercepts as random. Crude and adjusted coefficients answer different questions ([[Multiple Linear Regression]]), and centering each gene within its batch, the simplest batch correction, removes the between part entirely (Exercise 4, [[Batch Effect Correction]]).
 
 ### No stopping rule
@@ -104,6 +107,8 @@ Splitting by tissue can reverse an association; splitting each tissue by sex can
 
 - **Rates and weights.** Groups $T$ and $C$, strata $k = 1, \dots, K$, binary outcome $S$. Stratum rates $p_{gk} = P(S \mid g, k)$ and weights $w_{gk} = P(k \mid g)$, $\sum_k w_{gk} = 1$. By the law of total probability,[^blitz]
 $$P(S \mid g) = \sum_{k=1}^{K} w_{gk}\, p_{gk}.$$
+  > [!tip] In plain words
+  > The overall rate averages the stratum rates, weighted by how the group is spread over the strata. With the same rates, 90 % and 50 %, a group with 80 % of its members in the first stratum gets 82 %, one with 20 % there gets 58 %.
 - **Reversal.** $p_{Tk} > p_{Ck}$ for every $k$, yet $\sum_k w_{Tk} p_{Tk} < \sum_k w_{Ck} p_{Ck}$.
 - **Proposition.** If $w_{Tk} = w_{Ck} = w_k$ for all $k$, no reversal is possible. *Proof:* $P(S \mid T) - P(S \mid C) = \sum_k w_k (p_{Tk} - p_{Ck})$, a sum of terms that are all $\ge 0$ when every stratum favors $T$, and $> 0$ for at least one $k$ with $w_k > 0$. $\square$
 - **Standardization.** Applying both groups' stratum rates to one common set of weights $v_k$ (a reference mixture) gives comparable summaries $\sum_k v_k p_{gk}$.

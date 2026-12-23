@@ -110,6 +110,9 @@ A bond is polar when its two atoms differ in [[Electronegativity]]. With Pauling
 
 $$f_{\mathrm{base}} = \frac{1}{1 + 10^{\,pK_a - \mathrm{pH}}}.$$
 
+> [!tip] In plain words
+> The share that has lost its proton depends only on the gap between the pH and the pKa. With no gap, it is one half. One unit of pH above the pKa it is about 91 %, one unit below about 9 %.
+
 A carboxyl ($pK_a = 4.1$) at pH 7.4 has $f_{\mathrm{base}} = 1/(1 + 10^{-3.3}) \approx 0.9995$.
 
 ## Computational representation

@@ -124,6 +124,10 @@ A hard filter (thresholds invented) keeps a variant when $(Q \ge 30) \land (D \g
 - **Semantics.** An assignment $v$ gives each atom a value in $\{0, 1\}$ (F, T) and extends to all formulas:
 $$v(\neg\varphi) = 1 - v(\varphi), \quad v(\varphi \land \psi) = \min\big(v(\varphi), v(\psi)\big), \quad v(\varphi \lor \psi) = \max\big(v(\varphi), v(\psi)\big),$$
 $$v(\varphi \to \psi) = \max\big(1 - v(\varphi), v(\psi)\big), \qquad v(\varphi \leftrightarrow \psi) = 1 - |v(\varphi) - v(\psi)|.$$
+  > [!tip] In plain words
+  > With 1 for true and 0 for false, logic becomes arithmetic, and "not" swaps 1 and 0. "And" keeps the smaller value, so it is 1 only when both are 1. "Or" keeps the larger, so a single 1 is enough.
+  >
+  > "If, then" is 0 in one case only: the first part is true and the second false. "If and only if" is 1 exactly when both sides have the same value, so their gap is 0. The bars mean "size without the sign".
 - **Equivalence.** $\varphi \equiv \psi$ iff $v(\varphi) = v(\psi)$ for all $2^n$ assignments of the $n$ atoms.
 - **Link with sets.** If each atom $p$ stands for the set $P$ of records where it holds, inside a universe $U$, then $\land$, $\lor$ and $\neg$ become $\cap$, $\cup$ and the complement $U \setminus P$, and "$p \to q$ for every record" means $P \subseteq Q$ ([[Set]]). This is how the result set of a Boolean query is defined.
 

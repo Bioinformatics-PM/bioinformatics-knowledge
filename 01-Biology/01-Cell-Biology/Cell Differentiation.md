@@ -118,11 +118,16 @@ Differentiation is maintained, not fixed. Gurdon's nuclear transfer showed it in
 Let $u$ and $v$ be the levels of regulators A and B, in units where the degradation rate and the repression threshold equal 1, $\alpha$ the maximal synthesis rate and $n$ the cooperativity of repression:
 $$\frac{du}{dt} = \frac{\alpha}{1 + v^n} - u, \qquad \frac{dv}{dt} = \frac{\alpha}{1 + u^n} - v.$$
 
+> [!tip] In plain words
+> Each regulator is made more slowly when the other one is abundant, and is lost in proportion to its own level. The two equations mirror each other: more of one means less production of the other, like the two ends of a seesaw.
+
 - **Nullclines**: $u = \alpha/(1+v^n)$ and $v = \alpha/(1+u^n)$; fixed points are their intersections.
 - **Symmetric state**: $u = v = s$ with $s(1 + s^n) = \alpha$.
 - **Its stability.** The Jacobian has $-1$ on the diagonal and, at the symmetric state, $-g$ off the diagonal, with
 $$g = \frac{\alpha\, n\, s^{n-1}}{(1+s^n)^2} = \frac{n\, s^n}{1+s^n} \quad \text{(using } \alpha = s(1+s^n)\text{)}.$$
 Its eigenvalues are $-1 \pm g$: the symmetric state is a saddle, and the system bistable, when $g > 1$, that is $s^n > 1/(n-1)$.
+  > [!tip] In plain words
+  > $g$ measures how strongly a small rise in one regulator cuts the production of the other, when both sit at the same level $s$. The last form is $n$ times a fraction smaller than 1, so $g$ always stays below $n$.
 - **Consequences.** For $n = 1$, $g = s/(1+s) < 1$ always: without cooperativity there is no switch, whatever $\alpha$. For $n = 2$, the condition is $s > 1$, i.e. $\alpha = s(1+s^2) > 2$.
 
 ## Computational representation

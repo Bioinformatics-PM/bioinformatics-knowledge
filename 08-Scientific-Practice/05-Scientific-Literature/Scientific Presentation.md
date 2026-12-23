@@ -88,13 +88,22 @@ A letter of height $h$ seen from distance $d$ subtends the angle
 
 $$\theta = 2 \arctan\frac{h}{2d} \approx \frac{h}{d} \quad (h \ll d,\ \theta \text{ in radians}).$$
 
+> [!tip] In plain words
+> What counts for the eye is size compared with distance: a letter twice as tall seen from twice as far looks the same size. A 5 mm letter seen from 1 m covers 0.005 radian, about 0.3 degree.
+
 Take as reference a text you read comfortably on a printed page: letter height $h_0$ at distance $d_0$. The same comfort at distance $d$ requires $h/d \ge h_0/d_0$, that is
 
 $$h \ge h_0\,\frac{d}{d_0}.$$
 
+> [!tip] In plain words
+> Letters must grow in proportion to the distance. If 2 mm letters are comfortable at 40 cm, a poster read from 2 m, five times farther, needs letters of at least 10 mm.
+
 **Projected slides.** If the slide is projected $H$ meters high and the back row sits at $D$ meters, a letter occupying a fraction $f$ of the slide height has physical height $fH$, so the condition becomes
 
 $$f \ge \frac{h_0}{d_0}\,\frac{D}{H}.$$
+
+> [!tip] In plain words
+> This gives the smallest share of the slide height that a letter may take. With 2 mm letters comfortable at 40 cm, an image 2 m high and a back row at 12 m, letters must fill at least 3 % of the height.
 
 The slide's size in pixels does not appear: only the fraction of its height counts. A laptop preview (screen height $H_\ell$ at distance $D_\ell$) looks larger than in the room by the factor $(H_\ell / D_\ell) / (H / D)$.
 

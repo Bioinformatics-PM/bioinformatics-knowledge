@@ -104,6 +104,9 @@ The effect is measured on the next steps, not assumed: reads and bases kept, map
 
 $$\sum_{j=k}^{L} 4^{-j} \approx \tfrac{4}{3}\, 4^{-k}, \qquad k = 3: 2.1\,\%, \quad k = 6: 0.033\,\%.$$
 
+> [!tip] In plain words
+> Add up the chances of an accidental match of $k$ letters, $k + 1$ letters, and so on. Each is 4 times smaller than the one before, so the first dominates and all the others together add at most a third of it.
+
 Each such false trim removes only $j$ bases, most often exactly $k$.
 
 **Running-sum trimming.** For qualities $q_1, \dots, q_n$ and cutoff $t$, let $S_j = \sum_{i=j}^{n} (q_i - t)$, computed for $j = n, n-1, \dots$ until the first $S_j > 0$. The read is cut before $j^* = \arg\min S_j$ over the scanned positions (nothing is cut if no $S_j < 0$): the removed tail is the 3' block with the largest total deficit below the cutoff.[^cutdoc]

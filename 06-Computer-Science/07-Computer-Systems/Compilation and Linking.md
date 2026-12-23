@@ -267,6 +267,9 @@ A build is a directed acyclic graph $G = (V, E)$ whose vertices are files and wh
 
 $$\text{rebuild}(t) \iff t \text{ missing} \;\lor\; \exists\, u \to t : \text{rebuild}(u) \lor m(u) > m(t).$$
 
+> [!tip] In plain words
+> Read $\lor$ as "or" and $\exists$ as "there is at least one". Changing one source file sets off a chain: the file built from it is now older, so it is rebuilt, and so is everything that depends on that file.
+
 Visiting targets in a topological order of $G$ guarantees that dependencies are built first, and targets with no path between them can be built concurrently (`cmake --build -j`), a case of task parallelism ([[Parallel Computing]]). Symbol resolution is a matching: every undefined symbol $s$ of the inputs must map to exactly one definition $\delta(s)$ among the inputs; no definition gives "undefined reference", two strong definitions give a "multiple definition" error.[^csapp7]
 
 ## Computational representation

@@ -49,6 +49,9 @@ A random variable $X > 0$ has the **gamma distribution** with shape $a > 0$ and 
 
 $$f(x) = \frac{\lambda^a}{\Gamma(a)}\,x^{a-1}e^{-\lambda x}, \quad x > 0, \qquad \Gamma(a) = \int_0^\infty u^{a-1}e^{-u}\,du.$$
 
+> [!tip] In plain words
+> Two forces shape the curve: when $a$ is above 1, the power of $x$ makes it rise at first, then $e^{-\lambda x}$ wins and pulls it down. The result is a hump with a long right tail. The fraction in front makes the total area 1.
+
 Then $E[X] = a/\lambda$ and $\operatorname{Var}(X) = a/\lambda^2$. With $a = 1$ it is the [[Exponential Distribution]] $\mathrm{Exp}(\lambda)$; for an integer $a = k$ it is the distribution of a sum of $k$ independent $\mathrm{Exp}(\lambda)$ waiting times (also called the Erlang distribution).[^blitz8] The **gamma function** $\Gamma$ extends the factorial: $\Gamma(k) = (k-1)!$ for integers.[^blitz8]
 
 ## Why it matters
@@ -65,6 +68,9 @@ Then $E[X] = a/\lambda$ and $\operatorname{Var}(X) = a/\lambda^2$. With $a = 1$ 
 If $T_1, \dots, T_k$ are independent $\mathrm{Exp}(\lambda)$, then $S_k = T_1 + \dots + T_k \sim \mathrm{Gamma}(k, \lambda)$, with mean $k/\lambda$ and variance $k/\lambda^2$ by adding means and variances of independent terms ([[Variance]]).[^blitz8] In a Poisson process, $S_k$ is the time of the $k$-th event, and "the $k$-th event comes after $t$" is the same as "fewer than $k$ events by time $t$":
 
 $$P(S_k > t) = P(N_t < k) = \sum_{j=0}^{k-1} e^{-\lambda t}\frac{(\lambda t)^j}{j!}, \qquad N_t \sim \mathrm{Pois}(\lambda t).$$
+
+> [!tip] In plain words
+> Add the Poisson chances of seeing 0, 1, 2 and so on, up to $k - 1$ events by time $t$; $\lambda t$ is the number expected by then. If 2 are expected, the second one is still to come with chance $0.135 + 0.271 = 0.406$.
 
 This duality turns gamma tail probabilities with integer shape into Poisson sums ([[Poisson Distribution]]). Example: with substitutions at rate 2 per unit time along a lineage, the third substitution comes after time 2 with probability $P(\mathrm{Pois}(4) < 3) = 13e^{-4} = 0.238$.
 
@@ -106,6 +112,9 @@ For $\alpha = 0.5$ the four category means are 0.033, 0.252, 0.820 and 2.894 (Wo
 Under the [[Jukes-Cantor Model]], a site with rate $r$ on a branch of length $d$ differs between its two ends with probability $\frac34\big(1 - e^{-4rd/3}\big)$. Averaging over $r \sim \mathrm{Gamma}(\alpha, \alpha)$ with the Laplace transform $E[e^{-sr}] = (1 + s/\alpha)^{-\alpha}$ (Mathematical representation) gives
 
 $$p = \frac34\Big[1 - \Big(1 + \frac{4d}{3\alpha}\Big)^{-\alpha}\Big] \quad\Longleftrightarrow\quad d = \frac{3\alpha}{4}\Big[\Big(1 - \frac{4p}{3}\Big)^{-1/\alpha} - 1\Big].$$
+
+> [!tip] In plain words
+> Same idea as the equal-rates curve, averaged over slow and fast sites; a small $\alpha$ means very unequal sites. The more unequal they are, the more hidden changes a given $p$ implies: for $p = 0.3$, equal rates give $d = 0.38$, but $\alpha = 0.5$ gives 0.67.
 
 Slow sites rarely change and fast sites saturate, so fewer sites differ than under equal rates, and the plain Jukes-Cantor distance applied to such data underestimates the branch length (Worked example, Exercise 5). This is why "+G" usually lengthens the estimated branches, the deep ones most.
 

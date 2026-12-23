@@ -43,6 +43,9 @@ sources:
 
 $$v = -\frac{1}{a}\frac{d[\mathrm{A}]}{dt} = -\frac{1}{b}\frac{d[\mathrm{B}]}{dt} = \frac{1}{c}\frac{d[\mathrm{C}]}{dt} = \frac{1}{d}\frac{d[\mathrm{D}]}{dt}.$$
 
+> [!tip] In plain words
+> Each substance changes at its own pace, in proportion to its coefficient; dividing by it gives one speed for the whole reaction. The minus signs are there because reactants go down. If two A make one C, A falls twice as fast as C rises.
+
 The **rate constant** $k$ is the proportionality constant that links the rate to concentrations in a [[Rate Law]]; it depends on the reaction and the temperature, not on the concentrations.[^chem12] The **molecularity** of an elementary reaction (a single molecular event) is the number of reactant species that take part in it: unimolecular, bimolecular, rarely termolecular.[^chem12]
 
 ## Why it matters
@@ -98,6 +101,9 @@ For a reaction with stoichiometric coefficients $\nu_i$ (negative for reactants,
 $$\frac{d\mathbf{c}}{dt} = S\,\mathbf{v}(\mathbf{c}),$$
 
 where $\mathbf{c}$ is the vector of concentrations, $S$ the [[Stoichiometric Matrix]] (rows = species, columns = reactions) and $\mathbf{v}$ the vector of rate laws. For elementary steps, mass action gives $v_j = k_j \prod_i [X_i]^{m_{ij}}$, with $m_{ij}$ the number of molecules of species $i$ consumed by step $j$. This is the general form of a kinetic model of a pathway.
+
+> [!tip] In plain words
+> Each row of $S$ stands for one substance. Go through the reactions, multiply each rate by the number of molecules made (plus) or used (minus), and add up. The result is how fast that substance builds up or runs out.
 
 ## Computational representation
 

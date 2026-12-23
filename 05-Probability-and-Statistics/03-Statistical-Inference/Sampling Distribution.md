@@ -71,6 +71,9 @@ For $n$ independent observations with mean $\mu$ and variance $\sigma^2$, the sa
 
 $$E[\bar X] = \mu, \qquad \mathrm{Var}(\bar X) = \frac{\sigma^2}{n}, \qquad \mathrm{SE}(\bar X) = \frac{\sigma}{\sqrt n}.$$
 
+> [!tip] In plain words
+> Averaging does not shift the result, it steadies it: highs and lows partly cancel. With $\sigma = 10$, the standard error is 5 for 4 observations and 1 for 100.
+
 The mean is centered on the truth, and its spread shrinks with $\sqrt n$, not with $n$ (derivation in the Mathematical representation, from the rules of [[Variance]]).
 
 **Bio: precision of a mean fold change.** Suppose a gene's log2 fold change varies between biological replicates with $\sigma = 0.8$ around a true $\mu = 1$ (a doubling; invented values). One replicate has SE 0.80; three give $0.8/\sqrt 3 = 0.46$; twelve give 0.23. With three replicates the mean can still fall below 0, the wrong direction, with probability 0.015; with twelve, $7.5 \times 10^{-6}$ (figure).
@@ -111,6 +114,9 @@ The formula $\sigma/\sqrt n$ is for the mean only. Other statistics have other s
 $\mathrm{Var}(\bar X) = \sigma^2/n$ needs independent observations. Real designs nest measurements: $b$ biological replicates, each measured $t$ times. With between-animal variance $\sigma_B^2$ and technical variance $\sigma_T^2$,
 
 $$\mathrm{Var}(\bar X) = \frac{\sigma_B^2}{b} + \frac{\sigma_T^2}{b\,t}.$$
+
+> [!tip] In plain words
+> Two noises: real differences between animals, and measurement error. More animals reduce both; more repeats reduce only the second. With both variances at 4 and 2 animals, the result is 4 for one measurement each, 2.2 for ten each, and never below 2.
 
 Technical repeats only shrink the second term: however large $t$ is, the SE never falls below $\sigma_B/\sqrt b$. Twelve measurements spent as 12 animals × 1 beat 3 animals × 4 (Exercise 3). Treating the 12 technical measurements as $n = 12$ is [[Pseudoreplication]].[^lazic][^hurlbert]
 

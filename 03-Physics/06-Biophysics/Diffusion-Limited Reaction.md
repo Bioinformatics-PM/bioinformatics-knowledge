@@ -54,6 +54,9 @@ $$k_D = 4\pi (D_A + D_B) R,$$
 
 in m³ s⁻¹ per pair, or $k_D N_A \times 10^3$ in M⁻¹ s⁻¹. It is the upper bound on any bimolecular rate constant set by 3D diffusion; the most efficient enzymes reach $k_\text{cat}/K_M$ values of about $10^8$ to $10^9$ M⁻¹ s⁻¹, close to this limit.[^berg]
 
+> [!tip] In plain words
+> Partners that move faster or present a larger target meet more often. Both motions count, so a nearly still partner can be found by a fast one. At equal $D$, doubling $R$ doubles the rate, although the surface of the target is four times larger.
+
 ## Why it matters
 
 - **Sanity check on kinetic parameters.** An association rate constant fitted from binding data or used in a systems-biology model above about $10^{10}$ M⁻¹ s⁻¹ is either an error or a sign of a special mechanism ([[Order-of-Magnitude Estimation]], [[Ligand Binding]]).
@@ -92,6 +95,9 @@ Real encounters do not always react: the right faces must touch and the chemical
 
 $$\frac{1}{k_\text{obs}} = \frac{1}{k_D} + \frac{1}{k_\text{chem}}.$$
 
+> [!tip] In plain words
+> Rate constants do not add here; their inverses do, like waiting times. The slower step decides most of the result: with 10 for meeting and 1 for the chemical step, the observed constant is 0.91.
+
 - $k_\text{chem} \ll k_D$: **reaction-limited**, $k_\text{obs} \approx k_\text{chem}$; diffusion is irrelevant.
 - $k_\text{chem} \gg k_D$: **diffusion-limited**, $k_\text{obs} \approx k_D \propto T/\eta$.
 
@@ -113,6 +119,9 @@ The lac repressor binds its operator faster than a diffusion-controlled 3D estim
 
 $$T(\tau_1) \approx \frac{M}{\sqrt{4D_1\tau_1}}\,(\tau_1 + \tau_3).$$
 
+> [!tip] In plain words
+> Multiply the number of rounds by the duration of one round. Longer slides scan more DNA, so fewer rounds are needed, but each round takes longer. Between too short and too long, one sliding time makes the search fastest.
+
 Setting $dT/d\tau_1 = 0$: $\frac{d}{d\tau_1}\big[(\tau_1 + \tau_3)\tau_1^{-1/2}\big] = \tfrac{1}{2}\tau_1^{-3/2}(\tau_1 - \tau_3) = 0$, so the search is fastest when **$\tau_1 = \tau_3$**: the protein should spend half its time bound to DNA, and $T_\text{opt} = M\sqrt{\tau_3/D_1}$. With illustrative values ($M = 4.6 \times 10^6$ bp, the size of the *E. coli* genome,[^blattner] $D_1 = 0.05$ µm²/s, $\tau_3 = 0.5$ ms), $\ell \approx 29$ bp and $T_\text{opt} \approx 160$ s, about 30 times faster than binding without sliding (Exercise 4). Both too little and too much sliding are worse: at $\tau_1 = 0.1\,\tau_3$ or $10\,\tau_3$ the time rises to 270 s.
 
 ### When is the steady-state rate valid?
@@ -122,6 +131,9 @@ $k_D$ assumes the depleted zone around each target has formed. Solving the diffu
 $$k(t) = 4\pi D R\left(1 + \frac{R}{\sqrt{\pi D t}}\right),$$
 
 which exceeds $k_D$ only for $t \lesssim R^2/D$. For $R = 1$ nm and $D = 1100$ µm²/s the correction is 54 % at 1 ns, 17 % at 10 ns and 1.7 % at 1 µs: on biochemical timescales the steady rate holds, and the transient matters only for processes on nanosecond timescales.
+
+> [!tip] In plain words
+> At first, molecules that happen to start close to the target react quickly, so the rate is higher than its final value. The extra part fades as 1 over the square root of time: 100 times later, it is 10 times smaller.
 
 ### Beyond the sphere
 

@@ -102,9 +102,15 @@ $$\bar b_{ij} = \sum_k w_k\, b^{(k)}_{ij}, \qquad \bar q_i = \sum_k w_k\, q^{(k)
 
 the last because the formal charges of every drawing add up to the net charge $Q$ ([[Lewis Structure#Mathematical representation]]). When one π bond and a total charge $q$ are shared by $n$ equivalent atoms, each bond has order $1 + \frac1n$ and each atom carries $\frac qn$: carboxylate ($n = 2$, $q = -1$), guanidinium ($n = 3$, $q = +1$), PO₄³⁻ ($n = 4$, $q = -3$).
 
+> [!tip] In plain words
+> The real molecule is a weighted average of its drawings: multiply each drawn value by the weight of its drawing and add up. If two drawings count equally and a bond is single in one and double in the other, its average order is 1.5.
+
 **Why the hybrid is lower in energy (a two-state model).** Treat two drawings as orthonormal states of energies $E_1 \le E_2$, gap $\Delta = E_2 - E_1$, coupled by $\beta < 0$. The hybrid is the lowest eigenvector $(c_1, c_2)$ of
 
 $$\mathbf H = \begin{pmatrix} E_1 & \beta \\ \beta & E_2 \end{pmatrix}, \qquad E_{\text{hybrid}} = \frac{E_1 + E_2}{2} - \sqrt{\frac{\Delta^2}{4} + \beta^2} \;\le\; E_1 .$$
+
+> [!tip] In plain words
+> Start halfway between the two energies, then go down by the square root. That drop is always at least half the gap, so the hybrid lands at the level of the better drawing or below it. The stronger the coupling $\beta$, the lower it lands.
 
 The **resonance energy** $E_1 - E_{\text{hybrid}} = \sqrt{\Delta^2/4 + \beta^2} - \Delta/2$ is largest, $|\beta|$, for equivalent drawings ($\Delta = 0$, weights $c_1^2 = c_2^2 = \frac12$) and decays toward $\beta^2/\Delta$ when the second drawing is costly, together with its weight $w_2 = c_2^2/(c_1^2 + c_2^2)$. Rules 5 and 6 are the qualitative reading of this formula, and it is the same 2 × 2 problem as a bonding orbital in [[Molecular Orbital Theory]].
 

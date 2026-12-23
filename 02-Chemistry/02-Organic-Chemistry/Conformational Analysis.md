@@ -87,6 +87,9 @@ sources:
 
 $$a = \frac{E_0 + E_{180}}{2}, \qquad b = \frac{2}{3}\left(\frac{E_0 - E_{180}}{2} + E_{60} - a\right), \qquad c = \frac{E_0 - E_{180}}{2} - b.$$
 
+> [!tip] In plain words
+> Three known energies fix three unknown numbers. The average of the energies at 0° and 180° gives $a$, the base level. The rest is shared between $b$, one wave per turn, and $c$, three waves per turn, so that the curve passes through all three.
+
 **Populations.** With multiplicities $g_i$, gas constant $R$ and temperature $T$: $p_i = g_i e^{-E_i/RT} / \sum_j g_j e^{-E_j/RT}$. For two states separated by $\Delta E$, the minor fraction is $1/(1 + e^{\Delta E/RT})$.
 
 ## Computational representation

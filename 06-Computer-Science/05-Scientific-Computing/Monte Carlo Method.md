@@ -59,6 +59,9 @@ The **Monte Carlo method** estimates a quantity written as an expectation, $\the
 
 $$\hat\theta_N = \frac{1}{N}\sum_{i=1}^{N} h(X_i).$$
 
+> [!tip] In plain words
+> Draw a random value, compute $h$ on it, repeat $N$ times and take the average. To estimate the chance of a total of 7 with two dice, roll them many times and take the share of sevens. The hat marks an estimate.
+
 A probability is the special case $h = \mathbf 1_A$ (the indicator of an event), and a p-value is the probability, under the null model, of a statistic at least as extreme as the one observed.
 
 ## Why it matters
@@ -94,6 +97,9 @@ $$\mathrm{Var}(\hat\theta_N) = \frac{\sigma^2}{N}, \qquad \mathrm{SE} = \frac{\s
 
 with $s$ the sample standard deviation of the $h(X_i)$, computed from the same run. The [[Central Limit Theorem]] makes $\hat\theta_N$ approximately normal, so $\hat\theta_N \pm 1.96\,\mathrm{SE}$ is an approximate 95 % [[Confidence Interval]].[^blitz10] The rate is slow but universal: each extra correct digit costs 100 times more samples.
 
+> [!tip] In plain words
+> The typical error of the average shrinks like the square root of the number of draws. Four times more draws halve it; one more correct decimal takes about 100 times more draws.
+
 ![[monte-carlo-error-convergence.svg]]
 
 *Six independent runs estimating $\pi/4$, the probability that a uniform point of the unit square falls in the quarter disc. The errors wander, but stay mostly under $2\sigma/\sqrt N$ and follow its slope $-1/2$ on log-log axes.*
@@ -105,6 +111,9 @@ For $h = \mathbf 1_A$ with $p = P(A)$, $\sigma^2 = p(1 - p)$, so $\mathrm{SE}(\h
 $$\frac{\mathrm{SE}(\hat p)}{p} = \sqrt{\frac{1 - p}{pN}} \approx \frac{1}{\sqrt{Np}} \quad \text{for small } p,$$
 
 that is one over the square root of the expected number of hits. Ten hits give about 30 % relative error, a hundred hits 10 %. Rare events need $N \gg 1/p$.
+
+> [!tip] In plain words
+> The typical error compared with the value being estimated. With $p = 0.001$ and 100,000 draws, about 100 hits are expected and the relative error is about 10 %. The number of hits counts, not the number of draws.
 
 ### Monte Carlo p-values
 
@@ -122,6 +131,9 @@ To estimate $E_p[h(X)]$, sample instead from a proposal $q$ that puts more mass 
 
 $$\theta = E_q\!\left[h(X)\,w(X)\right], \qquad w(x) = \frac{p(x)}{q(x)}, \qquad \hat\theta^{\mathrm{IS}}_N = \frac{1}{N}\sum_{i=1}^{N} h(Y_i)\, w(Y_i), \quad Y_i \sim q.$$
 
+> [!tip] In plain words
+> Draw from a more convenient distribution $q$, then correct with a weight: values that $q$ gives too often count less, those it gives too rarely count more. If $q$ makes a value 5 times more likely than $p$ does, each one counts for one fifth.
+
 It requires $q > 0$ wherever $h\,p \ne 0$. For tail probabilities the gain is enormous: $P(Z > 5) = 2.87 \times 10^{-7}$ for $Z \sim \mathcal N(0, 1)$; $10^6$ plain normals give no hit at all, while $10^4$ draws from $\mathcal N(5, 1)$ give $2.86 \times 10^{-7}$ with 2.4 % relative error (Exercise 4). The danger is the reverse case: a proposal with lighter tails than $p$ gives weights with huge or infinite variance, and an estimate that looks stable until a rare enormous weight appears. Check the spread of the weights.
 
 ### Other variance reduction
@@ -136,6 +148,9 @@ When independent draws from $p$ are impossible, as for most posterior distributi
 $$\mathrm{Var}(\hat\theta_N) \approx \frac{\sigma^2}{N}\Big(1 + 2\sum_{k \ge 1}\rho_k\Big) = \frac{\sigma^2}{N_{\mathrm{eff}}},$$
 
 so $10^6$ strongly autocorrelated iterations can carry the information of a few hundred independent ones (the effective sample size $N_{\mathrm{eff}}$). Molecular simulation computes ensemble averages the same way, sampling configurations with Boltzmann weights by the Metropolis method rather than uniformly.[^frenkel]
+
+> [!tip] In plain words
+> A draw that resembles the previous ones brings little new information. The bracket says how many such draws are worth one independent draw: if it is 50, then 10,000 draws are worth 200. Without correlation it is 1, and nothing is lost.
 
 ### Monte Carlo error is not model error
 

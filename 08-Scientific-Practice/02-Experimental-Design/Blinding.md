@@ -104,6 +104,11 @@ $$P(\text{reject}) = \Phi\!\left(-z_{1 - \alpha/2} + \frac{b}{\mathrm{SE}}\right
 
 with $\Phi$ the standard normal CDF. A blinded assessor cannot condition errors on $g_i$: whatever their individual biases $b_i$, these are independent of $g_i$ under randomization, so $E[\bar b_T - \bar b_C] = 0$ and they only add noise.
 
+> [!tip] In plain words
+> The recorded value is the true one, plus a push $b$ given only to the treated units ($g_i = 1$), plus a random error. Over many units the random errors average out; the push does not.
+>
+> The two terms are the chances of crossing the upper and lower limits of the test. Without bias, they add up to $\alpha$. With a bias of twice the standard error, a 5 % test gives false alarms about 52 % of the time.
+
 ## Computational representation
 
 A blinding key with the standard library: the scorer receives neutral codes in random order, and the code-to-group table stays with someone else.

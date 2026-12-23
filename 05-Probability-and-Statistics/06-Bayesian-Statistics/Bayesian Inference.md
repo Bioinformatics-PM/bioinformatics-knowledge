@@ -57,6 +57,9 @@ $$\pi(\theta \mid x) = \frac{f(x \mid \theta)\,\pi(\theta)}{m(x)}, \qquad m(x) =
 
 and every conclusion (estimates, intervals, probabilities of hypotheses, decisions, predictions) is drawn from it. Probability here measures uncertainty about $\theta$, not only long-run frequencies of data.[^1805][^gelman][^6041]
 
+> [!tip] In plain words
+> For each possible value of $\theta$, multiply how well it predicts the data by how plausible it was before. Then divide by $m(x)$, the total of these products over all values (∫ adds them up), so that the whole posterior sums to 1.
+
 ## Why it matters
 
 - **Genotype calling.** Callers combine genotype likelihoods computed from reads and base qualities with a genotype prior, and report the most probable genotype with a measure of confidence; fixed read-count thresholds fail at low depth.[^nielsen] This is the core of [[Variant Calling]] in [[10-genomic-pipeline]], and the running example below.
@@ -91,6 +94,9 @@ The posterior after one batch of data is the prior for the next; with data condi
 [[Bayes' Theorem#Core (L1)]] computes genotype posteriors with a Hardy-Weinberg prior built from a known allele frequency $q$. At a site with no catalogued variant there is no $q$, only a genome-wide expectation: the per-site **heterozygosity** $\theta$, the probability that two chromosomes drawn from the population differ at a given site ([[Heterozygosity]]). With alleles R (reference) and A (alternative), a simple neutral argument ([[#Mathematical representation]]) gives
 
 $$P(RR) = 1 - \tfrac{3}{2}\theta, \qquad P(RA) = \theta, \qquad P(AA) = \tfrac{\theta}{2}.$$
+
+> [!tip] In plain words
+> Three chances that add up to 1. Most sites match the reference on both chromosomes, and one different copy is twice as likely as two. With a made-up $\theta$ of 0.01, they are 98.5 %, 1 % and 0.5 %.
 
 **Sanity check against real genomes.** The prior predicts that a genome differs from the reference at a fraction $\tfrac32\theta$ of sites. A typical human genome differs from the reference at 4.1 to 5.0 million sites,[^auton] out of about $3.055 \times 10^9$ bp,[^nurk] which gives $\theta \approx 0.0009$ to $0.0011$ (code below): $\theta = 0.001$ is a sensible genome-wide prior for humans. Under it, a site is heterozygous a priori with odds of about 1 to 1,000.
 
@@ -139,6 +145,8 @@ Three lessons. The [[Maximum Likelihood Estimation|maximum likelihood]] genotype
 - **Genotype posterior.** Genotypes $g \in \{RR, RA, AA\}$ with prior $\pi_g$; $k$ alternative and $n - k$ reference reads with error $e$; $a_g = P(A \mid g)$ equal to $e/3$, $\tfrac12 - \tfrac{e}{3}$, $1 - e$, and $r_g = P(R \mid g)$ equal to $1 - e$, $\tfrac12 - \tfrac{e}{3}$, $e/3$. Then
 $$P(g \mid k, n) = \frac{a_g^{\,k}\, r_g^{\,n-k}\,\pi_g}{\sum_h a_h^{\,k}\, r_h^{\,n-k}\,\pi_h},$$
 the binomial coefficient having cancelled.
+  > [!tip] In plain words
+  > For each genotype, multiply the chance of every read seen, alternative or reference, then multiply by the prior chance of that genotype. Divide by the total over the three genotypes, so that the chances add up to 1. The largest one is the best supported.
 - **Deriving the heterozygosity prior.** Take the individual's two chromosomes and the reference as three sequences from the same population, and assume at most one mutation per site in their history (infinite sites). Their unrooted genealogy is a star with three branches, and a mutation on branch $i$ makes sequence $i$ differ from the other two. The three sequences are exchangeable, so each branch carries a mutation at a given site with the same probability $u$. Two sequences differ when the mutation is on one of their two branches: $2u = \theta$, so $u = \theta/2$. The individual is RA when the mutation is on either of its own branches (probability $\theta$), AA when it is on the reference branch ($\theta/2$), and RR otherwise ($1 - \tfrac32\theta$). Under mutation-drift equilibrium the expected heterozygosity is $\theta_{\text{pop}}/(1 + \theta_{\text{pop}}) \approx \theta_{\text{pop}}$ for small $\theta_{\text{pop}} = 4N_e\mu$, so the prior's $\theta$ is approximately the population-scaled mutation rate per site ([[Heterozygosity#Advanced (L3)]]).[^hartl]
 
 ## Computational representation

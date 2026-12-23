@@ -55,6 +55,9 @@ $$J = -D\,\frac{\partial c}{\partial x} \qquad \big(\mathbf{J} = -D\,\nabla c \t
 
 with $D$ the diffusion coefficient of [[Diffusion]]. Combined with conservation of the number of molecules, it gives **Fick's second law**, the diffusion equation $\partial c/\partial t = D\,\partial^2 c/\partial x^2$ ($D\nabla^2 c$ in 3D).[^pboc] Units: with $c$ in mol m⁻³ and $D$ in m² s⁻¹, $J$ is in mol m⁻² s⁻¹.
 
+> [!tip] In plain words
+> A concentration that changes twice as steeply drives twice the flow. The minus sign sends the flow downhill: if the concentration rises toward the right, the net flow of molecules goes to the left.
+
 ## Why it matters
 
 - **Morphogen gradients.** A protein made at one end of an embryo and degraded everywhere forms a gradient that cells read as position; quantitative imaging of such gradients is fitted with the solutions below ([[Developmental Biology]]).[^alberts-dev]
@@ -70,6 +73,9 @@ Use the lattice walk of [[Diffusion#Thermal motion as a random walk]]: every $\t
 
 $$J = \frac{\tfrac{1}{2}N_\text{left} - \tfrac{1}{2}N_\text{right}}{A\,\tau} = -\frac{a^2}{2\tau}\,\frac{c(x + a) - c(x)}{a} \;\longrightarrow\; -D\,\frac{\partial c}{\partial x}, \qquad D = \frac{a^2}{2\tau}.$$
 
+> [!tip] In plain words
+> Half of the left slab steps right, half of the right slab steps left, and the net flow is the difference. With 100 molecules on the left and 80 on the right, 50 cross one way and 40 the other: 10 net.
+
 No force pushes the molecules: the flux comes from unequal numbers of unbiased walkers on the two sides, the population version of the statistical argument in [[Diffusion]].[^pboc] When the concentration is uniform, the flux vanishes even though every molecule keeps moving.
 
 ### Conservation gives the second law
@@ -77,6 +83,9 @@ No force pushes the molecules: the flux comes from unequal numbers of unbiased w
 For a thin slab between $x$ and $x + dx$, molecules in minus molecules out per unit time change the content: $\partial_t c\,dx = J(x) - J(x + dx)$, so $\partial_t c = -\partial_x J$ (the **continuity equation**). Substituting the first law:
 
 $$\frac{\partial c}{\partial t} = D\,\frac{\partial^2 c}{\partial x^2}.$$
+
+> [!tip] In plain words
+> Compare the concentration at a point with the average of its two close neighbors. If it is lower, it rises; if higher, it falls. If it is exactly halfway, as on a straight slope, it stays the same even though molecules keep flowing through.
 
 A concentration rises where the profile is curved upward (a local dip fills in) and falls at a peak. A **steady state** needs $\partial_x^2 c = 0$ in 1D, $\nabla^2 c = 0$ in 3D, plus whatever sources and sinks the problem has.
 
@@ -97,6 +106,9 @@ The sphere result: the general radial solution is $c = A + B/r$; $c(a) = 0$ and 
 A **morphogen** is a signal whose concentration gradient gives cells different fates according to their position; in the early *Drosophila* embryo, Bicoid protein made at the anterior end forms such a gradient along the head-to-tail axis.[^alberts-dev] The simplest model, synthesis-diffusion-degradation, is the third row of the table: molecules enter at $x = 0$, diffuse, and are destroyed with rate $k$, so a molecule lives on average $1/k$ and wanders about $\sqrt{D/k}$ before it disappears. A target gene switched on above a threshold $c_T$ is expressed up to
 
 $$x_T = \lambda \ln\frac{c_0}{c_T}.$$
+
+> [!tip] In plain words
+> The concentration is divided by about 2.7 over each length $\lambda$. The logarithm counts how many such lengths it takes to go down to the threshold: if the source is 100 times the threshold, the boundary sits 4.6 lengths away.
 
 Every threshold sits at a distance set by $\lambda$, and doubling the source moves **every** boundary by the same $\lambda \ln 2$ (Worked example): an exponential gradient converts fold changes of the source into shifts of position.
 
@@ -124,6 +136,9 @@ Inside a membrane of thickness $d$, a solute with partition coefficient $K$ betw
 Fick's law has the form of [[Ohm's Law]]: a concentration difference drives a current through a resistance. Around a sphere, the diffusive resistance is $R_D = 1/(4\pi D a)$; a membrane of permeability $P$ adds $R_P = 1/(4\pi a^2 P)$. If the cytoplasm consumes the solute at once, the uptake is
 
 $$I = \frac{c_\infty}{R_D + R_P} = \frac{c_\infty}{\dfrac{1}{4\pi D a} + \dfrac{1}{4\pi a^2 P}}.$$
+
+> [!tip] In plain words
+> The concentration far away drives the molecules in, and two obstacles in a row slow them: the trip through the medium, then the crossing of the membrane. Obstacles in a row add up, and the larger one decides most of the result.
 
 The membrane limits uptake when $R_P > R_D$, i.e. $a < D/P$; diffusion in the medium limits it when $a > D/P$ (Exercise 4). The same additivity reappears for partially reactive targets in [[Diffusion-Limited Reaction]].
 

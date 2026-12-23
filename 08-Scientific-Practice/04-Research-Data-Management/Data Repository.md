@@ -116,6 +116,8 @@ flowchart TD
 
 - A dataset is a set of **components** $C = \{c_1, \dots, c_m\}$ with a type function $\tau : C \to T$. Let $\delta : T \rightharpoonup R$ be the partial map from data types to domain archives, and $g \in R$ a generalist repository. The routing rule is
 $$r(c) = \begin{cases} \delta(\tau(c)) & \text{if } \tau(c) \in \mathrm{dom}(\delta) \\ g & \text{otherwise.} \end{cases}$$
+  > [!tip] In plain words
+  > If a specialized archive exists for this type of data, send the component there; otherwise, send it to the general repository. Here $\tau(c)$ is the type of the component, and $\mathrm{dom}(\delta)$ the types that have their own archive.
 - After deposition each component has an identifier $\iota(c)$. Let $G$ be the graph whose vertices are the paper and the components, with an edge when one record cites another's identifier. The dataset is **reassemblable** iff every component is reachable from the paper in $G$; an unlinked component is deposited but, for practical purposes, lost.
 
 ## Computational representation

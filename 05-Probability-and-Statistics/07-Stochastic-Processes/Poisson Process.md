@@ -94,6 +94,8 @@ Independent Poisson processes of rates $\lambda_1, \dots, \lambda_m$, superposed
 - **Crossovers along a chromosome.** Measure position in Morgans, so that crossovers on a chromatid occur at rate 1 per Morgan and an interval of map length $d$ holds $\mathrm{Pois}(d)$ crossovers. Two loci are recombinant when an **odd** number of crossovers falls between them. With $K \sim \mathrm{Pois}(d)$,
 $$r = P(K \text{ odd}) = \sum_{k\ \text{odd}} e^{-d}\frac{d^k}{k!} = e^{-d}\sinh d = \frac{1 - e^{-2d}}{2},$$
 which is **Haldane's map function**; it assumes no interference, i.e. crossovers placed independently as a Poisson process.[^griffiths] Its curve and its use on real crosses are in [[Genetic Linkage#Map functions]].
+  > [!tip] In plain words
+  > Add up the chances of 1, 3, 5 and so on crossovers, since two crossovers undo each other. At short distance, $r$ is close to $d$: 0.1 gives about 0.091. At long distance, the exponential vanishes and $r$ levels off at one half.
 
 ## Advanced (L3)
 

@@ -43,9 +43,15 @@ For finite sets $A_1, \dots, A_n$, the **inclusion-exclusion principle** states[
 
 $$\left|\bigcup_{i=1}^{n} A_i\right| = \sum_{\emptyset \ne S \subseteq \{1, \dots, n\}} (-1)^{|S|+1} \left|\bigcap_{i \in S} A_i\right|.$$
 
+> [!tip] In plain words
+> Add the sizes of all the sets, take away the overlaps of two, put back the overlaps of three, and so on, changing sign at each level. In the end each element counts exactly once, however many sets contain it.
+
 For two sets, $|A \cup B| = |A| + |B| - |A \cap B|$; for three,
 
 $$|A \cup B \cup C| = |A| + |B| + |C| - |A \cap B| - |A \cap C| - |B \cap C| + |A \cap B \cap C|.$$
+
+> [!tip] In plain words
+> Adding the three sizes counts the shared areas too often, so take away each overlap of two. The center, counted three times and then removed three times, is now missing: put it back once.
 
 The same identity holds for probabilities of events, with $P$ in place of $|\cdot|$.[^blitzstein]
 
@@ -82,6 +88,9 @@ $$P\Big(\bigcup_i E_i\Big) = \sum_{j=1}^{n} (-1)^{j+1}\binom{n}{j} p^j = 1 - (1 
 
 by the binomial theorem ([[Binomial Coefficient]]): the same answer as the complement route, $1 - P(\text{no site mutates})$. For $n = 20$ sites and $p = 0.05$: $1 - 0.95^{20} \approx 0.64$, not $20 \times 0.05 = 1$.
 
+> [!tip] In plain words
+> The long alternating sum is the expansion of a power, so it shrinks to 1 minus the chance that no site mutates. With two sites and $p = 0.1$: 0.2 − 0.01 = 0.19, which is also 1 − 0.81.
+
 ## Deeper (L2)
 
 - **Bounds from truncation.** Write $S_1 = \sum P(E_i)$ and $S_2 = \sum_{i<j} P(E_i \cap E_j)$. Then $S_1 - S_2 \le P(\bigcup E_i) \le S_1$ (proof in the Mathematical representation). The upper bound needs no independence: testing $m$ hypotheses each at level $\alpha/m$ makes the probability of at least one false positive at most $\alpha$, which is the Bonferroni correction.[^james] In the 20-site example, $S_1 = 1$, $S_1 - S_2 = 0.525$, and the exact value 0.6415 lies between them; the three-term truncation, 0.6675, is again above it.
@@ -100,6 +109,8 @@ by the binomial theorem ([[Binomial Coefficient]]): the same answer as the compl
 - **Proof of the formula.** Take $x \in \bigcup A_i$ lying in exactly $t \ge 1$ of the sets. It belongs to $\bigcap_{i \in S} A_i$ exactly when $S$ is a non-empty subset of those $t$ sets, so the right-hand side counts it
 $$\sum_{j=1}^{t} (-1)^{j+1} \binom{t}{j} = 1 - \sum_{j=0}^{t} (-1)^{j} \binom{t}{j} = 1 - (1 - 1)^t = 1$$
 time. Elements outside the union lie in no intersection and are counted 0 times. $\square$
+  > [!tip] In plain words
+  > An element that lies in $t$ of the sets is counted, then removed, then put back, once for each group of these sets. The alternating total always comes out as 1. With $t = 3$: 3 − 3 + 1 = 1.
 - **Probability version.** On a finite sample space, weight each outcome by its probability instead of 1; the same per-element argument applies.
 - **Two-sided bound.** For $x$ in exactly $t \ge 1$ sets, $S_1$ counts it $t \ge 1$ times and $S_1 - S_2$ counts it $t - \binom{t}{2}$ times. Now $t - \frac{t(t-1)}{2} \le 1 \iff (t-1)(t-2) \ge 0$, true for every integer $t \ge 1$. Summing over elements: $S_1 - S_2 \le |\bigcup A_i| \le S_1$.
 - **Exactly one set.** By the same bookkeeping, the elements lying in exactly one of the sets number $S_1 - 2S_2 + 3S_3 - \dots$, since $t - 2\binom{t}{2} + 3\binom{t}{3} - \dots$ equals 1 for $t = 1$ and 0 for $t \ge 2$ (checked for three sets in the worked example).

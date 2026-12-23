@@ -122,8 +122,15 @@ Processed mRNAs, with their bound proteins, are exported through nuclear pores; 
 **Transcript to genome.** List the exons in transcript order ($E$ on `+`, reversed on `-`) and let $L_j$ be the cumulative length of the first $j$ of them ($L_0 = 0$). A transcript position $p$ with $L_{j-1} < p \le L_j$ lies in the $j$-th exon $[s, e]$ of that order and maps to
 $$\varphi_+(p) = s + (p - L_{j-1}) - 1, \qquad \varphi_-(p) = e - (p - L_{j-1}) + 1.$$
 
+> [!tip] In plain words
+> Find the exon that holds the position, count how far into it the position lies, and walk that far along the genome: forward from the exon's start on the plus strand, backward from its end on the minus strand.
+
 **Splice-site score.** For a site $x = x_1 \dots x_w$, with $f_i(b)$ the frequency of base $b$ at position $i$ among known sites (pseudocounts added) and background $q(b)$,
 $$S(x) = \sum_{i=1}^{w} \log_2 \frac{f_i(x_i)}{q(x_i)}.$$
+
+> [!tip] In plain words
+> At each position, ask how much more common this base is in real sites than in the background. The base-2 logarithm counts doublings: 4 times more common gives $+2$, 4 times rarer gives $-2$. Add up the points over the site.
+
 Positions where every site has the same base (the G and T of GT) contribute the most and penalize any other base heavily.
 
 ## Computational representation

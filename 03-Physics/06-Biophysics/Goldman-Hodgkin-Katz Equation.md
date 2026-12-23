@@ -45,6 +45,9 @@ The **Goldman-Hodgkin-Katz (GHK) voltage equation** gives the membrane potential
 
 $$V = \frac{k_BT}{e}\,\ln\frac{P_K[\text{K}^+]_\text{out} + P_\text{Na}[\text{Na}^+]_\text{out} + P_\text{Cl}[\text{Cl}^-]_\text{in}}{P_K[\text{K}^+]_\text{in} + P_\text{Na}[\text{Na}^+]_\text{in} + P_\text{Cl}[\text{Cl}^-]_\text{out}}.$$
 
+> [!tip] In plain words
+> Each ion pulls the voltage toward its own equilibrium value, and counts in proportion to how easily it crosses the membrane. Chloride is upside down, inside on top, because its charge is negative.
+
 It rests on Goldman's 1943 solution of ion motion through a membrane under a **constant electric field**;[^goldman] Hodgkin and Katz applied it with permeability ratios to the squid giant axon in 1949.[^hk] Its derivation and a first numerical example are in [[Membrane Potential#Advanced (L3)]]; this note uses the equation.
 
 ## Why it matters
@@ -60,6 +63,9 @@ It rests on Goldman's 1943 solution of ion motion through a membrane under a **c
 Dividing numerator and denominator by $P_K$ shows that the potential depends on $\alpha = P_\text{Na}/P_K$ and $\beta = P_\text{Cl}/P_K$, not on absolute permeabilities. For the squid axon at rest Hodgkin and Katz found $P_K : P_\text{Na}$ of about $1 : 0.04$, and they showed that its electrical activity depends on external sodium: during a spike the Na⁺ term takes over.[^hk] With the mammalian concentrations of [[Membrane Potential#Core (L1)]] (K⁺ 140 mM in, 5 out; Na⁺ 10 in, 145 out),[^alberts11] Cl⁻ left out and $\alpha = 0.04$, at 37 °C ($k_BT/e = 26.73$ mV):[^nist]
 
 $$V = 26.73\ \text{mV} \times \ln\frac{5 + 0.04 \times 145}{140 + 0.04 \times 10} = 26.73 \times \ln\frac{10.8}{140.4} = -68.6\ \text{mV}.$$
+
+> [!tip] In plain words
+> Sodium outside counts for only 4 % of its concentration, yet this gives 5.8, more than the 5 of potassium. That small leak moves the voltage from −89 mV, the value for potassium alone, to about −69 mV.
 
 ### A logarithm of averaged concentrations, not an average of potentials
 
@@ -77,6 +83,9 @@ For a channel studied in isolation, GHK predicts the voltage at which its curren
 
 $$V_\text{rev} = \frac{k_BT}{e}\ln\frac{P_\text{Na}[\text{Na}^+]_\text{out}}{P_K[\text{K}^+]_\text{in}} \quad\Longrightarrow\quad \frac{P_\text{Na}}{P_K} = \frac{[\text{K}^+]_\text{in}}{[\text{Na}^+]_\text{out}}\, e^{eV_\text{rev}/k_BT}.$$
 
+> [!tip] In plain words
+> The voltage at which the current stops tells which ion crosses more easily. With equal concentrations on the two sides, 0 mV means equal permeabilities, and each extra 26.7 mV (at 37 °C) multiplies the sodium to potassium ratio by about 2.7.
+
 Likewise, replacing external Na⁺ by another cation X at the same concentration shifts the reversal potential by $\Delta V$, and $P_X/P_\text{Na} = e^{e\Delta V/k_BT}$. A nonselective cation channel ($P_\text{Na} = P_K$) in the mammalian gradients reverses near 0 mV, because $10 + 140 = 145 + 5$ (Computational representation).
 
 ## Advanced (L3)
@@ -86,6 +95,9 @@ Likewise, replacing external Na⁺ by another cation X at the same concentration
 The same constant-field flux gives the **GHK current equation** for one ion of valence $z_i$ (outward positive):
 
 $$I_i = P_i\, z_i^2 \frac{F^2 V}{RT}\, \frac{[i]_\text{in} - [i]_\text{out}\, e^{-z_iFV/RT}}{1 - e^{-z_iFV/RT}}.$$
+
+> [!tip] In plain words
+> The fraction compares the ions inside with those outside, the latter weighted by the effect of the voltage. The current is zero when the two terms balance, which happens at the equilibrium voltage of that ion.
 
 It is not [[Ohm's Law|Ohmic]]. With K⁺ at 140 mM inside and 5 mM outside, the outward current 40 mV above $E_K$ is twice the inward current 40 mV below it (Exercise 4): a pathway of fixed permeability conducts better in the direction where more ions are available. Goldman's title names this effect: rectification in asymmetric systems.[^goldman] Measured current-voltage curves are therefore compared with GHK, not with a straight line, before concluding that a channel's gating depends on voltage ([[Ion Channel]]).
 
@@ -98,6 +110,9 @@ The logarithmic voltage equation requires all ions to share $|z| = 1$, so that e
 The Na⁺-K⁺ pump exports 3 Na⁺ and imports 2 K⁺ per cycle.[^alberts11] At steady state the passive fluxes must replace what it moves: passive Na⁺ influx is 3/2 times passive K⁺ efflux. Writing both with the GHK flux (same prefactor for two cations) and setting $P_\text{Na}([\text{Na}]_\text{in} - [\text{Na}]_\text{out} w) = -\tfrac{3}{2} P_K([\text{K}]_\text{in} - [\text{K}]_\text{out} w)$, with $w = e^{-eV/k_BT}$, gives
 
 $$V = \frac{k_BT}{e}\ln\frac{r P_K [\text{K}^+]_\text{out} + P_\text{Na}[\text{Na}^+]_\text{out}}{r P_K [\text{K}^+]_\text{in} + P_\text{Na}[\text{Na}^+]_\text{in}}, \qquad r = \tfrac{3}{2}.$$
+
+> [!tip] In plain words
+> It is the same recipe as without the pump, except that each potassium term counts 1.5 times as much, because 3 sodium ions are exchanged for 2 potassium ions. This pulls the voltage a little closer to potassium's own value.
 
 The pump's net outward charge adds −5 mV to the example above (−73.8 instead of −68.6 mV): a real but modest contribution, consistent with the pump maintaining the gradients rather than making the potential ([[Membrane Potential#Common misconceptions]]).
 

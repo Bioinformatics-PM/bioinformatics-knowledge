@@ -133,11 +133,17 @@ A BED file is a finite multiset of records. Record $r$ on chromosome $c_r$ denot
 
 $$I_r = \{\text{chromStart}_r + 1, \dots, \text{chromEnd}_r\}, \qquad |I_r| = \text{chromEnd}_r - \text{chromStart}_r .$$
 
+> [!tip] In plain words
+> BED counts from 0, so the first base covered, numbered from 1, is the start plus 1. The length is a plain subtraction: a record from 99 to 200 covers bases 100 to 200, which makes $200 - 99 = 101$ bases.
+
 For a BED12 record with block starts $b_i$ and sizes $z_i$ ($i = 1, \dots, k$), the covered bases are the disjoint union
 
 $$E_r = \bigcup_{i=1}^{k} \{\text{chromStart}_r + b_i + 1, \dots, \text{chromStart}_r + b_i + z_i\}, \qquad |E_r| = \sum_{i} z_i,$$
 
 with the constraints $b_1 = 0$, $b_k + z_k = \text{chromEnd}_r - \text{chromStart}_r$ and $b_i + z_i \le b_{i+1}$. The thick (coding) bases are $E_r \cap \{\text{thickStart}_r + 1, \dots, \text{thickEnd}_r\}$. Set operations on the $I_r$ (union, intersection, difference) are the subject of [[Genomic Interval Arithmetic]].
+
+> [!tip] In plain words
+> Place each block by adding its own start to the start of the record, then join all the blocks ($\bigcup$). What lies between blocks is not counted: two blocks of 50 and 30 bases cover 80 bases, however far apart they are.
 
 ## Computational representation
 

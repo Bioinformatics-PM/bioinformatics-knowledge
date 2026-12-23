@@ -62,6 +62,9 @@ Let $H(i, j)$ be the best score of an alignment of a suffix of $s_1 \dots s_i$ w
 **Recurrence**, for $1 \le i \le n$ and $1 \le j \le m$:
 $$H(i, j) = \max\begin{cases} 0 & \text{start a new alignment here}\\ H(i-1, j-1) + \sigma(s_i, t_j) & \text{pair } (s_i, t_j)\\ H(i-1, j) - d & s_i \text{ against a gap}\\ H(i, j-1) - d & t_j \text{ against a gap}\end{cases}$$
 
+> [!tip] In plain words
+> The same choices as for a global alignment, plus one: if they all give a negative total, drop everything and start again from 0. A bad stretch can therefore never drag down the good one that follows it.
+
 The optimal local score is $\max_{i, j} H(i, j)$. The traceback starts from a maximal cell and stops at the first cell with value 0; the visited cells give the coordinates of the two segments.[^sw][^durbin]
 
 **Correctness.** As for [[Needleman-Wunsch Algorithm]], by induction on $i + j$, with one more case: the best alignment of suffixes ending at $(i, j)$ is either empty (score 0) or ends with one of the three column types after an optimal alignment of suffixes ending one step earlier. Every local alignment ends at some cell, so the maximum over all cells covers every possible end.

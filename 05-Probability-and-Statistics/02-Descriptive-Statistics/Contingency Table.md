@@ -81,11 +81,17 @@ $$E_{ij} = \frac{n_{i+}\, n_{+j}}{n},$$
 
 so for the toy cases: $500 \times 425 / 1000 = 212.5$ AA, $225$ AG and $62.5$ GG, against 180, 240 and 80 observed. Cases carry G more often than independence predicts.
 
+> [!tip] In plain words
+> Multiply the row total by the column total, and divide by the grand total. This is the count expected if rows made no difference: a column holding 40 % of all cases should hold 40 % of each row, so 80 in a row of 200.
+
 **From description to inference.** The [[Chi-Square Test]] of independence measures how far observed counts are from expected ones; its validity requires expected counts of at least 5 in each cell.[^os] With smaller counts, [[Fisher's Exact Test]] computes the probability exactly. This note stops at description: the tests belong to [[Statistical Inference]].
 
 **The odds ratio.** For a 2 × 2 table $\begin{pmatrix} a & b \\ c & d \end{pmatrix}$, the odds of the first column are $a/b$ in row 1 and $c/d$ in row 2, and their ratio is
 
 $$\mathrm{OR} = \frac{a/b}{c/d} = \frac{ad}{bc}.$$
+
+> [!tip] In plain words
+> In each row, compare the first column with the second, then divide one result by the other. With 30 against 10 in the first row and 20 against 20 in the second, the odds are 3 and 1, so the odds ratio is 3.
 
 $\mathrm{OR} = 1$ under independence; $\mathrm{OR} > 1$ means the first column is relatively more frequent in the first row. It is the standard measure of association in genetic case-control studies.[^clarke] Collapsing the toy genotypes to alleles (each person carries two) gives G:A = 400:600 in cases and 300:700 in controls, so the allelic odds ratio is $(400 \times 700)/(600 \times 300) \approx 1.56$, an [[Effect Size]] to report next to any p-value.
 

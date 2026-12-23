@@ -70,6 +70,9 @@ Inside a **universe** $U$ of all elements under consideration:[^lehman]
 
 $$(A \cup B)^c = A^c \cap B^c, \qquad (A \cap B)^c = A^c \cup B^c.$$
 
+> [!tip] In plain words
+> The small $c$ means "everything outside". If $A$ is the cat owners and $B$ the dog owners, being outside "cat or dog" is having neither animal. Being outside "cat and dog" is missing at least one of the two.
+
 **Proof** (element chasing). For $x \in U$: $x \in (A \cup B)^c \iff \neg(x \in A \lor x \in B) \iff x \notin A \land x \notin B \iff x \in A^c \cap B^c$. The middle step is De Morgan's law of [[Propositional Logic]], and two sets with the same elements are equal. The second law is proved the same way. $\square$ In words: the genes up in neither condition are those not up in condition 1 *and* not up in condition 2.
 
 ### Counting
@@ -98,6 +101,8 @@ The k-mer set of $s = s_1 \dots s_n$ is $K_k(s) = \{s_i \dots s_{i+k-1} : 1 \le 
 - **Estimating the Jaccard index from minima.** Let $h$ be a random injective hash function on $A \cup B$. Each element of $A \cup B$ is equally likely to have the smallest hash, and $\min h(A) = \min h(B)$ exactly when that element lies in $A \cap B$. Hence
 $$P\big(\min h(A) = \min h(B)\big) = \frac{|A \cap B|}{|A \cup B|} = J(A, B),$$
 and the fraction of agreeing minima over $m$ independent hash functions estimates $J$ with standard error $\sqrt{J(1 - J)/m}$. Comparing $m$ stored minima replaces comparing millions of k-mers: the idea of [[MinHash]] (Exercise 5).
+  > [!tip] In plain words
+  > The hash acts like a shuffle of all the items. Each set shows its first item in that order, and the two agree exactly when that item is shared. With 3 shared items out of 10 in total, this happens 30 % of the time.
 - **Interval sets.** A BED interval is 0-based and half-open, $[\text{start}, \text{end})$,[^bed] so it holds exactly $\text{end} - \text{start}$ positions, and $[a, b)$ and $[b, c)$ are disjoint with union $[a, c)$. Interval sets are intersected by sweeping sorted endpoints, never by listing positions ([[Genomic Interval Arithmetic]], [[BED Format]]).
 
 ## Mathematical representation

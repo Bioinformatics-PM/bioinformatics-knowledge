@@ -76,12 +76,20 @@ Degree centrality is $k_v$, often divided by $n - 1$ to lie in $[0, 1]$. It is l
 
 With $d(v, u)$ the shortest-path distance ([[Shortest Path]], [[Graph Traversal]]),
 $$C(v) = \frac{n - 1}{\sum_{u \ne v} d(v, u)}.$$
+
+> [!tip] In plain words
+> One divided by the average distance to all the other nodes. A node that is 2 steps away from the others on average has a closeness of 0.5. The closer it is to everybody, the higher the value.
+
 A node at distance 1 from everybody has $C = 1$. Closeness is undefined (or zero) when some node is unreachable; the **harmonic** variant $H(v) = \frac{1}{n-1} \sum_{u \ne v} 1/d(v, u)$, with $1/\infty = 0$, works on disconnected graphs.[^newman] In the toy, E and F (0.478) are closer to everyone than the hub A (0.423): they sit between the modules.
 
 ### Betweenness: bottlenecks
 
 Freeman defined the centrality of a point by how often it lies on the shortest paths (geodesics) between other points, as a measure of its potential control over communication.[^freeman] With $\sigma_{st}$ the number of shortest paths from $s$ to $t$ and $\sigma_{st}(v)$ those passing through $v$,
 $$B(v) = \sum_{\{s, t\},\ s \ne v \ne t} \frac{\sigma_{st}(v)}{\sigma_{st}}.$$
+
+> [!tip] In plain words
+> For each pair of other nodes, take the share of their shortest paths that go through $v$, and add up. A pair with 4 shortest paths, one of them through $v$, adds $1/4$. The only bridge between two large groups scores very high.
+
 Yu and colleagues called high-betweenness proteins **bottlenecks** and found them more likely to be essential; betweenness is correlated with degree, so they tested the two separately.[^yu]
 
 ### Hubs and bottlenecks are different

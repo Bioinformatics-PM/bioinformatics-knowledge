@@ -98,11 +98,17 @@ Let $C(t)$ be the plasma concentration of a hormone, $V$ its distribution volume
 
 $$\frac{dC}{dt} = \frac{S}{V} - k\,C.$$
 
+> [!tip] In plain words
+> The level changes by what is secreted minus what is cleared. Secretion is diluted in the volume $V$. Clearance removes a constant proportion per unit of time, so the more hormone there is, the more is removed.
+
 With constant $S$, $C$ approaches the steady state $C^* = S/(Vk)$ exponentially, with half-life $t_{1/2} = \ln 2 / k$.
 
 **Negative feedback on secretion.** Let secretion fall as the hormone rises, $S(C) = S_{\max}/(1 + C/K)$, with $K$ the concentration that halves secretion. The steady state solves $S_{\max}/(1 + C^*/K) = V k C^*$. Implicit differentiation gives the sensitivity of the level to clearance:
 
-$$\frac{\partial \ln C^*}{\partial \ln k} = -\,\frac{1 + C^*/K}{1 + 2C^*/K} \in \Big(-1, -\tfrac{1}{2}\Big].$$
+$$\frac{\partial \ln C^*}{\partial \ln k} = -\,\frac{1 + C^*/K}{1 + 2C^*/K} \in \Big(-1, -\tfrac{1}{2}\Big).$$
+
+> [!tip] In plain words
+> If clearance goes up by 1 %, by what percentage does the level change? The answer is a drop of between 0.5 % and 1 %: a lower level lifts the brake on secretion, which makes up for part of the loss.
 
 Without feedback the sensitivity is $-1$ (doubling clearance halves the level); with feedback its magnitude is always smaller.
 

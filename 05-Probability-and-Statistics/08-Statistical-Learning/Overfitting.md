@@ -106,6 +106,9 @@ The figure shows something the U-shaped picture does not predict: test accuracy 
 
 $$\overline{\mathrm{err}} = \frac{1}{n} \sum_{i=1}^n \ell\big(y_i, \hat f_{\mathcal D}(x_i)\big), \qquad \mathrm{Err} = \mathbb E_{(X, Y) \sim P}\Big[\ell\big(Y, \hat f_{\mathcal D}(X)\big)\Big].$$
 
+> [!tip] In plain words
+> Both are average losses. The first is measured on the data used for training, like testing a student on exercises already solved in class. The second ($\mathbb E$ means "average") is over new cases, like the exam.
+
 $\overline{\mathrm{err}}$ is the training error, $\mathrm{Err}$ the test (generalization) error; $\mathrm{Err} - \overline{\mathrm{err}}$ is the **generalization gap**. A model $\hat f_2$ overfits relative to a simpler $\hat f_1$ when $\overline{\mathrm{err}}(\hat f_2) < \overline{\mathrm{err}}(\hat f_1)$ but $\mathrm{Err}(\hat f_2) > \mathrm{Err}(\hat f_1)$.
 
 **Exact fit when $p + 1 \ge n$.** Let $A \in \mathbb R^{n \times (p+1)}$ be the design matrix (a column of ones and the $p$ genes). If $\operatorname{rank} A = n$, the columns of $A$ span $\mathbb R^n$, so $A\beta = \mathbf y$ has a solution for **every** label vector $\mathbf y$. Zero training error is then a property of the shapes of the matrices, not of the data.
@@ -118,6 +121,9 @@ $\overline{\mathrm{err}}$ is the training error, $\mathrm{Err}$ the test (genera
 Dividing by $n$:
 
 $$\mathbb E[\text{training MSE}] = \sigma^2\,\frac{n - k}{n}, \qquad \mathbb E[\text{in-sample test MSE}] = \sigma^2\,\frac{n + k}{n}, \qquad \text{gap} = \frac{2\sigma^2 k}{n}.$$
+
+> [!tip] In plain words
+> Each extra parameter absorbs a little of the noise: the training error goes down, and the error on new measurements goes up by the same amount. With $\sigma^2 = 1$, $n = 50$ and $k = 5$, they are 0.9 and 1.1, a gap of 0.2.
 
 At $k = n$ the training error is 0 and the test error $2\sigma^2$: the fit reproduces the noise exactly and adds it to every prediction.
 

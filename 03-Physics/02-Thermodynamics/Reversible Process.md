@@ -89,6 +89,9 @@ For 1 mol at 37 °C doubling its volume, the reversible path yields 1787.4 J, on
 
 $$\Delta S_{\text{univ}} = \frac{W_{\text{by}}^{\text{rev}} - W_{\text{by}}}{T} \geq 0 \quad\Longrightarrow\quad W_{\text{by}} \leq W_{\text{by}}^{\text{rev}}, \qquad W_{\text{lost}} = T\,\Delta S_{\text{univ}}.$$
 
+> [!tip] In plain words
+> Entropy produced is the missing work divided by the temperature. It cannot be negative, so no path beats the reversible one. If the best possible is 1000 J and only 700 J are obtained at 300 K, 1 J/K of entropy is produced.
+
 The work not obtained is exactly $T$ times the entropy produced: 498.1 J and 1.606 J/K for one stage. Run in reverse, the reversible path is also the compression that costs the **least** work.
 
 **The general statement.** For any process of a closed system in contact with a bath at $T$, the Clausius inequality gives $Q \leq T\Delta S$, and the first law $\Delta U = Q + W$ gives
@@ -97,11 +100,17 @@ $$W_{\text{by}} = Q - \Delta U \leq T\Delta S - \Delta U = -\Delta(U - TS) = -\D
 
 with equality only for a reversible process: the decrease of the [[Helmholtz Free Energy]] is the maximum work at constant temperature. At constant temperature and pressure, the same argument bounds the work other than expansion work by $-\Delta G$ ([[Gibbs Free Energy]]).
 
+> [!tip] In plain words
+> The work delivered is the heat taken in, minus what the system keeps. The second law caps the heat at $T\Delta S$, so the work is capped too. That cap, regrouped, is the drop in $F = U - TS$.
+
 ### Bio: why motors and pumps dissipate heat
 
 A molecular motor turns chemical free energy into mechanical work at the constant temperature of the cell. It is not a heat engine: no cyclic device can convert heat from a single reservoir entirely into work (Kelvin statement of the second law),[^up4] so the Carnot efficiency, which needs two temperatures, is irrelevant. The bound is the free energy of the fuel, and per cycle
 
 $$-\Delta G_{\text{fuel}} = W_{\text{mech}} + Q_{\text{diss}}, \qquad Q_{\text{diss}} = T\,\Delta S_{\text{univ}} \geq 0.$$
+
+> [!tip] In plain words
+> The free energy given by the fuel splits into useful mechanical work and dissipated energy. The second part can be small but never negative, so the work never exceeds what the fuel provides. With 100 units of fuel and 60 of work, 40 are dissipated.
 
 **Kinesin.** It advances in 8-nm steps along a microtubule and hydrolyzes one ATP per step;[^schnitzer] single molecules move against loads up to 5 to 6 pN.[^svoboda] In a living cell ATP hydrolysis releases about 57 kJ/mol,[^os64] that is $57\,000/N_A = 9.47 \times 10^{-20}$ J $= 94.7$ pN nm per molecule, or 22.1 $k_BT$ at 37 °C ($N_A$ and $k_B$ exact[^nist]; code below). Against a load $f$, each step does $8f$ pN nm of work:
 
@@ -126,6 +135,9 @@ A reversible motor would stop only when the work per step equals the free energy
 **Work fluctuates.** Pulling a single RNA hairpin or protein open with [[Optical Tweezers]], or pulling a ligand out of a pocket in a steered simulation, gives a different work $W$ at each repetition. Started from equilibrium, the second law holds on average: $\langle W\rangle \geq \Delta F$, with equality only for infinitely slow pulling. Jarzynski showed that an exponential average recovers the equilibrium free energy from finite-time, irreversible repetitions:[^jarzynski]
 
 $$\left\langle e^{-W/k_BT}\right\rangle = e^{-\Delta F/k_BT}.$$
+
+> [!tip] In plain words
+> Turn each measured work $W$ into $e^{-W/k_BT}$, average over the repetitions (the angle brackets), then convert that average back into an energy: it is $\Delta F$. Low values of $W$ weigh much more than high ones, which offsets the work wasted along the way.
 
 The catch is statistical: the average is dominated by rare repetitions with low work. If $W$ is Gaussian with standard deviation $\sigma$, the equality gives $\Delta F = \langle W\rangle - \sigma^2/2k_BT$, so the mean dissipated work is $\sigma^2/2k_BT$; when it is many $k_BT$, few repetitions give a biased estimate (Exercise 6). Free-energy methods for simulation therefore either stay close to reversible (slow, equilibrium sampling) or use many fast repetitions.
 

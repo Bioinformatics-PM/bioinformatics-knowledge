@@ -100,6 +100,9 @@ Let $G$ be a rooted binary gene tree with leaf set $L$ (genes), $\sigma : L \to 
 
 $$x, y \text{ orthologs} \iff \tau(\mathrm{lca}(x, y)) = \text{speciation}, \qquad x, y \text{ paralogs} \iff \tau(\mathrm{lca}(x, y)) = \text{duplication}.$$
 
+> [!tip] In plain words
+> Go back in the gene tree to the point where the two genes separate, and look at what happened there. If a species split in two, they are orthologs; if a gene was copied, they are paralogs. Read $\iff$ as "exactly when".
+
 - **Species-overlap rule.** For a node $v$ with children $v_1, v_2$ and leaf sets $L(v_1), L(v_2)$: if $\sigma(L(v_1)) \cap \sigma(L(v_2)) \neq \emptyset$, some species has copies on both sides, so $v$ must be a duplication. The rule is sufficient, not necessary: a duplication followed by complementary losses leaves no overlap and is mislabelled as a speciation (pseudo-orthologs).
 - **Relation type.** For orthologs $x \in L(v_1)$ and $y \in L(v_2)$ with $v = \mathrm{lca}(x, y)$, let $n_x = |\{g \in L(v_1) : \sigma(g) = \sigma(x)\}|$ and $n_y = |\{g \in L(v_2) : \sigma(g) = \sigma(y)\}|$; the relation is $n_x : n_y$.
 - **Non-transitivity.** The orthology relation $O$ is symmetric but not transitive: $(x, y) \in O$ and $(y, z) \in O$ do not imply $(x, z) \in O$ when $\mathrm{lca}(x, z)$ is a duplication below $\mathrm{lca}(x, y) = \mathrm{lca}(y, z)$.

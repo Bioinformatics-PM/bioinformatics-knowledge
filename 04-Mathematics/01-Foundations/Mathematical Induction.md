@@ -70,6 +70,9 @@ In ideal PCR starting from one molecule, cycle $i + 1$ copies the $2^i$ molecule
 $$\sum_{i=0}^{n} 2^i = \Big(\sum_{i=0}^{n-1} 2^i\Big) + 2^n = (2^n - 1) + 2^n = 2^{n+1} - 1,$$
 using the hypothesis in the second equality; this is $P(n+1)$. **Conclusion**: $P(n)$ for all $n \ge 0$. ∎ After $n$ cycles there are $2^n$ molecules: the original plus $2^n - 1$ copies.
 
+> [!tip] In plain words
+> The old sum is worth $2^n - 1$. Adding the next term, $2^n$, makes two copies of $2^n$ minus 1, which is the next power of 2 minus 1. In numbers: 1 + 2 + 4 = 7, and adding 8 gives 15.
+
 ### Example: a tree with $n$ vertices has $n - 1$ edges
 
 A **tree** is a connected graph without cycles; a **leaf** is a vertex of degree 1 ([[Tree (Graph Theory)]]).[^lehman-graphs]
@@ -135,6 +138,8 @@ Rooted binary trees on $n$ tips number $(2n - 3)!!$ (Exercise 6).[^felsenstein] 
 - **From a recurrence to a product.** $B(3) = 1$ and $B(n+1) = (2n - 3)\,B(n)$ give, by induction,
 $$B(n) = \prod_{k=3}^{n-1} (2k - 3) = 1 \cdot 3 \cdots (2n - 5) = (2n - 5)!!,$$
 the empty product being 1 for $n = 3$ ([[Summation Notation]]).
+  > [!tip] In plain words
+  > Start from 1 and multiply by the next odd number each time $n$ grows by one: 1 for 3 tips, then 3, 15, 105. Π means "multiply together", and the double exclamation mark means "multiply every second number, down to 1".
 
 ## Computational representation
 

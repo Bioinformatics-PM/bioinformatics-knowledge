@@ -62,6 +62,9 @@ Model photon arrivals at a pixel as a [[Poisson Process]] of rate $\Phi$ photons
 
 $$N \sim \mathrm{Pois}(\lambda), \qquad \lambda = \eta\,\Phi\,t, \qquad E[N] = \operatorname{Var}(N) = \lambda.$$
 
+> [!tip] In plain words
+> The average count multiplies three things: the share of photons detected, the photons arriving per second, and the seconds of exposure. With 0.5, 200 and 4, it is 400. The variance is also 400, so the typical fluctuation is its square root, 20.
+
 The [[Photon]] note shows how a beam power converts to $\Phi$.
 
 ### The signal-to-noise ratio is $\sqrt N$
@@ -69,6 +72,9 @@ The [[Photon]] note shows how a beam power converts to $\Phi$.
 The SNR is the mean divided by the standard deviation:
 
 $$\mathrm{SNR} = \frac{\lambda}{\sqrt\lambda} = \sqrt\lambda, \qquad \mathrm{CV} = \frac{1}{\sqrt\lambda}.$$
+
+> [!tip] In plain words
+> The signal grows with the number of photons, its fluctuations only with the square root of that number. Quality improves slowly: four times more light gives an image only twice as clean. CV is the inverse, the noise as a share of the signal.
 
 | Mean photons $\lambda$ | Noise $\sqrt\lambda$ | SNR | Relative noise |
 |---:|---:|---:|---:|
@@ -87,6 +93,9 @@ Three consequences follow.
 A real pixel also collects **background** photons (autofluorescence, out-of-focus and stray light), which carry their own shot noise, plus detector noise: **dark** counts of thermal origin and **read noise** from the electronics, added once per readout whatever the signal.[^waters] Independent noise sources add in variance. For a pixel with expected signal $S$, background $B$ and dark counts $D$ (all in photoelectrons) and read noise of standard deviation $\sigma_r$, after subtracting the mean background:
 
 $$\mathrm{SNR} = \frac{S}{\sqrt{S + B + D + \sigma_r^2}}.$$
+
+> [!tip] In plain words
+> Divide the signal by the total noise. Every source adds its variance under the root. With 100 counts of signal, 200 of background, 75 of dark counts and a read noise of 5, the root of 400 is 20 and the SNR is 5.
 
 - **Shot-noise-limited** ($S \gg B + D + \sigma_r^2$): $\mathrm{SNR} \approx \sqrt S$, the best possible.
 - **Read-noise-limited** ($S \ll \sigma_r^2$): $\mathrm{SNR} \approx S/\sigma_r$, which grows linearly with $S$: a dim image is much worse than its photon count alone predicts.
@@ -110,6 +119,9 @@ Ratiometric measurements divide two counts, for instance two emission channels i
 $$\mathrm{CV}^2\!\left(\frac{N_1}{N_2}\right) \approx \frac{1}{\lambda_1} + \frac{1}{\lambda_2}:$$
 
 a ratio is noisier than either count, and its noise is dominated by the dimmer channel. Two channels of 400 photons give a ratio known to only 7 % (Exercise 6).
+
+> [!tip] In plain words
+> Square the relative error of each count, add, then take the square root at the end. With 100 and 900 photons, the errors are 10 % and 3.3 %, and the ratio is known to about 10.5 %: the weaker channel decides almost alone.
 
 ### Poisson is the floor, not the total
 

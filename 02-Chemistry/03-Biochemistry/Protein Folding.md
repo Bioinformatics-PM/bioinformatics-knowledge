@@ -71,6 +71,9 @@ $$\mathrm{N} \rightleftharpoons \mathrm{U}, \qquad K_U = \frac{[\mathrm{U}]}{[\m
 
 with $\Delta G_u$ the free energy of unfolding, $R$ the gas constant and $T$ the temperature ([[Chemical Equilibrium]]).
 
+> [!tip] In plain words
+> $K_U$ compares the unfolded molecules with the folded ones, and $f_U$ turns this ratio into a share of the total: a ratio of 1 gives one half, a ratio of 3 gives three quarters. The more energy unfolding costs, the smaller both are.
+
 ### Marginal stability
 
 The [[Hydrophobic Effect]] drives folding,[^berg] but the native state is only marginally stable: its stability is the small difference between large favorable terms (burial of nonpolar groups, many weak interactions) and the large loss of conformational entropy of the chain.[^lehninger] Stability therefore depends on temperature in a curved way, with a maximum and, in principle, cold denaturation ([[Heat Capacity#Deeper (L2)]]). In numbers, at 37 °C a protein with $\Delta G_u = 20$ kJ/mol leaves 0.04 % of its molecules unfolded, one with 5 kJ/mol leaves 13 % (Computational representation).

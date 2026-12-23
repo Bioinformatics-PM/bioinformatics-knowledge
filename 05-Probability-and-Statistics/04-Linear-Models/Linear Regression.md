@@ -54,6 +54,9 @@ $$Y_i = \beta_0 + \beta_1 x_i + \varepsilon_i, \qquad i = 1, \dots, n,$$
 
 where the intercept $\beta_0$ and the slope $\beta_1$ are unknown constants and the errors $\varepsilon_i$ have mean 0. The coefficients are estimated by **least squares**: the fitted line $\hat y = \hat\beta_0 + \hat\beta_1 x$ minimizes the residual sum of squares $\mathrm{RSS} = \sum_i (y_i - \hat y_i)^2$. The slope is the expected change in $Y$ for a one-unit increase in $x$.[^isl3][^os12][^1805]
 
+> [!tip] In plain words
+> Each measured value is a point on a straight line plus a random gap $\varepsilon_i$. $\beta_0$ is the height of the line at $x = 0$, and $\beta_1$ is how much the line rises when $x$ goes up by 1.
+
 ## Why it matters
 
 - **Calibration curves.** A qPCR standard curve regresses the threshold cycle $C_t$ on $\log_{10}$ of known template amounts; the slope gives the amplification efficiency and the line converts the $C_t$ of an unknown into copies ([[Exponential Growth#Deeper (L2)]]). The MIQE reporting guidelines ask for exactly the regression outputs: slope and intercept, efficiency calculated from the slope, $r^2$ and linear dynamic range, with confidence intervals for the efficiency as a desirable item.[^miqe] Relative quantification by $2^{-\Delta\Delta C_t}$ assumes efficiencies close to 100 %,[^livak] an assumption that a slope test checks (Worked example).
@@ -71,6 +74,9 @@ $$\hat\beta_1 = \frac{S_{xy}}{S_{xx}} = r\,\frac{s_y}{s_x}, \qquad \hat\beta_0 =
 
 with $S_{xx} = \sum_i (x_i - \bar x)^2$, $S_{xy} = \sum_i (x_i - \bar x)(y_i - \bar y)$, $s_x, s_y$ the standard deviations and $r$ the [[Correlation]] of $x$ and $y$. Three consequences: the line passes through $(\bar x, \bar y)$; the residuals $e_i = y_i - \hat y_i$ sum to zero; they are uncorrelated with $x$. The geometry (the fitted values are the [[Orthogonal Projection]] of $\mathbf{y}$ onto the span of the constant vector and $\mathbf{x}$) and the matrix solution belong to [[Least Squares]].
 
+> [!tip] In plain words
+> The slope is how much $x$ and $y$ vary together, divided by how much $x$ varies alone. The height is then set so that the line passes through the two averages. With averages 2 and 10 and slope 3, its height at $x = 0$ is 4.
+
 ### The noise model
 
 A line can be drawn through any cloud. To attach uncertainty to it, assume that the mean of $Y$ is **linear** in $x$ and that the errors are **independent**, with **equal variance** $\sigma^2$, and **normal** for exact small-sample tests; these assumptions are checked on the residuals ([[Regression Diagnostics]]).[^isl3][^os12] The predictor is treated as fixed and known without error, as in a dilution series of known amounts. $\sigma$ is estimated by the **residual standard error**
@@ -79,6 +85,9 @@ $$s = \sqrt{\frac{\mathrm{RSS}}{n - 2}},$$
 
 with $n - 2$ degrees of freedom because two coefficients were estimated.[^isl3]
 
+> [!tip] In plain words
+> RSS adds up the squared vertical gaps between the points and the line. Dividing by $n - 2$ and taking the square root gives the typical size of a gap, in the units of $Y$. With 22 points and an RSS of 80, $s$ is 2.
+
 ### Testing the slope
 
 The slope's standard error is $\mathrm{SE}(\hat\beta_1) = s / \sqrt{S_{xx}}$, and under $H_0: \beta_1 = b$
@@ -86,6 +95,9 @@ The slope's standard error is $\mathrm{SE}(\hat\beta_1) = s / \sqrt{S_{xx}}$, an
 $$t = \frac{\hat\beta_1 - b}{\mathrm{SE}(\hat\beta_1)} \sim t_{n-2},$$
 
 a [[Student's t-Distribution|$t$ distribution]] with $n - 2$ degrees of freedom; the 95 % [[Confidence Interval]] is $\hat\beta_1 \pm t_{0.975,\,n-2}\,\mathrm{SE}(\hat\beta_1)$.[^isl3][^os12] The default null value is $b = 0$ (no linear association), and that test is the same as the test of $r = 0$ in [[Correlation#Advanced (L3)]]. Other null values are often the interesting ones: $b = -3.32$ for a perfectly efficient qPCR assay, $b = 1$ for two methods that should agree.
+
+> [!tip] In plain words
+> Count the standard errors between the estimated slope and the tested $b$. A slope of 3 with a standard error of 1, tested against 0, gives 3. If the true slope is $b$, values far from 0 are rare: the $t$ curve says how rare.
 
 $\mathrm{SE}(\hat\beta_1)$ shrinks with less noise ($s$), more points, and a wider spread of $x$ ($S_{xx}$): a dilution series spanning five orders of magnitude pins the slope far better than one spanning two. That is design, decided before any measurement.
 
@@ -108,6 +120,9 @@ For a quantitative trait, write each phenotype as an additive genetic value (the
 
 $$b_{O \cdot MP} = \frac{\operatorname{Cov}(O, MP)}{\operatorname{Var}(MP)} = \frac{V_A/2}{V_P/2} = h^2 .$$
 
+> [!tip] In plain words
+> How much offspring and parents vary together, divided by how much the parents' average varies: the halves cancel and the heritability is left. With $h^2 = 0.5$, parents whose average is 10 units above the mean have offspring 5 units above it, on average.
+
 On a single parent the slope is $h^2/2$ (Exercise 5). The figure shows 40 invented families simulated with $h^2 = 0.6$: the fitted slope is 0.60, but its 95 % interval, 0.26 to 0.94, shows how little 40 families pin down. The slope below 1 is **regression to the mean**: children of parents 10 units above average are expected to be $10\,h^2$ units above average, because the part of the parents' advantage that came from environment is not transmitted.
 
 ## Advanced (L3)
@@ -119,6 +134,9 @@ On a single parent the slope is $h^2/2$ (Exercise 5). The figure shows 40 invent
 **Calibration runs the line backwards.** To quantify an unknown, regress $C_t$ on $\log_{10}$ copies, then solve $\hat x_0 = (\bar y_0 - \hat\beta_0)/\hat\beta_1$, where $\bar y_0$ is the mean of $m$ new wells; regressing $\log_{10}$ copies on $C_t$ gives a different line (Exercise 4). The delta method gives a first-order standard error
 
 $$\mathrm{SE}(\hat x_0) \approx \frac{s}{|\hat\beta_1|}\sqrt{\frac{1}{m} + \frac{1}{n} + \frac{(\hat x_0 - \bar x)^2}{S_{xx}}} .$$
+
+> [!tip] In plain words
+> Three things add uncertainty under the root: few new wells, few calibration points, and a reading far from the middle of the calibration range. Scattered points (large $s$) make the error larger, a steep line makes it smaller.
 
 **Regression to the mean follows every selection.** In standard units the fitted line is $\hat z_y = r\, z_x$. Whenever $|r| < 1$, units selected for extreme $x$ are on average less extreme in $y$, with no mechanism at work. Genes selected as the most changed in one experiment, or variants selected as the strongest associations in one cohort, look weaker when measured again: discoveries need independent replication to estimate their size.
 

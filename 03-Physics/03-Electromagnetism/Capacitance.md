@@ -58,6 +58,9 @@ A **capacitor** is a pair of conductors carrying equal and opposite charges $+Q$
 
 $$C = \frac{Q}{V} = \frac{\sigma A}{\sigma d/\varepsilon_0} = \frac{\varepsilon_0 A}{d}.$$
 
+> [!tip] In plain words
+> Capacitance is the charge held per volt. Larger plates hold more charge at the same voltage, and so do closer plates. That is why the area is on top and the gap below: halving the gap doubles the capacitance.
+
 Filling the gap with an insulator of dielectric constant $\kappa$ reduces the field by the factor $\kappa$ at fixed charge, so $C = \kappa\varepsilon_0 A/d$ ([[Dielectric Constant]]).[^up] The vacuum permittivity is $\varepsilon_0 = 8.854\,187\,8188(14) \times 10^{-12}$ F m⁻¹.[^nist] Large plates, a thin gap and a polarizable insulator give a large capacitance.
 
 ![[capacitor-membrane-analogy.svg]]
@@ -65,6 +68,9 @@ Filling the gap with an insulator of dielectric constant $\kappa$ reduces the fi
 **Energy.** Carrying a small charge $dq$ across the voltage $q/C$ already present costs $dW = (q/C)\,dq$. Summing from $0$ to $Q$:
 
 $$U = \int_0^Q \frac{q}{C}\,dq = \frac{Q^2}{2C} = \frac{1}{2}CV^2 = \frac{1}{2}QV.$$
+
+> [!tip] In plain words
+> The charge crosses in tiny packets, and each one faces a higher voltage than the one before. Adding up these growing costs (∫) gives the area of a triangle: half of its base $Q$ times its height $V$.
 
 The factor $\tfrac12$ appears because the first charges cross a small voltage and only the last ones cross the full $V$.[^up]
 
@@ -82,11 +88,17 @@ The factor $\tfrac12$ appears because the first charges cross a small voltage an
 
 $$C = \frac{Q}{V}, \qquad c_m = \frac{C}{A} = \frac{\kappa\varepsilon_0}{d}, \qquad U = \frac{1}{2}CV^2, \qquad I = C\,\frac{dV}{dt}, \qquad \frac{1}{c_\text{series}} = \sum_i \frac{d_i}{\kappa_i\varepsilon_0}$$
 
+> [!tip] In plain words
+> $dV/dt$ is how fast the voltage changes: current flows onto the plates only while it does, not when the voltage is steady. For layers stacked one behind the other, the inverses add up (Σ), so the stack's capacitance is below that of any single layer.
+
 $Q$: charge on the positive conductor (C); $V$: potential difference (V); $C$: capacitance (F); $A$: area (m²); $d$: thickness of the insulator (m); $\kappa$: dielectric constant (dimensionless); $\varepsilon_0$: vacuum permittivity (F/m); $c_m$: capacitance per area (F/m²); $U$: stored energy (J); $I$: current (A).
 
 **Ions moved.** Charging area $A$ to $|V|$ with ions of valence $z$ moves $N = c_m |V| A / (|z| e)$ ions (units: (F/m²)(V) = C/m², divided by C and multiplied by m², a pure number). For a sphere of radius $r$ holding an ion at concentration $c$ (mol/m³), the fraction moved is
 
 $$\frac{N}{c\,N_A \cdot \frac{4}{3}\pi r^3} = \frac{3\,c_m |V|}{|z|\,e\,c\,N_A\,r} \propto \frac{1}{r}.$$
+
+> [!tip] In plain words
+> Divide the ions moved to charge the membrane by all the ions of that kind inside. The first follow the surface of the sphere, the second its volume, so a sphere ten times wider needs to move a share ten times smaller.
 
 ## Computational representation
 

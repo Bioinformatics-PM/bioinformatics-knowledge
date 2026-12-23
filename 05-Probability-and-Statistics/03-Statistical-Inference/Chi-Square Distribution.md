@@ -91,6 +91,8 @@ A goodness-of-fit statistic adds one squared standardized deviation $(O - E)/\sq
 - **Upper tail** $Q(x; k) = P(X \ge x) = \Gamma(k/2, x/2)/\Gamma(k/2)$, where $\Gamma(s, y) = \int_y^\infty u^{s-1}e^{-u}\,du$. Integrating by parts, $\Gamma(s + 1, y) = s\,\Gamma(s, y) + y^s e^{-y}$, hence the recurrence
 $$Q(x; k + 2) = Q(x; k) + \frac{(x/2)^{k/2}\,e^{-x/2}}{\Gamma(k/2 + 1)},$$
 started from $Q(x; 1) = \operatorname{erfc}\!\big(\sqrt{x/2}\big) = 2[1 - \Phi(\sqrt x)]$ and $Q(x; 2) = e^{-x/2}$. The quantile $\chi^2_{k,\,q}$ solves $P(X \le \chi^2_{k,\,q}) = q$.
+  > [!tip] In plain words
+  > Two more degrees of freedom add a known extra piece to the tail, so starting from 1 or 2, every case is reached step by step. At $x = 4$, the chance of exceeding $x$ goes from 0.135 with 2 degrees of freedom to 0.406 with 4.
 
 ## Computational representation
 

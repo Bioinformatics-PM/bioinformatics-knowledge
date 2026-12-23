@@ -80,6 +80,9 @@ If a quantity doubles every $T_d$, after time $t$ it has doubled $t/T_d$ times:
 $$N(t) = N_0 \cdot 2^{t/T_d}, \qquad M(t) = M_0 \cdot \left(\tfrac{1}{2}\right)^{t/t_{1/2}},$$
 the second for a quantity that halves every half-life $t_{1/2}$. What matters is the number of doublings or half-lives elapsed, not the clock time: after 3 half-lives, $1/8$ is left, whatever the molecule.
 
+> [!tip] In plain words
+> Count how many doubling times have passed, and double the starting amount that many times. With 100 cells doubling every 2 hours, 6 hours is 3 doublings: 800 cells. The second one halves instead of doubling.
+
 ### Bio: three exponentials
 
 - **PCR** ($t$ counted in cycles, $T_d = 1$ cycle): $N_0 \cdot 2^n$ copies after $n$ ideal cycles, so 30 cycles turn one molecule into $2^{30} \approx 1.07 \times 10^9$ (see [[DNA Replication#Mathematical representation]]). With efficiency $E$, the factor per cycle is $1 + E$, and $N_n = N_0 (1 + E)^n$.[^livak]
@@ -93,6 +96,9 @@ the second for a quantity that halves every half-life $t_{1/2}$. What matters is
 **The derivative.** $\frac{d}{dx} e^x = e^x$ and $\frac{d}{dx} a^x = (\ln a)\, a^x$: the slope of an exponential is proportional to its value ([[Derivative]]).[^calc-v1] Conversely, the solutions of
 $$\frac{dN}{dt} = kN \qquad \text{are} \qquad N(t) = N_0 e^{kt},$$
 which is the model of [[Exponential Growth]] ($k > 0$) and of first-order decay ($k < 0$) ([[Ordinary Differential Equation]]). The **relative rate** $\frac{1}{N}\frac{dN}{dt} = k$ is constant: that, not "fast", is the signature of an exponential.
+
+> [!tip] In plain words
+> The more there is, the faster it grows, always in the same proportion $k$. The only curve that behaves this way is an exponential starting from $N_0$; with a negative $k$ it melts away instead.
 
 **Rate constant and doubling time.** From $e^{k T_d} = 2$: $T_d = \frac{\ln 2}{k}$; likewise $t_{1/2} = \frac{\ln 2}{|k|}$ for decay. A 20-minute doubling time is $k = \ln 2 / 20 \approx 0.0347$ per minute. The synthesis and degradation model of mRNA, $dM/dt = k_s - k_d M$, relaxes to its steady state with half-life $\ln 2 / k_d$ ([[Messenger RNA#Mathematical representation]]); genome-wide studies estimate these rates gene by gene.[^schwan]
 

@@ -85,6 +85,9 @@ Reactions from Berg.[^berg] The oxidation happens at C-3, the β carbon, hence t
 
 $$\mathrm{palmitoyl\text{-}CoA + 7\,FAD + 7\,NAD^+ + 7\,CoA + 7\,H_2O \to 8\,acetyl\text{-}CoA + 7\,FADH_2 + 7\,NADH + 7\,H^+}$$
 
+> [!tip] In plain words
+> The 16-carbon chain is cut seven times, which leaves eight two-carbon pieces, the acetyl-CoA. Every cut uses one water and one CoA, and hands electrons to one FAD and one NAD⁺. That is why the number 7 keeps coming back.
+
 With 10 ATP per acetyl-CoA through the [[Citric Acid Cycle]] and [[Oxidative Phosphorylation]], 1.5 per FADH₂ and 2.5 per NADH: $80 + 10.5 + 17.5 = 108$, minus 2 for activation, **106 ATP**.[^berg]
 
 **Special cases.**[^berg] An unsaturated fatty acid needs an isomerase (a *cis*-Δ³ double bond becomes *trans*-Δ²) and, for some double bonds, a reductase that uses NADPH. An odd-chain fatty acid ends with propionyl-CoA, which is carboxylated (biotin) and rearranged (vitamin B₁₂) to succinyl-CoA, a citric acid cycle intermediate. Very long chains are first shortened in **peroxisomes**, where the first oxidation passes electrons directly to O₂, forming H₂O₂, with no ATP made at that step.
@@ -102,6 +105,9 @@ When acetyl-CoA from β-oxidation exceeds what the citric acid cycle can take up
 Overall, from acetyl-CoA in the cytosol:[^berg]
 
 $$\mathrm{8\,acetyl\text{-}CoA + 7\,ATP + 14\,NADPH + 6\,H^+ \to palmitate + 14\,NADP^+ + 8\,CoA + 6\,H_2O + 7\,ADP + 7\,P_i}$$
+
+> [!tip] In plain words
+> Eight two-carbon pieces are joined into one 16-carbon chain, which takes seven joins. Each join costs one ATP and two NADPH, hence the 7 and the 14. The NADPH supply the electrons, and the eight CoA carriers are set free.
 
 Longer and unsaturated fatty acids are made from palmitate by elongation and desaturation systems of the endoplasmic reticulum. Mammals cannot introduce double bonds beyond C-9, so linoleate and linolenate are essential in the diet.[^berg]
 
@@ -156,6 +162,9 @@ flowchart LR
 **Yield of an even-chain saturated fatty acid** with $n$ carbons. There are $n/2$ acetyl-CoA and $n/2 - 1$ rounds, each giving one FADH₂ and one NADH. With $a = 10$ ATP per acetyl-CoA, $f = 1.5$ and $h = 2.5$, and 2 for activation:
 
 $$Y(n) = a\,\frac{n}{2} + (f + h)\left(\frac{n}{2} - 1\right) - 2 = 7n - 6.$$
+
+> [!tip] In plain words
+> Count the two-carbon pieces and the cuts, one fewer than the pieces. Multiply each count by its value in ATP, add, and take away the 2 spent at the start. With 10 carbons, 5 pieces give 50 and 4 cuts give 16: 64 ATP remain.
 
 $Y(16) = 106$. Each double bond at an odd position skips one FADH₂ step: $-f$ per such bond. As $n$ grows, ATP per carbon $Y(n)/n \to 7$; for glucose it is $30/6 = 5$.
 

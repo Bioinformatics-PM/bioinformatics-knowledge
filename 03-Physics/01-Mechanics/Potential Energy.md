@@ -83,6 +83,9 @@ The figure plots the Lennard-Jones potential between two atoms in contact, in un
 
 $$\mathbf F = -\nabla U = -\left(\frac{\partial U}{\partial x}, \frac{\partial U}{\partial y}, \frac{\partial U}{\partial z}\right).$$
 
+> [!tip] In plain words
+> Picture $U$ as a landscape of hills and valleys. Each ∂ fraction is the slope along one direction, the others held fixed. The minus sign makes the force point downhill, and a steeper slope gives a stronger force.
+
 $\mathbf F$ is perpendicular to the contour lines of $U$ and points along the steepest descent. Equilibria satisfy $\nabla U = \mathbf 0$; an equilibrium is a stable minimum when the [[Hessian Matrix]] of second derivatives is positive definite.
 
 **Conservative means path independent.** The work around any closed loop is zero, which is what makes $U$ well defined; Exercise 5 shows a force without a potential.[^up8]
@@ -90,6 +93,9 @@ $\mathbf F$ is perpendicular to the contour lines of $U$ and points along the st
 **Every minimum looks like a spring.** Expanding $U$ about a minimum $x^*$ ([[Taylor Series]]), $U'(x^*) = 0$ removes the linear term:
 
 $$U(x) \approx U(x^*) + \tfrac{1}{2} k (x - x^*)^2, \qquad k = U''(x^*) > 0.$$
+
+> [!tip] In plain words
+> Close to its bottom, the energy valley has the shape of a parabola, like the energy of a spring. $U''$ says how fast the slope itself changes, so $k$ measures how sharply the valley curves: a narrow valley acts as a stiff spring.
 
 Small displacements therefore obey [[Hooke's Law]] and oscillate harmonically ([[Harmonic Oscillator]]). For the Lennard-Jones contact $k = 72\varepsilon / r_m^2$ (derived below). The figure shows the limits: the parabola is symmetric and never levels off, whereas the real curve is softer on the stretched side (anharmonic) and lets the atoms separate.
 
@@ -110,6 +116,10 @@ Small displacements therefore obey [[Hooke's Law]] and oscillate harmonically ([
 $$U(r) = 4\varepsilon\left[\left(\frac{\sigma}{r}\right)^{12} - \left(\frac{\sigma}{r}\right)^{6}\right] = \varepsilon\left[\left(\frac{r_m}{r}\right)^{12} - 2\left(\frac{r_m}{r}\right)^{6}\right], \qquad r_m = 2^{1/6}\sigma,$$
 
  with $r$ the distance between the atoms (m), $\varepsilon$ the well depth (J), $\sigma$ the distance where $U = 0$.
+
+> [!tip] In plain words
+> Two effects compete. The power 6 term pulls the atoms together; the power 12 term pushes them apart and takes over at short distance, where it explodes. Push and pull balance at the distance $r_m$, the bottom of the well, where the energy is $-\varepsilon$.
+
 - Derivation: $U'(r) = \frac{12\varepsilon}{r}\left[\left(\frac{r_m}{r}\right)^{6} - \left(\frac{r_m}{r}\right)^{12}\right]$ vanishes at $r = r_m$, where $U = -\varepsilon$; differentiating again, $U''(r_m) = \frac{\varepsilon}{r_m^2}(156 - 84) = \frac{72\,\varepsilon}{r_m^2}$.
 - Reduced units $x = r/r_m$, $u = U/\varepsilon$ make the curve parameter free: $u(x) = x^{-12} - 2x^{-6}$, $u''(1) = 72$.
 

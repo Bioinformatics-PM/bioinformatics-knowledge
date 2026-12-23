@@ -52,6 +52,9 @@ Two waves of wavelength $\lambda$ from a common source that travel paths differi
 
 $$\delta = 2\pi\,\frac{\Delta}{\lambda}.$$
 
+> [!tip] In plain words
+> Turn the extra path into a share of a full turn. One wavelength of extra path is a full turn, $2\pi$, and the waves are back in step. Half a wavelength is half a turn, and crests meet troughs.
+
 - **Constructive:** $\Delta = m\lambda$, $m = 0, \pm1, \pm2, \dots$
 - **Destructive:** $\Delta = (m + \tfrac12)\lambda$.
 
@@ -63,6 +66,9 @@ Adding the two waves as phasors ([[Wave#Deeper (L2)]]) gives
 
 $$I = I_1 + I_2 + 2\sqrt{I_1 I_2}\,\cos\delta, \qquad \text{and for } I_1 = I_2:\; I = 4I_1\cos^2\frac{\delta}{2}.$$
 
+> [!tip] In plain words
+> The total is the two separate intensities plus a third term, positive or negative. With two beams of intensity 1, the result is 4 when crests meet crests ($\cos\delta = 1$), 0 when crests meet troughs ($\cos\delta = -1$), and 2 halfway between.
+
 The intensity swings between 0 and $4I_1$, averaging $2I_1$: interference redistributes energy, it does not create or destroy it. If $\delta$ fluctuates randomly (incoherent sources, such as two separate lamps), $\cos\delta$ averages to zero and intensities simply add.
 
 ### Young's double slit
@@ -70,6 +76,9 @@ The intensity swings between 0 and $4I_1$, averaging $2I_1$: interference redist
 In 1801 Thomas Young passed light from one source through two narrow slits and saw bright and dark fringes on a screen, a pattern only waves can produce.[^up31] Splitting one wavefront into two keeps the two beams coherent. For slits a distance $d$ apart, the paths to a distant point at angle $\theta$ differ by $d\sin\theta$, so[^up31]
 
 $$\text{bright: } d\sin\theta = m\lambda, \qquad \text{dark: } d\sin\theta = \left(m + \tfrac12\right)\lambda.$$
+
+> [!tip] In plain words
+> Bright where one path is longer by a whole number of wavelengths, dark where it is longer by a whole number plus a half. Slits closer together need a larger angle for the same extra path, so the fringes spread out.
 
 On a screen at distance $L \gg d$, bright fringes are spaced by $\Delta y \approx \lambda L/d$. With $\lambda = 550$ nm, $d = 0.10$ mm and $L = 1.0$ m (example values), $\Delta y = 5.5$ mm (computed below): a sub-micrometre wavelength made visible to the eye.
 
@@ -87,6 +96,9 @@ Write the wave after a weakly phase-shifting object as $e^{i\varphi(x)} \approx 
 
 $$|i + i\varphi|^2 = (1 + \varphi)^2 \approx 1 + 2\varphi.$$
 
+> [!tip] In plain words
+> The squared bars give the brightness. Once both parts are in step they add directly, so even a small $\varphi$ shows. With $\varphi = 0.1$, the brightness rises by about 20 %, against 1 % at most without the delay.
+
 Brightness now varies **linearly** with the phase, so regions of higher optical path stand out. In the instrument the background and scattered light travel through different parts of the objective, which is where the phase shift can be applied to one and not the other. The code below applies this model to a phase bump: the bright field stays at 1.000 everywhere, while phase contrast shows the bump about 1.7 times brighter than the background.
 
 ### DIC: a two-beam model
@@ -94,6 +106,9 @@ Brightness now varies **linearly** with the phase, so regions of higher optical 
 Interfering the wave with a copy of itself displaced by a small shear $s$ and offset by a phase bias $\psi$ gives
 
 $$I(x) = \tfrac12\Big[1 + \cos\big(\varphi(x + \tfrac{s}{2}) - \varphi(x - \tfrac{s}{2}) - \psi\big)\Big] \approx \tfrac12\big[1 + \sin(s\,\varphi'(x))\big] \quad (\psi = \pi/2).$$
+
+> [!tip] In plain words
+> Take the phase on one side of a point, minus the phase on the other side: this difference follows the slope $\varphi'$. With a bias of a quarter turn, flat areas are mid-gray, rising slopes are brighter and falling slopes darker.
 
 Brightness follows the **gradient** of optical path: one flank of an object is brighter, the other darker, like a relief lit from the side. This simplified model (the polarization optics of the instrument are left out, [[Polarization]]) shows why DIC outlines edges and does not report absolute phase.
 

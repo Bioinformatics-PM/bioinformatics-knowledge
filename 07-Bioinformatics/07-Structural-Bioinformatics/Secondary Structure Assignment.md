@@ -56,6 +56,9 @@ $$E = q_1 q_2 \, f \left( \frac{1}{r_{\mathrm{ON}}} + \frac{1}{r_{\mathrm{CH}}} 
 
 with $r_{\mathrm{AB}}$ the distance in Å between atom A of the acceptor C=O and atom B of the donor N–H, and $E$ in kcal/mol ($0.084 \times 332 = 27.888$). $\mathrm{Hbond}(i, j)$ holds when the C=O of residue $i$ and the N–H of residue $j$ have $E < -0.5$ kcal/mol.[^dssp] When the file gives no hydrogen positions, H is placed 1.0 Å from N, opposite to the C=O of the previous residue (the peptide plane is flat, so these bonds are antiparallel, [[Peptide Bond]]).
 
+> [!tip] In plain words
+> Opposite charges attract and lower the energy; like charges repel and raise it. The closer they are, the stronger the effect. The two positive terms are the repelling pairs, O with N and C with H. A negative total means that attraction wins.
+
 **Patterns**, with $i, j$ residue indices:[^dssp]
 
 | Pattern | Definition |

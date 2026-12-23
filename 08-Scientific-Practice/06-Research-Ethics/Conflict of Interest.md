@@ -103,12 +103,18 @@ $$
 \mathrm{RR} = \frac{p_1}{p_2} = \frac{a / n_1}{c / n_2}.
 $$
 
+> [!tip] In plain words
+> Divide one proportion by the other. If 60 of 80 sponsored studies are favorable (75 %) and 50 of 100 independent ones (50 %), the ratio is 1.5: favorable conclusions are 1.5 times as frequent among the sponsored studies.
+
 Its sampling distribution is skewed, so the confidence interval is built on the log scale. By the delta method, $\operatorname{Var}(\ln \hat p) \approx \frac{1 - p}{n p}$ for a binomial proportion, hence
 
 $$
 \operatorname{SE}(\ln \widehat{\mathrm{RR}}) = \sqrt{\frac{1}{a} - \frac{1}{n_1} + \frac{1}{c} - \frac{1}{n_2}}, \qquad
 \mathrm{CI}_{95\%} = \widehat{\mathrm{RR}} \times e^{\pm 1.96\,\mathrm{SE}}.
 $$
+
+> [!tip] In plain words
+> Few favorable studies make $1/a$ or $1/c$ large and the interval wide. The limits come from dividing and multiplying, not from subtracting and adding: a ratio of 2 with a factor of 1.5 gives an interval from 1.33 to 3.
 
 $\mathrm{RR} = 1$ means no association; an interval that excludes 1 is evidence of an association at the 5 % level ([[Confidence Interval]]).
 

@@ -110,6 +110,9 @@ $$C = \{\{u, v\} : b_R(u, v) \neq b_P(u, v)\},$$
 
 with edits $\Delta b = b_P - b_R$. For an atom whose formal charge is unchanged, the valence $\sum_{u} b(v, u) + h(v)$ is the same on both sides, a check on any mapped reaction.
 
+> [!tip] In plain words
+> Compare each pair of atoms before and after the reaction and keep only the pairs whose bond changed: made, broken, or gone from double to single. All the other bonds are scenery. The short list that is left shows where the reaction happens.
+
 - Addition (hemiacetal, ring closure): $\Delta b(\mathrm{C}, \mathrm{O_{carbonyl}}) = -1$, $\Delta b(\mathrm{C}, \mathrm{Nu}) = +1$, and one H moves from the nucleophile to the carbonyl oxygen.
 - Imine formation: $\Delta b(\mathrm{C}, \mathrm{O}) = -2$, $\Delta b(\mathrm{C}, \mathrm{N}) = +2$; two H move from N to O, which leaves as water.
 

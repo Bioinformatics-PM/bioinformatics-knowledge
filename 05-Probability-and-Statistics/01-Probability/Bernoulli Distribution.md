@@ -42,6 +42,9 @@ $X$ has the **Bernoulli distribution** with parameter $p \in [0, 1]$, written $X
 
 $$P(X = x) = p^x (1 - p)^{1 - x}, \qquad x \in \{0, 1\}.$$
 
+> [!tip] In plain words
+> A compact way to write two cases in one line. Any positive number to the power 0 is 1, so for $x = 1$ only $p$ is left, and for $x = 0$ only $1 - p$. With $p = 0.3$, the two chances are 0.3 and 0.7.
+
 The indicator $\mathbf{1}_A$ of any event $A$ is Bernoulli with $p = P(A)$.[^blitz][^1805][^stat110]
 
 ## Why it matters
@@ -68,6 +71,9 @@ Adding the two paths to $X = 1$ ([[Law of Total Probability]]): $p = \tfrac12(1 
 ### Mean and variance
 
 $$E[X] = 0 \cdot (1-p) + 1 \cdot p = p, \qquad X^2 = X \Rightarrow E[X^2] = p, \qquad \operatorname{Var}(X) = p - p^2 = p(1-p).$$
+
+> [!tip] In plain words
+> The average of a result that is always 0 or 1 is the share of 1s, $p$. Squaring 0 or 1 changes nothing, so the average square is $p$ too. The variance is the average square minus the squared average: for $p = 0.1$, it is $0.1 - 0.01 = 0.09$.
 
 The variance peaks at $1/4$ for $p = 1/2$ and vanishes at $p = 0$ or $1$: a read at a heterozygous site is the most unpredictable trial, a read at a homozygous site is nearly certain.[^blitz][^1805] Relative to the mean, rare outcomes are the noisy ones: the coefficient of variation $\sqrt{p(1-p)}/p = \sqrt{(1-p)/p}$ is 1 at $p = 1/2$ but 31.6 at $p = 0.001$.
 

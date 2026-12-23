@@ -103,11 +103,17 @@ $$\bar x = \frac{1}{n}\sum_{i=1}^{n} x_i, \qquad
 \operatorname{med}(x) = \begin{cases} x_{((n+1)/2)} & n \text{ odd} \\ \tfrac{1}{2}\left(x_{(n/2)} + x_{(n/2+1)}\right) & n \text{ even} \end{cases}, \qquad
 \operatorname{mode}(x) = \arg\max_v f(v).$$
 
+> [!tip] In plain words
+> The mean adds everything and divides by the count. The median is the middle value once sorted, or halfway between the two middle ones. The mode is the most frequent value. For 1, 2, 2, 3 and 12: mean 4, median 2, mode 2.
+
 Equivalently, $\bar x = \arg\min_c \sum_i (x_i - c)^2$ and $\operatorname{med}(x) \in \arg\min_c \sum_i |x_i - c|$.
 
 **Size factors.** For a count matrix $K = (k_{ij})$ with genes $i = 1, \dots, m$ and samples $j = 1, \dots, n$ ([[Exploratory Data Analysis#Mathematical representation]]):
 
 $$\hat s_j = \operatorname*{median}_{i \,:\, k_{il} > 0 \ \forall l} \; \frac{k_{ij}}{\left(\prod_{l=1}^{n} k_{il}\right)^{1/n}}.$$
+
+> [!tip] In plain words
+> For each gene with no zero count, divide its count in sample $j$ by its typical count across samples. The size factor is the middle one of these ratios. If most genes do not change, the few that do barely move the middle.
 
 The denominator is the geometric mean of gene $i$ across samples; normalized counts are $k_{ij}/\hat s_j$. Only ratios of size factors matter: multiplying all $\hat s_j$ by a constant rescales every normalized count equally.
 

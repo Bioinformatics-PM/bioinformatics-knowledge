@@ -49,6 +49,9 @@ $$k_T = \frac{1}{\tau_D}\left(\frac{R_0}{r}\right)^6, \qquad E = \frac{R_0^6}{R_
 
 where $r$ is the donor-acceptor distance, $\tau_D$ the donor lifetime without acceptor, and $R_0$ the **Förster distance**, at which half of the excitations are transferred.[^lak] Förster developed the theory in 1948.[^forster]
 
+> [!tip] In plain words
+> The sixth power makes the transfer work almost like a switch around $R_0$. At $R_0$, half of the excitations pass to the acceptor; at half that distance, about 98 %; at twice that distance, under 2 %.
+
 ## Why it matters
 
 - **A ruler between structure and imaging.** Atomic structures resolve ångströms, light microscopes about half a wavelength;[^nobel] FRET covers the 1-10 nm range in between, where proteins change conformation and bind partners ([[Protein Structure]], [[Protein Folding]]).
@@ -64,6 +67,9 @@ where $r$ is the donor-acceptor distance, $\tau_D$ the donor lifetime without ac
 
 $$E = \frac{k_T}{k_T + 1/\tau_D} = \frac{(R_0/r)^6}{(R_0/r)^6 + 1} = \frac{1}{1 + (r/R_0)^6}.$$
 
+> [!tip] In plain words
+> The excited donor has two ways out: pass its energy to the acceptor or lose it by itself. $E$ is the share that takes the first: if transfer is 4 times faster than the rest, 80 %. Dividing top and bottom by $1/\tau_D$ leaves only distances.
+
 ![[fret-efficiency-distance.svg]]
 
 The sixth power makes the curve a steep switch: from $E = 0.98$ at $0.5R_0$ to 0.015 at $2R_0$. Distances are measurable between about $0.5R_0$ and $1.5R_0$; outside, $E$ saturates near 1 or 0.
@@ -73,6 +79,9 @@ The sixth power makes the curve a steep switch: from $E = 0.98$ at $0.5R_0$ to 0
 $$R_0 = 0.0211\,\big(\kappa^2\, n^{-4}\, \Phi_D\, J\big)^{1/6}\ \text{nm}, \qquad J = \int F_D(\lambda)\,\varepsilon_A(\lambda)\,\lambda^4\,d\lambda,$$
 
 with $\kappa^2$ the orientation factor (2/3 for dyes that tumble rapidly and randomly), $n$ the refractive index of the medium, $\Phi_D$ the donor quantum yield, $F_D$ the donor emission spectrum normalized to unit area, $\varepsilon_A$ the acceptor molar absorption coefficient in M⁻¹ cm⁻¹ ([[Beer-Lambert Law]]) and $\lambda$ in nm, so that $J$ is in M⁻¹ cm⁻¹ nm⁴. The constant 0.0211 nm collects $9000\ln 10/(128\pi^5 N_A)$ and unit conversions (checked in the code below). Förster distances are typically 2 to 9 nm,[^lak] the size of proteins; Förster's own estimates were about 5 nm for fluorescein and 8 nm for chlorophyll a.[^forster]
+
+> [!tip] In plain words
+> $J$ adds up, over all wavelengths (∫), how well the donor's emission matches what the acceptor absorbs. A better match, a brighter donor or a better orientation lengthens $R_0$, but the sixth root dampens it all: 64 times more $J$ only doubles the distance.
 
 **Measuring $E$.** Transfer quenches the donor and lights up the acceptor, so three readouts give the efficiency:[^lak]
 

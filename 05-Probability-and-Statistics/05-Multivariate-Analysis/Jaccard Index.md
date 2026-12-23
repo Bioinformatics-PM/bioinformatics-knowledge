@@ -46,6 +46,9 @@ For finite sets $A$ and $B$, not both empty, the **Jaccard index** is
 $$J(A, B) = \frac{\lvert A \cap B \rvert}{\lvert A \cup B \rvert} \in [0, 1],$$
 and the **Jaccard distance** is $d_J = 1 - J$.[^holmes] For presence/absence vectors, with $a$ = features present in both, $b$ and $c$ = features present in only one, $J = a / (a + b + c)$: features absent from both are ignored, because co-occurrence is informative while co-absence usually is not.[^holmes] Broder called the same quantity the **resemblance** of two documents, each represented by its set of overlapping word sequences.[^broder]
 
+> [!tip] In plain words
+> Count what the two sets share (∩), and divide by the number of different elements found in at least one of them (∪). Two sets of 4 elements with 2 in common have 6 different elements: $J$ is 2/6, about 0.33.
+
 ## Why it matters
 
 - **Genomes without alignment.** Represent each genome by its set of [[K-mer|k-mers]]; the Jaccard index of two sets measures how much sequence they share, with no alignment ([[Set]]).
@@ -94,6 +97,10 @@ flowchart LR
 
 **From $J$ to a mutation distance.** Mash models two genomes as differing by random substitutions at a per-base rate $D$. A k-mer survives intact when none of its $k$ bases mutated, with probability $(1 - D)^k \approx e^{-kD}$. Setting that equal to the shared fraction $w = 2J/(1+J)$ gives the **Mash distance**[^ondov]
 $$D = -\frac{1}{k} \ln \frac{2J}{1 + J}.$$
+
+> [!tip] In plain words
+> Turn $J$ into the share of k-mers that stayed intact, then ask which mutation rate per base leaves that share. The logarithm ln undoes the exponential, and dividing by $k$ goes back to one base. With $J = 0.5$ and $k = 21$, $D$ is about 0.019.
+
 In the simulation below, both the exact and the sketched $J$ recover the observed substitution rate to within 0.0025. The approximation $D \approx 1 - \text{ANI}$ degrades for divergent genomes, where few k-mers survive and the variance of the estimate grows.[^ondov]
 
 **Jaccard distance is a metric.** For one random hash, $1 - J(A, B) = P(\min h(A) \neq \min h(B))$. If $\min h(A) \neq \min h(C)$, then $\min h(B)$ differs from at least one of them, so by the union bound $1 - J(A, C) \le (1 - J(A, B)) + (1 - J(B, C))$: the triangle inequality. The other axioms are immediate.

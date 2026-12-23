@@ -69,6 +69,9 @@ $$H(\{v\}, v) = \text{true}, \qquad H(S, v) = \bigvee_{u \in S \setminus \{v\},\
 
 and a Hamiltonian path exists iff $H(V, v)$ is true for some $v$. There are $2^n n$ states, each examined in $O(n)$: $O(2^n n^2)$ time. For 20 vertices this is $4 \times 10^8$ steps against $2.4 \times 10^{18}$ orders, but it is still exponential: 60 vertices already need about $4 \times 10^{21}$ steps (Exercise 2), and an assembly has millions of reads.
 
+> [!tip] In plain words
+> To know whether a path visits all of $S$ and ends at $v$, take $v$ away and look one step back: some $u$ linked to $v$ must end a path through all the others. The big ∨ means "or": a single yes is enough.
+
 ### Bio: the overlap graph
 
 ```mermaid

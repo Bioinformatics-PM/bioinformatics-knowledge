@@ -124,6 +124,8 @@ Reads go to [[Demultiplexing]] (one set of files per sample), [[Read Quality Con
 - **Phasing model.** At each cycle a strand of the cluster adds 0 bases (probability $p$), 1 base ($1 - p - q$) or 2 bases ($q$). Let $\pi_n(k)$ be the fraction of strands with $k$ bases added after $n$ cycles and $e(b) \in \mathbb{R}^4$ the dye vector of base $b$ (one-hot in a four-colour system). The expected signal at cycle $n$ is
 $$s_n = \sum_{k} \pi_{n-1}(k)\big[(1-p-q)\,e(t_{k+1}) + q\,e(t_{k+2})\big],$$
 the call is $\arg\max_b s_n(b)$, and the fraction of strands that never lagged nor led is $(1 - p - q)^n$ (a lower bound on $\pi_n(n)$, which also counts strands whose lags and leads cancelled).
+  > [!tip] In plain words
+  > The strands of a cluster do not all advance in step. Group them by how far they have gone, weight each group by its share, and add up the colors they emit. Strands behind or ahead can mix wrong colors into the signal.
 - **Yield and depth.** $C$ read pairs of lengths $L_1, L_2$ give $Y = C(L_1 + L_2)$ bases; on a genome of $G$ bp the mean depth is $c = Y/G$ ([[Sequencing Coverage]]).
 
 ## Computational representation

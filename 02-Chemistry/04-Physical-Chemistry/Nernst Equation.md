@@ -48,6 +48,9 @@ For a half-reaction written as a reduction, $\mathrm{Ox} + n\,e^- \to \mathrm{Re
 
 $$E = E^\circ - \frac{RT}{nF}\ln Q, \qquad\text{at 298.15 K:}\quad E = E^\circ - \frac{0.0592\ \text{V}}{n}\log_{10} Q.$$
 
+> [!tip] In plain words
+> Start from the standard potential and correct it for the actual concentrations. Products lower the potential, reactants raise it. At 25 °C, each tenfold change of $Q$ moves it by 0.0592 V for one electron, and by half that for two.
+
 It follows from combining $\Delta G = \Delta G^\circ + RT\ln Q$ with $\Delta G = -nFE$.[^c174] Here $E^\circ$ is the standard potential ([[Reduction Potential]]), $n$ the number of electrons transferred, $R$ the gas constant, $T$ the absolute temperature and $F$ the Faraday constant, both $R$ and $F$ being exact in the SI.[^nist]
 
 ## Why it matters
@@ -65,6 +68,9 @@ It follows from combining $\Delta G = \Delta G^\circ + RT\ln Q$ with $\Delta G =
 
 $$E = E^\circ + \frac{RT}{nF}\ln\frac{[\mathrm{Ox}]}{[\mathrm{Red}]}.$$
 
+> [!tip] In plain words
+> The form that wants electrons is divided by the form that already has them. With equal amounts, the potential keeps its standard value. With 100 times more of the oxidized form, two electrons and 25 °C, it rises by about 59 mV.
+
 More oxidized form means a more positive potential: the couple is hungrier for electrons. Each tenfold change of the ratio moves $E$ by $(RT/F)\ln 10/n$, that is 59.2/$n$ mV at 25 °C and 61.5/$n$ mV at 37 °C (Computational representation). Biochemistry textbooks write the same law as $E = E^{\circ\prime} + (RT/nF)\ln([\text{electron acceptor}]/[\text{electron donor}])$.[^leh]
 
 **The midpoint potential.** When $[\mathrm{Ox}] = [\mathrm{Red}]$ the log term vanishes and $E = E^\circ$: the standard potential is the **midpoint** of the couple's titration curve. Solving for the fraction oxidized gives a sigmoid, the redox twin of the [[Henderson-Hasselbalch Equation]]:
@@ -79,17 +85,26 @@ For a one-electron carrier such as a cytochrome, whose heme iron cycles between 
 
 $$E^{\circ\prime} = E^\circ - \frac{m}{n}\,\frac{RT\ln 10}{F}\times 7.$$
 
+> [!tip] In plain words
+> At pH 7 protons are scarce, so a couple that needs them takes electrons less readily and its potential drops. At 25 °C, the drop is 0.414 V for one proton per electron, and half that for one proton per two electrons.
+
 For $2\mathrm{H}^+ + 2e^- \to \mathrm{H}_2$ ($m/n = 1$, $E^\circ = 0$), this gives $-0.414$ V, the tabulated $E^{\circ\prime}$ of the hydrogen electrode.[^leh] For $\mathrm{NAD}^+ + \mathrm{H}^+ + 2e^- \to \mathrm{NADH}$, $m/n = 1/2$: 29.6 mV per pH unit.
 
 **An ion across a membrane.** Treat the inside and the outside as two half-cells holding the same ion. Then $E^\circ$ cancels and $n$ becomes the charge $z$:
 
 $$E_{\text{ion}} = \frac{RT}{zF}\ln\frac{c_{\text{out}}}{c_{\text{in}}} \qquad (V_{\text{in}} - V_{\text{out}}).$$
 
+> [!tip] In plain words
+> This is the voltage at which the electrical pull exactly balances the concentration difference, so the ion has no net flow. At 37 °C, an ion of charge +1 that is ten times more concentrated outside needs +61.5 mV inside; equal concentrations need none.
+
 [[Membrane Potential]] derives this from the [[Boltzmann Distribution]] and uses it for K⁺, Na⁺ and Cl⁻. Two extensions matter here. First, **divalent ions**: Ca²⁺ is about $10^{-4}$ mM in the cytosol and 1-2 mM outside,[^alberts11] a $10^4$-fold ratio, and $z = 2$ halves the factor: $E_{\text{Ca}} \approx +128$ mV. Second, the **driving force**. The free energy to move one mole of ion into the cell at membrane potential $V_m$ is
 
 $$\Delta G_{\text{in}} = RT\ln\frac{c_{\text{in}}}{c_{\text{out}}} + zFV_m = zF\,(V_m - E_{\text{ion}}),$$
 
 negative when the ion flows in spontaneously. At $V_m = -70$ mV: K⁺ +1.8 kJ/mol (it leaks out), Na⁺ −13.6 kJ/mol, Ca²⁺ −38.3 kJ/mol. Opening a Ca²⁺ channel releases the largest drive of all, which is why a brief Ca²⁺ influx is such an effective intracellular signal.
+
+> [!tip] In plain words
+> Two pushes act on the ion, one from the concentration difference and one from the voltage, and the first form adds them. The last form says it in one go: what counts is how far the membrane voltage is from the ion's own balance point.
 
 ## Advanced (L3)
 
@@ -98,6 +113,9 @@ negative when the ion flows in spontaneously. At $V_m = -70$ mV: K⁺ +1.8 kJ/mo
 **The proton-motive force.** Across the inner mitochondrial membrane the respiratory chain builds both a voltage and a pH difference, and their sum drives ATP synthase.[^alberts-en] Per mole of H⁺ entering the matrix,
 
 $$\Delta G_{\mathrm{H^+}} = F\,\Delta\psi - RT\ln 10\;\Delta\mathrm{pH}, \qquad \Delta\psi = \psi_{\text{in}} - \psi_{\text{out}} < 0,\quad \Delta\mathrm{pH} = \mathrm{pH}_{\text{in}} - \mathrm{pH}_{\text{out}} > 0.$$
+
+> [!tip] In plain words
+> A proton has two reasons to enter the matrix: the inside is electrically negative, and it holds fewer free protons (higher pH). Both terms are negative, so they add up. The total is the energy that each mole of protons releases on entering.
 
 Dividing by $-F$ expresses it in millivolts, the proton-motive force $\Delta p$: each pH unit is worth 61.5 mV at 37 °C. Single-cell measurements in HeLa cells gave a matrix pH of 7.98 against 7.34 in the cytosol[^llopis] (Exercise 5 combines this with a voltage).
 

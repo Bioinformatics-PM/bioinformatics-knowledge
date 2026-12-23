@@ -75,6 +75,9 @@ Over $[t, t + \mathrm{d}t]$, $P(t + \mathrm{d}t) = P(t)(I + Q\,\mathrm{d}t)$, so
 
 $$P(t) = e^{Qt} = \sum_{k \ge 0} \frac{(Qt)^k}{k!}.$$
 
+> [!tip] In plain words
+> Apply the tiny step $I + Q\,\mathrm{d}t$ over and over, and the result is the exponential of the matrix. The sum starts with $I$, where nothing has changed, adds $Qt$, then further corrections that end up negligible.
+
 Each $P(t)$ is a stochastic matrix, and $P(s + t) = P(s)P(t)$ (Chapman-Kolmogorov): evolving for $s$ then $t$ is evolving for $s + t$.[^yang] For a short branch $P(t) \approx I + Qt$, but this first-order approximation fails for longer ones (Exercise 3).
 
 ### Stationary frequencies
@@ -129,6 +132,8 @@ graph TD
 - **Scaling**: $\mu = -\sum_i \pi_i q_{ii}$; using $Q/\mu$ makes $t$ the expected number of substitutions per site.
 - **Two sequences** $x, y$ of length $L$ separated by a path of length $t$, under a reversible stationary model with independent sites:
 $$L(t) = \prod_{k=1}^{L} \pi_{x_k} P_{x_k y_k}(t).$$
+  > [!tip] In plain words
+  > At each site, take the chance of the first base times the chance that it becomes the second after a time $t$; then multiply over all the sites (Π). The $t$ that makes this product largest fits the two sequences best.
 
 ## Computational representation
 

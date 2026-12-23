@@ -54,6 +54,9 @@ Let $A \in \mathbb{R}^{m \times n}$ and $b \in \mathbb{R}^m$, typically with $m 
 
 $$\hat x = \arg\min_{x \in \mathbb{R}^n} \lVert Ax - b \rVert^2 = \arg\min_x \sum_{i=1}^m \big(b_i - (Ax)_i\big)^2.$$
 
+> [!tip] In plain words
+> For each candidate $x$, compare the prediction $Ax$ with the measured $b$, square each gap and add up. The words "arg min" mean "the $x$ that makes this total smallest". Squaring makes big gaps weigh more: a gap of 3 counts 9.
+
 It satisfies the **normal equations** $A^\top A\,\hat x = A^\top b$. They have a unique solution, $\hat x = (A^\top A)^{-1}A^\top b$, exactly when the columns of $A$ are independent; then $p = A\hat x$ is the projection of $b$ onto $C(A)$ and the residual $e = b - A\hat x$ lies in $N(A^\top)$.[^strang] Least squares is the linear-algebra half of [[Linear Regression]]; this note covers the solution and its geometry, the regression notes cover the noise model, tests and intervals.
 
 ## Why it matters
@@ -73,6 +76,8 @@ With more equations than unknowns, $b$ is generally not in the column space $C(A
 
 1. **Geometry.** $Ax$ ranges over $C(A)$. The closest point of $C(A)$ to $b$ is the orthogonal projection $p$, characterized by $e = b - p \perp C(A)$, that is, $A^\top e = 0$ ([[Orthogonal Projection]]):
 $$A^\top(b - A\hat x) = 0 \iff A^\top A\,\hat x = A^\top b.$$
+   > [!tip] In plain words
+   > The shortest way from a point to a flat surface meets it at right angles. The first equation says exactly this: the gap $b - A\hat x$ has a zero dot product with each column of $A$. The second is the same condition, rearranged to be solved.
 2. **Calculus.** $f(x) = \lVert Ax - b \rVert^2 = x^\top A^\top A x - 2b^\top A x + b^\top b$ has gradient $2A^\top A x - 2A^\top b$; setting it to zero gives the same equations. Since $A^\top A$ is positive semidefinite, $f$ is convex and every solution of the normal equations is a global minimum.
 
 The normal equations are square ($n \times n$) and always solvable; $A^\top A$ is invertible exactly when $A$ has full column rank ([[Matrix Rank]], Exercise 5 there).
@@ -82,6 +87,9 @@ The normal equations are square ($n \times n$) and always solvable; $A^\top A$ i
 To fit $b \approx C + Dt$ to points $(t_i, b_i)$, $i = 1, \dots, m$, the unknowns are $x = (C, D)$ and $A$ has a column of ones and a column of $t_i$:
 
 $$A = \begin{pmatrix} 1 & t_1 \\ \vdots & \vdots \\ 1 & t_m \end{pmatrix}, \qquad A^\top A = \begin{pmatrix} m & \sum t_i \\ \sum t_i & \sum t_i^2 \end{pmatrix}, \qquad A^\top b = \begin{pmatrix} \sum b_i \\ \sum t_i b_i \end{pmatrix}.$$
+
+> [!tip] In plain words
+> Each data point gives one row of $A$: a 1 for the height $C$ and its time for the slope $D$. Five totals are then enough to find the best line: the number of points and the sums of $t$, $t^2$, $b$ and $t \times b$.
 
 For the points $(0, 6)$, $(1, 0)$, $(2, 0)$: $\begin{pmatrix} 3 & 3 \\ 3 & 5 \end{pmatrix}\begin{pmatrix} C \\ D \end{pmatrix} = \begin{pmatrix} 6 \\ 0 \end{pmatrix}$, so $C = 5$, $D = -3$.
 

@@ -136,9 +136,15 @@ Consider $c$ relationships probed in a field, with pre-study odds $R$ (true : fa
 
 $$\mathrm{PPV} = \frac{(1-\beta)R + u\beta R}{R + \alpha - \beta R + u - u\alpha + u\beta R}, \qquad u = 0:\ \ \mathrm{PPV} = \frac{(1-\beta)R}{(1-\beta)R + \alpha}.$$
 
+> [!tip] In plain words
+> True findings divided by all findings. With one true idea for four false ones, 50 % power and a 5 % threshold, 71 % of the findings are true when there is no bias, but only 38 % with a bias of 0.2.
+
 With $n$ independent teams and no bias, a relationship is claimed if at least one team finds it significant:
 
 $$\mathrm{PPV}_n = \frac{R\,(1 - \beta^n)}{R + 1 - (1-\alpha)^n - R\,\beta^n}.$$
+
+> [!tip] In plain words
+> The more teams test the same idea, the likelier a false alarm. With one true idea for ten false ones, 80 % power and a 5 % threshold, the share of true claims falls from 62 % for one team to 20 % for ten.
 
 The expected fraction of claims that a new, unbiased study of power $1 - \beta'$ confirms is $\mathrm{PPV}(1 - \beta') + (1 - \mathrm{PPV})\,\alpha$: the "replication rate" of a literature is a function of its PPV and of the replications' power.
 

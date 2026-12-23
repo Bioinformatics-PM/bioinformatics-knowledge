@@ -40,6 +40,9 @@ For a weak acid $\mathrm{HA} \rightleftharpoons \mathrm{H^+} + \mathrm{A^-}$ wit
 
 $$\mathrm{pH} = \mathrm{p}K_a + \log_{10}\frac{[\mathrm{A^-}]}{[\mathrm{HA}]}.$$
 
+> [!tip] In plain words
+> The logarithm counts the factors of ten between the two forms. Ten times more base than acid puts the pH one unit above the pKa, a hundred times more puts it two units above, and ten times less puts it one unit below.
+
 When $\mathrm{pH} = \mathrm{p}K_a$, the acid and its conjugate base are equally abundant: the pKa is the pH at which the group is half dissociated.[^leh]
 
 ## Why it matters
@@ -55,6 +58,9 @@ When $\mathrm{pH} = \mathrm{p}K_a$, the acid and its conjugate base are equally 
 
 $$-\log_{10} K_a = -\log_{10}[\mathrm{H^+}] - \log_{10}\frac{[\mathrm{A^-}]}{[\mathrm{HA}]} \;\Rightarrow\; \mathrm{pH} = \mathrm{p}K_a + \log_{10}\frac{[\mathrm{A^-}]}{[\mathrm{HA}]}.$$
 
+> [!tip] In plain words
+> The logarithm of a product is a sum of logarithms, so $K_a$ splits into two pieces: the pH and the logarithm of the ratio. Moving the ratio to the other side gives the equation. The chemistry is unchanged; only the scale is new.
+
 **Reading it.** Each pH unit away from the pKa changes the ratio $[\mathrm{A^-}]/[\mathrm{HA}]$ tenfold. Two units below the pKa the group is 99 % protonated, two units above it 99 % deprotonated:
 
 | $\mathrm{pH} - \mathrm{p}K_a$ | −2 | −1 | 0 | +1 | +2 |
@@ -64,6 +70,9 @@ $$-\log_{10} K_a = -\log_{10}[\mathrm{H^+}] - \log_{10}\frac{[\mathrm{A^-}]}{[\m
 **Protonated fraction.** Solving for the fraction $\theta$ of molecules in the protonated form, $\theta = [\mathrm{HA}]/([\mathrm{HA}] + [\mathrm{A^-}])$:
 
 $$\theta = \frac{1}{1 + 10^{\,\mathrm{pH} - \mathrm{p}K_a}}.$$
+
+> [!tip] In plain words
+> When the pH equals the pKa, the power of ten is 1 and the fraction is 1 over 2. One unit above, it is 1 over 11, about 9 %; one unit below, 1 over 1.1, about 91 %. Raising the pH strips the protons off.
 
 The same formula serves acids and bases, as long as "HA" means the protonated form: for a carboxyl group the protonated form is neutral, so its mean charge is $-(1 - \theta)$; for an amino or imidazole group the protonated form is positive, so its mean charge is $+\theta$.
 
@@ -94,6 +103,11 @@ $$\theta(x) = \frac{1}{1 + 10^{x}} = \frac{1}{1 + e^{x \ln 10}},$$
 a logistic (sigmoid) curve in pH, centred at the pKa, symmetric about $\theta = 1/2$, with slope $d\theta/d\mathrm{pH} = -\ln 10\,\theta(1-\theta)$, steepest at the pKa ($-\ln 10/4 \approx -0.576$ per pH unit). Its inverse and its linear form are
 
 $$\mathrm{pH} = \mathrm{p}K_a + \log_{10}\frac{1-\theta}{\theta}, \qquad \log_{10}\frac{\theta}{1-\theta} = \mathrm{p}K_a - \mathrm{pH}.$$
+
+> [!tip] In plain words
+> $x$ is how far the pH sits above the pKa. As it grows, the curve slides smoothly from 1 down to 0. The second form writes the power of 10 as a power of $e$, which reveals the standard logistic curve.
+>
+> The same relation turned around: from the protonated fraction, find the pH. With 20 % protonated, the ratio is 4 and the pH sits 0.6 above the pKa. The second form is a straight line in pH, easier to check by eye than an S-shaped curve.
 
 The linear form predicts a straight line of slope exactly $-1$ against pH: a fit with a clearly different slope means the data are not one independent group (Exercise 5).
 

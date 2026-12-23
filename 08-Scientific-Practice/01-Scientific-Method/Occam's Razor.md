@@ -92,9 +92,13 @@ The razor has a cost here: parsimony can be **statistically inconsistent**, conv
 - **Information criteria.** With maximized likelihood $\hat L$, $k$ free parameters and $n$ observations:[^islr]
 $$\mathrm{AIC} = 2k - 2\ln \hat L, \qquad \mathrm{BIC} = k \ln n - 2\ln \hat L,$$
 smaller is better. BIC's penalty per parameter exceeds AIC's when $\ln n > 2$, that is $n \ge 8$. For Gaussian errors, $-2\ln \hat L = n \ln(\mathrm{RSS}/n)$ plus a constant shared by all models.
+  > [!tip] In plain words
+  > Both scores add a price per parameter to a measure of misfit, so an extra parameter must earn its place by improving the fit enough. AIC charges 2 per parameter; with 100 observations, BIC charges about 4.6.
 - **Evidence and Bayes factor.** For model $H$ with parameters $\theta$ and prior $p(\theta \mid H)$:
 $$P(D \mid H) = \int P(D \mid \theta, H)\, p(\theta \mid H)\, d\theta, \qquad B_{01} = \frac{P(D \mid H_0)}{P(D \mid H_1)}.$$
 MacKay approximates the evidence as the best-fit likelihood times an Occam factor, the ratio of the posterior to the prior width of $\theta$, always below 1 for a parameter that the data constrain.[^mackay]
+  > [!tip] In plain words
+  > Instead of judging a model on its best setting, average how well it predicts the data over all its possible settings, each weighted by how plausible it was beforehand. $B_{01}$ divides this average for one model by the same average for the other.
 - **Segregation example.** A heterozygous parent transmits allele A to $k$ of $n$ offspring. $H_0$: Mendelian, $p = 1/2$. $H_1$: unknown $p$ with a uniform prior. Then $P(k \mid H_0) = \binom{n}{k} 2^{-n}$ and, by the Beta integral, $P(k \mid H_1) = \int_0^1 \binom{n}{k} p^k (1-p)^{n-k}\, dp = \frac{1}{n+1}$, so $B_{01} = \binom{n}{k}\, 2^{-n} (n+1)$.
 
 ## Computational representation

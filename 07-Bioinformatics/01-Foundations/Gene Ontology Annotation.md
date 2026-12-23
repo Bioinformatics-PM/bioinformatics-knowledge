@@ -124,6 +124,8 @@ flowchart BT
 - An annotation is $a = (g, \rho, t, e, \text{ref})$: gene product $g$, relation $\rho$, term $t$, evidence code $e$. Split the file into positive annotations $A^+$ and negated ones $A^-$, after an evidence filter $E$ (keep $a$ if $e \in E$).
 - With $\mathrm{up}(t)$ the term and its ancestors through `is_a`/`part_of`, and $\mathrm{down}(t)$ the term and its descendants, the gene set of a term is
 $$G(u) = \{g : \exists (g, t) \in A^+,\ u \in \mathrm{up}(t)\} \;\setminus\; \{g : \exists (g, t) \in A^-,\ u \in \mathrm{down}(t)\}.$$
+  > [!tip] In plain words
+  > The genes of a term $u$ are those annotated to it or to a more specific term below it. From these, remove ($\setminus$) the genes explicitly declared "not" for $u$ or for a more general term above it.
 - **Nesting.** If $c$ is a child of $p$, then $\mathrm{up}(t) \ni c \Rightarrow \mathrm{up}(t) \ni p$, so the positive part grows from $c$ to $p$, and $\mathrm{down}(t) \ni p \Rightarrow \mathrm{down}(t) \ni c$, so the negative part shrinks. Hence $G(c) \subseteq G(p)$.
 - **Enrichment.** For a universe $U$ ($N = |U|$), a list $L \subseteq U$ ($n = |L|$) and a term $u$ with $K = |G(u) \cap U|$, the overlap $X = |G(u) \cap L|$ is $\mathrm{Hypergeometric}(N, K, n)$ under the null, and the enrichment p-value is $P(X \ge k)$ ([[Hypergeometric Distribution]]).[^rivals]
 

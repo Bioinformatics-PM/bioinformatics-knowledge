@@ -50,6 +50,9 @@ $$\Delta S = \int_{A}^{B} \frac{\delta Q_{\text{rev}}}{T},$$
 
 the heat absorbed along a **reversible** path from A to B, each increment divided by the absolute temperature at which it is absorbed.[^up46] Units: J K⁻¹, or J mol⁻¹ K⁻¹ per mole. The **second law** states that the entropy of the universe increases in every spontaneous process and is unchanged in a reversible one: $\Delta S_{\text{univ}} = \Delta S_{\text{sys}} + \Delta S_{\text{surr}} \geq 0$.[^up46][^chem16]
 
+> [!tip] In plain words
+> Go from A to B through tiny steps that could each be undone. At each step, divide the small heat received by the temperature at that moment, then add everything up (∫ is that sum). The same heat counts more in a cold system.
+
 ## Why it matters
 
 - **Spontaneity.** Whether a process can run by itself is decided by $\Delta S_{\text{univ}}$; at constant $T$ and $P$ this becomes $\Delta G < 0$ ([[Gibbs Free Energy]], [[Laws of Thermodynamics]]).
@@ -102,6 +105,9 @@ flowchart TD
 **Entropy of mixing.** Two ideal gases at the same $T$ and $P$ mixed by removing a partition: each gas expands isothermally from its own volume $V_i = x_i V$ to $V$, so
 
 $$\Delta S_{\text{mix}} = \sum_i n_i R\ln\frac{V}{V_i} = -nR\sum_i x_i\ln x_i > 0.$$
+
+> [!tip] In plain words
+> Each gas spreads from its own part of the space to the whole and gains entropy; Σ adds up these gains. A share $x_i$ is below 1, so its ln is negative, and the minus sign makes the total positive.
 
 Per mole of an equimolar binary mixture it is $R\ln 2 = 5.76$ J mol⁻¹ K⁻¹. The sum $-\sum_i x_i \ln x_i$ is the [[Shannon Entropy]] of the composition in nats: $\Delta S_{\text{mix}}/(nR\ln 2)$ is the same quantity in bits (code below). Ideal dilute solutions follow the same law, which is the origin of the $RT\ln c$ term in the [[Chemical Potential]].
 

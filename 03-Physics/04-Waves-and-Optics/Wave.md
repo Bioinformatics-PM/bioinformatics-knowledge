@@ -54,6 +54,9 @@ A harmonic wave travelling toward $+x$ has the **wave function**[^up16]
 
 $$y(x, t) = A \sin(kx - \omega t + \phi).$$
 
+> [!tip] In plain words
+> The height of the wave at place $x$ and time $t$; $A$ is the height of the crests. $kx$ repeats the pattern along space and $\omega t$ repeats it in time. The minus sign makes the crests advance toward $+x$, and $\phi$ shifts the whole pattern.
+
 | Quantity | Symbol (SI unit) | Meaning |
 |---|---|---|
 | Amplitude | $A$ (unit of the disturbance: m on a string, V/m for an electric field) | maximum displacement from equilibrium |
@@ -71,6 +74,9 @@ Where two waves overlap, the resulting disturbance is the algebraic sum of the i
 
 $$y_1 + y_2 = \underbrace{2A\cos\tfrac{\phi}{2}}_{\text{resultant amplitude}}\;\sin\!\left(kx - \omega t + \tfrac{\phi}{2}\right).$$
 
+> [!tip] In plain words
+> Two equal waves add up to a single wave whose height depends on the shift $\phi$. In step, the height doubles; half a turn apart, nothing is left. A third of a turn apart (120°), it equals the height of one wave alone.
+
 The sum is again a wave with the same $k$ and $\omega$. Its amplitude goes from $2A$ (**constructive**, $\phi = 0, 2\pi, \dots$) to $0$ (**destructive**, $\phi = \pi, 3\pi, \dots$). This is the root of [[Interference]] and [[Diffraction]].
 
 ![[wave-superposition-sines.svg]]
@@ -82,6 +88,9 @@ The sum is again a wave with the same $k$ and $\omega$. Its amplitude goes from 
 A wave that keeps its shape while moving at speed $v$ depends on $x$ and $t$ only through $u = x - vt$: $y = g(x - vt)$. The chain rule gives $\partial^2 y/\partial x^2 = g''(u)$ and $\partial^2 y/\partial t^2 = v^2 g''(u)$, hence the **linear wave equation**, shared by strings, sound and light:[^up16]
 
 $$\frac{\partial^2 y}{\partial x^2} = \frac{1}{v^2}\,\frac{\partial^2 y}{\partial t^2}.$$
+
+> [!tip] In plain words
+> On the left, how strongly the wave is curved in space at one instant. On the right, how fast its movement speeds up or slows down at one place, divided by $v^2$. The sharper the curve, the stronger this acceleration.
 
 It is linear: if $y_1$ and $y_2$ solve it, so does $y_1 + y_2$. Superposition is a property of the equation, valid as long as the medium responds linearly ([[Partial Derivative]]).
 
@@ -95,6 +104,9 @@ Write $A\sin(\theta + \phi) = \operatorname{Im}[A e^{i\phi} e^{i\theta}]$ ([[Com
 
 $$A_R^2 = \left|A_1 e^{i\phi_1} + A_2 e^{i\phi_2}\right|^2 = A_1^2 + A_2^2 + 2A_1A_2\cos(\phi_2 - \phi_1).$$
 
+> [!tip] In plain words
+> Draw each wave as an arrow: its length is the amplitude, its direction the phase. Put them end to end; the sum is the arrow from start to finish. With lengths 3 and 4, the square is 25 at a right angle, 49 when aligned.
+
 The last term, the **interference term**, makes the intensity $I \propto A_R^2$ differ from $I_1 + I_2$. With $A_1 = A_2 = A$ it gives back $A_R = 2A|\cos(\Delta\phi/2)|$. If the phase difference fluctuates randomly, $\cos$ averages to zero and intensities simply add: the waves are **incoherent**.
 
 ## Advanced (L3)
@@ -102,6 +114,9 @@ The last term, the **interference term**, makes the intensity $I \propto A_R^2$ 
 **Every wave is a superposition of sines.** A periodic signal of period $L$ is a sum of sines and cosines of wavelengths $L, L/2, L/3, \dots$ (a Fourier series). A square wave of amplitude 1 and period $2\pi$ is
 
 $$s(x) = \frac{4}{\pi}\sum_{n=0}^{\infty}\frac{\sin\big((2n+1)x\big)}{2n+1}.$$
+
+> [!tip] In plain words
+> Stack sines that repeat once, 3 times, 5 times and so on per period, with heights divided by 1, 3, 5 and so on (Σ, an endless sum). Each new sine makes the edges steeper, and the total approaches a square wave switching between $1$ and $-1$.
 
 Superposition run backwards is analysis: a sampled signal is split into frequency components by the [[Fast Fourier Transform]], and a far-field diffraction pattern is such a decomposition of the object that scattered the light ([[Diffraction#Advanced (L3)]]). Near a jump, partial sums overshoot by about 9 % of the jump, however many terms are kept (Exercise 5): sharp edges need many components, the reason why an optical system that passes only low spatial frequencies blurs edges ([[Diffraction Limit]]).
 

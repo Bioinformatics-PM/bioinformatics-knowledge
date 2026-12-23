@@ -95,6 +95,9 @@ Technical replication reveals technical variation; biological inference requires
 
 $$t^* = \sqrt{\frac{c_B\,\sigma_T^2}{c_T\,\sigma_B^2}}.$$
 
+> [!tip] In plain words
+> The best number of repeats grows with the price of a unit and with the noise of the assay. The square root slows it down: a unit four times more expensive justifies only twice as many measurements.
+
 Technical replicates pay off when the assay is noisy ($\sigma_T \gg \sigma_B$) and units are expensive ($c_B \gg c_T$): an animal at 100 times the cost of a qPCR well, with $\sigma_T = \sigma_B$, gives $t^* = 10$. When biology dominates, $t^* \approx 1$. Near $t^*$ the variance is flat, so rounding $t$ matters little; adding units matters a lot (Worked example).
 
 **Counts: collapse, do not replicate.** The sum of independent Poisson counts is Poisson with the summed mean, so the lanes of one library summed are statistically one library sequenced deeper. Count-based tools expect one column per biological sample; lane columns would enter the model as if they were samples, with a variance (Poisson) much smaller than the biological one ([[Overdispersion]]).

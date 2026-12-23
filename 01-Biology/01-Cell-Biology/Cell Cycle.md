@@ -138,14 +138,20 @@ Yeast *cdc* (cell-division-cycle) mutants arrest at a specific stage when grown 
 - **Age distribution.** Let $a \in [0, T)$ be the time since a cell's birth. Cells of age $a$ at time $t$ were born at time $t - a$, when the birth rate was proportional to $N(t - a) \propto 2^{-a/T}$. Normalizing over $[0, T)$, the age density is
 $$n(a) = \frac{2 \ln 2}{T}\, 2^{-a/T}, \qquad 0 \le a < T,$$
 with $n(0) = 2\, n(T)$: each dividing cell yields two newborns.
+  > [!tip] In plain words
+  > A growing population always holds more newborn cells than cells about to divide, and this curve says how many more. It falls smoothly as the age $a$ increases. The fraction in front makes the total area 1.
 - **Phase fractions.** A phase occupying ages $[a_1, a_2)$ holds the fraction
 $$F = \int_{a_1}^{a_2} n(a)\, da = 2^{1 - a_1/T} - 2^{1 - a_2/T},$$
 larger than its time share $(a_2 - a_1)/T$ for early phases and smaller for late ones.
+  > [!tip] In plain words
+  > The sign ∫ adds up the age density from the start to the end of the phase, which gives the share of all cells now in that phase. A phase covering the first half of the cycle holds about 59 % of the cells, not 50 %.
 - **Inverting.** The fraction of cells younger than $a$ is $F(a) = 2 - 2^{1 - a/T}$, so phase boundaries follow from measured cumulative fractions: $a = T\,\big(1 - \log_2(2 - F(a))\big)$. For M, the last phase, $F_M = 2^{T_M/T} - 1$, i.e. $T_M = T \log_2(1 + F_M)$.
 - **Variable cycle times.** If cycle times vary, with growth rate $\lambda$ and $P(\text{cycle} > a)$ the probability that a cell has not yet divided at age $a$, the age density becomes proportional to $e^{-\lambda a}\, P(\text{cycle} > a)$: still decreasing, so young cells stay overrepresented.
 - **Periodicity score.** For a gene measured at times $t_1, \dots, t_m$ with values centered as $x_i$, project on a sinusoid of period $T$: $A = \sum_i x_i \cos(2\pi t_i/T)$ and $B = \sum_i x_i \sin(2\pi t_i/T)$. With samples evenly spread over whole periods, the sine and cosine vectors are orthogonal with squared norm $m/2$, so the fraction of variance explained by the best-fitting sinusoid is
 $$\rho = \frac{2\,(A^2 + B^2)}{m \sum_i x_i^2} \in [0, 1],$$
 and its peak time is $t^* = \frac{T}{2\pi} \operatorname{atan2}(B, A) \bmod T$. This is a toy score in the spirit of Fourier analysis, not the criterion of Spellman and colleagues.
+  > [!tip] In plain words
+  > $A$ and $B$ measure how well the data follow a cosine and a sine of period $T$. Squared and added, they give the strength of the rhythm, whatever its peak time. The ratio is a share: 1 is a perfect wave, 0 no such wave.
 
 ## Computational representation
 

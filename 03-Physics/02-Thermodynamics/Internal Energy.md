@@ -86,6 +86,9 @@ flowchart LR
 
 $$dU = T\,dS - P\,dV.$$
 
+> [!tip] In plain words
+> Two ways to change the energy of the system. Heat brings in temperature times the entropy gained. Expanding costs pressure times the volume gained, hence the minus sign: the system pays to push its surroundings.
+
 $U$ is therefore naturally a function of $S$ and $V$, with $T = (\partial U/\partial S)_V$ and $P = -(\partial U/\partial V)_S$. Although derived along a reversible path, the relation links state functions only, so it holds for any change between equilibrium states. Subtracting $TS$ (a Legendre transform) gives $F = U - TS$, whose natural variables $T$ and $V$ are the ones a laboratory controls ([[Helmholtz Free Energy]]).
 
 **$U$ versus $H$.** At constant pressure, $\Delta H = \Delta U + P\Delta V$. For condensed phases $P\Delta V$ is tiny, so biochemistry rarely distinguishes the two; for reactions that make or consume gas it matters ([[Enthalpy]]). A bomb calorimeter burns a sample at constant volume, so the heat it measures is $\Delta U$; a coffee-cup or titration calorimeter works at constant pressure and measures $\Delta H$ ([[Calorimetry]]).[^chem5]

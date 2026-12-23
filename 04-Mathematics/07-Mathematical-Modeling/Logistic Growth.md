@@ -57,6 +57,9 @@ $$\frac{dN}{dt} = rN\left(1 - \frac{N}{K}\right),$$
 
 where $N(t)$ is the population size, $r > 0$ the **intrinsic growth rate** (the per-capita rate when $N$ is small) and $K > 0$ the **carrying capacity**, the size at which the per-capita rate falls to zero. It was proposed by Verhulst in 1838 as the simplest correction of [[Exponential Growth]] for limited resources.[^murray] Its solution is a sigmoid that rises from near-exponential growth to a plateau at $K$.[^murray][^strogatz]
 
+> [!tip] In plain words
+> The growth is the exponential pace times the fraction of room left. With room for 1000, a population of 100 keeps 90 % of that pace, one of 900 only 10 %, and one of 1000 stops growing. Above 1000, the population shrinks.
+
 ## Why it matters
 
 - **Whole growth curves.** A plate reader returns optical density every few minutes for hours; fitting the logistic, or its relatives, to the whole curve gives a growth rate, a plateau (yield) and a maximal slope in one step, where [[Bacterial Growth]] fits only the exponential window. Reparametrized sigmoid models put the maximal growth rate and the lag time directly into the fit.[^zwietering]
@@ -85,6 +88,11 @@ $$\int \frac{dN}{N(1 - N/K)} = \int \left(\frac{1}{N} + \frac{1}{K - N}\right) d
 and with $N(0) = N_0$:
 
 $$N(t) = \frac{K}{1 + \dfrac{K - N_0}{N_0}\, e^{-rt}}.$$
+
+> [!tip] In plain words
+> The awkward fraction splits into two easy ones, each giving a logarithm. The result says that the log of "population over room left" climbs in a straight line with time, with slope $r$.
+>
+> At time 0 the exponential is 1 and the result is $N_0$; later it fades, and $N$ tends to $K$. Starting from 100 with room for 1000 and $r = 1$ per hour, the population is about 451 after 2 hours.
 
 Its features follow directly:
 
@@ -123,6 +131,9 @@ $$\frac{dN}{dt} \approx \frac{\mu_{\max}}{K_s Y}(N_{\max} - N)\,N = rN\left(1 - 
 
 logistic growth, with the carrying capacity set by the initial nutrient (Exercise 6). When $S_0 \gg K_s$, growth instead stays near-exponential until the nutrient runs out and stops abruptly, which the logistic does not capture. Adding a time delay to density dependence, or making generations discrete, can turn the monotone approach into oscillations ([[Discrete-Time Model]]).[^murray]
 
+> [!tip] In plain words
+> The nutrient left in the flask shrinks in step with the growth of the population. If the cells grow in proportion to the nutrient left, their speed is proportional to cells times remaining room: exactly the logistic equation.
+
 ## Mathematical representation
 
 - **ODE**: $\dot N = rN(1 - N/K)$; per-capita rate $r(1 - N/K)$; fixed points $0$ (unstable) and $K$ (stable).
@@ -133,6 +144,10 @@ logistic growth, with the carrying capacity set by the initial nutrient (Exercis
 $$N(t) = \frac{K}{1 + \exp\!\left[\dfrac{4\mu_m}{K}(\lambda - t) + 2\right]},$$
 
 the logistic written with maximal slope and lag as parameters (applied to the logarithm of counts, $\mu_m$ becomes a maximum specific growth rate).[^zwietering]
+
+> [!tip] In plain words
+> The same S-shaped curve, set by two quantities readable on a plot: $\mu_m$, its steepest slope, and $\lambda$, the time where the line along that steepest part meets zero. At $t = \lambda$, the population is about 12 % of $K$.
+
 - **Gompertz**: $\dot N = rN\ln(K/N)$, $N(t) = K\exp[\ln(N_0/K)e^{-rt}]$, inflection at $K/e$, maximal rate $rK/e$.
 - **Generalized logistic**: $\dot V = aV[1 - (V/K)^{\nu}]$; since $[1 - (V/K)^{\nu}]/\nu \to \ln(K/V)$ as $\nu \to 0$, it tends to Gompertz with rate $a\nu$.
 

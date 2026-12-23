@@ -63,8 +63,14 @@ Let $F(i, j)$ be the best score of an alignment of the prefixes $s_1 \dots s_i$ 
 **Base cases.** A prefix aligned with the empty string can only face gaps:
 $$F(0, 0) = 0, \qquad F(i, 0) = -i d, \qquad F(0, j) = -j d.$$
 
+> [!tip] In plain words
+> Each letter that faces a gap costs $d$, so the borders of the table go down in regular steps. With $d = 2$: $0, -2, -4, -6$, and so on. All the other cells are computed from these.
+
 **Recurrence**, for $1 \le i \le n$ and $1 \le j \le m$:
 $$F(i, j) = \max\begin{cases} F(i-1, j-1) + \sigma(s_i, t_j) & \text{pair } (s_i, t_j)\\ F(i-1, j) - d & s_i \text{ against a gap}\\ F(i, j-1) - d & t_j \text{ against a gap}\end{cases}$$
+
+> [!tip] In plain words
+> The best alignment ends in one of three ways: two letters face each other, or one of them faces a gap. Add the score of that last column to the best score already found for what comes before, and keep the highest total.
 
 The optimal global score is $F(n, m)$.[^durbin]
 

@@ -121,6 +121,9 @@ $$S(j, r) = w_j + \max\Bigl(B_j(r),\; \max_{i:\, e_i + d_{\min} \le s_j} S\bigl(
 
 where $B_j(r) = 0$ if $\ell_j \equiv r \pmod 3$ (start a new chain at $x_j$) and $-\infty$ otherwise, and $d_{\min}$ is the minimum intron length; the answer is $\max_j S(j, 0)$. Time $O(m^2)$, or $O(m \log m)$ with sorted prefix maxima.
 
+> [!tip] In plain words
+> The best chain that ends with exon $x_j$ is worth its own weight plus the best chain that can come before it, if any. The remainder $r$ keeps track of the total length by threes: at the end, only whole numbers of codons are accepted.
+
 **Comparing a prediction with a reference.** With $P$ and $R$ the sets of predicted and reference coding bases, base-level sensitivity is $\mathrm{SN} = |P \cap R| / |R|$ and specificity, in the gene-finding sense (a precision), is $\mathrm{SP} = |P \cap R| / |P|$. A simple disagreement score between 0 (identical) and 1 (disjoint) is $D = 1 - (\mathrm{SN} + \mathrm{SP})/2$, the kind of measure that AED generalizes to transcripts and isoforms.[^eilbeck]
 
 ## Computational representation

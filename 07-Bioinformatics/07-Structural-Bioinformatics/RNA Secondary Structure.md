@@ -111,6 +111,8 @@ On top of the definitions of [[RNA#Mathematical representation]] (structure $S$ 
 - **Base-pair distance**: $d_{BP}(S, T) = \lvert S \,\triangle\, T \rvert = \lvert S \setminus T \rvert + \lvert T \setminus S \rvert$, a metric on structures of one sequence.
 - **Counting** nested structures on $n$ positions with minimal hairpin $m$: either position $n$ is unpaired, or it pairs with some $k \le n - m - 1$, which splits the rest into $[1, k-1]$ and $[k+1, n-1]$:
 $$C(n) = C(n-1) + \sum_{k=1}^{n-m-1} C(k-1)\, C(n-k-1), \qquad C(0) = 1.$$
+  > [!tip] In plain words
+  > If the last position is unpaired, count the structures of the rest. If it pairs with $k$, the pair separates two parts that fold independently: multiply their counts, and add up over $k$. With $m = 3$, 5 positions allow 2 structures: open, or the pair 1-5.
 
 ## Computational representation
 
