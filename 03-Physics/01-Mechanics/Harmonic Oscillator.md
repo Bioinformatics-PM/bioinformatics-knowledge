@@ -64,9 +64,15 @@ A **harmonic oscillator** is a mass $m$ subject to a linear restoring force $F =
 
 $$\ddot x = -k\left(\frac{1}{m_1} + \frac{1}{m_2}\right)x \quad\Rightarrow\quad \mu\ddot x = -kx, \qquad \mu = \frac{m_1 m_2}{m_1 + m_2}.$$
 
+> [!tip] In plain words
+> $\ddot x$ is the acceleration of the stretch. The two atoms together behave like a single mass $\mu$ on the spring, always smaller than the lighter atom. With masses 1 and 12, $\mu$ is 12/13, about 0.92: the light atom does most of the moving.
+
 The bond is one oscillator with the **reduced mass** $\mu$. Spectroscopists quote the wavenumber $\tilde\nu = 1/\lambda = f/c$, in cm⁻¹, so
 
 $$\tilde\nu = \frac{1}{2\pi c}\sqrt{\frac{k}{\mu}}, \qquad k = \mu\,(2\pi c\,\tilde\nu)^2.$$
+
+> [!tip] In plain words
+> A stiff bond vibrates fast, a heavy pair slowly. The square root softens both effects: a bond four times stiffer gives a wavenumber only twice as large. The second version works backward, from the measured wavenumber to the stiffness of the bond.
 
 A light partner gives a high frequency: alkane C–H stretches lie at 2850 to 2960 cm⁻¹, C=O near 1700 cm⁻¹ although the C=O bond is stiffer (computed below).
 
@@ -75,6 +81,9 @@ A light partner gives a high frequency: alkane C–H stretches lie at 2850 to 29
 **Damping.** With $F = -kx - b\dot x$, divide by $m$ and set $\gamma = b/2m$ (s⁻¹):
 
 $$\ddot x + 2\gamma\dot x + \omega_0^2 x = 0.$$
+
+> [!tip] In plain words
+> $\dot x$ is the velocity and $\ddot x$ the acceleration. At every moment three terms balance to zero: the acceleration, a friction term that grows with velocity, and a spring term that grows with displacement. $\gamma$ sets the friction, $\omega_0$ the rhythm without it.
 
 Trying $x = e^{rt}$ gives the characteristic equation $r^2 + 2\gamma r + \omega_0^2 = 0$, so $r = -\gamma \pm \sqrt{\gamma^2 - \omega_0^2}$ ([[Complex Number]] roots when $\gamma < \omega_0$).[^1803] Three regimes:[^up155]
 
@@ -95,6 +104,9 @@ Trying $x = e^{rt}$ gives the characteristic equation $r^2 + 2\gamma r + \omega_
 **Normal modes.** Near a minimum of $U(\mathbf r_1, \dots, \mathbf r_N)$, write the $3N$ displacements as a vector $\mathbf x$, the masses as a diagonal matrix $\mathbf M$ and the [[Hessian Matrix]] of $U$ as $\mathbf K$. Newton's law becomes $\mathbf M\ddot{\mathbf x} = -\mathbf K\mathbf x$. Trying $\mathbf x = \mathbf a\cos(\omega t)$:
 
 $$\mathbf K\mathbf a = \omega^2\,\mathbf M\mathbf a \quad\Leftrightarrow\quad \left(\mathbf M^{-1/2}\mathbf K\mathbf M^{-1/2}\right)\mathbf b = \omega^2\,\mathbf b, \qquad \mathbf b = \mathbf M^{1/2}\mathbf a.$$
+
+> [!tip] In plain words
+> Look for patterns $\mathbf a$ in which every atom swings at the same rhythm $\omega$. Scaling each displacement by the square root of its mass gives a standard problem: find the directions that a matrix stretches without turning. Each stretch factor is an $\omega^2$.
 
 The mass-weighted Hessian is symmetric, so its eigenvectors are orthogonal and its eigenvalues $\omega_i^2$ real ([[Eigenvalues and Eigenvectors]]). Each eigenvector is a **normal mode**: all atoms move at one frequency with fixed relative amplitudes, and any small motion is a superposition of modes. For a free molecule in 3D, six eigenvalues are zero: rigid translations and rotations cost no energy. Normal mode analysis of a protein applies this to the force-field Hessian at a minimum; the lowest-frequency modes are its softest directions, and the analysis is only valid for small amplitudes around that minimum, without the friction of the solvent. Exercise 4 works the two-mass case.
 

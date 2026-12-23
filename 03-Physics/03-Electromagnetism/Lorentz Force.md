@@ -42,6 +42,9 @@ The **Lorentz force** on a charge $q$ moving with velocity $\vec v$ through an e
 
 $$\vec F = q\left(\vec E + \vec v \times \vec B\right).$$
 
+> [!tip] In plain words
+> Two pushes added together. The electric one acts along the field, moving or not. The magnetic one needs motion and acts sideways, perpendicular to both the velocity and the field (that is the ×), so it turns the charge without speeding it up.
+
 Its magnetic part, $q\,\vec v \times \vec B$, has magnitude $qvB\sin\theta$ ($\theta$ the angle between $\vec v$ and $\vec B$) and is perpendicular to both. Some textbooks reserve the name for the magnetic part alone.[^up11]
 
 ## Why it matters
@@ -60,6 +63,9 @@ Its magnetic part, $q\,\vec v \times \vec B$, has magnitude $qvB\sin\theta$ ($\t
 
 $$qvB = \frac{mv^2}{r} \quad\Longrightarrow\quad r = \frac{mv}{qB}, \qquad T = \frac{2\pi r}{v} = \frac{2\pi m}{qB}, \qquad f = \frac{1}{T} = \frac{qB}{2\pi m}.$$
 
+> [!tip] In plain words
+> The magnetic force supplies exactly the pull that a circular path requires. A heavier or faster ion makes a wider circle; a stronger field or a larger charge makes a tighter one. In the time $T$ of one turn, the speed cancels out.
+
 The **cyclotron frequency** $f$ does not depend on the speed: a faster ion runs a proportionally larger circle in the same time. If $\vec v$ has a component along $\vec B$, that component is unaffected and the path is a helix.[^up11]
 
 ![[ion-circular-motion-magnetic-sector.svg]]
@@ -69,6 +75,9 @@ The **cyclotron frequency** $f$ does not depend on the speed: a faster ion runs 
 **Accelerate, then bend: the magnetic sector.** An ion of mass $m$ and charge $q$ starting at rest and accelerated through a potential difference $V$ gains $qV = \frac12 mv^2$ ([[Electric Potential]]), so $v = \sqrt{2qV/m}$. In the field,
 
 $$r = \frac{mv}{qB} = \frac{1}{B}\sqrt{\frac{2Vm}{q}} \quad\Longleftrightarrow\quad \frac{m}{q} = \frac{B^2 r^2}{2V}.$$
+
+> [!tip] In plain words
+> For the same charge, heavier ions leave the acceleration slower but are harder to bend, and they draw wider circles. Four times the mass gives twice the radius. Read backward, a measured radius gives $m/q$.
 
 Measuring where the ion lands (at $2r$ from the entrance) gives $m/q$; this is the mass spectrometer of physics textbooks.[^up11] Because $r \propto \sqrt{m/q}$, two ions of nearby mass land close together: resolving them needs a narrow beam and a stable field.
 
@@ -83,6 +92,9 @@ Measuring where the ion lands (at $2r$ from the entrance) gives $m/q$; this is t
 ## Mathematical representation
 
 $$\vec F = q(\vec E + \vec v \times \vec B), \qquad r = \frac{mv_\perp}{|q|B}, \qquad f_c = \frac{|q|B}{2\pi m}, \qquad \frac{m}{z} = \frac{e\,B^2 r^2}{2\,V\,m_u}$$
+
+> [!tip] In plain words
+> $v_\perp$ is the part of the velocity at right angles to the field, the only part that gets bent. The last form gives the mass per elementary charge, in atomic mass units: $r$ is squared, so twice the radius means four times the $m/z$.
 
 $\vec F$: force (N); $q = ze$: charge (C), $z$ the charge number; $\vec v$: velocity (m/s) and $v_\perp$ its component perpendicular to $\vec B$; $\vec E$: electric field (V/m); $\vec B$: magnetic field (T); $m$: mass (kg); $r$: radius (m); $f_c$: cyclotron frequency (Hz); $V$: accelerating voltage (V); $m/z$: in Da per elementary charge; $m_u$: atomic mass constant (kg). **Units.** $mv/(qB)$: (kg·m/s)/(C·T) with $1\ \text{T} = 1\ \text{kg}\,\text{C}^{-1}\,\text{s}^{-1}$ gives metres; $qB/m$ gives s⁻¹.
 

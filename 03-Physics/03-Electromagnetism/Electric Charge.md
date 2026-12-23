@@ -76,6 +76,9 @@ sources:
 $$F = N_A\, e = 96\,485.332\,12\ldots\ \text{C mol}^{-1},$$
 exact because the Avogadro constant $N_A$ and $e$ are both exact.[^nist] For $n$ moles of ions of charge number $z$, the charge is $Q = z\,n\,F$.
 
+> [!tip] In plain words
+> Multiply the elementary charge by the number of particles in a mole. The result converts moles of ions into coulombs of charge: 2 mol of ions carrying one charge each amount to about 193,000 C.
+
 ```mermaid
 flowchart LR
     N["N charges"] -- "× e" --> Q["Q (coulombs)"]

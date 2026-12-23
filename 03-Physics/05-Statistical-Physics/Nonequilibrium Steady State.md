@@ -85,6 +85,9 @@ Each elementary step still obeys the local form of detailed balance, $k_{ij}/k_{
 
 $$\frac{k_{01}\,k_{12}\,k_{20}}{k_{10}\,k_{21}\,k_{02}} = e^{\Delta\mu/k_BT} \equiv e^{A}.$$
 
+> [!tip] In plain words
+> Multiply the rates around the cycle in one direction, and divide by the rates in the other. If the fuel gives no free energy, the ratio is 1 and neither direction wins; the more it gives, the more the forward direction is favored.
+
 $A$ is the **cycle affinity**. If $A = 0$ (ATP at equilibrium with ADP and Pi) the cycle balances and the system is at equilibrium. If $A > 0$, no distribution can balance every edge: at steady state the same net flux $J$ runs through each edge, and the cycle turns $J$ times per second, forward on average (Computational representation). In a cell $A = 57/2.58 \approx 22$ (37 °C), and the ratio of forward to backward cycles, $e^{A}$, is about $4 \times 10^9$: such a cycle is, in practice, irreversible.
 
 ### What breaking detailed balance looks like
@@ -101,6 +104,9 @@ $$\sigma = \frac{J\,\Delta\mu}{T} = k_B\,J\,A \;\geq 0,$$
 
 zero only at equilibrium. A NESS is not free: it exists only as long as the fuel supply lasts.
 
+> [!tip] In plain words
+> Each turn of the cycle releases $\Delta\mu$ as heat, and $J$ turns happen per second. Multiply the two and divide by the temperature: this is the entropy produced per second. It is never negative, since the cycle turns in the direction that spends the fuel.
+
 ### Bio: motors, pumps and metabolism
 
 - **Motors.** Kinesin couples one ATP to one 8 nm step at low load[^schnitzer] and keeps stepping against loads up to 5 to 6 pN;[^svoboda] its efficiency is computed in the Worked example.
@@ -115,9 +121,15 @@ A synthetic machine must pick the right substrate R over a wrong one W that bind
 
 $$E + S \;\underset{k_{\text{off}}}{\overset{k_{\text{on}}}{\rightleftharpoons}}\; ES \;\xrightarrow{\;m\;(\text{driven, e.g. GTP or ATP hydrolysis})\;}\; ES^* \;\xrightarrow{\;w\;}\; E + P, \qquad ES^* \xrightarrow{\;\ell\;} E + S.$$
 
+> [!tip] In plain words
+> Read it as a path with two exits: the substrate binds, and may leave; fuel then pushes it, one way only, into a second waiting state, where it leaves again or becomes product. A wrong substrate thus has two chances to fall off.
+
 The driven step is irreversible and does not discriminate; from $ES^*$, a substrate can still fall off (rate $\ell$) before incorporation. If both dissociation steps discriminate by the same factor ($k_{\text{off}}^W = k_{\text{off}}^R/f_0$, $\ell^W = \ell^R/f_0$) and both forward steps are slow ($m \ll k_{\text{off}}$, $w \ll \ell$), the probability that a binding event ends as product is $\frac{m}{m + k_{\text{off}}}\cdot\frac{w}{w + \ell}$, and the error becomes
 
 $$\frac{\text{wrong products}}{\text{right products}} \approx \frac{k_{\text{off}}^R}{k_{\text{off}}^W}\cdot\frac{\ell^R}{\ell^W} = f_0^2.$$
+
+> [!tip] In plain words
+> The wrong substrate falls off more easily at the first checkpoint, and again at the second, so the two error ratios multiply. If each checkpoint alone lets through 1 wrong for 100 right, both together let through 1 for 10,000.
 
 The same discrimination is used twice. The price: many correct substrates are also discarded after activation, each discard costing one fuel molecule ($\ell/w$ per correct product, Exercise 5). At equilibrium (the driven step made reversible) the second check would be undone, and the error would return to $f_0$: accuracy below the equilibrium limit requires dissipation.
 

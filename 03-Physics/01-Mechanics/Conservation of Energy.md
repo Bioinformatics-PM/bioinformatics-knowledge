@@ -52,6 +52,9 @@ The **mechanical energy** of a system is $E = K + U$, kinetic plus potential. If
 
 $$\Delta K + \Delta U = W_{nc}.$$
 
+> [!tip] In plain words
+> Δ means "change in". Add the change in motion energy $K$ and the change in stored energy $U$: the total moves only by the work of the other forces, such as friction. If friction does $-5$ J of work, the sum drops by 5 J.
+
 With $W_{nc} = 0$: $K_i + U_i = K_f + U_f$.
 
 **Example.** A body falling from rest through a height $h$, without air resistance: $0 + mgh = \tfrac{1}{2} m v^2 + 0$, so $v = \sqrt{2gh}$, independent of the mass.
@@ -73,9 +76,15 @@ flowchart LR
 
 $$\Delta K + \Delta U + \Delta E_{th} = 0, \qquad \Delta E_{th} = -W_{nc} \ge 0.$$
 
+> [!tip] In plain words
+> Read it as a bank statement with three accounts: motion energy, stored energy and thermal energy. Transfers happen, but the total never changes. If friction takes 5 J from the first two, the third gains 5 J.
+
 **Rate form.** Differentiating $E = \tfrac12 m v^2 + U(x)$ along a trajectory and using $ma = F_c + F_{nc}$ with $F_c = -U'(x)$:
 
 $$\frac{dE}{dt} = mva + U'(x)\,v = v\,(ma - F_c) = F_{nc}\,v.$$
+
+> [!tip] In plain words
+> $dE/dt$ is how fast the energy changes. The part of the force already counted in $U$ cancels, so only forces like friction remain: multiply that force by the velocity. When the two point in opposite directions, the result is negative and energy drains away.
 
 For linear drag $F_{nc} = -bv$ (b in kg/s), $dE/dt = -bv^2 \le 0$: the dissipated power is $bv^2$ watts. A force perpendicular to the velocity does no work and leaves $E$ unchanged.
 
@@ -88,6 +97,9 @@ For linear drag $F_{nc} = -bv$ (b in kg/s), $dE/dt = -bv^2 \le 0$: the dissipate
 $$x'^2 + v'^2 = (x^2 + v^2)(1 + \Delta t^2):$$
 
 the energy is multiplied by $1 + \Delta t^2$ at every step and grows without bound. Updating the velocity first (semi-implicit, or symplectic, Euler) or using velocity Verlet keeps the energy error bounded: it oscillates instead of drifting. The code measures all three. Two practical rules follow: monitor the relative energy error of any long simulation without a thermostat, and halve the step to check that the error falls as expected (by 4 for a second-order method, Exercise 3). Energy conservation is necessary, not sufficient: a trajectory can conserve energy and still be out of phase with the true one.
+
+> [!tip] In plain words
+> $x^2 + v^2$ is twice the energy, and a prime marks the value after one step. With a time step of 0.1, each step multiplies the energy by 1.01. It looks tiny, but after 100 steps the energy is 2.7 times its true value.
 
 ## Mathematical representation
 

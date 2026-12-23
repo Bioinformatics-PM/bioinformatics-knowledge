@@ -82,6 +82,9 @@ $$k_B T = 4.116 \times 10^{-21}\ \text{J} = 4.116\ \text{pN·nm}, \qquad N_A k_B
 
 with 1 cal = 4.184 J.[^chem] Dividing an energy by $k_B T$ gives a pure number: how many "thermal kicks" it is worth ([[Temperature]]).
 
+> [!tip] In plain words
+> The same thermal energy at 25 °C, counted two ways: for one molecule on the left, for a whole mole of molecules on the right. A pN·nm is the work of a force of one piconewton over one nanometer, a handy size for molecules.
+
 ![[energy-scale-kbt-benchmarks.svg]]
 
 ## Deeper (L2)
@@ -104,6 +107,9 @@ Write the dimension of $Q$ as $[Q] = \text{L}^{a_1}\text{M}^{a_2}\text{T}^{a_3}\
 $$d(AB) = d(A) + d(B), \qquad d(A/B) = d(A) - d(B), \qquad d(A^k) = k\,d(A),$$
 
 and $A + B$ or $A = B$ is meaningful only if $d(A) = d(B)$. A derivative divides dimensions: $d\!\left(\frac{dx}{dt}\right) = d(x) - d(t)$ ([[Derivative]]); an integral multiplies them. Arguments of $\exp$, $\ln$, $\sin$ must have $d = 0$, by the series argument above.
+
+> [!tip] In plain words
+> Each quantity carries a list of exponents, one per base unit. Multiplying two quantities adds their lists, dividing subtracts them, a power multiplies the list. For a speed, length counts $1$ and time counts $-1$, because meters are divided by seconds.
 
 **Dimensionless groups.** Put the vectors of $n$ quantities $Q_1, \dots, Q_n$ as columns of a $7 \times n$ matrix $D$. A product $\prod_i Q_i^{k_i}$ is dimensionless exactly when $Dk = 0$, so the independent dimensionless groups form a basis of the null space of $D$, of dimension $n - \operatorname{rank}(D)$ by the rank-nullity theorem ([[Linear Algebra]]).
 

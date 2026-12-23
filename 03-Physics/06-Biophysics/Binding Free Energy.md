@@ -59,6 +59,9 @@ $$\Delta G^\circ_\text{bind} = RT\ln\frac{K_d}{c^\circ} = \Delta H^\circ_\text{b
 
 with $K_d$ the dissociation constant, $c^\circ = 1$ M the standard concentration, $R$ the gas constant and $T$ the temperature.[^nist] The relation to $K_d$, and the rule that each tenfold change of affinity is worth $RT\ln 10 = 5.71$ kJ/mol (1.36 kcal/mol) at 25 °C, are developed in [[Ligand Binding]] and [[Chemical Equilibrium]]. This note is about what lies inside that number: its enthalpy and entropy, its dependence on conventions, and how it is computed. Drug discovery and docking usually report it in kcal/mol, with 1 kcal = 4.184 kJ.[^chem5]
 
+> [!tip] In plain words
+> Tight binding means a small $K_d$, hence a very negative $\Delta G^\circ$. The same number splits into a heat part, $\Delta H^\circ$, and a disorder part, $-T\Delta S^\circ$: two ligands can bind equally well for different reasons.
+
 ## Why it matters
 
 - **The target of compound optimization.** From hit to lead to optimized lead, medicinal chemistry improves affinity step by step ([[Drug Discovery]]);[^hughes] each step is a $\Delta\Delta G$, and the rule of 1.36 kcal/mol per log unit converts it to fold changes in $K_d$.
@@ -100,6 +103,9 @@ The lattice model of ligand-receptor binding ([[Boltzmann Distribution#Core (L1)
 
 $$\Delta G^\circ_\text{bind} = N_A\Delta\varepsilon + RT\ln\frac{c_0}{c^\circ}.$$
 
+> [!tip] In plain words
+> The first term is how well the ligand sticks to the site. The second is the price of pinning it there: the smaller the volume of the site, the larger $c_0$, and the higher the price.
+
 The first term is the binding energy proper; the second is the **translational entropy** the ligand loses by being confined to one site instead of a volume $1/c^\circ$. With $v = 1$ nm³ (illustrative), $c_0 = 1.66$ M and the second term is only +0.30 kcal/mol, but it is the term that makes $K_d$ depend on how the solution is counted. In the full statistical treatment, $K_a$ is a ratio of configurational integrals of complex and free partners ([[Partition Function]]), and the standard concentration enters through the volume in which the free ligand moves.
 
 ### Thermodynamic cycles and $\Delta\Delta G$
@@ -116,6 +122,9 @@ flowchart LR
 
 $$\Delta\Delta G_\text{bind} = \Delta G_\text{bind}(B) - \Delta G_\text{bind}(A) = \Delta G_\text{mut}^\text{complex} - \Delta G_\text{mut}^\text{solvent}.$$
 
+> [!tip] In plain words
+> A change in free energy depends only on the start and the end, not on the path. So the difference between two bindings can be reached by another route: turn A into B inside the complex, turn A into B in water, and subtract.
+
 The vertical legs are physical binding events, slow to simulate; the horizontal legs turn A into B in the computer ("alchemically"), once in water and once in the site. The same cycle relates a protein mutation's effect on binding to its effect on the free and bound protein.
 
 ### Why a docking score is not $\Delta G$
@@ -131,6 +140,9 @@ Alchemical legs are computed by **free-energy perturbation** (Zwanzig): for two 
 $$\Delta G_{A\to B} = -k_BT\ln\left\langle e^{-(U_B - U_A)/k_BT}\right\rangle_A,$$
 
 an average over configurations sampled in state A. The exponential average is dominated by rare configurations where $U_B - U_A$ is low. If $\Delta U$ is Gaussian with mean $\mu$ and standard deviation $s$ (in $k_BT$), the exact answer is $\mu - s^2/2$ (Exercise 6); with $\mu = s = 2\ k_BT$, 100 samples give +0.96 $k_BT$ instead of 0, and it takes about $10^4$ to converge (code below). Practical calculations therefore split A → B into many small steps with overlapping distributions and run the cycle above for relative binding free energies between close analogues,[^frenkel] exactly the comparisons made during lead optimization ([[Drug Discovery]]).
+
+> [!tip] In plain words
+> Run the simulation in state A. For each snapshot, ask what the energy would be in state B, turn the difference into a weight, and average the weights. The logarithm of the average, times $-k_BT$, is the free energy of the change.
 
 ### Absolute versus relative
 

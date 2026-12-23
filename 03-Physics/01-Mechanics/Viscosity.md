@@ -45,6 +45,9 @@ $$F = \eta\,\frac{vA}{L},$$
 
 which defines the **viscosity** $\eta$ of the fluid (also called dynamic viscosity), in pascal-seconds, Pa·s.[^up147] An object moving through a fluid shears the fluid around it and feels a **drag force** opposing its velocity. For small, slow objects the drag is proportional to the speed, $\vec F_\text{drag} = -\gamma \vec v$, with a **friction coefficient** $\gamma$ in kg/s; for large, fast objects it grows as $v^2$.[^up64]
 
+> [!tip] In plain words
+> The force needed to keep the top plate sliding. It grows with the viscosity, the speed and the area of the plate, and shrinks when the layer is thicker. $v/L$ says how quickly the speed changes from one sheet of fluid to the next.
+
 ## Why it matters
 
 - **Molecules and cells live in an overdamped world.** In water a protein loses its velocity in about a picosecond (Core), so its motion follows the forces acting now, not their history. Brownian dynamics and the [[Langevin Equation]] put this friction explicitly into the equations of motion that [[Molecular Dynamics Simulation|molecular dynamics]] integrates ([[Newton's Laws of Motion#Advanced (L3)]]).
@@ -85,6 +88,9 @@ With linear drag, Newton's second law for an object of mass $m$ pushed by a cons
 
 $$v(t) = \frac{F}{\gamma} + \left(v_0 - \frac{F}{\gamma}\right)e^{-t/\tau}, \qquad \tau = \frac{m}{\gamma}.$$
 
+> [!tip] In plain words
+> The velocity starts at $v_0$ and settles at $F/\gamma$. The bracket is the gap to close, and the exponential shrinks it: after one $\tau$, 37 % of the gap is left; after three $\tau$, 5 %. A heavy object, or low friction, makes $\tau$ longer.
+
 The velocity relaxes to the **terminal velocity** $v_t = F/\gamma$ with time constant $\tau$; when the force stops it decays to zero with the same $\tau$ (panel b). After a few $\tau$, velocity, not acceleration, is proportional to force.
 
 ### Why friction dominates at the molecular scale
@@ -92,6 +98,9 @@ The velocity relaxes to the **terminal velocity** $v_t = F/\gamma$ with time con
 For a sphere of density $\rho_p$, mass grows as $r^3$ but Stokes friction only as $r$:
 
 $$\tau = \frac{m}{\gamma} = \frac{\frac{4}{3}\pi r^3 \rho_p}{6\pi\eta r} = \frac{2\rho_p r^2}{9\eta} \propto r^2.$$
+
+> [!tip] In plain words
+> Mass divided by friction gives the time over which a velocity fades. $\propto$ means "in proportion to". An $r^3$ on top divided by an $r$ below leaves $r^2$: a sphere three times wider needs nine times longer.
 
 An object ten times smaller forgets its velocity a hundred times faster. In water at 20 °C, giving every object the density of water (round illustrative radii; computed below):
 
@@ -109,6 +118,9 @@ A protein is pushed by solvent collisions and by its partners, and every push is
 **Flow through a tube (Poiseuille's law).** For laminar flow through a tube of radius $R$ and length $\ell$, a pressure difference $\Delta p$ drives the volume flow rate[^up147]
 
 $$Q = \frac{\pi R^4\,\Delta p}{8\eta\ell}, \qquad \text{resistance } \mathcal{R} = \frac{\Delta p}{Q} = \frac{8\eta\ell}{\pi R^4}.$$
+
+> [!tip] In plain words
+> The flow grows with the pressure difference and falls when the liquid is more viscous or the tube longer. The radius is multiplied by itself four times: a tube twice as wide carries 16 times more. Resistance is the pressure needed per unit of flow.
 
 Narrowing a vessel by 20 % multiplies its resistance by 2.4 (Exercise 4), and the exponent 4 follows from dimensions alone (same exercise). The same law governs capillaries, pipette tips and microfluidic channels, where flow is laminar ([[Reynolds Number]]); the [[Pressure]] differences that drive [[Blood]] flow work against this resistance.
 

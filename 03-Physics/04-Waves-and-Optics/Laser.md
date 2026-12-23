@@ -81,6 +81,9 @@ A gain medium alone amplifies whatever spontaneous emission happens to cross it.
 
 $$\Delta\nu_{\text{mode}} = \frac{c}{2L},$$
 
+> [!tip] In plain words
+> The allowed waves are like the notes of a string held at both ends, one for each number of half waves that fits. Their frequencies are evenly spaced, and a cavity half as long spaces them twice as far apart.
+
 500 MHz for a 30 cm cavity. The gain medium amplifies only within its own bandwidth, so a laser emits one or a few of these narrow modes.
 
 ### What makes laser light different
@@ -95,6 +98,9 @@ $$\Delta\nu_{\text{mode}} = \frac{c}{2L},$$
 **Coherence length.** A wave train whose spectrum has width $\Delta\nu$ keeps a stable phase only for a time of order $1/\Delta\nu$ (a Fourier property: a train of duration $\tau$ has a spectrum about $1/\tau$ wide). Over that time light travels the coherence length
 
 $$\ell_c \approx \frac{c}{\Delta\nu} = \frac{\lambda^2}{\Delta\lambda}.$$
+
+> [!tip] In plain words
+> The distance over which the wave stays in step with itself. The purer the color (a small $\Delta\nu$ or $\Delta\lambda$), the longer it is: at the same wavelength, a spectrum ten times narrower gives a coherence length ten times longer.
 
 With example widths at 520 nm, an LED ($\Delta\lambda$ = 30 nm) gives 9 µm, a filtered lamp (1 nm) 0.27 mm, a single-mode laser ($10^{-6}$ nm) hundreds of metres. Interference experiments with path differences beyond $\ell_c$ show no fringes ([[Interference]]).
 
@@ -118,17 +124,26 @@ Let $W$ be the pump rate per particle (absorption, equal to stimulated emission 
 
 $$\frac{dN_2}{dt} = W(N_1 - N_2) - AN_2 \quad\Rightarrow\quad \frac{N_2}{N_1}\bigg|_{\text{steady}} = \frac{W}{W + A} < 1.$$
 
+> [!tip] In plain words
+> $dN_2/dt$ is how fast the upper level fills. The pump lifts and lowers particles at the same rate, and some also fall by themselves, so once things settle the upper level holds fewer. With $W = 9$ and $A = 1$, the ratio is 0.9.
+
 However strong the pump, $N_2/N_1 \to 1$, never above (computed below). In a four-level scheme the pump fills level 3, which decays at rate $k_{32}$ to level 2 (decay rate $k_{21}$), which decays to level 1 (emptied at rate $k_{10}$). In the steady state $N_2 = WN_0/k_{21}$ and $N_1 = WN_0/k_{10}$, so
 
 $$\frac{N_2}{N_1} = \frac{k_{10}}{k_{21}},$$
 
 larger than 1 for any pump as soon as the lower laser level empties faster than the upper one decays (Exercise 5).
 
+> [!tip] In plain words
+> A level that empties slowly holds more particles. In the steady state the same flow passes through both levels, so the pump cancels. If the lower level empties 100 times faster than the upper one, it holds 100 times fewer particles.
+
 ### Threshold
 
 Lasing starts when the round-trip gain beats the round-trip losses. With an intensity gain coefficient $g$ (per metre, proportional to $N_2 - N_1$), mirror reflectivities $R_1, R_2$ and cavity length $L$, the light returns after one round trip multiplied by $R_1R_2e^{2gL}$, so
 
 $$g_{\text{th}} = -\frac{\ln(R_1R_2)}{2L},$$
+
+> [!tip] In plain words
+> The gain that exactly repays the losses of one round trip. The ln of a number below 1 is negative, so the minus sign makes the result positive. Better mirrors or a longer cavity lower the gain needed per meter; perfect mirrors would need none.
 
 0.034 m⁻¹ for $R_1 = 1$, $R_2 = 0.98$ and $L$ = 30 cm. Above threshold, stimulated emission consumes the inversion as fast as the pump creates it, the gain stays clamped at $g_{\text{th}}$, and extra pump power goes into the beam.
 

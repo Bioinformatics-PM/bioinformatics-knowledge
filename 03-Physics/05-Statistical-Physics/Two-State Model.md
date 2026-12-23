@@ -56,6 +56,9 @@ A **two-state model** groups the microstates of a molecule into two macrostates 
 $$p_B = \frac{1}{1 + e^{\Delta G/k_BT}},$$
 and the biology enters through the way $\Delta G$ depends on a control variable: ligand concentration for a receptor, voltage or membrane tension for an ion channel, temperature or denaturant for a protein.[^pboc7]
 
+> [!tip] In plain words
+> When $\Delta G$ is zero, both states are equally likely, one half each. When $B$ costs more than $A$, its probability drops fast: with $\Delta G$ equal to 3 $k_BT$, the molecule is in $B$ about 5 % of the time.
+
 ## Why it matters
 
 - **One curve fits a large part of biophysics.** Binding curves ($K_d$), channel gating curves, denaturation and melting curves are fitted with this function; the fit returns a free energy and a coupling constant, the quantities that databases of stabilities and affinities report ([[Ligand Binding]], [[Ion Channel]], [[Protein Folding]]).
@@ -69,6 +72,10 @@ and the biology enters through the way $\Delta G$ depends on a control variable:
 
 When the control variable $x$ couples linearly to the state, $\Delta G(x) = \Delta G_0 - m x$, and the occupancy becomes
 $$p_B(x) = \frac{1}{1 + e^{-m(x - x_{1/2})/k_BT}}, \qquad x_{1/2} = \frac{\Delta G_0}{m}.$$
+
+> [!tip] In plain words
+> With $m$ positive, the probability of $B$ draws an S as $x$ increases: near 0 at first, one half at $x_{1/2}$, near 1 at the end. A larger $m$ makes the S steeper, closer to an on-off switch.
+
 The midpoint $x_{1/2}$ is where $\Delta G = 0$; the coupling $m$ measures how much the free-energy difference moves per unit of $x$:
 
 | System | $B$ state | Control $x$ | Coupling $m$ | Result |
@@ -85,6 +92,10 @@ The binding row is the lattice result of [[Boltzmann Distribution#Core (L1)]]. F
 
 Solving $p_B = 0.1$ and $p_B = 0.9$ gives $m(x - x_{1/2})/k_BT = \mp\ln 9$, so the transition spans
 $$x_{90} - x_{10} = \frac{k_BT}{m}\ln 81 \approx 4.39\,\frac{k_BT}{m}.$$
+
+> [!tip] In plain words
+> This is how far the control variable must move to take $B$ from 10 % to 90 %. The odds go from 1 against 9 to 9 against 1, a factor of 81. Doubling the coupling $m$ halves the distance.
+
 A strong coupling gives a sharp switch. For simple binding ($m = k_BT$ per unit of $\ln c$) the occupancy goes from 10 % to 90 % over an **81-fold** change of concentration, whatever the affinity. A channel with $z = 6$ switches over 19 mV, one with $z = 1$ over 113 mV:
 
 ![[two-state-gating-steepness.svg]]
@@ -109,6 +120,10 @@ With rate constants $k_{AB}$ and $k_{BA}$, $\frac{dp_B}{dt} = k_{AB}(1 - p_B) - 
 
 Each macrostate can hold internal states. In the Monod-Wyman-Changeux model, a protein with $n$ identical sites is either relaxed (R) or tense (T), all subunits switching together; ligands bind R with dissociation constant $K_R$ and T with $K_T = K_R/c$ ($c < 1$), and $L = [T]/[R]$ without ligand. With $x = [\text{ligand}]/K_R$:
 $$p_R = \frac{(1 + x)^n}{(1 + x)^n + L(1 + cx)^n}.$$
+
+> [!tip] In plain words
+> Each site is either free (weight 1) or occupied (weight $x$ in R, $cx$ in T), and $n$ sites give the power $n$. $p_R$ is the share of the relaxed form in the total. Without ligand, $L$ alone decides.
+
 Ligand binding pulls the molecule into R, which raises the affinity of the remaining sites: cooperativity without any direct contact between ligands. It is the standard two-state treatment of cooperative binding,[^pboc7] and this concerted model is one of the two classic models of hemoglobin's cooperative oxygen binding.[^berg] Exercise 5 computes its steepness.
 
 ### How steep can binding be?

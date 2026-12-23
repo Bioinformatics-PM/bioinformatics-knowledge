@@ -89,11 +89,17 @@ $$\frac{dx}{dt} = v, \qquad \frac{dv}{dt} = \frac{F(x, v, t)}{m},$$
 
 which a computer integrates in small time steps $\Delta t$ ([[Ordinary Differential Equation]]).
 
+> [!tip] In plain words
+> Two rules applied together, moment after moment. The position changes at the rate given by the velocity; the velocity changes at the rate given by force divided by mass. The same force changes the velocity of a body twice as heavy half as fast.
+
 **Euler's method** ([[Euler Method]]) uses the values at the start of the step: $x_{n+1} = x_n + v_n\Delta t$, $v_{n+1} = v_n + a_n \Delta t$. Its global error is $O(\Delta t)$, and for an oscillator it adds energy at every step.
 
 **Velocity Verlet.** Taylor-expand $x(t + \Delta t) = x + v\Delta t + \frac{1}{2}a\Delta t^2 + O(\Delta t^3)$ and average the old and new accelerations for the velocity:
 
 $$x_{n+1} = x_n + v_n \Delta t + \tfrac{1}{2} a_n \Delta t^2, \qquad a_{n+1} = \frac{F(x_{n+1})}{m}, \qquad v_{n+1} = v_n + \tfrac{1}{2}(a_n + a_{n+1})\Delta t.$$
+
+> [!tip] In plain words
+> One step of a simulation, in three moves. Advance the position using the current velocity and acceleration, then compute the force, hence the acceleration, at the new place. Last, advance the velocity using the average of the old and new accelerations, and start again.
 
 It costs one force evaluation per step, like Euler, but its global error is $O(\Delta t^2)$, it is time-reversible, and its energy error oscillates instead of drifting (Computational representation). Eliminating $v$ gives the original position form, $x_{n+1} = 2x_n - x_{n-1} + a_n \Delta t^2$.
 
@@ -111,6 +117,9 @@ For a particle of mass $m$ at position $\vec r(t) \in \mathbb{R}^3$:
 $$m \frac{d^2 \vec r}{dt^2} = \sum_k \vec F_k(\vec r, \dot{\vec r}, t),$$
 
 a second-order ODE whose solution is fixed by the initial position and velocity. For an isolated system of particles with pair forces $\vec F_{ij} = -\vec F_{ji}$, summing the equations gives $\frac{d}{dt}\sum_i m_i \dot{\vec r}_i = \sum_i\sum_{j \ne i} \vec F_{ij} = 0$. An integrator is a map $(x_n, v_n) \mapsto (x_{n+1}, v_{n+1})$; its **order** $p$ means a global error $O(\Delta t^p)$ over a fixed time: $p = 1$ for Euler, $p = 2$ for velocity Verlet.
+
+> [!tip] In plain words
+> On the left, mass times acceleration: the $d^2/dt^2$ is a change of a change, how fast the velocity itself changes. On the right, all the forces added up (Σ). The arrows say it holds separately along each of the three directions of space.
 
 ## Computational representation
 

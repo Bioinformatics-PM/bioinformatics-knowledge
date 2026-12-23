@@ -99,6 +99,9 @@ For $n$ identical, independent sites per macromolecule at total concentration $[
 
 $$[ML] = \frac{s - \sqrt{s^2 - 4n[M][X]}}{2}, \qquad s = n[M] + [X] + K_d.$$
 
+> [!tip] In plain words
+> This gives the amount of complex once binding has settled. With 1 unit of sites ($n[M]$), 1 of ligand and $K_d = 0.5$, it is 0.5: half the sites are filled. With very tight binding, it equals the scarcer of the two, sites or ligand.
+
 The heat of injection $i$, per mole of ligand injected, is $\Delta H\,([ML]_i - [ML]_{i-1})/\Delta[X]$, the Wiseman isotherm representation.[^wiseman] The shape depends on one dimensionless number, $c = n[M]/K_d$:
 
 ![[itc-binding-isotherm-c-value.svg]]

@@ -79,6 +79,9 @@ $$i = \gamma\,(V - E_\text{rev}),$$
 
 with $V$ the membrane potential, $\gamma$ the single-channel conductance and $E_\text{rev}$ the **reversal potential**, where the current changes sign; for a perfectly selective channel $E_\text{rev}$ is the Nernst potential of its ion ([[Nernst Equation]], [[Ohm's Law]]). With $\gamma = 20$ pS and a driving force $V - E_\text{rev} = -100$ mV, $i = -2$ pA (inward, by the convention that outward current is positive), i.e. $2 \times 10^{-12}/1.602 \times 10^{-19} = 1.2 \times 10^7$ monovalent ions per second.[^nist] The maximal rate of $10^8$ ions per second[^alberts11] corresponds to 16 pA, about 160 pS at 100 mV.
 
+> [!tip] In plain words
+> The current is proportional to how far the voltage is from the value where nothing flows. A 20 pS channel held 50 mV away from $E_\text{rev}$ passes 1 pA; on the other side of $E_\text{rev}$, the current changes direction.
+
 How fast can ions even reach the pore? Treat the entrance as an absorbing hemisphere of radius 0.5 nm (assumed) in 140 mM K⁺ with $D = 1000$ µm²/s, the order for small solutes:[^pboc] the [[Diffusion-Limited Reaction|diffusion-limited]] supply $2\pi Dac$ is $2.6 \times 10^8$ ions per second, 42 pA. The fastest channels operate within a factor of a few of the rate at which diffusion delivers ions to their mouth: they are nearly perfect conductors at the molecular scale.
 
 ### Selectivity: a filter that mimics water
@@ -94,6 +97,11 @@ $$P_o(V) = \frac{1}{1 + e^{-z e (V - V_{1/2})/k_B T}},$$
 with $V_{1/2}$ the voltage of half-activation; ion channels are the textbook two-state systems of physical biology.[^pboc7] A membrane with $N$ identical channels carries the **macroscopic current**
 
 $$I = N\,P_o(V)\,\gamma\,(V - E_\text{rev}).$$
+
+> [!tip] In plain words
+> At voltages well below $V_{1/2}$ the channel is almost always closed, well above it almost always open, and at $V_{1/2}$ open half of the time. The larger the gating charge $z$, the fewer millivolts the switch takes.
+>
+> Multiply step by step: the number of channels, the fraction open at this voltage, and the current through one open channel. With 1,000 channels, 10 % of them open and 1 pA through each, the total is 100 pA.
 
 For $N = 1000$ K⁺-selective channels of 20 pS with $z = 4$ and $V_{1/2} = -30$ mV (illustrative), $I$ is 0.01 nA at −60 mV, 0.59 nA at −30 mV and 1.76 nA at 0 mV (Computational representation): opening probability, not driving force, dominates the voltage dependence. This product is the building block of the [[Hodgkin-Huxley Model]].
 
@@ -135,6 +143,9 @@ Without resolving single channels, the macroscopic current still carries their s
 $$\sigma^2 = iI - \frac{I^2}{N},$$
 
 a parabola from which $i$ and $N$ are fitted by varying $p$ (Exercise 5). This **noise analysis** gives $i$ and $N$ from macroscopic records alone, without resolving a single channel.
+
+> [!tip] In plain words
+> When almost no channel is open, or almost all are, the current is steady; in between, channels keep flickering and it is noisy. Where few are open, the variance rises in proportion to $I$, and the slope is $i$, the current of one channel.
 
 ### From channel to phenotype
 

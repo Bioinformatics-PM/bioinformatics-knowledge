@@ -39,6 +39,9 @@ sources:
 
 $$n_1\sin\theta_1 = n_2\sin\theta_2.$$
 
+> [!tip] In plain words
+> Index times sine of the angle keeps the same value on both sides. If the index goes up, the angle must go down, closer to the perpendicular to the surface. From index 1 at 30° into index 1.5, the angle becomes 19.5°.
+
 ## Why it matters
 
 - **Every lens works by refraction**, the objective of a microscope included ([[Lens]]).
@@ -56,6 +59,9 @@ Let a plane wave cross a flat interface. Along the interface, the crests on both
 
 $$\frac{\lambda_1}{\sin\theta_1} = \frac{\lambda_2}{\sin\theta_2} \quad\Longrightarrow\quad \frac{\lambda_0/n_1}{\sin\theta_1} = \frac{\lambda_0/n_2}{\sin\theta_2} \quad\Longrightarrow\quad n_1\sin\theta_1 = n_2\sin\theta_2.$$
 
+> [!tip] In plain words
+> In the slower medium, the crests are closer together, so the wave must tilt for its crests to meet the others along the boundary. Writing each wavelength as the vacuum one divided by the index, $\lambda_0$ cancels and Snell's law is left.
+
 Entering a medium of higher index, light bends **toward** the normal; entering a lower index, **away** from it. At normal incidence ($\theta_1 = 0$) it does not bend.
 
 ### Total internal reflection
@@ -65,6 +71,9 @@ Going from high to low index ($n_1 > n_2$), $\theta_2$ reaches 90° when $\sin\t
 $$\theta_c = \arcsin\frac{n_2}{n_1}$$
 
 no refracted ray exists and all the light is reflected: **total internal reflection** (TIR). From glass, $\theta_c = 41.2°$ into air and $61.3°$ into water (computed below). From air into glass there is no critical angle.
+
+> [!tip] In plain words
+> arcsin means "the angle whose sine is". This is the last angle at which light can still get out. With indices 2 and 1, the ratio is 1/2 and the angle is 30° from the perpendicular: any ray more tilted than that bounces back.
 
 ![[refraction-snell-total-internal-reflection.svg]]
 
@@ -79,6 +88,9 @@ An objective collects a cone of light of half-angle $\theta$ in a medium of inde
 Under total internal reflection the field does not stop dead at the interface. The component of the wave vector normal to the interface in medium 2 is $k_z = \frac{2\pi}{\lambda_0}\sqrt{n_2^2 - n_1^2\sin^2\theta}$. Beyond $\theta_c$ the square root is imaginary, $k_z = i\kappa$ with $\kappa = \frac{2\pi}{\lambda_0}\sqrt{n_1^2\sin^2\theta - n_2^2}$, so the field decays as $e^{-\kappa z}$ and the intensity as $e^{-2\kappa z} = e^{-z/d}$, with
 
 $$d = \frac{\lambda_0}{4\pi\sqrt{n_1^2\sin^2\theta - n_2^2}}.$$
+
+> [!tip] In plain words
+> $d$ is the depth at which the brightness has fallen to $1/e$, about 37 %, of its value at the surface. Tilting the beam further past the critical angle increases the square root and makes the lit layer thinner. A longer wavelength reaches deeper.
 
 This **evanescent wave** carries no energy away but can excite molecules. For glass to water at 488 nm, $d$ falls from 249 nm at 62° to 69 nm at 72° (Exercise 4). Axelrod used it in 1981 to excite fluorescence only from molecules within about one wavelength of the substrate, imaging the contacts between cultured cells and their substrate: **total internal reflection fluorescence (TIRF)** microscopy.[^axelrod] Ordinary illumination, which crosses the whole cell, would add the fluorescence of everything above.
 

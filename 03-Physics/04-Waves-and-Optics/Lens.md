@@ -54,6 +54,9 @@ With $d_o$ the object distance, $d_i$ the image distance and $h_o$, $h_i$ the ob
 
 $$\frac{1}{d_o} + \frac{1}{d_i} = \frac{1}{f}, \qquad m = \frac{h_i}{h_o} = -\frac{d_i}{d_o}.$$
 
+> [!tip] In plain words
+> Add the inverses of the two distances to get the inverse of the focal length. With $f = 10$ cm and an object at 30 cm, the image forms at 15 cm, because 1/30 + 1/15 = 1/10. It is upside down and half the size.
+
 Sign convention: $d_i > 0$ for a real image on the far side, $d_i < 0$ for a virtual image on the object side; $m < 0$ means inverted. The optical **power** $1/f$ is measured in dioptres (m⁻¹). The focal length follows from the shape and index of the lens through the **lensmaker's equation** $1/f = (n - 1)(1/R_1 - 1/R_2)$, with $R_1$, $R_2$ the radii of curvature of its surfaces.[^up24]
 
 ![[thin-lens-ray-diagram.svg]]
@@ -74,6 +77,9 @@ In a compound microscope the specimen sits just beyond the focal point of the **
 
 $$M = m_{\text{obj}}\,M_{\text{eye}}.$$
 
+> [!tip] In plain words
+> The eyepiece enlarges an image that the objective has already enlarged, so the two factors multiply instead of adding. The product is negative when the final view is upside down.
+
 A 40× objective with a 10× eyepiece gives 400×. Whatever the product, two points closer than about $0.61\lambda/\mathrm{NA}$, roughly 0.2 µm with the best oil objectives, stay merged into one blur.[^alberts] Magnification only needs to be large enough for that blur to be seen or sampled; more makes the image bigger, not sharper.
 
 ## Deeper (L2)
@@ -87,6 +93,9 @@ Ray 2 (through the centre) gives similar triangles on both sides of the lens: $h
 In the paraxial approximation a ray is described by its height $y$ and angle $\alpha$ to the axis, and each optical element acts linearly on $(y, \alpha)$ ([[Matrix Multiplication]]):
 
 $$T(d) = \begin{pmatrix} 1 & d \\ 0 & 1 \end{pmatrix} \text{ (travel over } d\text{)}, \qquad L(f) = \begin{pmatrix} 1 & 0 \\ -1/f & 1 \end{pmatrix} \text{ (thin lens)}.$$
+
+> [!tip] In plain words
+> Each matrix turns a ray (height, angle) into the next one. Traveling changes the height, by the distance times the angle, and keeps the angle. A thin lens keeps the height and changes the angle, more strongly when the ray hits far from the center.
 
 The system from object to image plane is $S = T(d_i)\,L(f)\,T(d_o)$. Its upper-right entry is $B = d_o + d_i - d_o d_i/f$. All rays from one object point meet at one image point when the image height does not depend on the ray angle, $B = 0$, which is exactly the thin-lens equation; the upper-left entry is then the magnification $A = 1 - d_i/f = -d_i/d_o$. Two thin lenses in contact multiply to $L(f_2)L(f_1) = L(f)$ with $1/f = 1/f_1 + 1/f_2$: powers add. Any sequence of thin lenses and gaps is described the same way, by one product of matrices.
 

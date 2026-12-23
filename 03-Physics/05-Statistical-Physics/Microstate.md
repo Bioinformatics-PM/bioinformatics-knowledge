@@ -100,6 +100,12 @@ Multiplicities contain factorials of huge numbers. Stirling's formula, $n! \sim 
 $$\ln n! \approx n \ln n - n,$$
 with a relative error of 0.9 % at $n = 100$ and $6 \times 10^{-7}$ at $n = 10^6$ (computed below). Applied to the binomial multiplicity, with $x = n/N$:
 $$\ln \binom{N}{n} \approx N\,h(x), \qquad h(x) = -x \ln x - (1 - x)\ln(1 - x).$$
+
+> [!tip] In plain words
+> Multiplying all the whole numbers from 1 to $n$ is hopeless when $n$ is huge, but the logarithm of the result (the power of e that gives it) has a short estimate. For $n = 100$ it gives 360.5, against an exact 363.7.
+>
+> The number of ways to choose $n$ items among $N$ grows exponentially with $N$, at a rate $h(x)$ that depends only on the chosen fraction $x$. The rate is highest when half are chosen, and zero when none or all are.
+
 $h$ is the [[Shannon Entropy]] of a coin of bias $x$, in nats: counting and information theory meet here. Expanding $h$ to second order around its maximum $h(1/2) = \ln 2$ gives $W(n) \approx W(N/2)\, e^{-2(n - N/2)^2 / N}$, a Gaussian peak of width $\sim \sqrt{N}$, so of relative width $\sim 1/\sqrt{N}$: $10^{-12}$ for $N = 10^{24}$.
 
 ### Molecules in a volume

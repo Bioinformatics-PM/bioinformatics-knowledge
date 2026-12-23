@@ -94,6 +94,9 @@ A tesla is a large unit: the field of a 10 A current a few centimetres away is c
 
 $$\vec F = q\,\vec v \times \vec B, \qquad B_\text{wire} = \frac{\mu_0 I}{2\pi r}, \qquad B_\text{solenoid} = \mu_0 n I, \qquad \nu_\text{H} = \frac{\gamma_p}{2\pi}\,B$$
 
+> [!tip] In plain words
+> Around a straight wire, the field fades with distance: twice as far, half as strong. Inside a long coil, it depends on the current and on how tightly the turns are packed. The proton's frequency is proportional to the field it sits in.
+
 $\vec B$: magnetic field (T); $q$: charge (C); $\vec v$: velocity (m/s); $I$: current (A); $r$: distance from the wire (m); $n$: turns per unit length (m⁻¹); $\mu_0$: vacuum permeability (N A⁻²); $\gamma_p$: proton gyromagnetic ratio (s⁻¹ T⁻¹); $\nu_\text{H}$: ¹H resonance frequency (Hz).
 
 **Unit check.** From $F = qvB$: $[B] = \text{N}/(\text{C·m/s}) = \text{N}/(\text{A·m}) = \text{kg}\,\text{A}^{-1}\,\text{s}^{-2}$. And $\mu_0 I/r$ has units (N A⁻²)(A)/(m) = N/(A·m), as it must ([[Dimensional Analysis]]).

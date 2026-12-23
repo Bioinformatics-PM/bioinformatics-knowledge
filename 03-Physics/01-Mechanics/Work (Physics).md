@@ -51,6 +51,9 @@ $$W = \vec F \cdot \vec d = F d\cos\theta,$$
 
 where $\theta$ is the angle between force and displacement. For a force that varies along a path $C$, $W = \int_C \vec F \cdot d\vec r$. Work is a scalar, measured in joules (1 J = 1 N·m), and can be positive, zero or negative.[^up7][^801]
 
+> [!tip] In plain words
+> Only the part of the force along the motion counts, and $\cos\theta$ gives that share: 1 when they align, 0 at a right angle, $-1$ when they are opposed. Pulling with 10 N over 3 m at an angle of 60° gives 15 J.
+
 ## Why it matters
 
 - **Motors and machines.** The mechanical output of a [[Molecular Motor]] per step is a work, $F \times d$, to be compared with the free energy of the [[ATP]] it consumes; the ratio is its efficiency (Worked example).
@@ -80,6 +83,9 @@ $$W_{\text{by}} = \int_{V_1}^{V_2} P\,dV,$$
 
 positive when the gas expands. At constant external pressure it is simply $P\,\Delta V$.
 
+> [!tip] In plain words
+> Cut the expansion into tiny volume changes, multiply each by the pressure at that moment, and add them up (∫ is that sum). On a graph of pressure against volume, the work is the area under the curve between $V_1$ and $V_2$.
+
 ## Deeper (L2)
 
 **Sign conventions differ.** Physics texts often write the first law as $\Delta U = Q - W$ with $W$ the work done **by** the system,[^up] while chemistry texts write $\Delta U = q + w$ with $w = -P\Delta V$ the work done **on** the system.[^chem] Both describe the same physics; check which one a formula uses before plugging in numbers ([[Laws of Thermodynamics]]).
@@ -87,6 +93,9 @@ positive when the gas expands. At constant external pressure it is simply $P\,\D
 **Isothermal expansion of an ideal gas.** With $P = nRT/V$ at constant $T$ ([[Ideal Gas Law]]):
 
 $$W_{\text{by}} = \int_{V_1}^{V_2}\frac{nRT}{V}\,dV = nRT\ln\frac{V_2}{V_1}.$$
+
+> [!tip] In plain words
+> The pressure falls as the gas expands, so each extra liter brings less work than the last. Adding these shrinking pieces gives a logarithm. Every doubling is worth the same: from 1 to 2 L, or from 2 to 4 L.
 
 Doubling the volume of 1 mol at 298.15 K gives $RT\ln 2 = 1718$ J, with $R = 8.314\,462\,618$ J mol⁻¹ K⁻¹ (exact).[^nist] The logarithm reappears in the free energy of concentration changes, $RT\ln(c_2/c_1)$ per mole ([[Gibbs Free Energy]]).
 
@@ -99,6 +108,9 @@ For a path $\vec r(s)$, $s \in [a, b]$, from $\vec r_1$ to $\vec r_2$,
 $$W = \int_C \vec F \cdot d\vec r = \int_a^b \vec F(\vec r(s)) \cdot \frac{d\vec r}{ds}\,ds,$$
 
 a line integral; in one dimension it reduces to $\int_{x_1}^{x_2} F(x)\,dx$. Dimension: $[F][L] = \text{M L}^2\text{T}^{-2}$, an energy ([[Dimensional Analysis]]). For a fluid, $W_{\text{by}} = \int P\,dV$ with $[P][V] = (\text{M L}^{-1}\text{T}^{-2})(\text{L}^3)$, again an energy. A force is conservative if and only if $\oint_C \vec F \cdot d\vec r = 0$ for every closed path $C$, equivalently $\vec F = -\nabla U$ for some function $U$.
+
+> [!tip] In plain words
+> Follow the path in tiny steps. At each one, keep the part of the force along the step, multiply by the step's length, and add everything up. The right side is the same sum, using $s$, a label for the position along the path.
 
 ## Computational representation
 

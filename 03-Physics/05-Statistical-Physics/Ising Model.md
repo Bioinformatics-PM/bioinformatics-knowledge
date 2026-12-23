@@ -60,6 +60,11 @@ where $\langle ij\rangle$ runs over nearest-neighbor pairs, $J$ is the coupling 
 $$W(\mathbf n) = x^{\sum_i n_i}\,\omega^{\sum_i n_in_{i+1}},$$
 where $x$ is the weight of one bound site (proportional to ligand concentration, as in the [[Two-State Model]]) and $\omega$ the extra factor for each pair of adjacent bound sites: $\omega > 1$ is cooperative, $\omega = 1$ independent, $\omega < 1$ anticooperative. With $s_i = 2n_i - 1$, $\omega = e^{4J/k_BT}$ (Exercise 2).
 
+> [!tip] In plain words
+> Take $J$ and $h$ positive. Each pair of equal neighbors lowers the energy by $J$, each pair of unequal ones raises it by $J$. Then each site at $+1$ lowers it by $h$, and each site at $-1$ raises it by $h$.
+>
+> Multiply by $x$ for each bound site, and by $\omega$ each time two bound sites are side by side. With $x = 2$ and $\omega = 10$, three bound sites weigh 800 in a row but only 8 when none touch.
+
 ## Why it matters
 
 - **The minimal model of cooperativity.** Cooperative binding along DNA or filaments, sequential models of allostery, DNA melting and helix formation are coupled two-state units ([[Cooperativity]], [[Allosteric Regulation]], [[Helix-Coil Transition]]).[^dill26]
@@ -79,6 +84,10 @@ With $\omega = 1$ the weight factorizes, $Z = (1 + x)^N$, occupancy is binomial 
 
 A configuration is a path through the states (0 or 1) of sites $1, 2, \dots, N$, and its weight is a product of factors that each involve only two consecutive sites. Collect them in the **transfer matrix** (row: state of site $i$; column: state of site $i + 1$; entry: weight added by site $i + 1$)
 $$\mathbf T = \begin{pmatrix} 1 & x\\ 1 & x\omega\end{pmatrix}, \qquad Z_N = \begin{pmatrix}1 & x\end{pmatrix}\mathbf T^{N-1}\begin{pmatrix}1\\ 1\end{pmatrix}.$$
+
+> [!tip] In plain words
+> Take two sites with $x = 2$ and $\omega = 10$. Both empty weighs 1, each single binding 2, both bound 40: total 45. The matrix product gives the same 45, and still works for a thousand sites.
+
 The row vector $(1, x)$ is the first site, empty or bound; each multiplication by $\mathbf T$ adds a site ([[Matrix Multiplication]]); the final sum closes the chain. This replaces $2^N$ terms by $N$ products of $2\times 2$ matrices. For a long chain $Z_N \approx C\lambda_+^N$, where $\lambda_+$ is the largest eigenvalue of $\mathbf T$ ([[Eigenvalues and Eigenvectors]]):
 $$\lambda_\pm = \frac{1 + x\omega \pm \sqrt{(1 - x\omega)^2 + 4x}}{2}, \qquad \theta = \frac{\partial\ln\lambda_+}{\partial\ln x},$$
 with $\theta$ the fraction of sites bound. Three results follow (Exercises 1, 3 and 4):
@@ -86,6 +95,9 @@ with $\theta$ the fraction of sites bound. Three results follow (Exercises 1, 3 
 - **Half saturation** at $x = 1/\omega$, by symmetry between bound and empty sites.
 - **Hill slope** at half saturation $n_H = \sqrt\omega$: $\omega = 100$ gives a curve ten times steeper than independent binding.
 - **Runs**: at half saturation, bound sites form runs of mean length $1 + \sqrt\omega$, and correlations decay over $\xi = 1/\ln(\lambda_+/\lambda_-)$ sites.
+
+> [!tip] In plain words
+> Each site added to a long chain multiplies the total weight by the larger number, $\lambda_+$. The fraction bound is how strongly $\lambda_+$ responds to $x$: if 1 % more $x$ gives 0.8 % more $\lambda_+$, then 80 % of the sites are bound.
 
 ### No phase transition in one dimension
 

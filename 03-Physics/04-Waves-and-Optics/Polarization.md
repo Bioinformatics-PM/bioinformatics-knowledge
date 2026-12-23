@@ -58,6 +58,9 @@ For a wave travelling along $z$, write the transverse field with complex amplitu
 
 $$\vec E(z, t) = \mathrm{Re}\left[\begin{pmatrix} E_x \\ E_y \end{pmatrix} e^{i(kz - \omega t)}\right].$$
 
+> [!tip] In plain words
+> The field swings along $x$ and along $y$ at the same time. The column gives the strength and the shift of each swing, the exponential is the oscillation they share, and Re keeps the real part, which is the actual field.
+
 The pair $(E_x, E_y)$, normalized, is the **Jones vector**; only the ratio of the two amplitudes and their phase difference matter.
 
 ![[polarization-states-jones.svg]]
@@ -70,6 +73,9 @@ Two decompositions follow from adding Jones vectors, and they are the key to chi
 
 $$\underbrace{\begin{pmatrix}1\\0\end{pmatrix}}_{\text{linear}} = \frac{1}{\sqrt2}\left[\underbrace{\tfrac{1}{\sqrt2}\begin{pmatrix}1\\ i\end{pmatrix}}_{L} + \underbrace{\tfrac{1}{\sqrt2}\begin{pmatrix}1\\ -i\end{pmatrix}}_{R}\right], \qquad \underbrace{\tfrac{1}{\sqrt2}\begin{pmatrix}1\\ i\end{pmatrix}}_{L} = \tfrac{1}{\sqrt2}\begin{pmatrix}1\\0\end{pmatrix} + \tfrac{i}{\sqrt2}\begin{pmatrix}0\\1\end{pmatrix}.$$
 
+> [!tip] In plain words
+> Add the two circular waves entry by entry: the top entries add up, the bottom ones, $i$ and $-i$, cancel, and only light along $x$ is left. The second equality builds circular light from two perpendicular waves; the $i$ is a quarter-period shift.
+
 Linear light is an equal mix of the two circular senses; circular light is two perpendicular linear waves a quarter period apart.
 
 ### Polarizers and Malus's law
@@ -77,6 +83,9 @@ Linear light is an equal mix of the two circular senses; circular light is two p
 A polarizing filter transmits the component of $\vec E$ along its axis: an incident linear field of amplitude $E$ at angle $\theta$ to the axis leaves with amplitude $E\cos\theta$, so the intensity (proportional to amplitude squared) is[^up17]
 
 $$I = I_0\cos^2\theta \qquad \text{(Malus's law)}.$$
+
+> [!tip] In plain words
+> The filter keeps the part of the field along its axis, a share $\cos\theta$, and the intensity is the square of that share. At 0° everything passes, at 60° a quarter, at 90° nothing.
 
 Unpolarized light has all directions equally, and the average of $\cos^2\theta$ is $1/2$: a polarizer passes half of it, linearly polarized.[^up17] Two crossed polarizers pass nothing; a third one at 45° between them restores $\frac12 \times \frac14 = \frac18$ of the unpolarized intensity, because each filter projects the field onto a new axis (computed below). A circular wave passes any polarizer at half intensity, whatever its angle.
 
@@ -97,11 +106,17 @@ Excite a solution of fluorophores with vertically polarized light. A molecule ab
 
 $$r = \frac{I_\parallel - I_\perp}{I_\parallel + 2I_\perp}.$$
 
+> [!tip] In plain words
+> The difference between the two brightnesses, divided by the total light emitted. The 2 is there because space has two perpendicular directions for each parallel one. With 3 and 1, the result is 2/5, or 0.4; with equal values, it is 0.
+
 Its maximum for immobile molecules with parallel absorption and emission dipoles is $r_0 = 0.4$ (derived in L3); rotation during the excited-state lifetime $\tau$ lowers it according to the **Perrin equation**[^lakowicz]
 
 $$r = \frac{r_0}{1 + \tau/\theta},$$
 
 where $\theta$ is the rotational correlation time, which grows with molecular volume. Free dye ($\theta \ll \tau$): $r \approx 0$. Dye bound to a protein ($\theta \gtrsim \tau$): $r$ approaches $r_0$. That contrast is the basis of fluorescence polarization binding assays.[^lakowicz]
+
+> [!tip] In plain words
+> Compare how long the molecule stays excited, $\tau$, with how long it takes to turn, $\theta$. If they are equal, half of $r_0$ is left. If the molecule stays excited nine times longer than it takes to turn, a tenth is left.
 
 ## Advanced (L3)
 
@@ -113,6 +128,9 @@ $$P(\theta) = \begin{pmatrix}\cos^2\theta & \cos\theta\sin\theta \\ \cos\theta\s
 
 and a rotated element is $\mathcal R(\phi)\,M\,\mathcal R(-\phi)$. A Jones vector describes one fully polarized wave; light that is a random mixture of states (unpolarized, or fluorescence from many molecules) is described by intensities instead, which is why anisotropy is defined from intensities.
 
+> [!tip] In plain words
+> Each table turns the incoming light (its $x$ and $y$ parts) into the outgoing light. The polarizer keeps only the part along its axis. The retarder keeps all the light but delays the $x$ part, by a phase $\delta$, relative to the $y$ part.
+
 In this algebra, optical rotation and CD are one line each (Exercise 2): unequal phases of $L$ and $R$ rotate a linear polarization, unequal amplitudes make it an ellipse with axis ratio $|t_L - t_R|/(t_L + t_R)$.
 
 ### Where $r_0 = 0.4$ comes from
@@ -120,6 +138,9 @@ In this algebra, optical rotation and CD are one line each (Exercise 2): unequal
 For collinear absorption and emission dipoles, the excited population has density $\propto \cos^2\theta$ on the sphere, and a dipole at angle $\theta$ emits $I_\parallel \propto \cos^2\theta$ and, averaged over azimuth, $I_\perp \propto \frac12\sin^2\theta$. Then $r = (3\langle\cos^2\theta\rangle - 1)/2$, and
 
 $$\langle\cos^2\theta\rangle = \frac{\int_0^\pi \cos^4\theta\sin\theta\,d\theta}{\int_0^\pi \cos^2\theta\sin\theta\,d\theta} = \frac{2/5}{2/3} = \frac35 \quad\Rightarrow\quad r_0 = \frac{3 \cdot \frac35 - 1}{2} = 0.4.$$
+
+> [!tip] In plain words
+> The average of $\cos^2\theta$ over the excited molecules: add up over all directions (∫), counting the most excited ones more, and divide by the total weight. It gives 3/5. Directions picked at random would give 1/3, hence an anisotropy of 0.
 
 An angle $\beta$ between the two dipoles lowers it, $r_0 = 0.4\,(3\cos^2\beta - 1)/2$,[^lakowicz] so measured values outside $[-0.2, 0.4]$ signal a measurement artefact.
 

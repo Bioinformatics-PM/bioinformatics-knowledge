@@ -50,6 +50,9 @@ $$dF = -S\,dT - P\,dV,$$
 
 so its natural variables are temperature and volume. For a closed system at constant $T$ and $V$, $F$ decreases in every spontaneous process and is minimal at equilibrium; at constant $T$ the work a system can deliver is at most $-\Delta F$ ([[Reversible Process]]).[^dill]
 
+> [!tip] In plain words
+> How $F$ moves when an equilibrium system is nudged. Warming it by a small $dT$ lowers $F$ by the entropy times $dT$; letting it expand by a small $dV$ lowers $F$ by the pressure times $dV$.
+
 ## Why it matters
 
 - **Statistical physics computes $F$.** For any model with states of energy $E_i$, $F = -k_BT\ln Z$ ([[Partition Function]]). Two-state folding, the [[Ising Model]], the [[Helix-Coil Transition]] and RNA structure ensembles are all free-energy calculations in this sense.
@@ -65,6 +68,9 @@ Put a closed system in contact with a bath at temperature $T$, at fixed volume a
 
 $$dU - T\,dS \leq 0 \quad\Longrightarrow\quad dF \leq 0 \quad (T, V \text{ constant}).$$
 
+> [!tip] In plain words
+> Picture a ball in a valley: $F$ can go down, never back up by itself, and it rests at the bottom. A lower energy $U$ helps to go down, and so does a higher entropy $S$. The temperature sets how much the entropy counts.
+
 $F$ can only decrease; equilibrium is reached at its minimum, as free-energy minimization is used throughout to find equilibria in the cell.[^pboc5] The second law, which speaks of the entropy of the universe, has been rewritten with system variables only, the same move that produces $G$ at constant pressure ([[Laws of Thermodynamics#Deeper (L2)]]). The minus sign in $U - TS$ states the compromise: at low $T$ the energy term wins and the system seeks low $U$ (ordered, bonded states); at high $T$ the entropy term wins (disordered, unfolded, mixed states).
 
 ### Minimizing F gives the Boltzmann distribution
@@ -72,6 +78,9 @@ $F$ can only decrease; equilibrium is reached at its minimum, as free-energy min
 A molecule has two states, the upper one $\varepsilon$ above the lower (per mole). Constrain the fraction in the upper state to $p$: the energy is $p\varepsilon$ and the entropy of mixing the two states is $-R[p\ln p + (1-p)\ln(1-p)]$ ([[Thermodynamic Entropy#Deeper (L2)]]), so
 
 $$F(p) = p\,\varepsilon + RT\left[p\ln p + (1-p)\ln(1-p)\right].$$
+
+> [!tip] In plain words
+> The first term is the energy cost of a share $p$ of molecules in the upper state. The second, negative and lowest at half and half, rewards disorder. The best share is a compromise, below one half when $\varepsilon$ is positive.
 
 Setting $dF/dp = \varepsilon + RT\ln\frac{p}{1-p} = 0$ gives $\frac{p}{1-p} = e^{-\varepsilon/RT}$: the [[Boltzmann Distribution]]. Substituting back, $F_{\min} = -RT\ln\left(1 + e^{-\varepsilon/RT}\right) = -RT\ln Z$. For $\varepsilon = 5$ kJ/mol at 37 °C: $p = 0.126$ and $F_{\min} = -346.6$ J/mol (code below). The equilibrium populations are those that minimize $F$, and the minimum value is the logarithm of the partition function.
 
@@ -82,6 +91,9 @@ $U(S, V)$ is the natural description of an isolated system, with $T = (\partial 
 $$F(T, V) = \min_S\,\big[U(S, V) - TS\big],$$
 
 the minimum being reached at the entropy $S^*$ where $\partial U/\partial S = T$, so $F = U(S^*) - TS^*$. Geometrically, $F(T)$ is the intercept on the energy axis of the tangent to $U(S)$ whose slope is $T$.
+
+> [!tip] In plain words
+> At a given temperature, try every possible entropy $S$, compute the energy minus $TS$ each time, and keep the lowest result. More entropy is rewarded by $TS$ but costs energy $U$: $F$ is the best compromise.
 
 ![[legendre-transform-free-energy.svg]]
 
@@ -112,11 +124,17 @@ $$f = \frac{3k_BT}{Nb^2}\,x,$$
 
 a spring whose stiffness grows with temperature: the restoring force is entropic, not energetic ([[Freely Jointed Chain]]).[^pbocpoly] For an invented chain with $N = 100$, $b = 1$ nm at 25 °C, holding $x = 10$ nm takes 1.23 pN and costs 1.5 $k_BT$ (Exercise 5). If an optical trap instead clamps the **force**, the controlled variable is $f$ and the relevant potential is the Legendre transform $G(f) = \min_x[F(x) - fx]$, exactly the move from $U(S)$ to $F(T)$: the two experimental modes measure the same molecule in different ensembles ([[Optical Tweezers]], [[Statistical Ensemble]]).
 
+> [!tip] In plain words
+> It pulls like a spring: twice the distance, twice the force. A longer chain is softer, a warmer one pulls harder. The chain resists because it has fewer possible shapes when stretched, not because its bonds are strained.
+
 **Free-energy differences by computation.** If the energy depends on a parameter $\lambda$ (switching a ligand off, mutating a residue), differentiating $F = -k_BT\ln Z(\lambda)$ gives
 
 $$\frac{\partial F}{\partial\lambda} = \left\langle\frac{\partial E}{\partial\lambda}\right\rangle_\lambda \;\Longrightarrow\; \Delta F = \int_0^1 \left\langle\frac{\partial E}{\partial\lambda}\right\rangle_\lambda d\lambda,$$
 
 thermodynamic integration; and writing $Z_1/Z_0$ as an average over state 0 gives free-energy perturbation, $\Delta F = -k_BT\ln\langle e^{-\beta(E_1 - E_0)}\rangle_0$. Both are standard routes to binding free energies in molecular simulation.[^frenkel] Each average must be sampled at equilibrium for every $\lambda$: a quasi-static path in computer time ([[Reversible Process]]).
+
+> [!tip] In plain words
+> Turn a dial $\lambda$ from 0 to 1 to change one system gradually into another. At each setting, average how strongly the energy responds to the dial (angle brackets mean an average). Adding up these averages over the whole turn gives the free-energy difference.
 
 ## Mathematical representation
 

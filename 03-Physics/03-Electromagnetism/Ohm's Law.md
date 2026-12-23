@@ -65,6 +65,10 @@ The derivations use only charge conservation (currents add at a junction, [[Elec
 
 **Bio: single-channel conductance.** Up to about $10^8$ ions per second cross one open channel,[^alberts] a current of 16 pA ([[Electric Current]]). For a channel the current is driven not by the membrane potential $V$ itself but by its distance from the channel's reversal potential $E_\text{rev}$, where the current is zero:[^pboc]
 $$i = \gamma\,(V - E_\text{rev}).$$
+
+> [!tip] In plain words
+> Multiply the conductance of one open channel by how far the voltage is from the balance point $E_\text{rev}$. At that point nothing flows; beyond it, the current reverses. A channel of 100 pS with 50 mV of driving force carries 5 pA.
+
 With an assumed driving force $V - E_\text{rev} = 100$ mV, 16 pA corresponds to $\gamma = 160$ pS, a resistance of 6.25 GΩ. Conductances of single channels are naturally expressed in picosiemens. The open channels of a membrane are in parallel, so their conductances add.
 
 ## Deeper (L2)
@@ -80,6 +84,10 @@ flowchart TB
 
 At steady state no current charges the capacitor, so the ionic currents cancel: $\sum_k g_k (V - E_k) = 0$, hence
 $$V_\text{rest} = \frac{\sum_k g_k E_k}{\sum_k g_k}.$$
+
+> [!tip] In plain words
+> Each ion pulls the voltage toward its own value $E_k$, with a strength given by its conductance $g_k$. Multiply, add up (Σ), and divide by the total strength. With $-90$ mV at strength 9 and $+60$ mV at strength 1, the result is $-75$ mV.
+
 The resting potential is a conductance-weighted average of the reversal potentials: it sits near $E_K$ when K⁺ conductance dominates, and swings toward $E_\text{Na}$ when Na⁺ channels open, which is the upstroke of an [[Action Potential]].[^alberts] The [[Goldman-Hodgkin-Katz Equation]] refines this with permeabilities instead of fixed conductances.
 
 **Non-ohmic channels.** A channel's $I$-$V$ curve need not be straight, for instance when the ion concentrations differ on the two sides ([[Goldman-Hodgkin-Katz Equation]], [[Ion Channel]]). The form $i = \gamma(V - E_\text{rev})$ is then a local, linearized description, valid near the voltages where $\gamma$ was measured.

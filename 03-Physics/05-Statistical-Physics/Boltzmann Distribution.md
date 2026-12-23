@@ -57,6 +57,9 @@ For a system in thermal equilibrium with its surroundings at absolute temperatur
 $$p_i = \frac{e^{-E_i/k_BT}}{Z}, \qquad Z = \sum_j e^{-E_j/k_BT},$$
 where $k_B$ is the Boltzmann constant, $e^{-E_i/k_BT}$ the **Boltzmann factor** (statistical weight) of state $i$, and $Z$ the [[Partition Function]], the sum of the weights of all states.[^pboc]
 
+> [!tip] In plain words
+> Give each state a weight that shrinks as its energy grows, then divide by the total of all the weights (Σ), so that the probabilities add up to 1. With weights 1, 0.5 and 0.5, the probabilities are 50 %, 25 % and 25 %.
+
 ## Why it matters
 
 - **Occupancy is a ratio of weights.** The fraction of a protein in each conformation, or of a receptor or promoter with a ligand or transcription factor bound, is computed by listing states and their Boltzmann weights, the approach of the two-state and lattice models of physical biology.[^pboc][^pboc7]
@@ -82,6 +85,10 @@ Rule of thumb at 37 °C: every 5.9 kJ/mol of energy difference divides a populat
 
 For two microstates, $Z$ cancels:
 $$\frac{p_j}{p_i} = e^{-(E_j - E_i)/k_BT}.$$
+
+> [!tip] In plain words
+> Only the energy gap counts, compared with the thermal energy. Each extra $k_BT$ of gap makes the upper state about 2.7 times less likely relative to the lower one. With no gap, both are equally likely.
+
 At 37 °C, a state higher by $\Delta E$ = 1, 2.5, 5, 10, 20 and 40 kJ/mol is populated relative to the lower one by 0.679, 0.379, 0.144, 0.0207, $4.3 \times 10^{-4}$ and $1.8 \times 10^{-7}$. Differences of a few $RT$ leave both states populated; differences of tens of $RT$ make the upper state effectively absent. Only energy **differences** matter: adding the same constant to every $E_i$ multiplies all weights and $Z$ by the same factor. Absolute probabilities, by contrast, need $Z$, the sum over **all** accessible states: forgetting a state inflates the others. The [[Partition Function]] note develops $Z$ as a computational object (averages, $F = -k_BT\ln Z$).
 
 ### Degenerate states: energy against counting
@@ -89,6 +96,9 @@ At 37 °C, a state higher by $\Delta E$ = 1, 2.5, 5, 10, 20 and 40 kJ/mol is pop
 If a macrostate contains $g$ microstates of the same energy $E$, its weight is
 $$g\,e^{-E/k_BT} = e^{-(E - T k_B\ln g)/k_BT},$$
 the exponent of an energy minus $T$ times a [[Boltzmann Entropy]]: a free energy. A higher-energy state can dominate if it has enough microstates, and raising $T$ favors it (Worked example). This is why populations of coarse states (folded, bound) follow free energies, $p_B/p_A = e^{-\Delta G/RT}$, and why an equilibrium constant is a Boltzmann ratio ([[Gibbs Free Energy]], [[Chemical Equilibrium]]).
+
+> [!tip] In plain words
+> Having $g$ ways to be in the same state multiplies its weight by $g$. Moved into the exponent as $\ln g$, this acts like a discount on the energy, larger when the system is hotter. Ten microstates are worth a discount of $2.3\,k_BT$.
 
 ### Bio: two-state occupancy of conformations and binding sites
 
@@ -100,6 +110,9 @@ the exponent of an energy minus $T$ times a [[Boltzmann Entropy]]: a free energy
 $$p_{\text{bound}} = \frac{(c/c_0)\,e^{-\Delta\varepsilon/k_BT}}{1 + (c/c_0)\,e^{-\Delta\varepsilon/k_BT}} = \frac{c}{c + K_d}, \qquad K_d = c_0\, e^{\Delta\varepsilon/k_BT},$$
 with $c$ the ligand concentration and $c_0$ the reference concentration set by the cell volume. Half occupancy needs $\Delta\varepsilon = k_BT\ln(c/c_0)$: $-13.8\,k_BT$ at 1 µM with $c_0 = 1$ M, because binding removes the ligand's translational entropy ([[Boltzmann Entropy#Deeper (L2)]]). Each tenfold increase in $c$ shifts the curve by $\ln 10 = 2.3\,k_BT$. Cooperativity and titration curves are developed in [[Two-State Model]] and [[Ligand Binding]].
 
+> [!tip] In plain words
+> Weigh the bound state against the empty one, whose weight is 1. The bound weight grows with the ligand concentration and with the strength of binding. Dividing by the sum gives a probability: one half when $c$ equals $K_d$, 90 % at nine times $K_d$.
+
 ### The Arrhenius factor
 
 A reaction proceeds through molecules that reach the top of an energy barrier $E_a$, and their fraction scales as $e^{-E_a/RT}$: the Arrhenius equation $k = A\,e^{-E_a/RT}$ ([[Activation Energy]]). For $E_a = 50$ kJ/mol, warming from 25 °C to 37 °C multiplies the rate by 2.18.
@@ -110,6 +123,10 @@ A reaction proceeds through molecules that reach the top of an energy barrier $E
 
 Put the system in contact with a large reservoir, the pair being isolated with total energy $E_{\text{tot}}$. When the system is in microstate $i$, the reservoir has energy $E_{\text{tot}} - E_i$ and $W_R(E_{\text{tot}} - E_i)$ microstates; all joint microstates are equally likely ([[Microstate]]), so $p_i \propto W_R(E_{\text{tot}} - E_i) = e^{S_R(E_{\text{tot}} - E_i)/k_B}$. Expanding the reservoir entropy to first order, with $\partial S_R/\partial E = 1/T$:[^pboc]
 $$p_i \propto e^{S_R(E_{\text{tot}})/k_B}\, e^{-E_i/k_BT} \propto e^{-E_i/k_BT}.$$
+
+> [!tip] In plain words
+> The first factor is the same for every state $i$, so it can be left out: $\propto$ means "in proportion to". What remains is the price of taking energy from the surroundings: each extra $k_BT$ taken makes a state about 2.7 times less likely.
+
 The exponential comes from the reservoir: a state that takes energy $E_i$ leaves the surroundings with fewer microstates.
 
 ### Averages and limits

@@ -67,6 +67,9 @@ $$\mathrm{PSF}(r) = I_0\left[\frac{2J_1(v)}{v}\right]^2, \qquad v = \frac{2\pi\,
 
 with $J_1$ the Bessel function of order 1. **Derivation.** In the Fraunhofer regime the field in the focal plane is the two-dimensional Fourier transform of the field across the pupil ([[Diffraction#Advanced (L3)]]). The objective passes the directions up to $n\sin\alpha$, i.e. spatial frequencies up to $\mathrm{NA}/\lambda$ cycles per unit length in the specimen: the pupil is a disk of radius $\mathrm{NA}/\lambda$ in frequency space. For a disk of radius $a$, the angular integral gives $J_0$ and, with $q = 2\pi r$, $\int_0^a J_0(q\rho)\,\rho\,d\rho = aJ_1(qa)/q$, so the amplitude is proportional to $2J_1(v)/v$ with $v = qa = 2\pi a r$, here $a = \mathrm{NA}/\lambda$. The intensity is its square.
 
+> [!tip] In plain words
+> The image of a single bright point. $v$ is the distance from the center, in units set by the microscope, and $J_1$ is a ripple that fades with distance, which draws the rings. A larger NA or a shorter wavelength shrinks the whole pattern.
+
 Three numbers describe the PSF (computed below): its first zero at $r = 0.61\,\lambda/\mathrm{NA}$, its full width at half maximum $\mathrm{FWHM} = 0.51\,\lambda/\mathrm{NA}$, and the fraction of the light inside the first dark ring, 83.8 %.
 
 **Why 1.22 becomes 0.61.** For a lens of diameter $D$ and focal length $f$, the first dark ring lies at the angle $1.22\,\lambda/D$,[^up45] i.e. at radius $1.22\,\lambda f/D$ in the focal plane. The half-angle of the cone satisfies $\sin\alpha \approx (D/2)/f$, so the radius is $0.61\,\lambda/\sin\alpha$. In a medium of index $n$ the wavelength is $\lambda/n$, which gives $0.61\,\lambda/(n\sin\alpha) = 0.61\,\lambda/\mathrm{NA}$: the factor 2 between 1.22 and 0.61 is the diameter turned into a radius.
@@ -110,6 +113,9 @@ The 3D PSF is stretched along the optical axis. On the axis the field is a sum o
 
 $$z_0 = \frac{\lambda}{n(1 - \cos\alpha)} \;\approx\; \frac{2n\lambda}{\mathrm{NA}^2} \quad (\text{small } \alpha, 1 - \cos\alpha \approx \sin^2\alpha/2).$$
 
+> [!tip] In plain words
+> The distance to move along the axis before the center of the spot turns dark. The wider the cone of light collected, the shorter this distance. In the short form NA is squared, so doubling NA divides the length by four.
+
 The equal weighting is a scalar estimate (real objectives weight directions differently and light is a vector wave), but the scaling is the point: lateral resolution goes as $1/\mathrm{NA}$, axial as $1/\mathrm{NA}^2$. For NA 1.4 in oil the axial zero is at 0.54 µm against 0.22 µm laterally; for NA 0.75 in air, 1.51 µm against 0.41 µm (computed below). A widefield image of a cell several micrometres thick therefore mixes in-focus and blurred out-of-focus light, which [[Confocal Microscopy]] removes.
 
 ### The optical transfer function
@@ -119,6 +125,9 @@ Imaging an incoherent object is a convolution, $g = o * \mathrm{PSF}$, so by the
 $$\mathrm{OTF}(s) = \frac{2}{\pi}\left[\arccos s - s\sqrt{1 - s^2}\right], \qquad s = \frac{f}{f_c}, \quad f_c = \frac{2\,\mathrm{NA}}{\lambda},$$
 
 and zero for $s \ge 1$. The cutoff period $1/f_c = \lambda/(2\,\mathrm{NA})$ is exactly Abbe's limit. Below the cutoff the contrast falls gradually: at NA 1.4 and 510 nm a 400 nm period keeps 44 % of its contrast, 250 nm keeps 16 %, 200 nm 3 %, and 180 nm none (computed below). Whatever falls above $f_c$ is not blurred but **absent** from the data, which is why deconvolution can sharpen an image yet cannot exceed the limit, and why [[Super-Resolution Microscopy]] has to change the physics of emission instead.
+
+> [!tip] In plain words
+> The share of contrast kept for a striped pattern: 1 for very wide stripes, 0 once the stripes are as fine as the limit or finer. $s$ says how close the pattern is to that limit. At $s = 0.5$, about 39 % of the contrast is left.
 
 ### Sampling the PSF
 

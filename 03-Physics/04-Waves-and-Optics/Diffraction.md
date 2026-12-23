@@ -58,6 +58,9 @@ Pair each ray from the upper half of a slit of width $a$ with the ray $a/2$ belo
 
 $$a\sin\theta = m\lambda, \qquad m = \pm1, \pm2, \dots \quad \text{(minima)}.$$
 
+> [!tip] In plain words
+> In these directions, light from one edge of the slit travels a whole number of wavelengths more than light from the other edge, and the slit's own light cancels. For a slit 5 wavelengths wide, the first dark direction has $\sin\theta = 1/5$, about 11.5°.
+
 Straight ahead ($\theta = 0$) all wavelets are in phase: the bright **central maximum**, bounded by $\sin\theta = \pm\lambda/a$, is twice as wide as the side fringes. A narrower slit gives a wider pattern.
 
 ### Diffraction grating
@@ -65,6 +68,9 @@ Straight ahead ($\theta = 0$) all wavelets are in phase: the bright **central ma
 A grating is a large number $N$ of parallel slits at spacing $d$ (gratings are specified in lines per mm, $d = 1/\text{lines per mm}$). Neighbouring slits differ in path by $d\sin\theta$, so all $N$ beams add in phase when[^up4]
 
 $$d\sin\theta = m\lambda, \qquad m = 0, \pm1, \pm2, \dots \quad \text{(principal maxima)}.$$
+
+> [!tip] In plain words
+> Light from each slit travels a little farther than light from the next one. When the extra path is a whole number of wavelengths, all the crests arrive together and the direction is bright. Longer wavelengths, or slits closer together, give larger angles.
 
 It is the double-slit condition ([[Interference]]), but with many slits the maxima become narrow, bright lines (L2). Because $\theta$ depends on $\lambda$, each order $m \neq 0$ spreads white light into a spectrum. With 600 lines/mm ($d = 1.667$ µm, example values), the first order sends 450 nm light to 15.7° and 650 nm light to 23.0° (computed below).
 
@@ -79,6 +85,9 @@ A crystal is a regular three-dimensional array of atoms. X-ray wavelengths range
 Treat the atoms as lying on a family of parallel planes of spacing $d$, each reflecting a small part of the beam at equal angles. The ray reflected by the next plane down travels $d\sin\theta$ further on the way in and $d\sin\theta$ on the way out (red in the figure). All planes reflect in phase when[^up46]
 
 $$2d\sin\theta = n\lambda, \qquad n = 1, 2, 3, \dots$$
+
+> [!tip] In plain words
+> The wave reflected one plane deeper makes a detour, down and back up, hence the 2. When the detour is a whole number of wavelengths, all the reflections add up. If the spacing equals the wavelength, the first bright angle is 30°.
 
 This is **Bragg's law**, with $\theta$ the glancing angle measured from the planes; the beam is deflected by $2\theta$. Since $\sin\theta \le 1$, a reflection requires $\lambda \le 2d$: visible light, thousands of times longer than atomic spacings, gives no Bragg reflections, whereas X-rays do.
 
@@ -96,6 +105,9 @@ Add the wavelets from every point $x \in [-a/2, a/2]$ of the slit. Toward $\thet
 
 $$E(\theta) \propto \int_{-a/2}^{a/2} e^{ikx\sin\theta}\,dx = a\,\frac{\sin\beta}{\beta}, \qquad \beta = \frac{\pi a\sin\theta}{\lambda}, \qquad I(\theta) = I_0\left(\frac{\sin\beta}{\beta}\right)^2.$$
 
+> [!tip] In plain words
+> Add the small waves from every point of the slit, each with its own shift (∫). Straight ahead they agree, and the light is strongest. As the angle grows they fall out of step: the sum shrinks to zero, then returns, weaker.
+
 University Physics obtains the same intensity with phasors.[^up4] Zeros at $\beta = m\pi$ recover $a\sin\theta = m\lambda$. The side maxima lie near, not at, $\beta = (m + \tfrac12)\pi$ and are weak: 4.7 %, 1.7 % and 0.8 % of the central peak (computed below), so nearly all the light goes into the central maximum.
 
 ### Gratings: interference times diffraction
@@ -104,6 +116,9 @@ For $N$ slits of width $a$ at spacing $d$, summing the $N$ slit amplitudes (a ge
 
 $$I(\theta) = I_0\left(\frac{\sin\beta}{\beta}\right)^2\left(\frac{\sin N\gamma}{N\sin\gamma}\right)^2, \qquad \gamma = \frac{\pi d\sin\theta}{\lambda},$$
 with $I_0$ the intensity of the central peak, $N^2$ times that of one slit.
+
+> [!tip] In plain words
+> Two patterns multiplied. The second bracket, from the $N$ slits together, draws bright lines that get narrower with more slits. The first, the pattern of one slit alone, sets how bright each line is, and erases a line that falls on its zeros.
 
 - **Sharp lines.** The second factor peaks at $\gamma = m\pi$ ($d\sin\theta = m\lambda$); its nearest zeros are at $N\gamma = Nm\pi \pm \pi$, so each line has a half-width $\Delta(\sin\theta) = \lambda/(Nd)$: more slits, sharper lines.
 - **Resolving power.** Wavelengths $\lambda$ and $\lambda + \Delta\lambda$ are just separated in order $m$ when the peak of one falls on the first zero of the other (Rayleigh's criterion again): $m\Delta\lambda/d = \lambda/(Nd)$, so $R = \lambda/\Delta\lambda = mN$.
@@ -124,6 +139,9 @@ with $I_0$ the intensity of the central peak, $N^2$ times that of one slit.
 $$F_{hkl} = \int_{\text{cell}} \rho(\mathbf{r})\,e^{2\pi i(hx + ky + lz)}\,d\mathbf{r}, \qquad \rho(x, y, z) = \frac{1}{V}\sum_{hkl} F_{hkl}\,e^{-2\pi i(hx + ky + lz)},$$
 
 with $x, y, z$ fractional coordinates in the cell of volume $V$. Evaluating $\rho$ on a grid is a three-dimensional discrete Fourier transform ([[Fast Fourier Transform]]). Exercise 3 shows the one-dimensional version: a periodic density diffracts only at multiples of the number of cells.
+
+> [!tip] In plain words
+> The first formula compares the electron density with one wave pattern: a large $F_{hkl}$ means that the matter follows this pattern closely. The second goes back: add all the patterns, each with its own strength and shift, and the density map reappears.
 
 **The phase problem.** The detector measures $I_{hkl} \propto |F_{hkl}|^2$; the phase of each $F_{hkl}$ is lost, just as a camera loses the phase of light ([[Interference]]). Yet the phases carry most of the structure: amplitudes of one structure combined with phases of another give a map of the second (Exercise 3). Two consequences follow from the transform: a translated molecule changes only the phases, and because $\rho$ is real, $F_{-h-k-l} = F_{hkl}^*$, so $I_{-h-k-l} = I_{hkl}$ (Friedel's law) and only half the reflections are independent. Recovering the phases is the central problem of [[X-ray Crystallography]].
 

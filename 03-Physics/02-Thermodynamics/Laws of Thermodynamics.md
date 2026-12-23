@@ -75,6 +75,9 @@ $$\Delta U = Q + W,$$
 
 with $Q > 0$ for heat absorbed by the system and $W > 0$ for work done **on** the system.[^chem5] For expansion against an external pressure, the work done on the system is $W = -\int P_{\text{ext}}\, dV$ ([[Work (Physics)]], [[Pressure]]): a gas that expands ($dV > 0$) does work on its surroundings and $W < 0$. For an isolated system $Q = W = 0$, so $\Delta U = 0$: the energy of the universe is constant.[^bio63] The first law is the [[Conservation of Energy]] of mechanics, extended to include heat.
 
+> [!tip] In plain words
+> Keep accounts: the change in the system's energy is the heat it receives plus the work it receives. A gas that takes in 100 J of heat and spends 40 J pushing a piston has $Q = 100$ and $W = -40$, so it gains 60 J.
+
 > [!warning] Two sign conventions for work
 > This vault, chemistry texts and the [[Thermodynamics]] MOC write $\Delta U = Q + W$, with $W$ the work done **on** the system.[^chem5] University Physics and many physics and engineering texts write $\Delta U = Q - W$, with $W$ the work done **by** the system.[^up33] The heat sign is the same in both. Before using a formula, find which $W$ it means; the code below implements both explicitly.
 
@@ -102,6 +105,9 @@ Entropy has an absolute zero: a perfect crystal at 0 K has $S = 0$.[^chem16] Abs
 
 $$\Delta S_{\text{univ}} = \Delta S_{\text{sys}} - \frac{\Delta H_{\text{sys}}}{T} = -\frac{\Delta H_{\text{sys}} - T\Delta S_{\text{sys}}}{T} = -\frac{\Delta G_{\text{sys}}}{T}.$$
 
+> [!tip] In plain words
+> Add two entropy changes: the system's own, and that of the surroundings, which receive its heat. Putting them over the same $T$ makes $\Delta G$ appear, with a minus sign. With $\Delta G = -3000$ J at 300 K, the total entropy rises by 10 J/K.
+
 $\Delta S_{\text{univ}} > 0$ is the same statement as $\Delta G_{\text{sys}} < 0$: the Gibbs free energy is the second law rewritten with system variables only ([[Gibbs Free Energy]]).
 
 **Clausius inequality.** For any process, $dS \geq \delta Q/T$, with equality for reversible processes. In an isolated system ($\delta Q = 0$) entropy can only grow; equilibrium is reached at maximum entropy ([[Reversible Process]]).
@@ -115,6 +121,8 @@ $\Delta S_{\text{univ}} > 0$ is the same statement as $\Delta G_{\text{sys}} < 0
 - **Thermodynamic cycles.** Since $G$ is a state function, the free energies around any closed loop of states sum to zero (the free-energy version of Hess's law for enthalpies[^chem5]). For a protein P, a mutant P′ and a ligand L, the loop P + L → PL → P′L → P′ + L → P + L gives
 $$\Delta\Delta G_{\text{bind}} = \Delta G_{\text{bind}}(\mathrm{P'}) - \Delta G_{\text{bind}}(\mathrm{P}) = \Delta G_{\mathrm{P \to P'}}(\text{bound}) - \Delta G_{\mathrm{P \to P'}}(\text{free}).$$
 The "vertical" legs (mutating the protein, free or bound) need not be physically realizable: any route between the same states gives the same $\Delta G$, which is what lets computational methods replace a binding process by an artificial transformation ([[Binding Free Energy]]).
+  > [!tip] In plain words
+  > How much a mutation changes binding can be found by two routes. Either compare the binding of the mutant and of the original, or compare the cost of making the mutation with the ligand bound and without it. The two differences are equal.
 - **Life as a nonequilibrium steady state.** A cell is not at a free-energy minimum: it is held away from equilibrium by a continuous flux of free energy and continuously produces entropy ([[Nonequilibrium Steady State]]). Equilibrium thermodynamics applies to its fast subsystems ([[Thermodynamic System#Deeper (L2)]]).
 - **Microscopic meaning.** The second law is statistical: a macrostate realized by overwhelmingly more microstates is overwhelmingly more probable. [[Statistical Physics]] develops this view ([[Microstate]], [[Boltzmann Entropy]]).
 

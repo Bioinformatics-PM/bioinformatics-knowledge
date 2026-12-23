@@ -125,6 +125,9 @@ A minimal cycle has a chemical step of rate $k_c$, unaffected by load, followed 
 
 $$v(F) = \frac{d}{1/k_c + 1/k_m(F)} .$$
 
+> [!tip] In plain words
+> The time for one cycle is the chemical time plus the mechanical time, and the speed is the step length $d$ divided by this total. The load $F$ lengthens only the mechanical part.
+
 If the mechanical step limits the cycle, even small loads slow the motor: kinesin's speed falls roughly linearly with load.[^svoboda] If chemistry limits it, the speed stays flat until large loads: RNA polymerase's force-velocity curves differ in shape from those of myosin and kinesin, which shows that the steps limiting transcription at low load do not generate movement.[^wang] Power $P = Fv$ peaks well below stall, while the work per ATP, $Fd$, keeps rising up to stall.
 
 ![[motor-force-velocity-power.svg]]

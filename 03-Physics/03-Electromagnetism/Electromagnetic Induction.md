@@ -48,6 +48,10 @@ sources:
 
 The **magnetic flux** through a surface $S$ bounded by a loop is $\Phi_B = \int_S \mathbf B \cdot d\mathbf A$, in webers (1 Wb = 1 T m²). **Faraday's law**: when $\Phi_B$ changes, an electromotive force (emf, a voltage around the loop) appears,
 $$\mathcal{E} = -\frac{d\Phi_B}{dt}, \qquad \mathcal{E} = -N\frac{d\Phi_B}{dt} \text{ for a coil of } N \text{ turns}.$$
+
+> [!tip] In plain words
+> $d\Phi_B/dt$ is how fast the amount of field passing through the loop changes. Change it twice as fast and the voltage doubles. Each turn of a coil adds the same share: a flux falling by 0.01 Wb in 0.1 s gives 0.1 V per turn.
+
 **Lenz's law** fixes the sign: the induced current flows in the direction whose own magnetic field opposes the change of flux.[^upind] A static field, however strong, induces nothing; only change does.
 
 ## Why it matters
@@ -62,6 +66,9 @@ $$\mathcal{E} = -\frac{d\Phi_B}{dt}, \qquad \mathcal{E} = -N\frac{d\Phi_B}{dt} \
 **Three ways to change a flux.** For a flat loop of area $A$ in a uniform field at angle $\theta$ to its normal, $\Phi_B = BA\cos\theta$. The flux changes if $B$ changes, if $A$ changes, or if the loop rotates.[^upind] A coil of $N$ turns spinning at angular frequency $\omega$ has $\theta = \omega t$, so
 $$\mathcal{E}(t) = NBA\omega\sin\omega t:$$
 a sinusoidal voltage whose amplitude is proportional to the frequency. 100 turns of 10 cm² at 50 Hz in 0.5 T give 15.7 V (Computational representation).
+
+> [!tip] In plain words
+> As the coil turns, the flux through it rises and falls, and the voltage swings from plus to minus. Turns, field, area and speed all multiply the swing. Spinning twice as fast gives twice the voltage and twice as many swings per second.
 
 **Lenz's law is energy conservation.** If the induced current reinforced the change, it would increase the flux further and run away, creating energy from nothing. Opposing the change means that work must be done (turning the generator, moving the magnet) to drive the current, and that work becomes the electrical energy dissipated in the circuit ([[Ohm's Law]]).[^upind]
 
@@ -86,6 +93,11 @@ a sinusoidal voltage whose amplitude is proportional to the frequency. 100 turns
 
 $$\Phi_B = \int_S \mathbf B\cdot d\mathbf A, \qquad \mathcal{E} = \oint \mathbf E\cdot d\boldsymbol\ell = -N\frac{d\Phi_B}{dt}, \qquad \omega_0 = \gamma B_0,$$
 $$M_0 = n\,\frac{\gamma\hbar}{2}\tanh\!\left(\frac{\gamma\hbar B_0}{2k_BT}\right) \approx \frac{n\gamma^2\hbar^2 B_0}{4k_BT}, \qquad s(t) = \mathcal{E}_0\cos(\omega_0 t + \varphi)\,e^{-t/T_2}.$$
+
+> [!tip] In plain words
+> The flux adds up (∫) the field crossing every small patch of the surface. ∮ adds up around the closed loop: the voltage along the wire, set by how fast the flux changes. The rate $\omega_0$ at which the spins turn follows the field $B_0$.
+>
+> $M_0$ measures the slight surplus of spins aligned with the field. tanh first grows in proportion, then levels off at 1; the short form keeps the proportional part, valid when magnetic energy is tiny next to $k_BT$. $s(t)$ is a ringing that fades.
 
 $\mathbf B$: magnetic field (T); $d\mathbf A$: oriented surface element (m²); $N$: number of turns; $\gamma$: gyromagnetic ratio (s⁻¹ T⁻¹); $\hbar = h/2\pi$; $n$: number of spins per volume (m⁻³); $M_0$: equilibrium magnetization (A/m); $s(t)$: FID with amplitude $\mathcal{E}_0$, phase $\varphi$ and decay time $T_2$. The Fourier transform of $e^{i\omega_0 t}e^{-t/T_2}$ is a peak at $\omega_0$ of half-width $1/(\pi T_2)$ in hertz: fast decay, broad line.
 

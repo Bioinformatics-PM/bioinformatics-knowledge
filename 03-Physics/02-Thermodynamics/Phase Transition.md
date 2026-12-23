@@ -67,6 +67,9 @@ For each phase, $G(T)$ falls with temperature with slope $-S$ ($dG = -S\,dT$ at 
 
 $$\Delta G(T) = \Delta H - T\Delta S \approx \Delta H\left(1 - \frac{T}{T_m}\right).$$
 
+> [!tip] In plain words
+> Melting costs enthalpy and is rewarded by entropy, and the reward $T\Delta S$ grows with temperature until the two cancel at $T_m$. At a temperature 1 % below $T_m$ (in kelvins), melting still costs about 1 % of $\Delta H$; above $T_m$ the sign flips.
+
 At $T_m$ itself, heat added to a macroscopic sample melts more of it instead of warming it: the enthalpy $H(T)$ jumps by $L$, and the heat capacity $C_p = \partial H/\partial T$ becomes an infinitely narrow spike of area $L$ ([[Heat Capacity]]). For ice, $L = 6.01$ kJ/mol,[^chem] so $\Delta S_{\text{fus}} = 6010/273.15 = 22.0$ J mol⁻¹ K⁻¹ ([[Thermodynamic Entropy]]). Pressure shifts transition temperatures in proportion to the volume change, as the Clausius-Clapeyron equation expresses for vaporization.[^chem103]
 
 ### Cooperative transitions in molecules
@@ -105,6 +108,8 @@ flowchart LR
 - **Order parameter and Landau theory.** Describe the state by an order parameter $m$ (fraction ordered, magnetization) and expand the free energy near the transition:[^dill26]
 $$F(m) = F_0 + a(T - T_c)\,m^2 + b\,m^4, \qquad a, b > 0.$$
 Above $T_c$ the minimum is $m = 0$; below, $m^{*2} = a(T_c - T)/2b$, growing continuously from zero. Then $F_{\min} = F_0 - a^2(T_c - T)^2/4b$: the entropy $S = -\partial F/\partial T$ is continuous at $T_c$ (no latent heat), while $C = -T\,\partial^2F/\partial T^2$ jumps by $T_ca^2/2b$, a continuous transition. A cubic term in $F(m)$ lets the minimum jump discontinuously from $m = 0$ to a finite value: a first-order transition. Minimizing a free energy over an order parameter is the same move as in [[Helmholtz Free Energy#Core (L2)]].
+  > [!tip] In plain words
+  > Picture the curve of $F$ against $m$. Above $T_c$, both terms rise on each side of $m = 0$: one valley, no order. Below $T_c$, the first term turns negative, the middle becomes a bump, and two valleys appear, one on each side.
 - **Real samples.** Mixtures, impurities and small domains melt over a range of temperature: the sharp limit of the table belongs to pure, large systems.
 
 ## Frontier (M1)
@@ -112,6 +117,9 @@ Above $T_c$ the minimum is $m = 0$; below, $m^{*2} = a(T_c - T)/2b$, growing con
 **Phase separation in the cell.** Many compartments of eukaryotic cells have no membrane: they are **biomolecular condensates**, micron-scale assemblies that concentrate proteins and nucleic acids, behave as phase-separated liquids and are enriched in multivalent molecules, whose many interaction sites let them form networks.[^banani] The thermodynamics is that of a first-order demixing transition in concentration. In the simplest picture of one component in a solvent, above a saturation concentration $c_{\text{sat}}$ the solution splits into a dilute phase at $c_{\text{sat}}$ and a dense phase at $c_{\text{dense}}$, with equal chemical potentials in both ([[Chemical Potential]]). Conservation of molecules gives the **lever rule** for the volume fraction of droplets:
 
 $$\phi = \frac{c_{\text{tot}} - c_{\text{sat}}}{c_{\text{dense}} - c_{\text{sat}}}.$$
+
+> [!tip] In plain words
+> Take how far the total concentration is above saturation, and divide by the full gap between the dense and dilute phases. With a total of 3, saturation at 1 and droplets at 101, the droplets fill 2/100, or 2 %, of the volume.
 
 Adding protein grows the droplets but leaves the dilute concentration at $c_{\text{sat}}$: phase separation buffers concentration (Exercise 6). Because multivalency drives condensation, which proteins can form condensates is partly a sequence question (how many interaction modules, how they are spaced), one that sequence analysis can address.
 

@@ -64,11 +64,17 @@ $$\mathrm{RCF} = \frac{\omega^2 r}{g}, \qquad \omega = \frac{2\pi N}{60} \quad\L
 
 with $N$ in revolutions per minute (rpm) and $r_\text{cm}$ the radius in cm.
 
+> [!tip] In plain words
+> Divide the outward pull on the spinning sample by ordinary gravity: the result says how many times $g$ it feels. The pull grows with the radius and with the square of the speed: twice the turns per minute gives four times the pull.
+
 **Sedimentation.** In this field a particle sediments exactly as under gravity ([[Stokes' Law]]). Its terminal velocity divided by the field is the **sedimentation coefficient**[^berg]
 
 $$s = \frac{v}{\omega^2 r} = \frac{m(1 - \bar v\rho)}{f},$$
 
 with $m$ the mass of the particle, $\bar v$ its partial specific volume, $\rho$ the density of the solution and $f$ its friction coefficient ($6\pi\eta r$ for a sphere). $s$ has the dimension of a time and is expressed in **Svedberg units**, 1 S = 10⁻¹³ s. A heavier particle sediments faster than a lighter one of the same shape and density, a compact particle faster than an extended one of the same mass, a denser particle faster than a less dense one; and a particle sinks if $\bar v\rho < 1$, floats if $\bar v\rho > 1$ and stays in place if $\bar v\rho = 1$.[^berg]
+
+> [!tip] In plain words
+> Divide how fast the particle sinks by the strength of the field pulling it. A heavy particle gets a high value, friction $f$ lowers it. The bracket is the share of the mass still felt once the liquid's upward push is taken off.
 
 **Two uses of a density gradient.**
 
@@ -121,6 +127,9 @@ An $s$ value turns directly into a speed, $v = s\,\omega^2 r = s \times \mathrm{
 
 $$t = \frac{\ln(r_\text{max}/r_\text{min})}{s\,\omega^2}.$$
 
+> [!tip] In plain words
+> Take how many times farther from the axis the bottom is than the top, take the ln of that ratio (the power of $e$ that gives it), and divide by $s\omega^2$. Doubling the rotor speed divides the time by four.
+
 In the 6 to 9 cm tube at 40,000 rpm: 55 min for a 70S ribosome, 13 h for the 4.85 S illustrative protein of [[Stokes' Law]], 1.6 min for a 2,400 S particle. Time scales as $1/s$: this is what differential centrifugation exploits.
 
 ### The Meselson-Stahl experiment
@@ -135,15 +144,24 @@ $$c(r) = c(r_0)\exp\!\left[\frac{M(1 - \bar v\rho)\,\omega^2 (r^2 - r_0^2)}{2RT}
 
 with $M$ the molar mass. A plot of $\ln c$ against $r^2$ is a straight line whose slope gives $M(1 - \bar v\rho)$ without any assumption on shape: friction does not enter equilibrium ([[Stokes' Law#Advanced (L3)]]).
 
+> [!tip] In plain words
+> The exponent compares two energies: what the spin gives when it moves a mole of particles outward, and the thermal agitation $RT$ that spreads them back. For particles that sink, concentration climbs toward the bottom, and more steeply for heavier molecules.
+
 **The Svedberg equation.** Sedimentation measures $m_b/f$; diffusion measures $k_B T/f$ through the Einstein relation.[^pboc] Their ratio eliminates the friction coefficient:
 
 $$\frac{s}{D} = \frac{m(1 - \bar v\rho)}{k_B T} \quad\Longrightarrow\quad M = \frac{sRT}{D(1 - \bar v\rho)}.$$
+
+> [!tip] In plain words
+> Shape and friction slow sinking and spreading by the same factor, so dividing one by the other removes them. A particle that sinks fast but spreads slowly is heavy: a large $s$ over a small $D$ gives a large $M$.
 
 A sedimenting boundary moves at $s\omega^2 r$ while it spreads by [[Diffusion]], so following both in one run yields $s$, $D$ and the molar mass (Exercise 4).
 
 **Width of an isopycnic band.** Near the band centre $r_0$, where the medium has the particle's buoyant density $\rho_0 = 1/\bar v$, the net force on the particle is proportional to its distance from $r_0$ and points back toward it. The potential is harmonic, so the band is a Gaussian of variance
 
 $$\sigma^2 = \frac{RT}{M\,\bar v\,\omega^2 r_0\,(d\rho/dr)}.$$
+
+> [!tip] In plain words
+> $\sigma^2$ is the square of the band's width. On top is thermal agitation, which widens the band; below is what pushes molecules back to the center: their mass, the spin, a steep density gradient. A mass four times larger gives a band half as wide.
 
 Long molecules give narrow bands. Two species whose densities differ by $\Delta\rho$ sit $\Delta r = \Delta\rho/(d\rho/dr)$ apart; they are resolved when $\Delta r$ is several $\sigma$ (Exercise 5).
 

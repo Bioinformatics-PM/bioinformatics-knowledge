@@ -68,6 +68,9 @@ The **electric field** $\vec E$ at a point is the electric force on a small posi
 $$E = \frac{\sigma}{2\varepsilon_0} + \frac{\sigma}{2\varepsilon_0} = \frac{\sigma}{\varepsilon_0} \text{ between the plates}, \qquad E = 0 \text{ outside},$$
 pointing from the positive to the negative plate (edge effects ignored). If the plates are held at a voltage $\Delta V$ a distance $d$ apart, $E = \Delta V / d$ ([[Electric Potential]], [[Capacitance]]).
 
+> [!tip] In plain words
+> Between the plates, the two fields point the same way, from plus to minus, and add up. Outside, they have equal strength but opposite directions, so they cancel. The field exists only in the gap.
+
 **Motion in a uniform field.** A charge of mass $m$ feels a constant force $q\vec E$, hence a constant acceleration $\vec a = q\vec E/m$ ([[Newton's Laws of Motion]]): uniformly accelerated motion, as for a falling body.
 
 **Bio 1: the field across a gel.** A gel box is close to a parallel-plate geometry: two electrodes at opposite ends, the buffer and gel between them. With an illustrative 100 V across 20 cm, $E = 100/0.20 = 500$ V/m (5 V/cm). The field points from the anode (+) to the cathode (−); DNA, negative, is pulled the opposite way, toward the anode.[^lee] On a 1,000 bp linear duplex (bare charge $-1998e$, [[Electric Charge]]) the force is $1998 \times 1.6 \times 10^{-19} \times 500 = 0.16$ pN, about $1.6 \times 10^7$ times its weight. In the gel this force is balanced almost at once by friction, so DNA drifts at constant speed ([[Electrophoretic Mobility]]).

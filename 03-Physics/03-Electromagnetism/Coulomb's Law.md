@@ -49,6 +49,9 @@ Two point charges $q_1$ and $q_2$ a distance $r$ apart exert on each other force
 $$F = k\,\frac{|q_1 q_2|}{r^2}, \qquad k = \frac{1}{4\pi\varepsilon_0} \approx 8.988 \times 10^{9}\ \text{N m}^2\,\text{C}^{-2},$$
 directed along the line joining them: repulsive for like charges, attractive for unlike charges.[^up5] $\varepsilon_0 = 8.854\,187\,8188(14) \times 10^{-12}$ F m⁻¹ is the vacuum permittivity (CODATA 2022).[^nist] The corresponding **potential energy**, zero at infinite separation, is $U = k\,q_1 q_2 / r$.[^up7]
 
+> [!tip] In plain words
+> Multiply the two charges, leaving their signs aside, and divide by the squared distance. Doubling one charge doubles the force; doubling the distance divides it by four, tripling it divides it by nine. $k$ is a fixed number that gives the result in newtons.
+
 ## Why it matters
 
 - **Salt bridges and charged contacts.** The attraction between a Lys or Arg side chain and an Asp or Glu side chain is a Coulomb interaction; how strong it is depends on distance and on the surrounding medium ([[Ionic Bond]], [[Protein Tertiary Structure]]).[^berg]
@@ -62,10 +65,17 @@ directed along the line joining them: repulsive for like charges, attractive for
 $$\vec F_{12} = k\,\frac{q_1 q_2}{r^2}\,\hat r_{12},$$
 where $\hat r_{12}$ is the unit vector from $q_1$ to $q_2$ ([[Vector]]). A positive product pushes $q_2$ away; a negative product pulls it in. $\vec F_{21} = -\vec F_{12}$: the pair obeys Newton's third law ([[Newton's Laws of Motion]]).[^up5]
 
+> [!tip] In plain words
+> The same force, now with a direction. $\hat r_{12}$ is an arrow of length 1 pointing from the first charge to the second. Multiply it by the size of the force; if the charges have opposite signs, the number is negative and the arrow flips.
+
 **Superposition.** The force on a charge due to several others is the vector sum of the pair forces, each computed as if the others were absent.[^up5] All of electrostatics, from fields to the energy of a protein, is built from this rule.
 
 **Energy from force.** Bringing $q_2$ from infinity to $r$ against the Coulomb force stores the work (derivation, [[Potential Energy]], [[Integral]]):
 $$U(r) = \int_r^{\infty} k\,\frac{q_1 q_2}{r'^2}\,dr' = k\,\frac{q_1 q_2}{r}, \qquad F_r = -\frac{dU}{dr}.$$
+
+> [!tip] In plain words
+> Bring the charge closer in tiny steps and add up force times distance, starting from very far away (∫ is that sum). The last part reads it backward: the force is how fast the energy drops as the distance grows.
+
 Force falls as $1/r^2$, energy as $1/r$. $U < 0$ means a bound (attractive) pair: energy must be supplied to separate it.
 
 **Molecular scale.** With $k_B T = 4.12 \times 10^{-21}$ J at 25 °C as the energy unit (computed below):
@@ -87,11 +97,18 @@ The same salt bridge in kJ/mol is computed in [[Ionic Bond]]: a strong bond in v
 
 **Screening by a dielectric.** In a uniform insulating medium, the molecules polarize: their dipoles orient around each charge and partly cancel its field, so force and energy are divided by the medium's **dielectric constant** $\varepsilon_r$:[^updiel]
 $$F = \frac{k}{\varepsilon_r}\,\frac{q_1 q_2}{r^2}, \qquad U = \frac{k}{\varepsilon_r}\,\frac{q_1 q_2}{r}.$$
+
+> [!tip] In plain words
+> The same two laws as in empty space, divided by $\varepsilon_r$, which says how well the medium hides the charges from each other. In a medium where it equals 10, force and energy are a tenth of their value in empty space.
+
 Water's dielectric constant is about 80,[^updiel][^lehninger] which is why ions separate easily in water and why salt bridges are weak at a protein surface ([[Water]], [[Dielectric Constant]]).
 
 **Bjerrum length.** Setting $|U| = k_B T$ for two elementary charges defines the distance below which their interaction beats thermal motion:
 $$\ell_B = \frac{e^2}{4\pi\varepsilon_0\,\varepsilon_r\,k_B T}, \qquad \frac{U}{k_B T} = z_1 z_2\,\frac{\ell_B}{r}$$
 for charges $z_1 e$ and $z_2 e$. In water at 25 °C, $\ell_B = 0.70$ nm (computed below), the value of about 0.7 nm used in physical biology.[^pboc] In vacuum $\ell_B = 56$ nm; with an assumed $\varepsilon_r = 4$ for a protein interior (an illustrative value, as in [[Water]]) it is 14 nm: inside a protein, charges interact strongly over the whole molecule, which is why burying an unpaired charge is costly ([[Dielectric Constant]]).
+
+> [!tip] In plain words
+> $\ell_B$ is the distance at which the energy between two elementary charges is as large as the thermal energy $k_B T$. At half that distance, it is twice $k_B T$; at ten times that distance, a tenth, and thermal motion wins.
 
 **Many charges: superposition on the backbone.** A single pair of neighbouring phosphates costs only about 1 $k_B T$ in water, but every phosphate repels all the others. Summing over one strand (Exercise 4), the unscreened energy of a central phosphate grows by about 9.5 $k_B T$ each time the strand gets ten times longer: it never levels off. In cells this repulsion is offset by bound cations and by histones rich in positive residues,[^alberts] and in solution dissolved salt screens it beyond a few nanometres ([[Debye Length]], L2).[^pboc]
 
@@ -104,6 +121,8 @@ for charges $z_1 e$ and $z_2 e$. In water at 25 °C, $\ell_B = 0.70$ nm (compute
 
 - **Pair force** on charge $j$ from charge $i$, at positions $\vec r_i, \vec r_j$ with $r_{ij} = |\vec r_j - \vec r_i|$:
 $$\vec F_{ij} = \frac{1}{4\pi\varepsilon_0 \varepsilon_r}\,\frac{q_i q_j}{r_{ij}^3}\,(\vec r_j - \vec r_i).$$
+  > [!tip] In plain words
+  > The bracket is an arrow from charge $i$ to charge $j$, as long as the distance itself. One of the three $r$ below cancels that length, which leaves the usual division by the squared distance. Like charges push $j$ away, opposite ones pull it back.
 - **Superposition**: $\vec F_j = \sum_{i \ne j} \vec F_{ij}$.
 - **Energy of a system**: $U = \sum_{i<j} \dfrac{q_i q_j}{4\pi\varepsilon_0 \varepsilon_r\, r_{ij}}$, and $\vec F_j = -\nabla_j U$ ([[Gradient]]).
 - **Thermal units**: $U/k_B T = \sum_{i<j} z_i z_j\,\ell_B / r_{ij}$, with $k_B$ the Boltzmann constant, $T$ the absolute temperature and $\ell_B$ the Bjerrum length.

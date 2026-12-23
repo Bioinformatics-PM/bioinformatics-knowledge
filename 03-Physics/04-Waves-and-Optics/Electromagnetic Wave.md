@@ -53,6 +53,9 @@ $$E_y(x, t) = E_0\sin(kx - \omega t), \qquad B_z(x, t) = B_0\sin(kx - \omega t),
 
 with $k = 2\pi/\lambda$ and $\omega = 2\pi\nu$ as for any [[Wave]]. The direction of travel is that of $\vec E \times \vec B$. The drawing is a graph of field values along the $x$ axis: nothing moves sideways.
 
+> [!tip] In plain words
+> Both fields rise and fall together, at right angles to each other. $kx$ makes the pattern repeat along space, $\omega t$ makes it repeat in time, and the minus sign makes it move forward. The size $B_0$ is $E_0$ divided by the speed of light.
+
 ![[electromagnetic-wave-fields.svg]]
 
 ### The speed of light and $c = \lambda\nu$
@@ -64,6 +67,9 @@ $$c = 299\,792\,458 \text{ m s}^{-1},$$
 so wavelength $\lambda$ (m) and frequency $\nu$ (Hz) are two descriptions of one wave:
 
 $$c = \lambda\nu.$$
+
+> [!tip] In plain words
+> In one second, $\nu$ waves pass, each $\lambda$ long: multiply, and the result is the distance covered in one second. Since this product is fixed, a wavelength twice as long means half the frequency.
 
 Blue light at 488 nm has $\nu = 6.14 \times 10^{14}$ Hz and a period of 1.63 fs; the 600 MHz radio wave of an NMR spectrometer has $\lambda = 0.50$ m (computed below). The name of the radiation (radio, visible, X-ray) only labels a range of $\lambda$ ([[Electromagnetic Spectrum]]).
 
@@ -79,6 +85,9 @@ Maxwell's equations combine into a wave equation for $\vec E$ and $\vec B$ whose
 
 $$c = \frac{1}{\sqrt{\mu_0\,\varepsilon_0}}.$$
 
+> [!tip] In plain words
+> Multiply one constant of electricity by one constant of magnetism, take the square root, and divide 1 by the result: out comes a speed. If their product were four times larger, the wave would travel half as fast.
+
 That this speed equals the measured speed of light identified light as an electromagnetic wave; Hertz later produced and detected such waves with electric circuits.[^up16em] With the CODATA 2022 values $\varepsilon_0 = 8.854\,187\,8188 \times 10^{-12}$ F m⁻¹ and $\mu_0 = 1.256\,637\,061\,27 \times 10^{-6}$ N A⁻²,[^nist] the code below recovers 299 792 458 m/s. The coupling at work is [[Electromagnetic Induction]]: a changing $\vec B$ creates $\vec E$, and a changing $\vec E$ creates $\vec B$.
 
 ### Energy and intensity
@@ -86,6 +95,9 @@ That this speed equals the measured speed of light identified light as an electr
 The energy density is shared equally by the two fields, and the **intensity** (power per unit area, W m⁻²), averaged over a period, is[^up16em]
 
 $$I = \tfrac12\,c\,\varepsilon_0\,E_0^2 \qquad\Longleftrightarrow\qquad E_0 = \sqrt{\frac{2I}{c\,\varepsilon_0}}.$$
+
+> [!tip] In plain words
+> Intensity follows the square of the field: a field twice as strong carries four times the power. The $\tfrac12$ comes from averaging a wave that rises and falls. The second form goes backward, so four times the intensity only doubles the field.
 
 As for every wave, intensity goes as amplitude squared ([[Wave#Deeper (L2)]]). Focusing the same power onto a smaller area raises $I$ as $1/\text{area}$ and $E_0$ as $1/\text{diameter}$ (worked example).
 

@@ -70,6 +70,9 @@ $$\left\langle \tfrac{1}{2} m v^2 \right\rangle = \tfrac{3}{2} k_B T,$$
 
 so temperature measures the average energy of random molecular motion ([[Kinetic Energy]]; derivation in [[Ideal Gas Law#Core (L1)]]).[^up2] Each molecule's energy fluctuates; temperature describes the distribution, not a single molecule.
 
+> [!tip] In plain words
+> The angle brackets mean an average over many molecules. Their mean motion energy follows the absolute temperature: twice the kelvins, twice the energy. The 3 stands for the three directions of space, each worth $\frac{1}{2}k_B T$.
+
 **$k_B T$, the thermal energy scale.** Multiplying by $k_B$ turns a temperature into an energy per molecule; multiplying by the Avogadro constant $N_A$ gives an energy per mole, $RT$, with $R = N_A k_B$ ([[Mole]]).[^nist] Computed from the exact SI constants (code below):
 
 | $t$ (°C) | $T$ (K) | $k_B T$ (J) | $k_B T$ (pN nm) | $RT$ (kJ/mol) | $RT$ (kcal/mol) |
@@ -93,6 +96,9 @@ A hydrogen bond in water, about 4.2 kJ/mol, is only 1.7 $k_B T$, while a covalen
 
 $$\frac{1}{T} = \left(\frac{\partial S}{\partial U}\right)_{V, N}.$$
 
+> [!tip] In plain words
+> The right side is a slope: how much the entropy $S$ rises when the energy $U$ rises a little, with volume and number of particles held fixed. Temperature is one over that slope. A gain of 0.01 J/K per joule means 100 K.
+
 Temperature measures how much entropy a system gains per joule received: a cold system gains a lot, a hot one little. This definition does not refer to any substance, and in [[Statistical Physics]] it is computed from the number of microstates ([[Boltzmann Entropy]]).
 
 **Why heat flows from hot to cold.** Let two bodies at $T_1 > T_2$ exchange a small amount of heat, $dU_2 = -dU_1 = \delta Q$ flowing into body 2. The total entropy changes by
@@ -100,6 +106,9 @@ Temperature measures how much entropy a system gains per joule received: a cold 
 $$dS = \frac{dU_1}{T_1} + \frac{dU_2}{T_2} = \delta Q \left( \frac{1}{T_2} - \frac{1}{T_1} \right),$$
 
 which is positive only if $\delta Q > 0$, that is, heat flows into the colder body. Flow stops when $T_1 = T_2$: thermal equilibrium, recovering the zeroth law ([[Laws of Thermodynamics]]).
+
+> [!tip] In plain words
+> Divide the heat by the temperature of each body: minus for the one that gives, plus for the one that receives. For 100 J going from 400 K to 200 K, that is $-0.25$ and $+0.5$, so the total entropy rises by 0.25 J/K.
 
 **Energy gaps in units of $k_B T$.** At equilibrium, the population ratio of two states separated by $\Delta E$ is $e^{-\Delta E/k_B T}$ ([[Boltzmann Distribution]]). The exponential makes $k_B T$ the natural unit:
 

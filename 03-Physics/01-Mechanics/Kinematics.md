@@ -51,9 +51,15 @@ sources:
 
 $$x(t) = x_0 + \int_0^t v(t')\,dt', \qquad v(t) = v_0 + \int_0^t a(t')\,dt'.$$
 
+> [!tip] In plain words
+> ∫ means "add up over a continuous range". Cut the time into tiny slices, multiply each slice by the velocity at that moment, and add all these small moves to the starting position. The same recipe turns acceleration into velocity.
+
 **Constant acceleration.** Integrating twice with $a$ constant:[^up3]
 
 $$v = v_0 + a t, \qquad x = x_0 + v_0 t + \tfrac{1}{2} a t^2, \qquad v^2 = v_0^2 + 2a(x - x_0).$$
+
+> [!tip] In plain words
+> Velocity changes by the same amount every second. From rest at 2 m/s², after 3 s the velocity is 6 m/s and the distance 9 m. The last equation links velocity and distance without the time: here 36 = 2 × 2 × 9.
 
 **Signs.** Velocity has a sign (direction along the axis); **speed** is its magnitude. Acceleration opposite to velocity slows the object down. Distance travelled is $\int |v|\,dt$, which differs from displacement when the motion reverses.[^up3]
 
@@ -71,6 +77,9 @@ The useful "speed" of a stepping motor is the average velocity, step size divide
 
 $$\frac{x_{i+1} - x_i}{\Delta t} = v_i + O(\Delta t), \qquad \frac{x_{i+1} - x_{i-1}}{2\Delta t} = v_i + O(\Delta t^2).$$
 
+> [!tip] In plain words
+> Both divide a distance by a time. The first looks from now to the next point, the second from the previous point to the next. $O(\cdot)$ gives the size of the error: halving a small step roughly halves the first error and quarters the second.
+
 The central difference is more accurate for smooth motion, but derivatives amplify noise: if each position has independent noise of standard deviation $\sigma$, the central difference has noise $\sigma / (\sqrt{2}\,\Delta t)$, which grows as the sampling gets faster (Exercise 6). Fitting a line to many points, or averaging over long windows, is the robust way to get a speed.
 
 ## Advanced (L3)
@@ -86,6 +95,9 @@ Position is a function $x : [0, t_{\max}] \to \mathbb{R}$ (or $\vec r : [0, t_{\
 $$\frac{dx}{dt} = v, \qquad \frac{dv}{dt} = a,$$
 
 which [[Newton's Laws of Motion]] close by giving $a = F/m$. For a stepping motor with step $d$ and independent dwell times of mean $\langle\tau\rangle$, the position after a long time $t$ is $x(t) \approx d\, t / \langle\tau\rangle$, so $\bar v = d/\langle\tau\rangle$.
+
+> [!tip] In plain words
+> $d/dt$ means "how fast it changes". Velocity is how fast the position changes, and acceleration is how fast the velocity changes. An acceleration of 2 m/s² means the velocity gains 2 m/s every second.
 
 ## Computational representation
 

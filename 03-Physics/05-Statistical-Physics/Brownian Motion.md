@@ -58,6 +58,9 @@ $$\langle x^2(t)\rangle = 2Dt,$$
 
 with $D$ the diffusion coefficient. Einstein related $D$ to the temperature and to the friction coefficient $\zeta$ of the particle, $D = k_BT/\zeta$, and with Stokes' friction on a sphere obtained $D = k_BT/(6\pi\eta a)$.[^einstein][^pboc] [[Diffusion]] derives $\langle x^2\rangle = 2Dt$ from a lattice random walk; this note treats the continuous motion of one particle and what it implies.
 
+> [!tip] In plain words
+> Square each displacement and average over many particles (the angle brackets): the result grows in proportion to time. A typical distance therefore grows as the square root of time: going twice as far takes four times longer.
+
 ## Why it matters
 
 - **Single-particle tracking.** Tracks of proteins, mRNAs and vesicles are compared with pure Brownian motion: it has no velocity, its $D$ is estimated from increments, and departures from it reveal binding, confinement or transport ([[Diffusion#Advanced (L3)]]).
@@ -115,11 +118,17 @@ $$\hat D = \frac{1}{2dn\,\Delta t}\sum_{k=1}^{n} \lvert\Delta \mathbf{r}_k\rvert
 
 unbiased, with a relative standard deviation $\sqrt{2/(dn)}$ (each of the $dn$ components contributes an independent squared Gaussian): $1/\sqrt{n}$ in 2D. A 2D track of 100 frames gives $D$ to ±10 %, and 5 % needs 400 frames (Exercise 4). Differences of $D$ between particles are meaningful only beyond this spread. Localization error, drift and the long-lag problem of time-averaged mean-square displacements are treated in [[Diffusion#Measuring D from trajectories]].
 
+> [!tip] In plain words
+> Square the length of each of the $n$ jumps, average them, then divide by $2d\,\Delta t$, which is four time steps for a track in 2D. The hat on $\hat D$ marks an estimate made from the data, not the exact value.
+
 ### First passage: how long to reach a target
 
 The time to *first* reach a point is not $x^2/2D$. Start a particle at a reflecting wall at $x = 0$ with an absorbing target at $x = L$. The mean first-passage time $T(x)$ from position $x$ satisfies $T(x) = \Delta t + \langle T(x + \Delta x)\rangle$; expanding with $\langle\Delta x\rangle = 0$ and $\langle\Delta x^2\rangle = 2D\Delta t$ gives $D\,T''(x) = -1$, with $T'(0) = 0$ (wall) and $T(L) = 0$ (target), so
 
 $$T(x) = \frac{L^2 - x^2}{2D}, \qquad T(0) = \frac{L^2}{2D}.$$
+
+> [!tip] In plain words
+> The average time to touch the target for the first time. From the wall, it grows with the square of the distance: ten times farther takes a hundred times longer. Starting right next to the target ($x$ close to $L$) brings it near zero.
 
 Without the wall the picture changes completely: in free 1D space the target is reached with probability 1, but the mean time is infinite, because the reflection principle gives $P(T_L \le t) = 2P(x(t) \ge L) = \operatorname{erfc}\!\big(L/\sqrt{4Dt}\big)$, whose tail decays only as $t^{-1/2}$. Search times depend on boundaries and geometry, not on $D$ alone ([[Diffusion-Limited Reaction]]).
 

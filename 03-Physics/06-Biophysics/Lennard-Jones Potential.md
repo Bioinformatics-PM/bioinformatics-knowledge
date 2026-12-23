@@ -50,6 +50,9 @@ $$U(r) = 4\varepsilon\left[\left(\frac{\sigma}{r}\right)^{12} - \left(\frac{\sig
 
 where $\varepsilon$ is the depth of the well, $\sigma$ the distance at which $U = 0$ and $r_m = 2^{1/6}\sigma \approx 1.12\,\sigma$ the position of the minimum. The $r^{-6}$ term models the van der Waals attraction, the $r^{-12}$ term the repulsion of overlapping electron clouds.[^israel] Its curve, the derivation of $r_m$ and its harmonic approximation near the minimum are in [[Potential Energy#Deeper (L2)]]; this note is about what the two terms mean and how force fields use them.
 
+> [!tip] In plain words
+> Far apart, the atoms attract each other weakly; too close, they repel violently. Halving the distance multiplies the attraction term by 64 and the repulsion term by 4,096. The energy is lowest at $r_m$, where the two forces balance.
+
 ## Why it matters
 
 - **The nonbonded term of force fields.** Molecular mechanics force fields such as AMBER add, for every pair of nonbonded atoms, a term $A_{ij}/r^{12} - B_{ij}/r^6$ to the Coulomb term ([[Force Field]]).[^cornell] Every step of [[Molecular Dynamics Simulation]], every energy minimization, and the van der Waals part of most [[Molecular Docking|docking]] scores evaluate it millions of times.
@@ -87,6 +90,9 @@ Nonpolar side chains buried in a protein core touch many neighbours at once ([[P
 For a uniform density $\rho$ of atoms, the energy one atom gets from all partners beyond a distance $r_c$ is $2\pi\rho\int_{r_c}^\infty r^2 U(r)\,dr$ (the factor $\frac{1}{2}$ avoids counting each pair twice). The integrand falls as $r^{-4}$, so the integral converges:
 
 $$u_\text{tail} = \frac{8\pi}{3}\rho\,\varepsilon\sigma^3\left[\frac{1}{3}\left(\frac{\sigma}{r_c}\right)^9 - \left(\frac{\sigma}{r_c}\right)^3\right].$$
+
+> [!tip] In plain words
+> Add up the weak attraction of all the atoms beyond the cutoff. The total is finite and shrinks quickly: once $r_c$ is well beyond $\sigma$, doubling it divides the correction by about 8.
 
 Simulations therefore truncate the Lennard-Jones interaction at a cutoff and, when needed, add this analytic correction.[^frenkel] Coulomb's $1/r$ is the opposite case: its shell sum grows with distance, so it cannot be truncated this way ([[Coulomb's Law#Advanced (L3)]], [[Debye Length]]). At $r_c = 2.5\,\sigma$ a single pair is left at $-0.016\,\varepsilon$, yet the tail sums to $-0.43\,\varepsilon$ per atom in a dense liquid (Exercise 4): small pair energies, many partners.
 

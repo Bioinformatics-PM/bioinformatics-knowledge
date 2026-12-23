@@ -52,6 +52,9 @@ $$\langle x^2(t) \rangle = 2Dt,$$
 
 which defines the **diffusion coefficient** $D$, in m² s⁻¹ (in cell biology usually µm² s⁻¹).[^pboc] In $d$ dimensions, $\langle r^2 \rangle = 2dDt$ (Mathematical representation).
 
+> [!tip] In plain words
+> Left and right are equally likely, so the average position stays at zero and says nothing about spreading. The average squared distance does: it doubles when the time doubles, while the typical distance grows only about 1.4 times.
+
 ## Why it matters
 
 - **Timescales of the cell.** How fast a signal crosses a cell, a transcription factor finds its site or a substrate meets its enzyme is set by $x^2/D$ ([[Diffusion-Limited Reaction]], [[Transcription Factor]]).
@@ -72,6 +75,9 @@ A molecule in water is hit by solvent molecules all the time; each collision cha
 The typical distance is $x_\text{rms} = \sqrt{2Dt}$: going 10 times farther takes 100 times longer. Inverted, the time to diffuse a distance $x$ is
 
 $$t \approx \frac{x^2}{2D}.$$
+
+> [!tip] In plain words
+> With $D = 10$ µm²/s, moving 1 µm takes about 0.05 second, but 100 µm takes about 500 seconds, more than 8 minutes. Diffusion is quick over short distances and very slow over long ones.
 
 ![[random-walk-mean-squared-displacement.svg]]
 
@@ -111,6 +117,9 @@ Let $P(x, t)$ be the probability that the walker is at $x$ at time $t$. One step
 
 $$P(x, t + \tau) = \tfrac{1}{2} P(x - a, t) + \tfrac{1}{2} P(x + a, t).$$
 
+> [!tip] In plain words
+> To be at $x$ now, the walker was one step to the left or one step to the right before, and from each side it comes this way half of the time. The new probability is the average of the two neighbors' old ones.
+
 Expanding to first order in $\tau$ and second order in $a$, $P + \tau\,\partial_t P = P + \tfrac{a^2}{2}\,\partial_x^2 P$, so
 
 $$\frac{\partial P}{\partial t} = D\,\frac{\partial^2 P}{\partial x^2}, \qquad D = \frac{a^2}{2\tau},$$
@@ -120,6 +129,11 @@ the same $D$ as before. For a walker starting at the origin the solution is
 $$P(x, t) = \frac{1}{\sqrt{4\pi D t}}\, \exp\!\Big(-\frac{x^2}{4Dt}\Big),$$
 
 a [[Normal Distribution]] of mean 0 and variance $2Dt$. This also follows from the [[Central Limit Theorem]], since $x$ is a sum of many independent steps. About 68 % of the walkers lie within $\pm\sqrt{2Dt}$. A concentration profile obeys the same equation (Fick's second law), solved in simple geometries in [[Fick's Law]].
+
+> [!tip] In plain words
+> The left side is how fast the probability changes at a point. The right side is how curved its profile is there: peaks sink, dips fill up. Longer or more frequent steps make $D$ larger and the smoothing faster.
+>
+> This is a bell centered on the starting point, which widens and flattens with time. After four times longer, it is twice as wide and half as tall, and the area under it is still 1.
 
 ### One, two, three dimensions
 
@@ -135,6 +149,9 @@ A motor moving at speed $v$ covers $x$ in $x/v$; diffusion needs $x^2/2D$. The t
 
 $$x^* = \frac{2D}{v}.$$
 
+> [!tip] In plain words
+> The crossover moves farther out when diffusion is fast, and closer when the motor is fast. At ten times $x^*$, the motor needs ten times less time than diffusion; at one tenth of $x^*$, it needs ten times more.
+
 With $D = 10$ µm²/s and an assumed speed $v = 1$ µm/s, $x^* = 20$ µm: below a few tens of micrometres diffusion wins, beyond it directed transport wins, and the advantage grows linearly with distance. A large cargo such as a vesicle diffuses more slowly ($D \propto 1/r$ by [[Stokes-Einstein Relation|Stokes-Einstein]]), so a vesicle ten times larger in radius has $D = 1$ µm²/s and $x^* = 2$ µm: large cargoes need motors even inside an ordinary cell.
 
 ## Advanced (L3)
@@ -146,6 +163,9 @@ Single-particle tracking records positions $\mathbf{r}(t_k)$. The **time-average
 $$\overline{\delta^2}(\Delta) = \frac{1}{n - k} \sum_{j=1}^{n-k} \lvert \mathbf{r}(t_{j+k}) - \mathbf{r}(t_j) \rvert^2,$$
 
 and D is fitted from $\overline{\delta^2} = 2dD\Delta$ on **short** lags. At long lags the windows overlap and only about $n/k$ of them are independent, so the estimate becomes noisy (Exercise 4). Two corrections follow from the model: a localization error of variance $\sigma^2$ per coordinate adds a constant $2d\sigma^2$ to every lag (each displacement is the difference of two independently noisy positions), so D is read from the slope and the intercept gives $\sigma$; and a constant drift $v$ adds $v^2 \Delta^2$, since $\langle (x_\text{diff} + v\Delta)^2 \rangle = 2D\Delta + v^2\Delta^2$ per coordinate when the drift is independent of the noise.
+
+> [!tip] In plain words
+> Take every pair of positions separated by the same delay $\Delta$, square the distance between them, and average. With 100 positions and a delay of 3 steps, the single trajectory offers 97 such pairs.
 
 ### Reading a mean squared displacement curve
 

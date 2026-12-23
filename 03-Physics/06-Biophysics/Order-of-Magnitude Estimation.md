@@ -84,6 +84,9 @@ The number of molecules $N$ of a species at molar concentration $c$ in a volume 
 
 $$N = 10^{-9}\ \tfrac{\text{mol}}{\text{L}} \times 10^{-15}\ \text{L} \times 6.0 \times 10^{23}\ \tfrac{1}{\text{mol}} = 0.6.$$
 
+> [!tip] In plain words
+> Concentration times volume gives moles, and Avogadro's number turns moles into molecules. The powers of ten nearly cancel: −9, −15 and +23 leave −1. An average of 0.6 molecule per cell means that some cells hold none.
+
 Conversely, one molecule in an *E. coli* cell is a concentration of $1/(V N_A) \approx 1.7$ nM. Hence the rule of thumb: **in an *E. coli* cell, 1 nM is about one molecule.**[^pboc1] The rule belongs to the volume, not to the concentration:
 
 | Concentration | Molecules in 1 µm³ (*E. coli*) | Molecules in 1000 µm³ (an assumed eukaryotic cell) |
@@ -115,6 +118,9 @@ Write $x = m \times 10^k$ with $1 \le m < 10$. The order of magnitude is $k$ if 
 In a product, errors are multiplicative, so they add in log space: $\ln Q = \sum_i \ln x_i$. If factor $i$ is known within a factor $f_i$ (take $\ln x_i$ to have standard deviation $\sigma_i = \ln f_i$) and the errors are independent, the variances add ([[Variance]]):
 
 $$\sigma_{\ln Q}^2 = \sum_i \sigma_i^2 \quad\Longrightarrow\quad f_Q = \exp\Big(\sqrt{\textstyle\sum_i (\ln f_i)^2}\Big).$$
+
+> [!tip] In plain words
+> Taking logarithms turns errors that multiply into errors that add; independent ones add as squares. One number known within a factor of 10 and another within a factor of 2 give about 11 in all, not 20: the worst one dominates.
 
 Four factors each uncertain by a factor 2 give $f_Q = 2^{\sqrt{4}} = 4$, not $2^4 = 16$: over- and underestimates partly cancel. The cancellation fails when the errors are correlated, for example when the same biased assumption enters several factors.
 

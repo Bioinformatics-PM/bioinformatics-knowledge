@@ -45,6 +45,9 @@ $$\mathrm{Re} = \frac{\rho v L}{\eta},$$
 
 with $\rho$ the density of the fluid, $v$ a typical speed, $L$ a characteristic length (the diameter of a tube, the size of a moving object) and $\eta$ the [[Viscosity]].[^up147] It measures the importance of inertial forces relative to viscous forces.[^pboc12] For flow in a tube, experiments show laminar flow below about 2000, turbulent flow above about 3000, and an unstable flow in between.[^up147]
 
+> [!tip] In plain words
+> Multiply density, speed and size, then divide by viscosity: the units cancel and a pure number is left. When it is large, the fluid tends to keep going on its own; when it is small, internal friction rules the motion.
+
 ## Why it matters
 
 - **Choosing the model.** When $\mathrm{Re} \ll 1$, drop inertia: velocity is proportional to force, drag follows [[Stokes' Law]], and Brownian dynamics or the overdamped [[Langevin Equation]] apply. When $\mathrm{Re} \gg 1$, keep inertia and use quadratic drag. Like every dimensionless ratio, it says which term of a model can be dropped ([[Order-of-Magnitude Estimation]]).
@@ -87,6 +90,9 @@ $$\frac{d}{r} = \frac{2}{9}\,\frac{\rho_p}{\rho}\,\frac{\rho v r}{\eta},$$
 
 the Reynolds number built on the radius, times a factor of order one: **Re is how far you coast, in body sizes**. Modeling *E. coli* as a sphere of radius 1 µm at 30 µm/s gives $\tau = 0.22$ µs and $d = 0.07$ Å. A protein at its thermal speed stops within about 0.1 Å, in about a picosecond. Purcell made the point for microorganisms: they cannot coast; when the motor stops, the cell stops.[^purcell] A protein stops as soon as the force stops, not because motion needs a force, but because drag cancels its velocity at once ([[Newton's Laws of Motion#Common misconceptions]]).
 
+> [!tip] In plain words
+> The glide is counted in units of the sphere's own radius. Multiply 2/9 by the ratio of the two densities, then by the Reynolds number. A sphere twice as fast, or twice as large, glides twice as many of its own radii.
+
 ### Swimming without inertia
 
 At $\mathrm{Re} \ll 1$ the flow at each instant is set by the current motion of the swimmer's surface, with no memory of the past (Advanced). If a sequence of shapes is run backwards, the swimmer retraces its path exactly, and running it faster or slower changes nothing. Hence Purcell's **scallop theorem**: a body with a single hinge, which can only open and close, does not advance, even if it closes faster than it opens.[^purcell] Swimming needs a cycle of shapes that is not its own reverse; Purcell's minimal example is a three-link body with two hinges.[^purcell]
@@ -98,6 +104,9 @@ Bacteria solve the problem by rotation. *E. coli* turns helical flagella with ro
 **Where Re comes from.** The Navier-Stokes equation, Newton's second law per unit volume of fluid with velocity field $\vec u$ and pressure $p$, reads $\rho(\partial_t\vec u + (\vec u\cdot\nabla)\vec u) = -\nabla p + \eta\nabla^2\vec u$, with $\nabla\cdot\vec u = 0$ for water.[^pboc12] Measure lengths in units of $L$, velocities in $U$, times in $L/U$ and pressures in $\eta U/L$:
 
 $$\mathrm{Re}\left(\partial_{t'}\vec u' + (\vec u'\cdot\nabla')\vec u'\right) = -\nabla' p' + \nabla'^2\vec u'.$$
+
+> [!tip] In plain words
+> Once every quantity is counted in the flow's own units (the primes), a single number, Re, is left. Two flows with the same Re and the same shape obey the same equation, so a small fast flow can copy a large slow one.
 
 All inertia sits on the left, multiplied by Re. As $\mathrm{Re} \to 0$ what remains, $\eta\nabla^2\vec u = \nabla p$, is linear and contains no time derivative: the flow follows the boundaries instantly, doubles when their speed doubles and reverses when they reverse. This is the root of Stokes drag ([[Stokes' Law#Advanced (L3)]]) and of the scallop theorem. At large Re the inertial terms dominate, and in pipes the flow becomes turbulent above about 2000 to 3000.[^up147]
 

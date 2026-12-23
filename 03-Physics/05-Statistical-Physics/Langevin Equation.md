@@ -61,6 +61,11 @@ where $\zeta$ is the friction coefficient ($\zeta = 6\pi\eta a$ for a sphere, [[
 
 $$\langle \xi(t)\rangle = 0, \qquad \langle \xi(t)\,\xi(t')\rangle = 2\zeta k_BT\,\delta(t - t').$$
 
+> [!tip] In plain words
+> Mass times acceleration equals the total force, which has three parts: the systematic pull $F$, a drag that opposes the motion and grows with the speed, and a random push $\xi$ from the molecules of the fluid.
+>
+> The random push averages to zero, and the push at one instant says nothing about the next: $\delta$ is zero unless the two times coincide. The factor in front sets how violent the pushes are: more friction or a higher temperature, stronger pushes.
+
 Langevin wrote Newton's law for a Brownian particle with Stokes' viscous resistance and an irregular "complementary" force due to molecular impacts, and recovered Einstein's mean-square displacement from it.[^langevin] The second equation is the **fluctuation-dissipation relation**: the noise (fluctuation) and the friction (dissipation) are not independent parameters (Core).
 
 ## Why it matters
@@ -83,9 +88,15 @@ Take a free particle ($F = 0$) and discretize time in steps $\Delta t$. Over one
 
 $$v_{n+1} = v_n\left(1 - \frac{\zeta\Delta t}{m}\right) + \frac{\sqrt{\Gamma\Delta t}}{m}\,N_n, \qquad N_n \sim \mathcal{N}(0, 1).$$
 
+> [!tip] In plain words
+> During each small time step, the particle loses a small share of its velocity, $\zeta\Delta t/m$, to friction, keeps the rest, and receives a random kick drawn from a bell curve centered on zero.
+
 Squaring and averaging (the kick is independent of $v_n$), to first order in $\Delta t$: $\langle v^2\rangle_{n+1} = \langle v^2\rangle_n\left(1 - 2\zeta\Delta t/m\right) + \Gamma\Delta t/m^2$. At steady state, $\langle v^2\rangle = \Gamma/(2\zeta m)$. Equipartition requires $\langle v^2\rangle = k_BT/m$ ([[Equipartition Theorem]]), hence
 
 $$\Gamma = 2\zeta k_BT.$$
+
+> [!tip] In plain words
+> Friction takes energy out, kicks put energy in. The particle settles at the temperature of the fluid only if the two balance, and this fixes the strength of the kicks: double the friction, and $\Gamma$ must double too.
 
 The noise strength is dictated by friction and temperature. More friction means stronger kicks, and a particle that loses energy to the bath faster also receives it back faster.
 
@@ -111,6 +122,11 @@ $$x_{n+1} = x_n + \frac{D}{k_BT}\,F(x_n)\,\Delta t + \sqrt{2D\,\Delta t}\;N_n,$$
 
 a drift along the force plus a Gaussian Brownian step: this is **Brownian dynamics**. The time step only has to resolve the forces, not the picosecond velocity relaxation.
 
+> [!tip] In plain words
+> At each moment, the velocity is the total force, systematic plus random, divided by the friction. Picture a spoon in honey: it moves while it is pushed and stops as soon as the push stops.
+>
+> The new position is the old one, plus a slide in the direction of the force, plus a random step. With a time step four times longer, the slide is four times larger, but the typical random step only twice.
+
 ### Bio: Langevin thermostats and Brownian dynamics simulations
 
 - **Langevin thermostat.** In a molecular dynamics run each atom $i$ obeys $m_i\dot v_i = F_i - m_i\gamma v_i + \xi_i$, with $\gamma$ a collision frequency chosen by the user and the noise set by fluctuation-dissipation, $\langle\xi_i\xi_i\rangle = 2m_i\gamma k_BT\,\delta$. Starting from cold atoms, the kinetic temperature relaxes to $T$ as $1 - e^{-2\gamma t}$ (Computational representation). Deterministic thermostats such as Nosé-Hoover reach the canonical ensemble with an extra dynamical variable instead;[^frenkel6] a stochastic thermostat is simple and robust, but its friction slows the dynamics: diffusion coefficients and rates measured in a strongly coupled run are those of a more viscous solvent.
@@ -126,11 +142,17 @@ $$\frac{\partial P}{\partial t} = -\frac{\partial J}{\partial x}, \qquad J = \fr
 
 drift flux plus diffusive flux, as in Einstein's argument. With $F = -U'$ and $D = k_BT/\zeta$, $J = -D\left(P' + PU'/k_BT\right)$ vanishes for $P \propto e^{-U/k_BT}$: the Boltzmann distribution is stationary, with **zero current** everywhere, the continuous form of [[Detailed Balance]]. Choosing $U = -k_BT\ln\pi$ for any density $\pi$ makes the dynamics sample $\pi$, which is why gradient-plus-noise schemes are also used to sample posterior distributions in statistics.
 
+> [!tip] In plain words
+> The first equation is bookkeeping: the density at a point drops when more flows out than in. The second gives the flow $J$: particles drift with the force, and also spread from crowded places toward emptier ones.
+
 ### Barrier crossing: exponential in the barrier, linear in the friction
 
 For overdamped motion in $U(x)$, the mean first-passage time from $a$ to $b$ satisfies $D(T'' - T'U'/k_BT) = -1$ (the drift version of the derivation in [[Brownian Motion#First passage: how long to reach a target]]), whose solution with a reflecting boundary far to the left is
 
 $$T(a \to b) = \frac{1}{D}\int_a^b dy\; e^{U(y)/k_BT}\int_{-\infty}^{y} e^{-U(z)/k_BT}\,dz.$$
+
+> [!tip] In plain words
+> The average time adds up (∫) a contribution from every point $y$ between $a$ and $b$. A point counts a lot when it is high in energy with a deep valley behind it, because the particle keeps falling back.
 
 Two consequences, both checked by simulation below:
 
@@ -144,6 +166,9 @@ In a harmonic trap $F = -\kappa x$, the overdamped equation is the **Ornstein-Uh
 $$S_x(f) = \frac{k_BT}{\pi^2\zeta\,(f_c^2 + f^2)}, \qquad f_c = \frac{\kappa}{2\pi\zeta},$$
 
 a Lorentzian, flat below the corner frequency $f_c$ and falling as $1/f^2$ above it (free diffusion). Fitting a measured spectrum gives $f_c$, hence $\kappa = 2\pi\zeta f_c$; this power-spectrum calibration complements the equipartition method.[^neuman]
+
+> [!tip] In plain words
+> The spectrum tells how much the trapped bead shakes at each rhythm $f$. At $f = f_c$ it is half of its value at slow rhythms. A stiffer trap moves $f_c$ up, more friction moves it down.
 
 ### The time step is part of the model
 

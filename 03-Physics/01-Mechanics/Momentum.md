@@ -63,6 +63,9 @@ In one dimension, a perfectly inelastic collision gives a common final velocity 
 
 $$v_1' = \frac{m_1 - m_2}{m_1 + m_2}\,v_1, \qquad v_2' = \frac{2m_1}{m_1 + m_2}\,v_1.$$
 
+> [!tip] In plain words
+> A prime marks a velocity after the shock. The second body always goes forward; the first follows it if it is the heavier one, and bounces back if it is the lighter. Masses 3 and 1 with a speed of 4 m/s give 2 and 6 m/s.
+
 Equal masses exchange velocities; a light body bouncing off a very heavy one simply reverses ($v_1' \approx -v_1$).
 
 **Gas pressure from momentum.** A molecule bouncing elastically off a smooth wall reverses its normal velocity component $v_x$, so the wall receives an impulse $2mv_x$ per hit:[^up2]
@@ -74,6 +77,9 @@ In a box of length $L$, the molecule returns to the same wall every $2L/v_x$, so
 $$P = \frac{N m \langle v_x^2\rangle}{V} = \frac{1}{3}\frac{N}{V}\,m\langle v^2\rangle,$$
 
 because random directions give $\langle v_x^2\rangle = \langle v_y^2\rangle = \langle v_z^2\rangle = \langle v^2\rangle/3$. Comparing with $PV = Nk_BT$ is how kinetic theory links temperature to molecular motion ([[Kinetic Energy]], [[Pressure]]).[^up2]
+
+> [!tip] In plain words
+> Pressure is the sum of countless small impacts. It grows with the number of molecules per volume, their mass and their average squared speed. The 1/3 is there because space has three directions and a given wall feels only one of them.
 
 ## Deeper (L2)
 
@@ -90,6 +96,9 @@ For particles $i = 1, \dots, N$ with masses $m_i$ and velocities $\vec v_i$, the
 $$\frac{d\vec P}{dt} = \sum_i \vec F_i^{\text{ext}} + \sum_i\sum_{j \ne i}\vec F_{ij} = \sum_i \vec F_i^{\text{ext}},$$
 
 since the double sum cancels pair by pair. Integrating over $[t_1, t_2]$ gives $\Delta\vec P = \int_{t_1}^{t_2}\sum_i \vec F_i^{\text{ext}}\,dt$, the impulse-momentum theorem; $\vec P$ is constant when the external force vanishes.
+
+> [!tip] In plain words
+> $d\vec P/dt$ is how fast the total momentum changes, and Σ means "add up". Inside the group, every push comes with an equal push back, so only outside forces are left. Two skaters pushing each other apart on smooth ice keep the same total.
 
 ## Computational representation
 

@@ -55,6 +55,9 @@ $$D = \frac{k_B T}{6\pi\eta r},$$
 
 with $k_B$ the Boltzmann constant. It combines Einstein's relation $D = k_BT/\zeta$ between diffusion and the friction coefficient $\zeta$ with Stokes' friction on a sphere, $\zeta = 6\pi\eta r$.[^einstein][^pboc] The inverse defines the **hydrodynamic (Stokes) radius** of any particle with measured $D$: $r_h = k_BT/(6\pi\eta D)$.
 
+> [!tip] In plain words
+> Heat keeps pushing the sphere around, and the fluid holds it back. The sphere spreads more slowly when it is bigger or when the fluid is thicker: twice the radius gives half the diffusion coefficient.
+
 ## Why it matters
 
 - **Size from motion.** Experiments that measure diffusion, fluorescence correlation spectroscopy among them,[^lakowicz] express the result as a hydrodynamic radius. Comparing $r_h$ with the value predicted from a sequence's mass tells whether a protein is a monomer, an oligomer or unfolded ([[Protein Quaternary Structure]]).
@@ -77,9 +80,15 @@ A compact protein of molar mass $M$ and density $\rho$ occupies $V = M/(N_A\rho)
 
 $$r = \left(\frac{3M}{4\pi N_A \rho}\right)^{1/3}.$$
 
+> [!tip] In plain words
+> Turn the mass into a volume, then find the ball that has this volume. Because of the cube root, the radius grows slowly: at equal density, a protein eight times heavier is only twice as wide.
+
 A density of 1.35 g/cm³ is commonly assumed for all proteins; small proteins are denser, up to about 1.50 g/cm³ near 7 kDa.[^fischer] The cube root damps the uncertainty: 1.50 instead of 1.35 shrinks the radius by only 3.5 %. Hence
 
 $$D = \frac{k_BT}{6\pi\eta}\left(\frac{4\pi N_A\rho}{3M}\right)^{1/3} \propto M^{-1/3}.$$
+
+> [!tip] In plain words
+> Heavier proteins diffuse more slowly, but not by much, because the radius grows only as the cube root of the mass. At equal density, a compact protein 1,000 times heavier diffuses 10 times more slowly.
 
 ### Hydration and shape
 

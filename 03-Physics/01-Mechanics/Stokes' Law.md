@@ -45,6 +45,9 @@ $$F_s = 6\pi\eta r v,$$
 
 directed against the velocity. The constant $\gamma = 6\pi\eta r$ (kg/s) is the sphere's **friction coefficient**, so that $\vec F = -\gamma\vec v$. Other texts write it $\zeta$ or $f$ ([[Diffusion]], [[Ribosome]]).
 
+> [!tip] In plain words
+> The drag follows each factor in proportion: double the viscosity, the radius or the speed, and the force doubles. It follows the radius, not the surface: a ball ten times wider feels ten times the drag, not a hundred times.
+
 ## Why it matters
 
 - **Sedimentation.** How fast cells settle in a tube, and how organelles and macromolecules separate in a centrifuge, is buoyant weight divided by friction ([[Centrifugation]]). The sedimentation coefficients that name ribosomes (70S, 80S) and rRNAs (16S, 23S) are ratios of this kind.[^berg]
@@ -69,6 +72,9 @@ A sphere of density $\rho_p$ and volume $V = \frac{4}{3}\pi r^3$ in a fluid of d
 
 $$v_s = \frac{(\rho_p - \rho_f)Vg}{6\pi\eta r} = \frac{2r^2(\rho_p - \rho_f)\,g}{9\eta}.$$
 
+> [!tip] In plain words
+> The ball stops speeding up when its weight, less the upward push of the fluid, equals the drag. Net weight goes on top, friction below. Weight grows with volume and friction only with radius, so a ball twice as wide sinks four times faster.
+
 Under gravity in water at 20 °C (computed below, illustrative sizes and densities):
 
 | Particle | Radius | $\rho_p - \rho_f$ | $v_s$ | Time to fall 1 cm |
@@ -86,6 +92,9 @@ Dividing the velocity by the acceleration removes the apparatus and leaves a pro
 The Einstein relation links the diffusion coefficient to the friction coefficient, $D = k_B T/\gamma$.[^pboc] With Stokes' law:
 
 $$D = \frac{k_B T}{6\pi\eta r}.$$
+
+> [!tip] In plain words
+> Thermal agitation, on top, moves the molecule around; friction, below, holds it back. A molecule twice as wide, or a fluid twice as viscous, has half the $D$: it needs twice as long to spread over the same distance.
 
 For the 2.5 nm protein at 20 °C, $D = 86$ µm²/s, the order of magnitude measured for proteins in water (about 100 µm²/s).[^pboc] At constant density $r \propto M^{1/3}$, so $D \propto M^{-1/3}$: a compact protein eight times heavier diffuses only twice as slowly. Read backwards, a measured $D$ defines the **hydrodynamic radius** $r_h = k_B T/(6\pi\eta D)$, the radius of the sphere with the same friction. Tests and limits of this relation are developed in [[Stokes-Einstein Relation]].
 
@@ -106,6 +115,9 @@ For the 2.5 nm protein at 20 °C, $D = 86$ µm²/s, the order of magnitude measu
 $$c(h) = c(0)\,e^{-h/\ell_g}, \qquad \ell_g = \frac{D}{v_s} = \frac{k_B T/\gamma}{m_b g/\gamma} = \frac{k_B T}{m_b g},$$
 
 with $m_b$ the buoyant mass. The friction coefficient cancels: the equilibrium profile depends on the buoyant mass alone, as the [[Boltzmann Distribution]] predicts for a potential energy $m_b g h$. For the illustrative protein $\ell_g = 18$ m, for the bacterium 7.9 µm, for the silica bead 0.1 µm (table code below): proteins stay uniformly mixed in any tube, while bacteria and beads end up near the bottom. This cancellation is why sedimentation equilibrium and the combination of $s$ with $D$ measure molar masses without knowing the shape ([[Centrifugation]]).
+
+> [!tip] In plain words
+> Climb by $\ell_g$ and the concentration is divided by $e$, about 2.7; climb by the same height again and it is divided by 2.7 again. $\ell_g$ compares thermal energy with weight: heavy particles stay in a thin layer, light ones spread high.
 
 ## Mathematical representation
 

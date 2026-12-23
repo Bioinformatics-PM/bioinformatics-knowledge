@@ -52,6 +52,9 @@ The **electric flux** through a surface $S$ is $\Phi_E = \int_S \mathbf E \cdot 
 $$\oint_S \mathbf E \cdot d\mathbf A = \frac{Q_\text{enc}}{\varepsilon_0},$$
 where $Q_\text{enc}$ is the net charge inside $S$; charges outside contribute zero net flux.[^up6] $\varepsilon_0 = 8.854\,187\,8188(14) \times 10^{-12}$ F m⁻¹ (CODATA 2022).[^nist] Its local form, combined with $\mathbf E = -\nabla\phi$, is the **Poisson equation** $\nabla^2\phi = -\rho/\varepsilon_0$ (derived below).
 
+> [!tip] In plain words
+> Wrap a closed surface around some charges and add up the field coming out through every small patch (∮ is that sum). The total depends only on the charge inside. Field lines from a charge outside go in and come out again, so they cancel.
+
 ## Why it matters
 
 - **Fields by symmetry.** For spheres, cylinders and planes, Gauss's law gives the field in one line:[^up6] a globular ion, DNA as a charged rod, a membrane as a charged plane. The uniform field inside a capacitor used in [[Capacitance]] comes from it.
@@ -88,19 +91,34 @@ Two opposite planes ($\pm\sigma$) add their fields between them and cancel outsi
 
 **The differential form.** For any volume $V$ bounded by $S$, the divergence theorem converts the flux into a volume integral of the **divergence** $\nabla \cdot \mathbf E = \partial E_x/\partial x + \partial E_y/\partial y + \partial E_z/\partial z$ ([[Partial Derivative]]):[^mit]
 $$\oint_S \mathbf E \cdot d\mathbf A = \int_V \nabla \cdot \mathbf E \, dV = \frac{1}{\varepsilon_0}\int_V \rho \, dV.$$
+
+> [!tip] In plain words
+> Two ways to count the same thing: at the skin, by adding what flows out through every patch, or inside, by adding what springs up at every point. It is like measuring the water leaving a garden by adding up all the taps in it.
+
 Since this holds for every volume, the integrands are equal: $\nabla \cdot \mathbf E = \rho/\varepsilon_0$, with $\rho$ the charge density (C/m³). The divergence measures how much field "springs out" of a point: it is non-zero only where there is charge. With $\mathbf E = -\nabla\phi$ ([[Gradient]], [[Electric Potential]]):
 $$\nabla^2 \phi = \frac{\partial^2\phi}{\partial x^2} + \frac{\partial^2\phi}{\partial y^2} + \frac{\partial^2\phi}{\partial z^2} = -\frac{\rho}{\varepsilon_0} \quad \text{(Poisson)}, \qquad \nabla^2\phi = 0 \text{ where } \rho = 0 \quad \text{(Laplace)}.$$
+
+> [!tip] In plain words
+> Each ∂² term says how much the potential curves along one direction, and the charge at that point sets their sum. Without charge, an upward curve along one direction is offset by a downward curve along another, so there is no peak and no hollow.
+
 In a uniform dielectric, $\varepsilon_0$ becomes $\varepsilon_0\varepsilon_r$. In one dimension, $\phi'' = -\rho/(\varepsilon_0\varepsilon_r)$: a region without charge has a straight-line potential (constant field).
 
 ## Advanced (L3)
 
 **Space-dependent dielectric.** A protein ($\varepsilon_r$ low) in water ($\varepsilon_r \approx 80$), or a membrane core in water, makes $\varepsilon_r$ a function of position. The law for free charges, $\nabla\cdot(\varepsilon_0\varepsilon_r \mathbf E) = \rho_\text{free}$, becomes
 $$\nabla \cdot \big(\varepsilon_0\,\varepsilon_r(\mathbf r)\,\nabla\phi\big) = -\rho_\text{free}(\mathbf r).$$
+
+> [!tip] In plain words
+> Read it from the inside out. $\nabla\phi$ is the slope of the potential; multiply it by how well the medium screens at that place; then $\nabla\cdot$ measures what springs out of each point. It must equal minus the free charge density there.
+
 **Interface condition.** A thin pillbox across a charge-free boundary gives $\varepsilon_1 E_{1,\perp} = \varepsilon_2 E_{2,\perp}$: the normal field jumps by the ratio of dielectric constants. Across a membrane in water, the field in the core is $80/2 = 40$ times the field in water, so almost the whole membrane potential drops across the hydrocarbon core (Computational representation). This is the field-level version of capacitors in series ([[Capacitance]]).
 
 **Adding mobile ions.** In salt water, ions of valence $z_i$ and bulk concentration $c_i$ arrange themselves in the potential following the [[Boltzmann Distribution]], $c_i(\mathbf r) = c_i\,e^{-z_i e\phi/k_BT}$. Inserting their charge into the Poisson equation gives the Poisson-Boltzmann equation
 $$\nabla \cdot \big(\varepsilon_0\varepsilon_r\nabla\phi\big) = -\rho_\text{fixed} - \sum_i z_i e\, c_i\, e^{-z_i e \phi / k_B T},$$
 nonlinear in $\phi$; its linearized form yields exponential screening over the [[Debye Length]]. Solving it for a real structure (atomic charges, a dielectric boundary drawn at the molecular surface, salt) is the continuum model of biomolecular electrostatics ([[Poisson-Boltzmann Equation]]).[^honig] Numerical solvers discretize it, for example on a grid with finite differences, as the code below does in one dimension.
+
+> [!tip] In plain words
+> Two sorts of charge shape the potential: the fixed ones and the mobile ions, added up over each type (Σ). The ions gather where their energy is low, which changes the potential, which moves the ions. The solution makes the two agree.
 
 ## Mathematical representation
 

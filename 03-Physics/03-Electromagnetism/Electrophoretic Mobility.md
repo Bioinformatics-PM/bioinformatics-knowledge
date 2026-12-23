@@ -71,6 +71,10 @@ flowchart TD
 
 **A sphere.** With Stokes' friction $f = 6\pi\eta r$ ([[Stokes' Law]]),[^stokes]
 $$\mu = \frac{q}{6\pi\eta r}.$$
+
+> [!tip] In plain words
+> The electric pull, set by the charge, divided by the friction on the ball: the speed per unit of field. Twice the charge gives twice the mobility; a ball twice as wide gives half. A negative charge moves against the field, hence a negative $\mu$.
+
 For a protein of radius 2 nm carrying $-10e$ in water ($\eta \approx 0.89$ mPa·s near 25 °C, interpolated in [[Viscosity]][^up147]): $\mu = -4.8 \times 10^{-8}$ m² V⁻¹ s⁻¹ $= -4.8 \times 10^{-4}$ cm² V⁻¹ s⁻¹, a speed of 48 µm/s or 17 cm/h in 10 V/cm. This ignores the counterions that surround every charged particle in a buffer (L3), so it is an upper bound on the speed.
 
 **DNA in free solution.** Each base pair carries two phosphates, $-2e$ ([[Gauss's Law]], [[DNA]]).[^watson] Doubling the length doubles the electric force; if each segment also brings its own friction (a "free-draining" coil), the friction doubles too and the mobility does not change:
@@ -89,17 +93,28 @@ Measurement confirms the conclusion: by capillary electrophoresis in TAE buffer 
 
 **Counterions and the zeta potential.** In a buffer, the charge of a particle is surrounded by a diffuse layer of counterions, about a [[Debye Length]] thick. The field pulls that layer the other way, and it drags fluid with it. When the layer is thin compared with the particle, a one-dimensional calculation along a locally flat surface gives the mobility. Let $y$ be the distance from the surface, $u(y)$ the fluid velocity relative to it, $\rho(y)$ the charge density of the layer and $\psi(y)$ its potential. Viscous stress balances the electric force on the layer, $\eta\,u'' = -\rho E$, and Poisson's equation gives $\varepsilon\,\psi'' = -\rho$ ([[Gauss's Law]]). Then $\eta u'' = \varepsilon E \psi''$; integrating twice with $u = 0$ and $\psi = \zeta$ at the surface (no slip), $u' = \psi' = 0$ and $\psi = 0$ far away:
 $$u_\infty = -\frac{\varepsilon\zeta}{\eta}E \quad\Longrightarrow\quad \mu = \frac{\varepsilon_0\varepsilon_r\,\zeta}{\eta}.$$
+
+> [!tip] In plain words
+> The field drags the thin charged layer of liquid along the surface. A higher surface potential $\zeta$ makes it slide faster, a more viscous liquid slower. Seen from the liquid, the particle moves the opposite way, which removes the minus sign.
+
 $\zeta$, the **zeta potential**, is the potential at the surface where the fluid stops sliding, relative to the bulk. In this thin-layer limit the mobility depends on $\zeta$ but not on the particle's size or shape. In the opposite limit (layer much thicker than the particle) the Stokes estimate applies; writing it with the potential of an isolated sphere, $\zeta = q/(4\pi\varepsilon a)$, gives $\mu = \frac{2}{3}\,\varepsilon\zeta/\eta$. Between the two limits the mobility at a given $\zeta$ changes only by a factor 3/2; what salt changes strongly is $\zeta$ itself.
 
 **Electroosmosis.** The same equation applied to a charged capillary wall says that the buffer itself flows, at $-\varepsilon\zeta_\text{wall}E/\eta$. The observed velocity in a capillary is the sum of the molecule's electrophoretic velocity and this bulk flow.
 
 **Drift against diffusion.** While drifting a distance $L$, a band spreads by diffusion over $\sigma = \sqrt{2Dt}$ ([[Diffusion]]). With the Einstein relation $D = k_BT/f$[^pboc] and $\mu = q/f$, the ratio $\mu/D = q/k_BT$ (the same friction appears in both), and
 $$\frac{L}{\sigma} = \sqrt{\frac{qEL}{2k_BT}}.$$
+
+> [!tip] In plain words
+> The distance traveled, counted in band widths. It depends on the energy the charge gains by crossing the voltage $EL$, compared with thermal energy. Because of the square root, four times the voltage gives bands only twice as sharp relative to the distance.
+
 Resolution against diffusion depends on the potential drop $EL$ the molecule falls through, compared with $k_BT/q$: a higher voltage sharpens bands (Exercise 4), until heating sets the limit.
 
 ## Mathematical representation
 
 $$v = \mu E, \qquad \mu = \frac{q}{f}, \qquad \mu_\text{sphere} = \frac{q}{6\pi\eta r}, \qquad \frac{\mu}{D} = \frac{q}{k_BT}, \qquad \mu_\text{thin layer} = \frac{\varepsilon_0\varepsilon_r\zeta}{\eta}.$$
+
+> [!tip] In plain words
+> Mobility is the speed per unit of field, so multiplying it by the field gives the speed. The next forms weigh the charge against friction or thermal agitation. The last one, for a thin ion layer, uses the surface potential $\zeta$ instead.
 
 $v$: drift velocity (m/s); $E$: field (V/m); $q$: charge (C); $f$: frictional coefficient (kg/s); $\eta$: viscosity (Pa·s); $r$: radius (m); $D$: diffusion coefficient (m²/s); $k_B T$: thermal energy (J); $\varepsilon_0\varepsilon_r$: permittivity of the solvent (F/m); $\zeta$: zeta potential (V). Units check: C/(kg/s) = C s/kg = m² V⁻¹ s⁻¹, since 1 V = 1 kg m² s⁻³ A⁻¹.
 

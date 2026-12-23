@@ -97,11 +97,17 @@ $$E_\text{ion} = \frac{k_B T}{ze} \ln \frac{c_\text{out}}{c_\text{in}} = \frac{R
 
 since $R = N_A k_B$ and $F = N_A e$.[^nist] Equivalently, the electrochemical potential $\mu = \mu^\circ + RT \ln c + zF\phi$ is equal on both sides ([[Chemical Potential]], [[Nernst Equation]]). At 37 °C, $k_B T/e = 26.7$ mV, or 61.5 mV per tenfold concentration ratio for $z = 1$. With the table values (taking 10 mM, the middle of 5-15, for Na⁺ and Cl⁻ inside): $E_K = -89$ mV, $E_\text{Na} = +71$ mV (+61 to +90 mV over 5-15 mM inside) and $E_\text{Cl} = -64$ mV (−53 to −83 mV). Opening K⁺ channels pulls $V_m$ towards −89 mV; opening Na⁺ channels pulls it towards +71 mV.
 
+> [!tip] In plain words
+> Two effects act on the ion: the concentration difference pushes it one way, the voltage the other. $E_\text{ion}$ is the voltage at which they cancel. Only the ratio of concentrations matters; equal concentrations give zero.
+
 ### The resting potential as a weighted average
 
 Model each ion's channels as a conductance $g_i$, so that the ion current is $I_i = g_i (V - E_i)$ ([[Ohm's Law]]): zero at the ion's own equilibrium potential. At steady state the total current is zero, $\sum_i g_i (V - E_i) = 0$, so
 
 $$V_\text{rest} = \frac{\sum_i g_i E_i}{\sum_i g_i}.$$
+
+> [!tip] In plain words
+> Average the equilibrium voltages of the ions, each one counting in proportion to its conductance. With two ions at −90 and +60 mV, the first conducting four times better, the result is −60 mV.
 
 The resting potential is a **conductance-weighted average** of the Nernst potentials and lies closest to that of the most permeant ion. With $g_K = 10\,g_\text{Na}$ (illustrative, Cl⁻ ignored), $V = (10 \times (-89.1) + 71.5)/11 = -74.5$ mV. Raising $g_\text{Na}$ moves $V$ towards $E_\text{Na}$: the rising phase of an [[Action Potential]].
 
@@ -111,6 +117,9 @@ A membrane separates charge like a parallel-plate capacitor ([[Capacitance]]), w
 
 $$\frac{c_m |V|\, 4\pi r^2 / e}{c\, N_A\, \tfrac{4}{3}\pi r^3} = \frac{3\, c_m |V|}{r\, c\, F}.$$
 
+> [!tip] In plain words
+> On top, the ions needed to charge the surface; below, all the K⁺ ions in the volume. A bigger cell has more volume for each unit of surface, so with ten times the radius the fraction is ten times smaller.
+
 For $r = 10$ µm (assumed), $c = 140$ mM $= 140$ mol/m³ and $V = 70$ mV: $3 \times 10^{-2} \times 0.07 / (10^{-5} \times 140 \times 96\,485) \approx 1.6 \times 10^{-5}$. Setting the potential does not measurably change the bulk concentrations, which is why the Nernst equation can use them.
 
 ### Several ions: the Goldman-Hodgkin-Katz equation
@@ -118,6 +127,9 @@ For $r = 10$ µm (assumed), $c = 140$ mM $= 140$ mol/m³ and $V = 70$ mV: $3 \ti
 Conductances themselves depend on voltage and concentrations. The **Goldman-Hodgkin-Katz (GHK) equation** uses permeabilities $P_i$ instead, for monovalent ions:
 
 $$V_\text{rest} = \frac{k_B T}{e} \ln \frac{P_K [\text{K}^+]_\text{out} + P_\text{Na} [\text{Na}^+]_\text{out} + P_\text{Cl} [\text{Cl}^-]_\text{in}}{P_K [\text{K}^+]_\text{in} + P_\text{Na} [\text{Na}^+]_\text{in} + P_\text{Cl} [\text{Cl}^-]_\text{out}}.$$
+
+> [!tip] In plain words
+> On top go the positive ions outside and the chloride inside; at the bottom, the reverse. Each concentration is multiplied by how easily the ion crosses. If top and bottom are equal, the voltage is zero; a larger bottom makes it negative.
 
 The Cl⁻ terms are swapped because $z = -1$. It is derived in the Advanced section and developed in [[Goldman-Hodgkin-Katz Equation]]. With illustrative permeability ratios $P_K : P_\text{Na} : P_\text{Cl} = 1 : 0.05 : 0.45$ it gives −65 mV (Computational representation).
 
@@ -129,15 +141,24 @@ Take a membrane of thickness $d$, inside at $x = 0$, outside at $x = d$, $V = \p
 
 $$J = -D \Big( \frac{dc}{dx} + \frac{ze}{k_B T}\, c\, \frac{d\phi}{dx} \Big).$$
 
+> [!tip] In plain words
+> The flow has two causes that add up: molecules spread from crowded places to emptier ones, and the electric field drags the charges. The minus sign means that both go downhill, toward lower concentration and lower electrical energy.
+
 Assume a linear potential, $d\phi/dx = -V/d$, and write $u = zeV/k_BT$, so $J = -D\,(c' - u\,c/d)$. At steady state $J$ is constant; multiplying by $e^{-ux/d}$ gives $\frac{d}{dx}\big(c\, e^{-ux/d}\big) = -\frac{J}{D} e^{-ux/d}$. Integrating from 0 to $d$, with membrane-edge concentrations $\beta c_\text{in}$ and $\beta c_\text{out}$ (partition coefficient $\beta$) and permeability $P = D\beta/d$:
 
 $$J = P\,u\,\frac{c_\text{in} - c_\text{out}\, e^{-u}}{1 - e^{-u}} \quad (\text{outward positive}).$$
+
+> [!tip] In plain words
+> The flow is the permeability times the difference between inside and outside, the outside being corrected for the voltage. As the voltage approaches zero, the correction disappears and the flow becomes the permeability times the plain concentration difference.
 
 Write $w = e^{-eV/k_BT}$. For a cation ($z = 1$), $J \propto c_\text{in} - c_\text{out} w$; for an anion ($z = -1$, $u \to -u$), the same algebra gives $J \propto c_\text{in} w - c_\text{out}$ with the same prefactor $P u/(1 - w)$. Zero net electric current, $\sum_\text{cations} J - \sum_\text{anions} J = 0$, gives
 
 $$w = \frac{\sum_c P_c c_{c,\text{in}} + \sum_a P_a c_{a,\text{out}}}{\sum_c P_c c_{c,\text{out}} + \sum_a P_a c_{a,\text{in}}},$$
 
 and $V = -(k_BT/e) \ln w$ is the GHK equation. The assumptions are explicit: constant field, ions crossing independently, no pump current. With a single permeant ion it reduces to the Nernst equation (Exercise 5).
+
+> [!tip] In plain words
+> Set the total electric current to zero and gather the terms that contain $w$: one ratio remains. Each concentration counts in proportion to its permeability, and negative ions sit on the opposite side of the fraction from positive ones.
 
 ### Mitochondria and bacteria
 
