@@ -80,9 +80,9 @@ flowchart LR
   R --> trim -- trimmed.fastq.gz --> align
   F[(ref.fa)] --> index -- ref.fa.bwt --> align
   F --> align
-  align -- aln.sam --> sort -- aln.bam --> call
-  F --> call
-  call -- calls.vcf.gz --> report
+  align -- aln.sam --> sort -- aln.bam --> variants[call]
+  F --> variants
+  variants -- calls.vcf.gz --> report
 ```
 
 *Invented variant-calling pipeline: raw data in cylinders, steps as boxes, each edge labelled with the file it carries.*

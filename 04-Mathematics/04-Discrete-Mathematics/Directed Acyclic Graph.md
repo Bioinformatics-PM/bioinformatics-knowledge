@@ -95,8 +95,8 @@ GO terms are vertices and relations are edges from the more specific term (child
 flowchart LR
   fetch_reads --> qc --> report
   fetch_reads --> trim --> align
-  fetch_ref --> index --> align --> sort --> call --> report
-  fetch_ref --> call
+  fetch_ref --> index --> align --> sort --> variants[call] --> report
+  fetch_ref --> variants
 ```
 
 *Invented variant-calling pipeline: an edge $u \to v$ means that step $v$ reads a file written by step $u$.*
