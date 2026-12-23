@@ -197,6 +197,9 @@ $$|\hat y - y| \le \text{atol} + \text{rtol}\cdot|y|,$$
 
 with $\text{rtol} \approx c\, n\, u\, \kappa$ for a computation of about $n$ rounding steps, condition number $\kappa$ and safety factor $c$ of 10 to 100, and $\text{atol} > 0$ whenever $y$ can be 0.
 
+> [!tip] In plain words
+> The gap between the two values must fit in a tolerance made of two parts: a fixed one, and one proportional to the size of the reference. With atol 0.001, rtol 0.01 and a reference of 200, a gap of up to 2.001 is accepted.
+
 A statistical test of a stochastic function $f$ uses a statistic $T(f(\omega))$ with known null distribution under a correct $f$, and an acceptance region $A$ with $P(T \in A \mid f \text{ correct}) = 1 - \alpha$. For a binomial count, $A = [F^{-1}(\alpha/2), F^{-1}(1-\alpha/2)]$ with $F$ the Binomial$(N, p)$ CDF, approximately $Np \pm z_{1-\alpha/2}\sqrt{Np(1-p)}$ ($z_{1 - 5 \times 10^{-7}} = 4.89$). The power against a bug giving rate $p'$ is $1 - P(X' \in A)$ with $X' \sim \mathrm{Binomial}(N, p')$.
 
 ## Computational representation

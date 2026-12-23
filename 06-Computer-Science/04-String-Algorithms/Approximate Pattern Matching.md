@@ -77,11 +77,19 @@ $$C(i, j) = \min\big(C(i-1, j) + 1,\ C(i, j-1) + 1,\ C(i-1, j-1) + [P_{i-1} \neq
 
 and $j$ is reported when $C(m, j) \le k$. The recurrence is that of the [[Edit Distance]]; only the first row changes. **Why it is correct**: by induction on $i + j$, as for the edit distance, with one extra case: for $i = 0$ the best start is $s = j$ (empty substring), cost 0. The first **column** keeps $C(i, 0) = i$: before any text letter, the $i$ first pattern letters can only be deleted; making it 0 would let the pattern lose its prefix for free.
 
+> [!tip] In plain words
+> Matching none of the pattern costs nothing, wherever it is placed in the text: this is what lets a match start anywhere. Matching $i$ letters of the pattern with an empty text costs $i$ edits, one per letter.
+>
+> Three ways to reach a cell: leave a pattern letter unmatched, leave a text letter unmatched (1 edit each), or put the two letters face to face. The square bracket is 1 when they differ and 0 when they are equal. Keep the cheapest.
+
 **Clusters.** If $T[i..j)$ is an occurrence with $e < k$ edits, then $T[i..j+1)$ and $T[i..j-1)$ are within $e + 1 \le k$: occurrences come in runs of neighbouring ends. Tools report the local minima, or one end per run.
 
 **Pigeonhole filter.** Cut $P$ into $k + 1$ pieces $P = p_0 p_1 \dots p_k$, piece $r$ starting at offset $o_r$. If $d(P, T[i..j)) \le k$, each edit of an optimal alignment touches at most one piece, so some piece $p_r$ occurs exactly in $T$ at a position $q$ with $|q - o_r - i| \le k$ (at most $k$ indels before it shift it) ([[Pigeonhole Principle#Deeper (L2)]]). Since $j - i \le m + k$, the occurrence lies in the window
 
 $$\big[\, q - o_r - k,\ \ q - o_r + m + 2k \,\big).$$
+
+> [!tip] In plain words
+> If the exact piece sits at $q$, the whole match starts about $o_r$ letters before it, give or take $k$, and it is at most $k$ letters longer than the pattern. Hence the margins: $k$ on the left, $2k$ on the right.
 
 Running the free-start table on the union of these windows reports exactly the same ends and distances as the full scan: every true occurrence is inside some window, and a window can only overestimate the distance, never invent an occurrence.
 

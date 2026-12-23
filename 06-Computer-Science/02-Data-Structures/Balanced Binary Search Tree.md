@@ -117,6 +117,10 @@ A field $f$ can be maintained when $f(x)$ depends only on $x$ and on $f$ at its 
 $$N(0) = 1, \quad N(1) = 2, \quad N(h) = N(h-1) + N(h-2) + 1.$$
 With $F_k$ the Fibonacci numbers ($F_1 = F_2 = 1$), $N(h) + 1$ satisfies the Fibonacci recurrence, so $N(h) = F_{h+3} - 1$. Using $F_k \ge \varphi^{k-2}$ with $\varphi = (1 + \sqrt 5)/2$: $n \ge N(h) \ge \varphi^{h+1} - 1$, hence
 $$h \le \log_\varphi(n + 1) - 1 \approx 1.4404 \log_2(n + 1) - 1.$$
+  > [!tip] In plain words
+  > The sparsest tree of height $h$ is a root on top of two sparsest trees, one shorter by 1 and the other by 2. After 1 and 2 nodes come 4, 7, 12, 20: a tall tree cannot have few nodes.
+  >
+  > The height follows the number of times the node count can be halved, with at most about 44 % extra. For a million nodes, the most compact binary tree has height 19, and an AVL tree at most 27.
 - **Rotation correctness.** Before a right rotation at $y$: $\mathrm{in} = \mathrm{in}(A)\,x\,\mathrm{in}(B)\,y\,\mathrm{in}(C)$; after: $\mathrm{in}(A)\,x\,(\mathrm{in}(B)\,y\,\mathrm{in}(C))$, the same word. A binary tree with a sorted in-order is a BST ([[Binary Search Tree#Mathematical representation]]).
 - **Augmentation theorem (sketch).** If $f(x) = g(\mathit{key}(x), f(\ell), f(r))$, inserting or deleting a node changes the subtrees, hence $f$, only of its ancestors, recomputed bottom-up in $O(1)$ each along a path of length $O(\log n)$; a rotation changes the subtrees of exactly two nodes. Counterexample: the depth of a node depends on its ancestors, and one rotation changes the depth of every node in $A$ and $C$ ($\Theta(n)$ nodes).
 - **Rank.** $\mathrm{rank}(k) = |\{y : \mathit{key}(y) < k\}| = \sum (s(\ell(x)) + 1)$ over the nodes $x$ of the search path of $k$ at which the search goes right.

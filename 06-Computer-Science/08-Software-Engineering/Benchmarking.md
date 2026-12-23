@@ -197,6 +197,9 @@ $$\hat k = \frac{\sum_j (x_j - \bar x)(y_j - \bar y)}{\sum_j (x_j - \bar x)^2},$
 
 the empirical exponent. With two sizes, $\hat k = \log(T_2/T_1) / \log(n_2/n_1)$; doubling $n$ multiplies the time by $2^{\hat k}$. A regression check flags a candidate when $\hat T_{\text{new}} / \hat T_{\text{base}} > \tau$ for a threshold $\tau > 1$ set from the observed run-to-run variation.
 
+> [!tip] In plain words
+> On axes where each step multiplies by 10, a power law becomes a straight line whose slope is the exponent. This finds the slope that best fits the points: how much $x$ and $y$ move together, divided by how much $x$ moves.
+
 ## Computational representation
 
 | Question | Tool | Note |

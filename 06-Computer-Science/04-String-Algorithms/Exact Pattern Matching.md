@@ -65,6 +65,9 @@ $$\mathrm{Occ}_{\pm}(P, T) = \{(i, +) : i \in \mathrm{Occ}(P, T)\} \cup \{(i, -)
 
 merging $(i, +)$ and $(i, -)$ when $P = \mathrm{rc}(P)$. One scan for two patterns; the reverse complement of the genome is never built ([[Reverse Complement#Deeper (L2)]]).
 
+> [!tip] In plain words
+> Two scans of the same strand, whose results are put together ($\cup$): one for the pattern, one for its reverse complement. To find GAT on both strands, look for GAT, then for ATC, on the plus strand only.
+
 **Overlaps and periods.** Two occurrences at shifts $i < i'$ with $d = i' - i < m$ overlap, which forces $P[j] = P[j + d]$ for all $0 \le j < m - d$: $d$ is a **period** of $P$. `ATA` has period 2, so its occurrences can sit 2 apart; `ACGT` has no period below 4, so its occurrences never overlap. Periods are what [[Knuth-Morris-Pratt Algorithm|KMP's failure function]] encodes.
 
 **Correctness of the naive algorithm.** Invariant of the inner loop at shift $i$: $T[i..i+j) = P[0..j)$. It holds for $j = 0$, each increment preserves it, and the loop stops at $j = m$ (occurrence) or at the first mismatch (no occurrence at $i$). Since the outer loop tries every $i \in [0, n - m]$, every occurrence is reported and nothing else ([[Loop Invariant]]).
@@ -76,6 +79,9 @@ merging $(i, +)$ and $(i, -)$ when $P = \mathrm{rc}(P)$. One scan for two patter
 $$E = \sum_{j=0}^{m-1} \sigma^{-j} = \frac{1 - \sigma^{-m}}{1 - 1/\sigma} < \frac{\sigma}{\sigma - 1},$$
 
 that is, less than $4/3$ comparisons per shift for DNA, whatever $m$. The naive algorithm is linear in expectation on random DNA; its quadratic behaviour needs repetitive text and a self-similar pattern, which genomes (microsatellites, poly-A tracts) do provide.
+
+> [!tip] In plain words
+> The first comparison always happens, the second only if the first letters matched, and so on, each one $\sigma$ times less often than the one before. With 4 letters, $1 + \frac14 + \frac1{16} + \dots$ never reaches $\frac43$.
 
 ## Algorithm
 

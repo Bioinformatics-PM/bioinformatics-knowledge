@@ -103,6 +103,8 @@ Building by $n$ pushes costs $\Theta(n \log n)$ in the worst case; `heapify` doe
 - **Sift down at $i$.** Precondition: the subtrees of both children of $i$ are heaps. Swapping $a_i$ with its smaller child $c$ makes $a_i \le$ both children; only the pair $(c, \text{children of } c)$ may now be wrong, with $c$'s child subtrees still heaps: the same precondition one level lower. It ends at a leaf or when $a_i \le$ both children: at most $\lfloor \log_2 n \rfloor$ swaps. Sift up is symmetric: the only possible violation is between $i$ and its parent.
 - **Build-heap is $O(n)$.** Processing $i = \lfloor n/2 \rfloor - 1, \dots, 0$ keeps the invariant "every index $> i$ roots a heap", so each sift down meets its precondition. A node of height $h$ costs at most $h$ swaps, and there are at most $\lceil n / 2^{h+1} \rceil$ nodes of height $h$:
 $$\sum_{h=0}^{\lfloor \log_2 n \rfloor} \left\lceil \frac{n}{2^{h+1}} \right\rceil h = O\!\left(n \sum_{h \ge 0} \frac{h}{2^h}\right) = O(2n).$$
+  > [!tip] In plain words
+  > Most nodes sit near the bottom and have almost no room to fall: about half are leaves and cost nothing, a quarter fall by at most one level, an eighth by two. These shrinking shares add up to a total proportional to $n$.
 - **Pushing $n$ keys** in decreasing order into a min-heap moves key number $i$ (0-based) to the root, $\lfloor \log_2(i + 1) \rfloor$ swaps, $\Theta(n \log n)$ in total.
 - **k-way merge.** The heap holds at most one head per run, so each of the $N$ outputs costs one `heapreplace` or `heappop` on at most $k$ entries: $O(N \log k)$ time, $O(k)$ memory besides the runs.
 

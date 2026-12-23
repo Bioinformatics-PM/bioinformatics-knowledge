@@ -72,6 +72,9 @@ Union and difference need **union-compatible** inputs (same attributes, same dom
 
 $$R \cap S = R - (R - S), \qquad R \bowtie_\theta S = \sigma_\theta(R \times S), \qquad R \ltimes S = \pi_{\mathrm{attrs}(R)}(R \bowtie S), \qquad R \triangleright S = R - (R \ltimes S).$$
 
+> [!tip] In plain words
+> Intersection: remove from $R$ whatever is missing from $S$. Join: form all pairs and keep those that satisfy $\theta$. Semijoin ($\ltimes$): the rows of $R$ that have a partner in $S$. Antijoin ($\triangleright$): the rows of $R$ that have none.
+
 The natural join renames the shared attributes of $S$, takes the product, keeps the tuples where shared attributes agree, and projects the copies away. Every operator below is a few lines on Python sets, the derived ones written only with the basic ones (the toy study of [[Relational Database]], reduced to the columns used; values invented):
 
 ```python

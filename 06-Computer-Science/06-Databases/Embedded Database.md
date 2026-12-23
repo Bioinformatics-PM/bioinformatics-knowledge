@@ -159,6 +159,9 @@ DuckDB is embedded like SQLite but built for analytical SQL, with vectorized exe
 
 $$T_{\text{server}} = q\,(t_e + t_{rt}), \qquad T_{\text{embedded}} = q\,(t_e + t_c), \qquad \frac{T_{\text{server}}}{T_{\text{embedded}}} \approx \frac{t_e + t_{rt}}{t_e} \text{ when } t_c \ll t_e .$$
 
+> [!tip] In plain words
+> Both sides run the same queries, but the server adds a network trip to each one. If a query takes 3 units of time and a trip 300, the server is about 100 times slower. If queries take much longer than trips, the gap disappears.
+
 Point lookups have tiny $t_e$ (about 3 µs measured below), so for them latency, not computation, dominates once a network is involved.
 
 **Write throughput.** With one writer at a time, a transaction holding the lock for $t_w$ caps the system at $1/t_w$ transactions per second, however many processes try to write. A batch of $b$ rows in one transaction costs about $t_0 + b\,t_r$ (a fixed commit cost $t_0$ plus a per-row cost $t_r$), so the row throughput $b/(t_0 + b\,t_r)$ tends to $1/t_r$ as $b$ grows: batching amortizes $t_0$.

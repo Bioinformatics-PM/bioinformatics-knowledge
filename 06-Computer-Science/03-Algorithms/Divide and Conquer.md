@@ -81,11 +81,17 @@ The schoolbook product of two $n$-digit numbers costs $\Theta(n^2)$ digit produc
 
 $$xy = ac\,10^{2m} + (ad + bc)\,10^{m} + bd.$$
 
+> [!tip] In plain words
+> Cut each number in two and multiply every part by every part, each product shifted by the right number of zeros. For $12 \times 34$, the parts are 1, 2 and 3, 4: $3 \times 100 + (4 + 6) \times 10 + 8 = 408$.
+
 Four half-size products give $T(n) = 4T(n/2) + \Theta(n) = \Theta(n^2)$: no gain. Karatsuba and Ofman obtained the middle coefficient from **one** extra product,[^karatsuba][^stanford]
 
 $$ad + bc = (a + b)(c + d) - ac - bd,$$
 
 so three half-size products plus $\Theta(n)$ additions and shifts suffice: $T(n) = 3T(n/2) + \Theta(n) = \Theta(n^{\log_2 3}) \approx \Theta(n^{1.585})$ (case 1 of the [[Master Theorem]]). Saving one subproblem out of four changes the exponent, not just the constant.
+
+> [!tip] In plain words
+> Multiplying the two sums gives all four products at once. Take away $ac$ and $bd$, already computed, and only the wanted middle part is left. With 12 and 34: $3 \times 7 - 3 - 8 = 10$, for one multiplication instead of two.
 
 ### Closest pair of points
 
@@ -111,6 +117,9 @@ At least half of the $\lceil n/5 \rceil$ groups have a median $\ge x$, and each 
 
 $$T(n) \le T(\lceil n/5 \rceil) + T(7n/10 + 6) + O(n).$$
 
+> [!tip] In plain words
+> Three costs: finding the median of the group medians (one key in five), continuing in the side that can hold the answer (at most about seven tenths of the keys), and passing over all the keys to form the groups and split them.
+
 The two recursive sizes add up to about $\tfrac{9}{10}n$, so the work shrinks geometrically from level to level and $T(n) = O(n)$ (substitution proof in Exercise 3). Randomized quickselect is simpler and faster on average, but linear only in expectation ([[Randomized Algorithm]]).
 
 ## Advanced (L3)
@@ -122,6 +131,9 @@ A global alignment of $u$ (length $n$) and $v$ (length $m$) by [[Dynamic Program
 $$T(n, m) \le c\,nm + 2c\,\tfrac{n}{2}j^* + 2c\,\tfrac{n}{2}(m - j^*) = 2c\,nm,$$
 
 since the two subproblems cover half of the grid's area: each level costs half the previous one. Twice the time of the plain algorithm buys $O(n + m)$ memory ([[Hirschberg Algorithm]]).
+
+> [!tip] In plain words
+> Think of sheets of paper: the first pass covers the whole grid, the next level half of it, the next a quarter. One sheet, plus half, plus a quarter, and so on, never exceeds two sheets: hence the factor 2.
 
 ### Unbalanced splits: skew suffix sorting
 
@@ -138,6 +150,8 @@ Splits need not be halves. The skew algorithm recurses on the suffixes starting 
 
 - **Recurrence.** For an instance of size $n$ split into subproblems of sizes $n_1, \dots, n_a < n$, with divide and combine costs $D(n)$ and $C(n)$:
 $$T(n) = \sum_{i=1}^{a} T(n_i) + D(n) + C(n), \qquad T(n) = \Theta(1) \text{ for } n \le n_0.$$
+  > [!tip] In plain words
+  > The time for the whole is the time for each of the $a$ pieces, added up, plus the time to cut ($D$) and to put the results together ($C$). Small enough cases, up to size $n_0$, are solved directly in a bounded time.
 - **Equal splits** $n_i = n/b$ give $T(n) = aT(n/b) + f(n)$, solved by comparing $f(n)$ with $n^{\log_b a}$ ([[Master Theorem]]).
 - **Shrinking total size.** If $\sum_i n_i \le \alpha n$ for some constant $\alpha < 1$ (up to additive constants) and $D(n) + C(n) \le cn$, the subproblems at depth $j$ have total size at most $\alpha^j n$, so $T(n) \le \sum_{j \ge 0} c\,\alpha^j n = \frac{c}{1 - \alpha}\,n = O(n)$. Selection has $\alpha = 9/10$, skew $\alpha = 2/3$.
 

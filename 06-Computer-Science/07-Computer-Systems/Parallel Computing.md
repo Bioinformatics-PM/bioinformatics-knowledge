@@ -93,6 +93,9 @@ Split the one-unit run time into a part that can be parallelized, a fraction $f$
 
 $$S_p \leq \frac{1}{(1 - f) + f / p} \xrightarrow[p \to \infty]{} \frac{1}{1 - f}.$$
 
+> [!tip] In plain words
+> The serial part never shrinks, so it sets a ceiling, however many units are added. With 90 % of the work parallel, 10 units give at most 5.3 times faster, and even an endless number of units at most 10 times.
+
 ![[amdahl-speedup-curves.svg]]
 
 With 5 % serial work ($f = 0.95$) no number of cores gives more than a 20-fold speed-up, and 16 cores give 9.1, an efficiency of 0.57. The serial fraction, not the core count, is the first thing to measure.
@@ -136,6 +139,9 @@ Per chromosome, no schedule can finish before the 16 Mb chromosome does, 40 % of
 
 $$S^{\text{scaled}}_p = s + p\,(1 - s).$$
 
+> [!tip] In plain words
+> How long would the same big job take on a single unit? The serial part once, plus the parallel part $p$ times over. With 10 % of serial time on 10 units: $0.1 + 10 \times 0.9 = 9.1$ times longer.
+
 The two laws are one relation seen from two problem sizes (Exercise 5). Bioinformatics usually scales weakly: a bigger cluster processes more samples in the same night, rather than one sample faster.
 
 **Load balancing.** For independent tasks of durations $t_1, \dots, t_n$ on $p$ identical workers, any schedule needs at least $\max\left(\max_i t_i, \sum_i t_i / p\right)$. Assigning tasks largest first to the least-loaded worker comes close to this bound in practice and reaches it for the toy cases above (Exercise 4); dynamic pools (`ProcessPoolExecutor`, a scheduler's job array) do this implicitly by handing the next task to whichever worker is free.
@@ -148,11 +154,17 @@ Let $T_1 = T_s + T_\parallel$, with serial time $T_s$ and parallelizable time $T
 
 $$S_p = \frac{T_1}{T_p} = \frac{1}{(1 - f) + f/p}, \qquad E_p = \frac{S_p}{p} = \frac{1}{p(1 - f) + f}.$$
 
+> [!tip] In plain words
+> $S_p$ is the time on one unit divided by the time on $p$ units. $E_p$ shares that gain among the units: how much of each one is really useful. With $f = 0.9$ and 10 units: 5.3 times faster, and 53 % efficiency.
+
 Overheads (starting workers, sending data, merging) only increase $T_p$, so these are upper bounds. Conversely, a measured $S_p$ gives the **apparent serial fraction**: solving $1/S_p = s + (1 - s)/p$ for $s$,
 
 $$s = \frac{p / S_p - 1}{p - 1},$$
 
 which lumps true serial work and overheads together. With several measurements, $1/S_p - 1/p = s\,(1 - 1/p)$ is linear in $x = 1 - 1/p$, and least squares through the origin gives $\hat s = \sum_k x_k y_k / \sum_k x_k^2$ with $y_k = 1/S_{p_k} - 1/p_k$. A value of $\hat s$ that grows with $p$ signals overheads that grow with $p$, not a fixed serial part.
+
+> [!tip] In plain words
+> Work backward from the measured speed-up to the part that did not get faster. With 8 units and a job only 4 times faster: $(8/4 - 1)/7$, about 0.14. The run behaves as if 14 % of the work were serial.
 
 ## Computational representation
 

@@ -149,6 +149,9 @@ Model the kernel as a [[State Machine]]: a state $S$ (the namespace), an initial
 $$S_h = c_{i_m} \circ \dots \circ c_{i_1}(S_0),$$
 while a reader of the notebook assumes the top-to-bottom result $S^* = c_n \circ \dots \circ c_1(S_0)$. The notebook is **consistent** when $S_h = S^*$; "restart and run all" sets $h = (1, \dots, n)$ and guarantees it. A cell is **idempotent** when $c \circ c = c$; cell 3 above is not ($c_3 \circ c_3$ subtracts 66), so any history repeating it diverges. With execution counters $e_1, \dots, e_n$ stored in the file, a fresh top-to-bottom run is exactly $e_j = j$ for every code cell $j$.
 
+> [!tip] In plain words
+> Each cell takes the memory left by the previous one and changes it. Read $\circ$ from right to left: cell $i_1$ runs first. With cells "x = 1" and "x = x + 1", running the second one twice leaves 3, not 2.
+
 ## Computational representation
 
 Notebook code that has moved into a package, `src/qctools/phred.py`, with its tests:

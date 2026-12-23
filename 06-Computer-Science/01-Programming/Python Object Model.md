@@ -124,6 +124,9 @@ $$M_{\text{list}}(n) = h_L + p\,c(n) + n\,s_f, \qquad M_{\text{array}}(n) = h_A 
 
 and for large $n$ with $c(n) \approx n$, $M_{\text{list}} / M_{\text{array}} \to (8 + 24)/8 = 4$; the measurement gives $32.4 / 8.0 \approx 4.05$, the excess being spare capacity. If the elements are shared objects (cached small integers, repeated interned strings), the $n\,s_f$ term disappears and $M_{\text{list}}(n) \approx p\,c(n)$: about 8 bytes per element (Exercise 3).
 
+> [!tip] In plain words
+> A list stores a small header, one 8-byte pointer per slot, and a separate 24-byte object for each number. An array stores a header, then the numbers themselves side by side, 8 bytes each. For 1,000 numbers: at least 32,000 bytes against 8,000, plus headers.
+
 ## Computational representation
 
 Measured with CPython 3.13.12 and NumPy 2.5.3 on one machine; `traced` reports the bytes still allocated by the structure.

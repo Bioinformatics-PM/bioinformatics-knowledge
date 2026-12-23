@@ -68,6 +68,9 @@ Take $n = b^L$. Depth $j$ of the recursion tree has $a^j$ subproblems of size $n
 
 $$T(n) = \underbrace{\Theta\!\left(n^{\log_b a}\right)}_{\text{leaves}} + \underbrace{\sum_{j=0}^{L-1} a^j f\!\left(n/b^j\right)}_{\text{internal levels}}.$$
 
+> [!tip] In plain words
+> Add up the work level by level: on one side the many tiny problems at the bottom, on the other the cutting and combining done at every level above. The growth of $T$ depends on which of the two weighs more.
+
 ![[master-theorem-level-costs.svg]]
 
 For $f(n) = n^c$ the level cost is $a^j (n/b^j)^c = n^c\,r^j$ with ratio $r = a/b^c$: a geometric series. The three cases are its three behaviors.
@@ -94,6 +97,9 @@ To prove $T(n) = 2T(\lfloor n/2 \rfloor) + n = O(n \log n)$, guess $T(n) \le c\,
 
 $$T(n) \le 2c \lfloor n/2 \rfloor \lg \lfloor n/2 \rfloor + n \le c\,n \lg(n/2) + n = c\,n \lg n - (c - 1)\,n \le c\,n \lg n \quad \text{for } c \ge 1.$$
 
+> [!tip] In plain words
+> Replace the cost of each half by the guessed bound. Halving $n$ lowers $\lg n$ by 1, which frees $c\,n$: enough to pay for the extra $n$ as soon as $c$ is at least 1. So the guess still holds at size $n$.
+
 The base cases are $n = 2$ and $n = 3$ (not $n = 1$, where $c \cdot 1 \cdot \lg 1 = 0$): take $c$ large enough for them too. Two rules make such proofs work:
 
 - **Reproduce the exact hypothesis.** "Proving" $T(n) = O(n)$ by $T(n) \le 2c\lfloor n/2 \rfloor + n \le cn + n = O(n)$ is wrong: the hypothesis was $T(n) \le cn$, and $(c + 1)n > cn$. The constant would grow by one at each of the $\lg n$ levels.
@@ -109,11 +115,17 @@ $$T(n) = n\,T(1) + n \sum_{j=0}^{m-1} \frac{1}{m - j} = n\,(1 + H_{\lg n}) = \Th
 
 with $H_m$ the $m$-th harmonic number. Regularity, by contrast, never fails for the functions algorithms produce: if $f(n) = n^c \lg^k n$ with $c > \log_b a$, then $a f(n/b) \le \frac{a}{b^c} f(n)$ and $\frac{a}{b^c} < 1$.
 
+> [!tip] In plain words
+> Right above the leaves, a level costs $n$; the next ones up cost $n/2$, $n/3$, and so on, over $\lg n$ levels. A sum of the form $1 + \frac12 + \frac13 + \dots$ grows like the logarithm of its number of terms, so here extremely slowly.
+
 ### Floors, ceilings and exact solutions
 
 Real algorithms split into $\lceil n/2 \rceil$ and $\lfloor n/2 \rfloor$; the theorem's conclusion is unchanged.[^clrs4] Exact solutions can still be informative: merge sort's worst-case comparison count satisfies $W(n) = W(\lceil n/2 \rceil) + W(\lfloor n/2 \rfloor) + n - 1$, $W(1) = 0$, whose solution is
 
 $$W(n) = n \lceil \lg n \rceil - 2^{\lceil \lg n \rceil} + 1$$
+
+> [!tip] In plain words
+> This gives the worst-case number of comparisons directly, without unrolling the recursion. The signs $\lceil \ \rceil$ mean "round up", here the number of halvings. With $n = 8$: $8 \times 3 - 8 + 1 = 17$ comparisons.
 
 (Exercise 5). $W(1000) = 8{,}977$ bounds the 8,730 comparisons measured on a random input of 1,000 keys in [[Sorting#Implementation]].
 
@@ -126,6 +138,9 @@ $T(n) = 2T(\sqrt{n}) + \lg n$ is not of master form, but with $m = \lg n$ and $S
 For $T(x) = \sum_{i=1}^{k} a_i T(b_i x) + g(x)$ with constants $a_i > 0$ and $0 < b_i < 1$, let $p$ be the unique real number with $\sum_i a_i b_i^{\,p} = 1$. Then[^clrs4]
 
 $$T(x) = \Theta\!\left(x^p \left(1 + \int_1^x \frac{g(u)}{u^{p+1}}\, du\right)\right).$$
+
+> [!tip] In plain words
+> The power $p$ describes what the splitting alone would cost. The integral ($\int$, add up over a continuous range) collects the extra work $g$ at every size, measured against that power. If it stays bounded, the total grows like $x^p$; if not, faster.
 
 The master theorem is the case $k = 1$, $p = \log_b a$. For median-of-medians selection, $(1/5)^p + (7/10)^p = 1$ gives $p \approx 0.840 < 1$ and $\int_1^x u^{-p}\,du = \frac{x^{1-p} - 1}{1 - p}$, so $T(x) = \Theta(x^p \cdot x^{1-p}) = \Theta(x)$ (Exercise 6).
 

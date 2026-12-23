@@ -99,6 +99,9 @@ A **prefix code** gives each symbol a binary codeword such that no codeword is a
 
 $$B(T) = \sum_{c \in C} f(c)\, d_T(c).$$
 
+> [!tip] In plain words
+> For each symbol, multiply its frequency by the length of its codeword, and add up: the average number of bits per symbol. With frequencies 0.5, 0.25, 0.25 and codewords of 1, 2 and 2 bits, it is 1.5 bits.
+
 **Huffman's rule:** repeatedly merge the two least frequent trees into one whose frequency is their sum.[^huffman][^clrs15][^stanford] With a [[Heap]] of trees, $n - 1$ merges cost $O(n \log n)$.
 
 **Why it is optimal (two exchange steps).**

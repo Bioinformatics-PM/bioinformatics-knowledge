@@ -63,6 +63,9 @@ The difficulty is not the idea but the boundaries: is `hi` included or excluded,
 
 $$I:\quad P(i) = \text{false for all } i \in [\ell, lo), \qquad P(i) = \text{true for all } i \in [hi, h).$$
 
+> [!tip] In plain words
+> Everything to the left of $lo$ is known to answer false, and everything from $hi$ on is known to answer true. What is still unknown lies between the two, and each step shrinks that zone without breaking either fact.
+
 It holds initially ($lo = \ell$, $hi = h$, both ranges empty). With $mid = \lfloor (lo + hi)/2 \rfloor$, so that $lo \le mid < hi$: if $P(mid)$ is true, monotonicity makes $P$ true on $[mid, h)$, and $hi \leftarrow mid$ keeps $I$; otherwise $P$ is false on $[\ell, mid]$, and $lo \leftarrow mid + 1$ keeps $I$. At exit $lo = hi$, and $I$ says that $lo$ is the first true index ([[Loop Invariant]], where Exercise 4 proves the same loop).[^clrs2]
 
 **Variant and exact cost.** Let $s = hi - lo$. A true answer leaves $mid - lo = \lfloor s/2 \rfloor$ candidates, a false one $hi - mid - 1 = \lceil s/2 \rceil - 1 \le \lfloor s/2 \rfloor$. So after $t$ iterations $s \le \lfloor n / 2^t \rfloor$ with $n = h - \ell$, and the loop stops (at $s = 0$) after at most
@@ -70,6 +73,9 @@ It holds initially ($lo = \ell$, $hi = h$, both ranges empty). With $mid = \lflo
 $$T(n) = \lfloor \log_2 n \rfloor + 1 \quad (n \ge 1)$$
 
 evaluations of $P$, the number of bits of $n$; the bound is reached when $P$ is always true. In recurrence form, $T(s) \le T(\lfloor s/2 \rfloor) + 1$ with $T(0) = 0$.
+
+> [!tip] In plain words
+> Each question at least halves the zone left to search, so the count is the number of halvings until nothing is left. With 1,000 items, 10 questions at most; with a million, 20. Doubling the list adds a single question.
 
 **Lower bound.** In the comparison model, an algorithm is a decision tree whose internal nodes are two-outcome comparisons and whose leaves are answers.[^6006-l4] Searching $n$ sorted items has $n + 1$ possible answers ($0, \dots, n$), and a binary tree with $n + 1$ leaves has height at least $\lceil \log_2 (n + 1) \rceil$. For $n \ge 1$, $\lceil \log_2(n + 1) \rceil = \lfloor \log_2 n \rfloor + 1$ (Exercise 6): binary search is **exactly** optimal in the worst case, not only up to a constant.
 

@@ -132,6 +132,8 @@ The longest lists are low-complexity words: on yeast chromosome I, `TTTTTTTTTTT`
 - **Query cost.** For a k-mer $w$ given in advance, expected time $O(1 + |I(w)|)$. For a k-mer drawn from the text, $W = T[J..J+k)$ with $J$ uniform, $\Pr[W = w] = c_w / N$ with $c_w = |I(w)|$, so
 $$\mathbb{E}[\,|I(W)|\,] = \sum_w \frac{c_w}{N}\, c_w = \frac{\sum_w c_w^2}{N} \ \ge\ \frac{N}{D}$$
 by the Cauchy-Schwarz inequality, with equality when all lists have the same length. For a uniform random text, $\mathbb{E} \approx 1 + (N - 1)/4^k$.
+  > [!tip] In plain words
+  > A k-mer drawn from the text more often comes from a long list, so long lists count twice: they are chosen more, and they are longer. With lists of 8, 1 and 1 positions, the average met is 6.6, while the plain average is 3.3.
 - **Memory.** Python: $M \approx a D + b N$ with $a \approx 173$ and $b \approx 38$ bytes (fitted above). Direct addressing: $M = w_o (4^k + 1) + w_p N$ bytes for offsets and positions of $w_o$ and $w_p$ bytes, with $w_p \ge \lceil \log_2 n / 8 \rceil$.
 - **Sampling guarantee.** If positions $\equiv 0 \pmod s$ are indexed, every exact match $T[i..i+L)$ with $L \ge k + s - 1$ contains an indexed start $i' \in [i, i + s - 1]$ with $i' + k \le i + L$.
 

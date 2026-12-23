@@ -109,6 +109,9 @@ $$\mathbb{E}[D_n] = \sum_{1 \le i < j \le n} \frac{2}{j - i + 1} = 2(n+1)H_n - 4
 
 so the average depth is $2(1 + 1/n)H_n - 4 \sim 2 \ln n$. Exercise 4 checks it by simulation. The same pairs are the comparisons made by quicksort when the first key inserted is the first pivot ([[Sorting]], [[Randomized Algorithm]]): building a BST is quicksort with the recursion tree kept. Shuffling a batch before insertion makes this analysis hold for any input; treaps achieve the same effect online by giving each key a random priority and keeping the tree in heap order of priorities ([[Heap]]); balanced trees give a worst-case guarantee instead ([[Balanced Binary Search Tree]]).
 
+> [!tip] In plain words
+> For each pair of keys, take the chance that one ends up above the other (certain for neighbors in rank, small for distant keys), and add up. The total involves $H_n$, which grows very slowly, so the average node stays close to the root.
+
 ### Lower bound and the memory hierarchy
 
 Any comparison-based search among $n$ keys is a binary decision tree with at least $n + 1$ outcomes, so it needs $\lceil \log_2(n+1) \rceil$ comparisons in the worst case.[^6006-l4] A BST of height $O(\log n)$ is therefore optimal in the comparison model; a hash table escapes the bound by computing an address instead of comparing ([[Hash Table]]). Comparisons are not the only cost: each step of a BST search follows a pointer to a separately allocated node, whereas a [[B-Tree]] stores many keys per node so that one memory block serves several comparisons.

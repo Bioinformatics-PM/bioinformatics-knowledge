@@ -158,6 +158,9 @@ Let a table have $n$ rows and columns $j = 1, \dots, m$ of width $w_j$ bytes, an
 
 $$B_{\text{row}} = n \sum_{j=1}^{m} w_j, \qquad B_{\text{col}} = n \sum_{j \in S} w_j, \qquad \frac{B_{\text{col}}}{B_{\text{row}}} = \frac{\sum_{j \in S} w_j}{\sum_{j=1}^{m} w_j}.$$
 
+> [!tip] In plain words
+> A row store reads every column of every row; a column store reads only the columns asked for. The ratio is the share of the row width that the query needs: with 100 columns of equal width and 3 asked for, 3 % of the bytes.
+
 **Encoded sizes** for one column of $n$ values:
 
 - run-length with $r$ runs: $r\,(w + c)$ bytes, with $c$ the size of a count; worth it when $r \ll n$;

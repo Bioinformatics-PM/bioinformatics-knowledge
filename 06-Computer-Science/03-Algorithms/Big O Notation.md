@@ -60,6 +60,9 @@ O(g) &= \{ f : \exists c > 0,\ \exists n_0,\ \forall n \ge n_0,\ 0 \le f(n) \le 
 \Theta(g) &= \{ f : \exists c_1, c_2 > 0,\ \exists n_0,\ \forall n \ge n_0,\ 0 \le c_1 g(n) \le f(n) \le c_2 g(n) \}
 \end{aligned}$$
 
+> [!tip] In plain words
+> Read $\exists$ as "there is", $\forall$ as "for every". Past some size and up to a constant factor, $O$ says that $f$ grows at most like $g$, $\Omega$ at least like $g$, $\Theta$ both. $3n + 10$ is in $O(n)$: from $n = 10$ on, it never exceeds $4n$.
+
 $c$, $c_1$, $c_2$ are positive constants that do not depend on $n$, and $n_0$ is the threshold beyond which the inequalities must hold. "$f(n) = O(g(n))$" means $f \in O(g)$: the equals sign denotes membership, not equality. A function is in $\Theta(g)$ if and only if it is in both $O(g)$ and $\Omega(g)$.[^clrs3]
 
 ## Why it matters
@@ -87,6 +90,9 @@ Left: $f(n) = 3n^2 + 10n + 7$ is $\Theta(n^2)$ with $c_1 = 3$, $c_2 = 4$, $n_0 =
 ### Ranking the common growth rates
 
 $$1 \prec \log n \prec \sqrt{n} \prec n \prec n \log n \prec n^2 \prec n^3 \prec 2^n \prec n!$$
+
+> [!tip] In plain words
+> From left to right, each function outgrows the previous one: for $n$ large enough, it is as many times bigger as you like. At $n = 20$, $n^2$ is 400, $n^3$ is 8,000 and $2^n$ is already above a million.
 
 where $f \prec g$ means $f = o(g)$, "negligible compared with $g$" (Deeper). Values, with the last column at the size of the human genome:
 

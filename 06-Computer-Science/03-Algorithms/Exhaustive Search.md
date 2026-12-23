@@ -58,6 +58,8 @@ If the answer is somewhere in a finite set, look everywhere. Correctness needs o
 - **Equivalence.** For a fixed $M$, $\sum_i d_H(p, m_i)$ is a sum of one term per column, each smallest when $p[j]$ is the most frequent letter of column $j$; the consensus therefore minimizes it, and $\mathrm{Score}(M) = \min_p \sum_i d_H(p, m_i)$. Exchanging the two minimizations:
 $$\min_M \mathrm{Score}(M) = \min_M \min_p \sum_i d_H(p, m_i) = \min_p \sum_i \min_{m_i} d_H(p, m_i) = \min_p d(p, \mathrm{Dna}).$$
 The two problems have the same optimum,[^compeau-motif] but the second searches $4^k$ candidates instead of $(n - k + 1)^t$.
+  > [!tip] In plain words
+  > Two searches for the same best total. Either choose the windows first and compare them with their consensus, or choose a word $p$ first and let each sequence offer its closest window. The order of the two minimizations does not matter.
 
 **Feasibility.** With a budget of $R$ elementary operations per second and $B$ seconds, an exhaustive search is feasible when $|C| \cdot T_f \le RB$; for median string, $4^k \cdot t(n - k + 1)k \le RB$ gives the largest feasible $k$.
 

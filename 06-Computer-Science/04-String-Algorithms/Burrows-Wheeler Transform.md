@@ -63,11 +63,17 @@ $$L[k] = s_{(\mathrm{SA}[k] - 1) \bmod (n+1)},$$
 
 the letter just before suffix $\mathrm{SA}[k]$, with `$` for the row of suffix 0.
 
+> [!tip] In plain words
+> Each row is the text rotated, so its last letter is the one that comes right before its first letter in the text. A row that starts at position 5 of the text ends with the letter at position 4.
+
 **Last-to-first (LF) mapping.** Let $C[c]$ be the number of letters of $S\$$ smaller than $c$, and $\mathrm{rank}_c(L, k)$ the number of occurrences of $c$ in $L[0..k)$. Then
 
 $$\mathrm{LF}(k) = C[c] + \mathrm{rank}_c(L, k), \quad c = L[k],$$
 
 is the row of the rotation starting one position earlier: $\mathrm{SA}[\mathrm{LF}(k)] = \mathrm{SA}[k] - 1 \pmod{n+1}$. *Proof.* The rows ending with $c$ are the rotations $R_j$ with $s_{j-1} = c$, listed in the order of $R_j$. The rows starting with $c$ are the rotations $R_{j-1} = c\,R_j'$, where $R_j'$ is $R_j$ without its last letter; they occupy ranks $C[c]$ to $C[c] + (\text{number of } c) - 1$ and, since they share the first letter, they are ordered by $R_j'$, hence by $R_j$. Both lists are therefore in the same order, and the $i$-th $c$ of $L$ is the $i$-th $c$ of $F$.
+
+> [!tip] In plain words
+> The first column is sorted, so the rows starting with $c$ form a block that begins at row $C[c]$, after all the smaller letters. Move down by the number of $c$ seen earlier in the last column. With $C[c] = 5$ and 2 seen: row 7.
 
 **Inversion.** Row 0 is $R_n = \$S$, so $L[0] = s_{n-1}$. With $k_0 = 0$ and $k_{t+1} = \mathrm{LF}(k_t)$, the letter $L[k_t]$ is $s_{n-1-t}$: $n$ steps rebuild $S$ from right to left.
 
@@ -253,6 +259,9 @@ On random DNA the transform changes nothing: 2 bits per base is already the entr
 **From the transform to an index.** The LF proof says more than "one row maps to one row": it maps **blocks**. If the rows starting with $\alpha$ form the interval $[\mathit{lo}, \mathit{hi})$, the rows starting with $c\alpha$ are the LF images of the rows of that interval whose last letter is $c$, and they are consecutive:
 
 $$[\,C[c] + \mathrm{rank}_c(L, \mathit{lo}),\; C[c] + \mathrm{rank}_c(L, \mathit{hi})\,).$$
+
+> [!tip] In plain words
+> Both ends of the block move by the same rule. The new block has as many rows as there are $c$ in the last column between $\mathit{lo}$ and $\mathit{hi}$. If there are none, the two ends meet: $c\alpha$ does not occur in the text.
 
 Starting from the whole matrix and prepending the letters of a pattern from right to left gives the [[Suffix Array]] interval of the pattern in $m$ steps, using only $L$, $C$ and rank counts: no text, no binary search (Exercise 5). This is **backward search**, the engine of BWA,[^li2009] made practical by the rank and sampling structures of the [[FM-Index]].
 

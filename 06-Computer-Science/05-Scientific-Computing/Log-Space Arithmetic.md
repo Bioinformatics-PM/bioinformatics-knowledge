@@ -53,6 +53,9 @@ $$\operatorname{LSE}(\ell_1, \dots, \ell_n) = \log \sum_{i=1}^{n} e^{\ell_i} = m
 
 an identity that holds for any $m$; choosing the maximum makes the largest exponential exactly 1, so the sum can neither overflow nor underflow to 0. Probabilistic sequence analysis uses it because the probabilities of long sequences are far too small for floating point: HMM algorithms are run either on logarithms or with rescaled variables.[^durbin]
 
+> [!tip] In plain words
+> To add numbers known only by their logarithms, set the largest aside, add them all up relative to it, then put it back. With two logs of $-1000$, the result is about $-999.3$, although $e^{-1000}$ itself is too small for the computer and becomes 0.
+
 ## Why it matters
 
 - **Hidden Markov models.** The forward algorithm for a sequence of a few thousand bases multiplies thousands of transition and emission probabilities; computed directly, its variables underflow to 0 after a few hundred positions (532 in the Advanced example). Gene finders, profile HMM searches ([[Profile Hidden Markov Model]]) and CpG-island detectors work in log space or with scaling ([[Hidden Markov Model]], [[Forward-Backward Algorithm]]).[^durbin]
@@ -134,6 +137,9 @@ A posterior distribution over $K$ hypotheses is computed from log-scores $s_k = 
 
 $$P(k \mid D) = \exp\big(s_k - \operatorname{LSE}(s_1, \dots, s_K)\big).$$
 
+> [!tip] In plain words
+> Subtracting the log of the total amounts to dividing by the total: each hypothesis gets its share, and the shares add up to 1. Only differences between scores matter: two hypotheses 2 apart get about 88 % and 12 %.
+
 This is the **softmax** function. The posteriors above sum to $1 - 5 \times 10^{-14}$, not $1 - 10^{-16}$: the log-values near $-1000$ carry absolute rounding errors of order $10^{-13}$, which become relative errors of that size in the probabilities (Advanced).
 
 ## Advanced (L3)
@@ -143,6 +149,9 @@ This is the **softmax** function. The posteriors above sum to $1 - 5 \times 10^{
 A two-state HMM in the style of the CpG-island model of Durbin's chapter 3 (parameters invented: island state `+` emits C and G more often, background `-` emits A and T more often, switching probability 0.01).[^durbin] The forward variable $f_l(i) = P(x_1 \dots x_i, \pi_i = l)$ obeys $f_l(i) = e_l(x_i) \sum_k f_k(i-1)\, a_{kl}$; in log space, with $F_l(i) = \log f_l(i)$,
 
 $$F_l(i) = \log e_l(x_i) + \operatorname{LSE}_k\big(F_k(i-1) + \log a_{kl}\big), \qquad \log P(x) = \operatorname{LSE}_k F_k(L).$$
+
+> [!tip] In plain words
+> To be in state $l$ at position $i$, add up all the ways to arrive there, then multiply by the chance that $l$ emits the letter seen. In logs, multiplying becomes adding, and adding becomes LSE. At the end, add up over the last states.
 
 The alternative is **scaling**: divide the forward variables by their sum $c_i$ at each position and accumulate $\sum_i \log c_i = \log P(x)$.[^durbin] Viterbi needs only products and maxima, so it runs on plain sums of logs, with no LSE at all.[^durbin]
 

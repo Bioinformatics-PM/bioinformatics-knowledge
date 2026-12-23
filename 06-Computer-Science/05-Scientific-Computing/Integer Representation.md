@@ -201,6 +201,8 @@ True
 
 - A $w$-bit pattern is $b = (b_{w-1}, \dots, b_0) \in \{0,1\}^w$. Its **unsigned** value is $U(b) = \sum_{i=0}^{w-1} b_i 2^i \in [0, 2^w - 1]$; its **two's complement** value is
 $$T(b) = -b_{w-1} 2^{w-1} + \sum_{i=0}^{w-2} b_i 2^i = U(b) - b_{w-1} 2^w \in [-2^{w-1}, 2^{w-1} - 1].$$
+  > [!tip] In plain words
+  > Add up powers of 2 as usual, except that the leftmost bit counts as negative. With 4 bits, 1011 is $-8 + 2 + 1 = -5$. Read as unsigned, the same bits give 11: the gap is $2^4 = 16$.
 - Both readings agree modulo $2^w$: $T(b) \equiv U(b) \pmod{2^w}$. Addition, subtraction and multiplication are therefore the same circuit for both, and the stored result of an exact result $x$ is $x \bmod 2^w$ (unsigned) or $\big((x + 2^{w-1}) \bmod 2^w\big) - 2^{w-1}$ (signed): the wheel of the figure ([[Modular Arithmetic]]).
 - **Negation.** Let $\bar b$ flip every bit. Then $U(\bar b) = 2^w - 1 - U(b)$, so $U(\bar b) + 1 \equiv -U(b) \pmod{2^w}$: "flip the bits and add 1" negates. For $T(b) = -2^{w-1}$ the result is $-2^{w-1}$ again, the only value (besides 0) equal to its own negation.
 - **Overflow test.** A signed sum $x + y$ overflows exactly when $x$ and $y$ have the same sign and the stored result has the other sign.

@@ -115,6 +115,9 @@ Rule of thumb: a value that depends on the **children** is computed in post-orde
 
 $$u \text{ is an ancestor of } v \iff \mathrm{tin}(u) \le \mathrm{tin}(v) \le \mathrm{tout}(u).$$
 
+> [!tip] In plain words
+> The walk gives $u$ and everything below it one unbroken run of numbers, so being below $u$ means having a number inside its run. If $u$ has number 4 and its subtree holds 5 nodes, itself included, the run is 4 to 8.
+
 One $O(n)$ pass then answers ancestor queries in $O(1)$, turns subtree queries into range queries over the pre-order array, and makes every clade a contiguous run of leaves (Exercise 3). Recording a node each time the walk enters or returns to it gives the **Euler tour** ($2n - 1$ entries); with depths, the lowest common ancestor of two nodes is the shallowest entry between their first occurrences, a [[Range Minimum Query]].
 
 **Succinct shapes.** An ordered tree with $n$ nodes is a word of $2n$ balanced parentheses (`(` on entering a node, `)` on leaving). Removing the root's outer pair gives a balanced word of length $2(n-1)$, bijectively, so there are $C_{n-1}$ ordered trees with $n$ nodes ([[Catalan Number]]). As $\log_2 C_m = 2m - O(\log m)$, about $2n$ bits are necessary and sufficient, against 64 bits per pointer in a linked layout: the starting point of [[Succinct Data Structure|succinct trees]], which navigate the bit string with rank and select. A binary tree needs $2n + 1$ bits, one per node and one per empty subtree (Exercise 4), and a full binary tree only $2n - 1$ (one bit per node: internal or leaf).
@@ -124,6 +127,8 @@ One $O(n)$ pass then answers ancestor queries in $O(1)$, turns subtree queries i
 - A rooted tree: a set $V$, $|V| = n$, a root $r$, and $\mathrm{parent}: V \setminus \{r\} \to V$ whose iteration from any node reaches $r$. Children $\mathrm{ch}(v) = \mathrm{parent}^{-1}(v)$, with $\sum_v |\mathrm{ch}(v)| = n - 1$.
 - Traversals are words over $V$. For $v$ with ordered children $c_1, \dots, c_k$, and for binary trees with subtrees $L(v)$, $R(v)$ and $\mathrm{in}(\varnothing) = \varepsilon$ (empty word):
 $$\mathrm{pre}(v) = v\,\mathrm{pre}(c_1) \cdots \mathrm{pre}(c_k), \quad \mathrm{post}(v) = \mathrm{post}(c_1) \cdots \mathrm{post}(c_k)\,v, \quad \mathrm{in}(v) = \mathrm{in}(L(v))\,v\,\mathrm{in}(R(v)).$$
+  > [!tip] In plain words
+  > Three ways to write down the same tree: each node before its children (pre), after them (post), or between its left and right parts (in). For a root A with left child B and right child C, they give ABC, BCA and BAC.
 - **Cost $\Theta(n)$.** By induction, each word lists every node of $T_v$ once (the children's subtrees partition $T_v \setminus \{v\}$). An iterative traversal pushes and pops each node $O(1)$ times and spends $O(1 + |\mathrm{ch}(v)|)$ at $v$: $O(n + (n-1)) = O(n)$ in total, and $\Omega(n)$ since every node is output.
 - **Recurrences.** Post-order: $s(v) = 1 + \sum_{c} s(c)$; $h(v) = 0$ for a leaf, else $1 + \max_c h(c)$. Pre-order: $d(r) = 0$, $d(v) = d(\mathrm{parent}(v)) + 1$.
 - **Rebuilding from pre-order and in-order** (distinct keys), by strong induction on $n$. The first pre-order key is the root $v$. Since $\mathrm{in} = \mathrm{in}(L)\,v\,\mathrm{in}(R)$, the position $m$ of $v$ in the in-order gives $|L| = m - 1$ and the keys of each side; since $\mathrm{pre} = v\,\mathrm{pre}(L)\,\mathrm{pre}(R)$, the next $m - 1$ keys are $\mathrm{pre}(L)$. By induction $L$ and $R$ are determined.

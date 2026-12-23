@@ -126,6 +126,9 @@ $$\binom{m + n}{m}$$
 
 interleavings. For two unlocked increments, thread A performs $r_A, w_A$ (read, write) and thread B performs $r_B, w_B$: $\binom{4}{2} = 6$ interleavings. The result is correct (2) only if one thread's read follows the other's write, that is for $r_A w_A r_B w_B$ and $r_B w_B r_A w_A$; the four others give 1. A lock makes $(r, w)$ a single atomic step, leaving $\binom{2}{1} = 2$ interleavings, both correct. Testing samples a few interleavings out of a number that grows exponentially with program length, which is why races escape tests.
 
+> [!tip] In plain words
+> Shuffle two decks together without changing the order inside either one: choose which of the $m + n$ places go to the first deck, and the rest is forced. With 10 steps each, there are already 184,756 possibilities.
+
 ## Computational representation
 
 Threads versus processes under the GIL:

@@ -73,6 +73,8 @@ Keep a tentative distance $d[v]$ (initially $\infty$, and 0 for $s$) and repeat 
 - **Optimal substructure**: every subpath of a shortest path is a shortest path (otherwise, cut and paste a lighter one). Hence the **Bellman equations** $\delta(s, s) = 0$ and
 $$\delta(s, v) = \min_{(u, v) \in E} \big( \delta(s, u) + w(u, v) \big), \quad v \neq s,$$
 and the **triangle inequality** $\delta(s, v) \le \delta(s, u) + w(u, v)$ for every edge.
+  > [!tip] In plain words
+  > The last step to $v$ comes from some vertex $u$ with an edge to it. For each one, add the best distance to $u$ and that edge, and keep the smallest total. With distances 5 and 7, then edges 4 and 1: 8.
 - **Upper-bound property**: relaxation never makes $d[v] < \delta(s, v)$. **Path-relaxation property**: if the edges of a shortest path $s = v_0, v_1, \dots, v_k = v$ are relaxed in this order (other relaxations interleaved or not), then $d[v] = \delta(s, v)$ afterwards.[^clrs22]
 
 **Why each algorithm is correct.**
@@ -83,6 +85,8 @@ and the **triangle inequality** $\delta(s, v) \le \delta(s, u) + w(u, v)$ for ev
 - *Floyd-Warshall* (all pairs): number the vertices $1..n$ and let $D^{(k)}_{ij}$ be the lightest path from $i$ to $j$ whose intermediate vertices are all in $\{1, \dots, k\}$. Either vertex $k$ is not used, or it is used once (no negative cycle):
 $$D^{(k)}_{ij} = \min\big(D^{(k-1)}_{ij},\ D^{(k-1)}_{ik} + D^{(k-1)}_{kj}\big), \qquad D^{(0)}_{ij} = w(i, j),\ 0 \text{ on the diagonal},$$
 a [[Dynamic Programming|dynamic program]] over $k$.[^clrs23] A negative diagonal entry $D^{(n)}_{ii} < 0$ reveals a negative cycle through $i$.
+  > [!tip] In plain words
+  > Allow one more stopover, vertex $k$. For each pair, either the best route so far stays the best, or going from $i$ to $k$ and then from $k$ to $j$ is shorter. Once every vertex has had its turn, the table holds the shortest distances.
 
 ## Algorithm
 

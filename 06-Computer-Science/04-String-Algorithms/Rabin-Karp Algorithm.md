@@ -73,6 +73,9 @@ $$h(x) = \Big(\sum_{j=0}^{m-1} x_j\, B^{\,m-1-j}\Big) \bmod q,$$
 
 the value of $x$ read as a number in base $B$, reduced modulo $q$ ([[Modular Arithmetic]]). Horner's rule computes it in $O(m)$; the window update $h_{i+1} = \big((h_i - T[i]\, B^{m-1}) B + T[i+m]\big) \bmod q$ is derived in [[Rolling Hash]].
 
+> [!tip] In plain words
+> Read the letters as the digits of a number written in base $B$, then keep only the remainder after dividing by $q$. With digits 2, 7, 5, base 10 and $q = 13$: 275 is $21 \times 13 + 2$, so the fingerprint is 2.
+
 **No false negatives.** $T[i..i+m) = P \Rightarrow h_i = h(P)$, so filtering on fingerprints never loses an occurrence.
 
 **Exact fingerprints for short DNA patterns.** With $B = 4$, $h$ before reduction is the 2-bit encoding of the string, an injective map $\Sigma^m \to [0, 4^m)$ ([[K-mer#Mathematical representation]]). If $q > 4^m$, nothing is reduced and there are no collisions at all: with $q = 2^{61} - 1$, every DNA pattern of length $m \le 30$ is matched without a single spurious hit.
@@ -85,6 +88,11 @@ a nonzero polynomial in $B$ of degree at most $m - 1$ over the field $\mathbb{Z}
 
 $$\mathbb{E}[\text{spurious hits}] \le \frac{(n - m + 1)(m - 1)}{q}.$$
 
+> [!tip] In plain words
+> Subtract the two fingerprints: positions with equal letters cancel, and the others form a polynomial in $B$. The two strings collide only if the $B$ drawn makes it equal to 0 modulo $q$, and few values of $B$ do.
+>
+> The number of windows that could fool the test, times the largest chance that one of them does. With 1,000 windows, a pattern of 11 letters and $q$ near a million, at most about 0.01 false alarm is expected.
+
 The guarantee holds for **every** text, because the randomness is in $B$, not in the data. Karp and Rabin randomize differently, by choosing the prime modulus at random; the conclusion is the same kind of bound.[^karp87][^gusfield]
 
 **Heuristic bound.** If fingerprints of different windows behaved like independent uniform values, each would collide with probability $1/q$, giving about $(n - m + 1)/q$ spurious hits; CLRS uses this model to obtain an expected matching time of $O(n) + O(m(v + n/q))$ for $v$ valid shifts.[^clrs32] The measurements below follow it closely on random DNA.
@@ -94,6 +102,9 @@ The guarantee holds for **every** text, because the randomness is in $B$, not in
 $$O\big(n + m + m \cdot \mathrm{occ} + m \cdot \mathbb{E}[\text{spurious}]\big),$$
 
 where $\mathrm{occ}$ is the number of true occurrences. Choosing $q \ge nm$ makes the last term $O(m)$: expected time $O(n + m + m \cdot \mathrm{occ})$.
+
+> [!tip] In plain words
+> Four costs add up: rolling the fingerprint along the text ($n$), preparing the pattern ($m$), checking each true occurrence letter by letter, and checking each false alarm the same way. A large $q$ makes the last one negligible.
 
 ## Algorithm
 

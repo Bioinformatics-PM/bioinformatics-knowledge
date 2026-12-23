@@ -59,11 +59,17 @@ $$\text{shift}_{gs}(j) = \begin{cases} m - 1 - L[j+1] & \text{if } L[j+1] \ge 0,
 
 where $L[i]$ is the end position of that rightmost copy of $P[i..m)$ ($-1$ if none) and $\ell'[i]$ the length of the longest suffix of $P[i..m)$ that is a prefix of $P$. Both come from $N[k]$, the length of the longest suffix of $P[0..k]$ that is also a suffix of $P$, which is the Z-array of the reversed pattern read backwards ([[Z-Algorithm#Advanced (L3)]]):[^gus2] a copy ending at $k$ with $N[k] = m - i$ exactly is a copy of $P[i..m)$ whose preceding letter differs from $P[i-1]$.
 
+> [!tip] In plain words
+> Some letters at the end of the pattern have matched: slide the pattern until another copy of them falls under the same text. The first case measures that slide. The second, without a copy, lines up the longest beginning of the pattern that still agrees.
+
 **Safety.** Each rule moves $P$ to the nearest alignment that is consistent with what has been read (the letter $c$, or the suffix $t$ and the fact that $P[j]$ mismatched); every skipped alignment contradicts it. Both rules are safe, so their maximum is safe, and no occurrence is missed.[^gus2]
 
 **Why the alphabet matters (bad-character rule alone).** Take a long random pattern and an i.i.d. uniform text. In most windows the first comparison, at $j = m - 1$, fails (probability $(\sigma - 1)/\sigma$); the shift is then the distance from the end of $P$ to the rightmost copy of $c$ in $P[0..m-1)$, a [[Geometric Distribution|geometric]] variable of mean about $\sigma$. With probability $1/\sigma$ the last letters match, and the shift is usually small. So the mean shift is about $\sigma - 1$ and, as in the naive analysis, a window costs about $\sigma/(\sigma - 1)$ comparisons, giving roughly
 
 $$\frac{\sigma/(\sigma - 1)}{\sigma - 1} = \frac{\sigma}{(\sigma - 1)^2} \text{ comparisons per text letter, independent of } m.$$
+
+> [!tip] In plain words
+> Divide the cost of one window, about $\sigma/(\sigma - 1)$ comparisons, by the distance jumped, about $\sigma - 1$ letters. A larger alphabet means longer jumps. A result below 1 means that some letters of the text are never looked at.
 
 For proteins ($\sigma = 20$) that is $0.055$, twenty times fewer than the naive $1.05$; for DNA ($\sigma = 4$) it is $0.44$, only three times fewer than $1.33$. The measured curves below agree: on DNA the bad-character rule alone does not improve with $m$, and only the good-suffix rule, whose shifts grow with the length of the matched suffix, keeps the cost decreasing.
 

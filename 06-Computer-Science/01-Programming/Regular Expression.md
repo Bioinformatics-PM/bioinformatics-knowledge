@@ -202,6 +202,8 @@ Two limits show at once: the repeat unit is reported in whichever phase the scan
 - **Mismatch neighbourhood.** With the Hamming distance $d_H$, $N_d(w) = \{x \in \Sigma^k : d_H(x, w) \le d\}$ has
 $$|N_d(w)| = \sum_{i=0}^{d} \binom{k}{i} (|\Sigma| - 1)^i .$$
 A wildcard regex needs $\binom{k}{d}$ branches (choose the $d$ free positions); branches overlap, since a word at distance $< d$ matches several. For DNA ($|\Sigma| = 4$): $(k, d) = (6, 1)$ gives 6 branches for 19 words, $(12, 2)$ 66 for 631, $(20, 3)$ 1140 for 32 551.
+  > [!tip] In plain words
+  > Count the words that differ from $w$ at exactly $i$ places, for $i$ from 0 to $d$, and add up. For each $i$, choose which places change, in $\binom{k}{i}$ ways, then put one of the other letters at each: 3 choices per place for DNA.
 - **Backtracking cost.** A run of $n$ `A` can be cut into consecutive non-empty blocks in $2^{n-1}$ ways (keep or cut each of the $n-1$ gaps); `(A+)+C` explores all of them before reporting failure, hence time $\Theta(2^n)$.
 
 ## Computational representation

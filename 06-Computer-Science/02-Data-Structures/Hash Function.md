@@ -144,6 +144,9 @@ $$h_{ab}(k) = \big((a k + b) \bmod p\big) \bmod m, \qquad a \in \{1, \dots, p - 
 
 is universal.[^clrs11][^6006-l4] Proof sketch: for $x \neq y$, the map $(a, b) \mapsto (r, s) = (ax + b \bmod p,\ ay + b \bmod p)$ is a bijection onto the pairs with $r \neq s$ (because $p$ is prime and $a \neq 0$); a collision needs $r \equiv s \pmod m$, and for each $r$ at most $(p - 1)/m$ values $s \neq r$ qualify, so at most $p(p - 1)/m = |\mathcal{H}|/m$ functions collide.
 
+> [!tip] In plain words
+> Multiply the key by $a$, add $b$, keep the remainder modulo $p$, then the remainder modulo $m$: a slot number. With $p = 17$, $m = 6$, $a = 3$, $b = 4$, key 8 gives 28, then 11, then slot 5.
+
 **Consequence.** With chaining, the expected number of other keys in the slot of $x$ is $\sum_{y \neq x} \Pr[h(x) = h(y)] \le (n - 1)/m$ by linearity of expectation, so each operation costs $O(1 + n/m)$ in expectation, whatever the keys ([[Hash Table]]).
 
 ```python
