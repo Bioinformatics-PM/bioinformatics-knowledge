@@ -130,11 +130,17 @@ Let $\Sigma$ be the alphabet, $-$ the gap symbol and $s_1, \dots, s_N$ the seque
 
 $$\mathrm{SP}(A) = \sum_{c=1}^{\ell} \sum_{1 \le i < j \le N} s(A_{i,c}, A_{j,c}).$$
 
+> [!tip] In plain words
+> In each column, score every pair of rows; then add up over all the pairs and all the columns. With 3 sequences there are 3 pairs per column, with 10 there are 45. A gap facing a gap counts 0.
+
 **Exact recurrence.** For a vector of prefix lengths $\mathbf{i} = (i_1, \dots, i_N)$ and a non-zero $\mathbf{b} \in \{0,1\}^N$, let $\mathrm{col}(\mathbf{i}, \mathbf{b})$ be the column whose row $k$ is $s_k[i_k]$ if $b_k = 1$ and $-$ otherwise. Then
 
 $$F(\mathbf{i}) = \max_{\mathbf{b} \ne \mathbf{0},\ \mathbf{b} \le \mathbf{i}} \Big[ F(\mathbf{i} - \mathbf{b}) + \sum_{k < l} s\big(\mathrm{col}(\mathbf{i}, \mathbf{b})_k, \mathrm{col}(\mathbf{i}, \mathbf{b})_l\big) \Big], \qquad F(\mathbf{0}) = 0,$$
 
 and $\mathrm{SP}^* = F(L_1, \dots, L_N)$. There are $\prod_k (L_k + 1)$ cells, $2^N - 1$ moves per cell and $\binom{N}{2}$ pair scores per move.
+
+> [!tip] In plain words
+> $\mathbf{b}$ says, for each sequence, whether the last column takes a letter (1) or a gap (0). Try every such column except the one with gaps only, add its score to the best alignment of what comes before, and keep the best total.
 
 **Column entropy.** $H_c = -\sum_{x \in \Sigma} p_{c,x} \log_2 p_{c,x}$, with $p_{c,x}$ the frequency of $x$ among the non-gap entries of column $c$.
 

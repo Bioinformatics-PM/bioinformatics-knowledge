@@ -107,6 +107,9 @@ Distinct molecules can share coordinates by chance, and coordinate-based marking
 
 $$p_5 = \begin{cases} \text{POS} - s_{\text{lead}} & \text{forward strand,} \\ \text{POS} + \ell - 1 + s_{\text{trail}} & \text{reverse strand.} \end{cases}$$
 
+> [!tip] In plain words
+> Find where the read really started, including the bases clipped by the aligner. On the forward strand, go back from POS by the clipped bases. On the reverse strand, the read starts at its right end: go to the last aligned base and add them.
+
 A pair's key is $k = (\text{chrom}, p_5^{(1)}, \text{strand}_1, p_5^{(2)}, \text{strand}_2)$; reads with equal keys form a duplicate set.
 
 **Chance collisions.** If $N$ reads fall independently and uniformly on $K$ possible keys, the expected number of distinct keys is $K(1 - e^{-N/K})$ and the fraction of reads flagged although they are distinct molecules is
@@ -114,6 +117,9 @@ A pair's key is $k = (\text{chrom}, p_5^{(1)}, \text{strand}_1, p_5^{(2)}, \text
 $$f_{\text{chance}} = 1 - \frac{K\,(1 - e^{-N/K})}{N} \approx \frac{N}{2K} \quad (N \ll K),$$
 
 with $K = 2G$ for single-end reads (position and strand) and about $2G \cdot W$ for pairs with $W$ distinct insert sizes.
+
+> [!tip] In plain words
+> Throw $N$ balls at random into $K$ boxes: a few land in a box already taken, and these are the false duplicates. With 1 million reads and 100 million possible keys, about 0.5 % are flagged by accident.
 
 **Evidence under independence.** With $n$ reads at a site and error probability $\varepsilon$, a specific wrong base has probability $\varepsilon/3$ per read, and the number of reads showing it is $X \sim \mathrm{Bin}(n, \varepsilon/3)$ ([[Binomial Distribution]]). The tail $P(X \ge a)$ is what a duplicate family makes artificially small: $a$ copies of one error are one event, not $a$.
 

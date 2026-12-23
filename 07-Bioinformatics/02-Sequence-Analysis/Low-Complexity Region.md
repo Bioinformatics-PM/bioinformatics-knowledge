@@ -60,6 +60,9 @@ A **low-complexity region (LCR)** is a segment whose local composition is strong
 Slide a window of length $w$ along the sequence and summarize its composition. The simplest summary is the [[Shannon Entropy]] of the letter counts $c_a$:[^shannon]
 $$H = -\sum_{a} \frac{c_a}{w} \log_2 \frac{c_a}{w}.$$
 
+> [!tip] In plain words
+> Count each letter of the window, turn the counts into shares, and measure how varied the mix is. A single repeated letter gives 0, and four letters in equal numbers give 2 bits. A low value points to a monotonous stretch.
+
 | Window (12 residues) | Composition | $H$ (bits) |
 |---|---|---|
 | `QQQQQQQQQQQQ` | one letter | 0.00 |

@@ -93,6 +93,9 @@ $$v = \text{coffset} \ll 16 \;|\; \text{uoffset},$$
 
 where coffset is the byte offset of the block's start in the file and uoffset the offset inside the decompressed block. Virtual offsets can be compared, but not subtracted or incremented. An empty 28-byte block marks the end of the file, so truncation can be detected.[^bgzf] BAM, BCF and tabix-indexed text files are BGZF files.[^bgzf][^bcf][^htslib]
 
+> [!tip] In plain words
+> Two addresses packed into one number: the start of the block, shifted 16 binary places to the left (multiplied by 65,536), and the position inside the block, written in the places freed. Block at byte 100, position 5: 6,553,605.
+
 ### Binning: which records may overlap a region?
 
 The scheme comes from the UCSC Genome Browser (Kent et al. 2002): the reference is covered by bins on six levels, each bin either containing or disjoint from any other, and each record is filed in the **smallest bin that contains it entirely**.[^bai]

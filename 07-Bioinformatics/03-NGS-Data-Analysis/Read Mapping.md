@@ -112,9 +112,15 @@ $$(\hat\imath, \hat s) = \arg\max_{i, s} \sigma(r_s, R, i),$$
 
 with the best score $S_1$ and the second-best $S_2$; $S_1 = S_2$ means a multi-mapping read, and the gap $S_1 - S_2$ drives [[Mapping Quality]].
 
+> [!tip] In plain words
+> Try every position on both strands, score how well the read fits there, and return the place with the highest score. $\arg\max$ means "where the maximum is", not how high it is.
+
 **Chance hits of a seed.** In a random genome with independent uniform bases, a given $k$-mer occurs at a given position and strand with probability $4^{-k}$, so the expected number of chance occurrences over both strands is
 
 $$E[\text{hits}] \approx \frac{2G}{4^k}.$$
+
+> [!tip] In plain words
+> The number of places to try, $G$ positions on 2 strands, times the chance that $k$ random letters are the right ones. Each extra letter in the seed divides the number of accidental hits by 4.
 
 For $G = 3.1 \times 10^9$, this is 370 for $k = 12$, 1.4 for $k = 16$ and 0.0056 for $k = 20$ (code output below): seeds must be about 16-20 bp before a random hit becomes rare. Real genomes are repetitive, so real seed hit counts are larger.
 

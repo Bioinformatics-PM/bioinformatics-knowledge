@@ -123,9 +123,13 @@ flowchart LR
 - **Kinetics.** With synthesis rate $k_s$ and degradation rate constant $k_d$, $\dfrac{dm}{dt} = k_s - k_d m$. The steady state is $m^* = k_s / k_d$, and from an initial level $m_0$,
 $$m(t) = m^* + (m_0 - m^*)\, e^{-k_d t}, \qquad t_{1/2} = \frac{\ln 2}{k_d}.$$
 After a change of $k_s$, the remaining gap $m(t) - m^*$ halves every half-life: 75 % of the change is done after $2\,t_{1/2}$, whatever the size of the change.
+  > [!tip] In plain words
+  > The amount moves toward its steady level $m^*$, fast at first, then more and more slowly, because the gap melts away exponentially. The pace depends only on the degradation rate $k_d$: a molecule that breaks down fast also adapts fast.
 - **Mixture.** For a tissue with a fraction $w$ of cells of type $X$ (molecules per cell $m_X$, total $M_X = \sum_g m_{gX}$) and $1 - w$ of type $Y$, the bulk share of gene $g$ is
 $$\pi_g(w) = \frac{w\, m_{gX} + (1 - w)\, m_{gY}}{w M_X + (1 - w) M_Y},$$
 which depends on $w$ even when $m_X$ and $m_Y$ do not change.
+  > [!tip] In plain words
+  > Count the molecules of gene $g$ from both cell types, then divide by all the molecules. With half of each type, 10 copies out of 100 in one and 10 out of 900 in the other: 10 out of 500 on average, or 2 %.
 
 ## Computational representation
 

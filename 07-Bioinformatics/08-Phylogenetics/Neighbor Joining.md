@@ -63,11 +63,16 @@ R_i = \sum_{k} D_{ik}, \qquad
 Q_{ij} = (r - 2)\,D_{ij} - R_i - R_j .
 $$
 
+> [!tip] In plain words
+> A short distance alone is not enough. $R_i$ adds up the distances from $i$ to all the others, and subtracting it favors pairs that are far from the rest. This way, a long branch does not hide who the true neighbors are.
+
 1. **Choose** the pair $(i, j)$ with the smallest $Q_{ij}$ and create a node $u$ joined to $i$ and $j$.
 2. **Branch lengths** from $u$:
 $$
 \delta_i = \frac{D_{ij}}{2} + \frac{R_i - R_j}{2(r - 2)}, \qquad \delta_j = D_{ij} - \delta_i .
 $$
+   > [!tip] In plain words
+   > Share the distance between $i$ and $j$ between two branches: start from half each, then give more to the one that is farther from all the others. With $D_{ij} = 10$, $R_i - R_j = 8$ and $r = 4$: $5 + 2 = 7$, and 3.
 3. **Update**: for every other active $k$, $D_{uk} = \tfrac12 \left(D_{ik} + D_{jk} - D_{ij}\right)$; remove $i$ and $j$, add $u$.
 4. **Stop** at $r = 3$: the last three nodes $a, b, c$ meet at one node with lengths $\tfrac12(D_{ab} + D_{ac} - D_{bc})$ and the two symmetric expressions.
 
@@ -288,6 +293,9 @@ $$
 S_{ij} = \frac{1}{2(r - 2)} \sum_{k \ne i, j} (D_{ik} + D_{jk}) + \frac{D_{ij}}{2} + \frac{1}{r - 2} \sum_{\substack{k < l \\ k, l \ne i, j}} D_{kl}.
 $$
 
+> [!tip] In plain words
+> Attach $i$ and $j$ to one node, leave the others as a star, and compute the total length of that tree from the distances alone, without knowing any branch. The best pair is the one that gives the shortest tree.
+
 With $T = \sum_{k < l} D_{kl}$ (all pairs), $\sum_{k \ne i,j}(D_{ik} + D_{jk}) = R_i + R_j - 2D_{ij}$ and $\sum_{k<l;\,k,l \ne i,j} D_{kl} = T - R_i - R_j + D_{ij}$. Substituting and collecting terms:
 
 $$
@@ -295,6 +303,9 @@ S_{ij} = \frac{(r - 2) D_{ij} - R_i - R_j}{2(r - 2)} + \frac{T}{r - 2} = \frac{Q
 $$
 
 and the last term does not depend on $(i, j)$: minimizing $S$ and minimizing $Q$ choose the same pair. For `D_TOY`, computing $S$ from its definition gives 17.33 for both cherries and 18 for the closest pair $A, C$, matching $Q$. NJ is therefore a greedy approximation of the **minimum-evolution** principle (shortest total tree), applied one join at a time.
+
+> [!tip] In plain words
+> Rearranged, the total length is $Q_{ij}$ on another scale, plus a constant. Adding the same number of seconds to every runner's time does not change the winner: in the same way, the constant does not change the best pair.
 
 **Exactness in practice.** On an additive matrix the pair minimizing $Q$ is always a true cherry, and joining it keeps the reduced matrix additive (the update gives exact distances to the new node), so induction recovers the tree;[^compeau] the 300 random trees above are a check, not a proof. With noise the question becomes how much error NJ tolerates before a split changes, which is why short internal branches, the ones whose length is comparable to the noise, are the unstable ones in practice.
 

@@ -50,6 +50,9 @@ $$M = \sum_{i=1}^{n} R(a_i) + m(\mathrm{H_2O}),$$
 
 where the **residue mass** $R(a)$ is the mass of amino acid $a$ minus one water, lost in forming each [[Peptide Bond]].
 
+> [!tip] In plain words
+> Add up the masses of the amino acids as they are inside the chain, then add one water: the H and the OH left at the two ends. Forming a chain of $n$ amino acids loses $n - 1$ waters, so one of the $n$ remains.
+
 ## Why it matters
 
 - **The first filter of every search.** A [[Peptide-Spectrum Match]] only scores candidates whose computed $M$ falls within a tolerance (a few ppm) of the measured precursor mass ([[Mass Spectrometry]]).
@@ -124,6 +127,8 @@ Panel A: by about 2 kDa the M+1 peak of a peptide is already taller than the mon
 - **Isotope pattern.** With $\nu_{e,k}$ the number of extra neutrons of isotope $k$, the generating function
 $$G(x) = \prod_e \Big(\sum_k a_{e,k}\, x^{\nu_{e,k}}\Big)^{n_e}$$
 has $P(\mathrm{M}{+}j)$ as the coefficient of $x^j$: each multiplication of polynomials is a convolution. For carbon alone it reduces to the [[Binomial Distribution]].
+  > [!tip] In plain words
+  > Each atom is a bracket that lists its possible isotopes with their chances. Multiplying all the brackets goes through every combination, and the power of $x$ counts the extra neutrons: the number in front of $x^2$ is the chance of 2 extra neutrons.
 - **Mass defect.** $\delta = M - M_{\mathrm{nom}}$; for the peptides here $\delta / M \approx 4.5$ to $5.2 \times 10^{-4}$.
 
 ## Computational representation

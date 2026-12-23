@@ -96,6 +96,9 @@ In true alignments, pairs occur with the target frequencies $q_{ab}$, so the ave
 
 $$H = \sum_{a,b} q_{ab} \log_2 \frac{q_{ab}}{p_a p_b},$$
 
+> [!tip] In plain words
+> For each pair of letters, take its score in bits times how often it appears in true alignments, and add up: the average evidence brought by one aligned pair. At 0.5 bit per pair, 60 pairs bring about 30 bits.
+
 the [[Kullback-Leibler Divergence|relative entropy]] of the target distribution with respect to chance. This information view, scores in bits and matrices adapted to different purposes, is Altschul's.[^altschul91] The standard matrix files print their units and $H$ in their headers (Computational representation):
 
 | Matrix | Units | $H$ (bits per pair) | Pairs for 30 bits, $30/H$ |
@@ -113,6 +116,9 @@ The last column is the number of aligned positions an average true alignment nee
 Suppose true homologs have target frequencies $q$ and you score them with a matrix built for $q'$. The expected score per pair in bits is
 
 $$\sum_{a,b} q_{ab} \log_2 \frac{q'_{ab}}{p_a p_b} = H(q) - D_{\mathrm{KL}}(q \,\|\, q') \le H(q),$$
+
+> [!tip] In plain words
+> The average score with another matrix is the best possible average minus a penalty, $D_{\mathrm{KL}}$, which measures the gap between the two sets of frequencies. The penalty is never negative, and it is zero only when the matrix fits the real divergence.
 
 with equality only when $q' = q$ (Gibbs' inequality): the matrix built for the right divergence accumulates evidence fastest. A toy 4-letter "PAM" model (uniform bases, 1% change per step, PAM$n$ = $n$ steps) makes it concrete. Rows are the true divergence $n$ with the resulting identity, columns the matrix used:
 

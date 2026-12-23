@@ -65,6 +65,8 @@ Let $r(a)$ be the monoisotopic residue mass of amino acid $a$ (computed from res
 - **Theoretical spectrum** for the charge set $Z$:
 $$T = \Big\{ \tfrac{P_i + z\,m_p}{z} \;(b_i) ,\; \tfrac{P_n - P_{n-i} + m_{\mathrm{H_2O}} + z\,m_p}{z} \;(y_i) \;:\; 1 \le i \le n-1,\; z \in Z \Big\},$$
 with $|T| = 2(n-1)|Z|$ labelled values.
+  > [!tip] In plain words
+  > The list of all the expected peaks: for each cutting point, the left piece (b) and the right piece (y), at each possible charge. A charge $z$ adds $z$ protons, then divides the mass by $z$, so one piece can appear at several places.
 - **Match.** An observed peak $o$ is explained if $\min_{t \in T} |o - t| \le \delta$.
 - **Scores.** Shared peak count $S = |\{o \in O : o \text{ explained}\}|$; explained intensity $F = \sum_{o \text{ explained}} I_o / \sum_{o \in O} I_o$.
 - **Null model** (Advanced): if $|T|$ windows of width $2\delta$ lie in an $m/z$ range of width $W$, a random peak is explained with probability $p \approx |T| \cdot 2\delta / W$, and $S$ for $m$ unrelated peaks is $\mathrm{Bin}(m, p)$ ([[Binomial Distribution]]).

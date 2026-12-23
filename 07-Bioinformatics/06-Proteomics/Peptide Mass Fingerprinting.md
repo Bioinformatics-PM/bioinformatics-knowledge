@@ -108,6 +108,8 @@ Peak picking and monoisotopic assignment ([[Mass Spectrum]], [[Monoisotopic Mass
 - **Score and coverage.** With observed list $O = \{o_1, \dots, o_n\}$, $s(P) = |\{o \in O : o \text{ matches } P\}|$; coverage $= |\bigcup \text{residues of matched peptides}| / |P|$.
 - **Random model.** If $P$ has $k$ masses in a range of width $W$ and $\bar\delta$ is the mean half-window, a random peak matches with $p = 1 - (1 - 2\bar\delta/W)^k \approx 2k\bar\delta/W$. Then $S \sim \mathrm{Bin}(n, p)$ and over a database of $N$ proteins the expected number of proteins scoring at least $s$ by chance is
 $$E_s = N \cdot P(S \ge s) = N \sum_{j=s}^{n} \binom{n}{j} p^j (1-p)^{n-j}.$$
+  > [!tip] In plain words
+  > The number of proteins times the chance that a random one reaches the score, that is, at least $s$ matches out of $n$ peaks. If that chance is 1 in 1,000 and the database holds 20,000 proteins, 20 are expected by luck alone.
 
 ## Computational representation
 

@@ -112,6 +112,8 @@ An **accession number** is the stable identifier a [[Biological Database]] assig
 - **Coordinate shift.** If version $k+1$ inserts $\ell$ bases after position $p$ of version $k$ (1-based), positions map by
 $$\varphi(i) = \begin{cases} i & i \le p \\ i + \ell & i > p \end{cases}$$
 A deletion is the case $\ell < 0$ for positions after the deleted block. Any coordinate stored without its version is therefore only defined up to such maps.
+  > [!tip] In plain words
+  > Insert $\ell$ letters into a line: everything up to the insertion keeps its number, everything after it moves by $\ell$. With 3 bases inserted after position 100, base 50 stays at 50 and base 200 becomes base 203.
 - **Format languages.** Each accession format is a regular language $L_{db}$ over letters, digits, `_` and `.`. Classifying an identifier $x$ returns $\{db : x \in L_{db}\}$; since $L_{\text{UniProt}} \cap L_{\text{INSDC}} \neq \emptyset$, the result is a set, not a single database.
 
 ## Computational representation

@@ -76,6 +76,9 @@ $$a < d \quad \text{and} \quad c < b,$$
 
 and the shared part is $[\max(a, c), \min(b, d))$, of length $\max(0, \min(b, d) - \max(a, c))$. **Book-ended** intervals, where $b = c$, share no base: $[100, 200)$ ends at base 200 (1-based) and $[200, 300)$ starts at base 201.[^bed] They are contiguous, so their union is the single interval $[100, 300)$.
 
+> [!tip] In plain words
+> Each interval must start before the other one ends. $[10, 20)$ and $[15, 30)$ overlap, because 10 is before 30 and 15 is before 20. If one condition fails, one interval lies entirely before the other.
+
 ### The operations
 
 | Operation | View | Result on A and B | bedtools name[^quinlan] |

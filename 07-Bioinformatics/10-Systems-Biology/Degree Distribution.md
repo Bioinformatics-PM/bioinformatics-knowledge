@@ -82,6 +82,9 @@ Barabási and Albert proposed that power-law degree distributions arise from two
 $$\frac{dk_i}{dt} = m_0 \frac{k_i}{2 m_0 t} = \frac{k_i}{2t} \quad\Rightarrow\quad k_i(t) = m_0 \sqrt{t / t_i},$$
 where $t_i$ is its arrival time. With arrival times uniform on $[0, t]$, $P(k_i < k) = P(t_i > m_0^2 t / k^2) = 1 - m_0^2/k^2$, so $P(K \ge k) = m_0^2 / k^2$ and $p_k \approx 2 m_0^2 / k^3$: $\gamma = 3$. On log-log axes the complementary cumulative then has slope $-(\gamma - 1) = -2$, roughly what the simulated curve in the figure shows. Older nodes become hubs: in this model, degree records age, not biological function.
 
+> [!tip] In plain words
+> A node gains links in proportion to those it already has, out of a total that keeps growing. The result grows like a square root: a node that arrived 4 times earlier has twice as many links.
+
 ### Heavy tails change the averages
 
 Pick an edge at random and follow it to one end: a node of degree $k$ is reached with probability $k p_k / \langle k \rangle$, so the mean degree of a **neighbour** is $\langle k^2 \rangle / \langle k \rangle \ge \langle k \rangle$ (equality only when all degrees are equal). For $p_k \propto k^{-\gamma}$ with $\gamma \le 3$, $\langle k^2 \rangle$ keeps growing with network size, so the ratio is dominated by the hubs (Exercise 5). Any procedure that samples nodes through their links, such as starting from a set of bait proteins and following interactions, sees hubs more often than their share of nodes.

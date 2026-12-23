@@ -109,6 +109,8 @@ The three can differ widely (Worked example): two programs can both be right and
 - Let $\Sigma = \{A, C, G, T\}$ and $\mathcal{I}$ the 15 codes, with the decoding bijection $\delta : \mathcal{I} \to \mathcal{P}(\Sigma) \setminus \{\emptyset\}$.
 - A code string $s = s_1 \dots s_n \in \mathcal{I}^n$ denotes the set of concrete sequences
 $$L(s) = \delta(s_1) \times \dots \times \delta(s_n), \qquad |L(s)| = \prod_{i=1}^{n} |\delta(s_i)|.$$
+  > [!tip] In plain words
+  > At each position, count how many bases the code allows, and multiply these numbers together (Π). RAY allows 2 bases, then 1, then 2, so it stands for 4 sequences: AAC, AAT, GAC and GAT.
 - **Information**: $I(c) = \log_2 \dfrac{4}{|\delta(c)|}$ bits, and $\sum_i I(s_i) = \log_2 \dfrac{4^n}{|L(s)|}$: the information of a pattern is the log of how much it narrows down the $4^n$ possible sequences.
 - **Order**: $(\mathcal{P}(\Sigma) \setminus \{\emptyset\}, \subseteq)$ is the partial order drawn above; the consensus of observed bases $B$ is its least upper bound, $\delta^{-1}(\bigcup_{x \in B} \{x\})$.
 - **Expected GC** under the uniform-within-set model: $\mathbb{E}[\mathrm{GC}] = \dfrac{1}{n} \sum_i \dfrac{|\delta(s_i) \cap \{C, G\}|}{|\delta(s_i)|}$; the bounds are $\frac{1}{n}\#\{i : \delta(s_i) \subseteq \{C, G\}\}$ and $\frac{1}{n}\#\{i : \delta(s_i) \cap \{C, G\} \neq \emptyset\}$.

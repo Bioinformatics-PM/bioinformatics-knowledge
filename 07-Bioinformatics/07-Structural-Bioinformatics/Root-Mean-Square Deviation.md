@@ -82,6 +82,8 @@ The TM-score was designed against this: it weights each residue's deviation on a
 - **Superposed RMSD**: with $SO(3)$ the rotations of space ($R^\top R = I$, $\det R = +1$) and $\mathbf{t} \in \mathbb{R}^3$,
 $$\mathrm{RMSD}^*(X, Y) = \min_{R \in SO(3),\ \mathbf{t}} \sqrt{\frac{1}{n}\sum_{i=1}^{n} \lVert R\mathbf{x}_i + \mathbf{t} - \mathbf{y}_i \rVert^2}.$$
   It is symmetric, unchanged when either structure is rotated or translated, and zero exactly when the two shapes coincide after a proper rigid motion.
+  > [!tip] In plain words
+  > Try every way of turning and moving one structure, and keep the one that brings it closest to the other. The value is a typical distance between partner atoms. Because of the squares, a few atoms far from their partners weigh heavily.
 - **Per-atom deviations** $d_i = \lVert R\mathbf{x}_i + \mathbf{t} - \mathbf{y}_i \rVert$ at the optimum: $\mathrm{RMSD}^{*2} = \frac{1}{n}\sum_i d_i^2$, the mean squared deviation.
 - **Radius of gyration** $R_X = \sqrt{\frac{1}{n}\sum_i \lVert \mathbf{x}_i - \bar{\mathbf{x}} \rVert^2}$ with centroid $\bar{\mathbf{x}}$.
 - **Length scale of the TM-score**: $d_0(L) = 1.24\sqrt[3]{L - 15} - 1.8$ Å for a protein of $L$ residues.[^zhang]

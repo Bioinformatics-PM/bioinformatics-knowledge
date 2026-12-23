@@ -119,6 +119,9 @@ Let $S$ be a reference contig of length $n$ (0-based indices). A variant is $v =
 
 $$h(S, v) = S[0, p) \cdot A \cdot S[p + |R|, n).$$
 
+> [!tip] In plain words
+> Cut the reference letters out at the position of the variant and put the alternate ones in their place; everything before and after stays the same. In ACGT, replacing the C by TT gives ATTGT.
+
 Two records describe **the same change** when they produce the same haplotype: $v \sim v' \iff h(S, v) = h(S, v')$. This is an equivalence relation, and choosing one representative per class is normalization ([[Variant Normalization]], [[Value Object]]).
 
 **Class function.** Strip the longest common suffix, then the longest common prefix, of $R$ and $A$, giving lengths $(r, a)$: SNV if $r = a = 1$, MNV if $r = a \ge 2$, insertion if $r = 0$, deletion if $a = 0$, delins otherwise; structural if $\max(r, a) \ge 50$.[^mahmoud]

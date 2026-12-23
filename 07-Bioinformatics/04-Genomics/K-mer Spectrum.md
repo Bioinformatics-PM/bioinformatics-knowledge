@@ -49,6 +49,9 @@ Count every k-mer of a set of reads, merging each k-mer with its [[Reverse Compl
 
 $$h(m) = \#\{\text{distinct k-mers seen exactly } m \text{ times}\}, \qquad m = 1, 2, \dots$$
 
+> [!tip] In plain words
+> First count how many times each k-mer appears, then count how many k-mers share each count. If AAC and ACC are seen 3 times each and CTA once, then $h(3) = 2$ and $h(1) = 1$.
+
 For shotgun reads ([[Shotgun Sequencing]]) it has a peak of sequencing errors at $m = 1$ and, for a diploid genome, peaks of genomic k-mers near the k-mer coverage of one haplotype and of both. Fitting a model to these peaks estimates genome size, heterozygosity and error rate from unprocessed reads, as GenomeScope does.[^vurture]
 
 ## Why it matters
@@ -78,6 +81,9 @@ Repeats add further peaks at multiples ($3\lambda$, $4\lambda$, ...), absent fro
 
 $$G \approx \frac{\sum_{m \ge m_{\min}} m\, h(m)}{2\lambda}.$$
 
+> [!tip] In plain words
+> Multiply each count by the number of k-mers that have it, and add up: all the genomic k-mers read. Each position of the genome was read about $2\lambda$ times, over its two haplotypes, so dividing gives the number of positions.
+
 For a haploid genome the denominator is the single peak $\lambda$. This needs no assembly and no reference; Exercise 1 does it by hand.
 
 **Heterozygosity.** The relative size of the two peaks measures how many k-mers overlap a heterozygous site, which grows with the heterozygosity $r$ and with $k$ (Mathematical representation).
@@ -97,9 +103,13 @@ For a haploid genome the denominator is the single peak $\lambda$. This needs no
 - **Counts.** A k-mer present once in one haplotype is seen $X \sim \mathrm{Poisson}(\lambda)$ times; once in both, $\mathrm{Poisson}(2\lambda)$; in $n$ copies in total, $\mathrm{Poisson}(n\lambda)$ (negative binomial if overdispersed).
 - **Heterozygous k-mers.** With SNPs at rate $r$ per base, independent, the k-mer starting at a position covers a heterozygous site with probability $p = 1 - (1 - r)^k$. A genome of $G$ positions per haplotype then has $G(1 - p)$ distinct homozygous k-mers and $2Gp$ distinct heterozygous ones (one per allele):
 $$D = G(1 + p), \qquad w = \frac{2p}{1 + p}, \qquad p = \frac{w}{2 - w}, \qquad r = 1 - (1 - p)^{1/k}.$$
+  > [!tip] In plain words
+  > A position without a variant gives one distinct k-mer; a position with one gives two, one per allele. Hence $D$, a little more than $G$, and the share $w$ of variant k-mers. The last two go backward, from $w$ to the variant rate $r$.
 - **Model.** Above the error valley,
 $$h(m) \approx D\,\big[w\,\mathrm{Pois}(m; \lambda) + (1 - w)\,\mathrm{Pois}(m; 2\lambda)\big],$$
 fitted for $(D, w, \lambda)$ by least squares ([[Least Squares]]); then $G = D/(1 + p)$.
+  > [!tip] In plain words
+  > The curve is the sum of two bumps: one around $\lambda$, for the k-mers carried by a single haplotype, and one around $2\lambda$, for those carried by both. $w$ shares the k-mers between the bumps, and $D$ sets the total size.
 - **Genome size by moments.** $\mathbb{E}\big[\sum_m m\,h(m)\big] = 2G\lambda$ over genomic k-mers, whatever $p$ and whatever the repeat content, since every position of every haplotype contributes $\lambda$ on average.
 - **Error rate.** The fraction of all k-mer occurrences that contain an error is $f = 1 - (1 - \varepsilon)^k$, so $\varepsilon = 1 - (1 - f)^{1/k}$, with $f$ estimated by the occurrences below the valley.
 - **Peak ratio.** Heterozygous over homozygous distinct k-mers: $2p/(1 - p)$, which exceeds 1 when $p > 1/3$.

@@ -62,6 +62,8 @@ Exact local alignment against a whole database is too slow ([[Smith-Waterman Alg
 - **Words and their neighbourhood.** For a query word $w = q_i \dots q_{i+k-1}$ and a substitution score $\sigma$, the neighbourhood is
 $$N_T(w) = \Big\{u \in \Sigma^k : \sum_{l=1}^{k} \sigma(w_l, u_l) \ge T\Big\}.$$
   A database position starting a word in $N_T(w)$ is a **hit**. Raising $T$ shrinks the neighbourhoods (faster, fewer seeds); lowering it does the opposite. A word whose self-score is below $T$ has an empty neighbourhood: it cannot seed, not even on an exact copy.
+  > [!tip] In plain words
+  > List all the words of length $k$ that resemble $w$ enough: compare them letter by letter, add up the scores (Σ), and keep a word if its total reaches $T$. The search then looks for any word of this list, not only for $w$.
 - **Segment pairs.** An HSP is an ungapped (or, since gapped BLAST, gapped) local alignment whose score $S = \sum \sigma(\cdot,\cdot) + \text{gap costs}$ is high; BLAST approximates the maximal segment pair, the best ungapped local alignment, instead of computing it.[^blast90]
 - **Extension rule.** Extend while the running score has not fallen more than $X$ below its maximum ([[Seed and Extend#Core (L2)]]).
 - **Significance.** Under a random model, the expected number of chance HSPs with score at least $S$ is $E = Kmn\,e^{-\lambda S}$, reported via the bit score $S'$ as $E = mn\,2^{-S'}$ ([[E-Value]]).

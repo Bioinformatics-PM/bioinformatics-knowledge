@@ -77,6 +77,9 @@ X(i, j) &= \max\{V(i-1, j) - d,\ X(i-1, j) - e\}\\
 Y(i, j) &= \max\{V(i, j-1) - d,\ Y(i, j-1) - e\}
 \end{aligned}$$
 
+> [!tip] In plain words
+> Three tables, one per way of ending: with a pair ($M$), or with a gap in one sequence or the other ($X$, $Y$). A gap table keeps the better of two choices: open a gap for $d$, or make the current one longer for $e$.
+
 **Borders** (global): $V(0, 0) = 0$; $X(i, 0) = V(i, 0) = -d - (i-1)e$; $Y(0, j) = V(0, j) = -d - (j-1)e$; every other border entry is $-\infty$ (impossible state). The answer is $V(n, m)$.
 
 **Correctness.** Take an optimal alignment ending in a gap column $(s_i, -)$. Either the previous column is also $(s_{i-1}, -)$, and this column extends the same gap at cost $e$, or it is anything else, and this column opens a new gap at cost $d$. In the first case the prefix is an alignment ending in $X(i-1, j)$, in the second any alignment counted by $V(i-1, j)$: the recurrence for $X$ takes the better of the two. Because the affine cost of the new column depends only on the type of the previous column, an optimal alignment of the prefix of each type is enough (the principle of optimality of [[Dynamic Programming]]); induction on $i + j$ completes the proof. $X(i-1, j) - e \ge X(i-1, j) - d$, so taking $V(i-1, j) - d$ in $X$ does not wrongly reopen a gap that should be extended.

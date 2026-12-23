@@ -91,6 +91,9 @@ $$S(x) = \log_2 \frac{P(x \mid \text{motif})}{P(x \mid \text{background})},$$
 
 the evidence in bits that the word was drawn from the motif rather than from the background ([[Kullback-Leibler Divergence]]). The consensus `ATGACGTA` scores the maximum, 13.24 bits; `ATGACTTC` scores $1.32 + 1.81 + 1.66 + 1.81 + 1.81 - 1.00 + 1.66 - 1.00 = 8.07$ bits; the minimum possible is −19.09. Scanning a sequence means scoring every window on both strands; [[Transcription Factor#Computational representation]] implements it.
 
+> [!tip] In plain words
+> How many times more likely the word is under the motif than under the background, counted in doublings. A score of 3 means 8 times more likely, 0 means that both explain it equally well, and a negative score favors the background.
+
 ### From a score to a p-value
 
 A threshold in bits is meaningless until compared with what random sequence scores. Under the background model, the score of a random $k$-mer is a sum of $k$ independent position scores, so its exact distribution is a **convolution** that dynamic programming computes position by position; FIMO converts scores to p-values in this way, assuming a zero-order background.[^grant] For the toy matrix:
@@ -134,6 +137,9 @@ Let $N_{i,b}$ be the count of letter $b \in \Sigma$ at position $i \in \{1, \dot
 
 $$p_{i,b} = \frac{N_{i,b} + \alpha}{N + |\Sigma|\,\alpha}, \qquad W_{i,b} = \log_2 \frac{p_{i,b}}{q_b}, \qquad S(x) = \sum_{i=1}^{k} W_{i, x_i}.$$
 
+> [!tip] In plain words
+> Turn the counts into frequencies, with a little $\alpha$ added everywhere so that none is zero. Compare each frequency with the background, in doublings: positive if the letter is more common than expected. The score of a word adds up the weights of its letters.
+
 **Score range.** $S_{\min} = \sum_i \min_b W_{i,b} \le S(x) \le S_{\max} = \sum_i \max_b W_{i,b}$.
 
 **Null distribution.** Let $X$ be a random $k$-mer with independent letters drawn from $q$. Rounding weights to a grid of step $\delta$, the probability mass function $f_i$ of the partial score $S_i = \sum_{j \le i} W_{j, X_j}$ satisfies
@@ -141,6 +147,9 @@ $$p_{i,b} = \frac{N_{i,b} + \alpha}{N + |\Sigma|\,\alpha}, \qquad W_{i,b} = \log
 $$f_0 = \mathbb{1}_{\{0\}}, \qquad f_i(s) = \sum_{b \in \Sigma} q_b\, f_{i-1}(s - W_{i,b}),$$
 
 and the p-value of a threshold $t$ is $P_0(S \ge t) = \sum_{s \ge t} f_k(s)$. Replacing $q_b$ by $p_{i,b}$ gives the law under the motif model (sensitivity). The cost is $O(k\,|\Sigma|\,R/\delta)$ for a score range $R$, instead of $|\Sigma|^k$ for enumeration.
+
+> [!tip] In plain words
+> Build the distribution one position at a time. To have a total $s$ after position $i$, the word had some total before and then received letter $b$: multiply the two chances, and add up over the letters. The total surely starts at 0.
 
 **Expected chance matches.** Scanning both strands of a sequence of length $L$: $E[\#\text{hits}] = 2(L - k + 1)\,P_0(S \ge t)$. This expected count plays the role of an [[E-Value]] in database search ([[BLAST]]): a per-window p-value multiplied by the number of windows tested.
 

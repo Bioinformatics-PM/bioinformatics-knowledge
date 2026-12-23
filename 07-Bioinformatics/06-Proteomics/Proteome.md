@@ -122,6 +122,8 @@ Steady-state protein amounts reflect synthesis and degradation. Measuring both f
 - **Proteome of a sample.** An abundance function $c : \mathcal{F} \to \mathbb{R}_{\ge 0}$ over the set $\mathcal{F}$ of proteoforms (for example, molecules per cell). Its support $\{f : c(f) > 0\}$ is the qualitative proteome. Two cell types share the genome but not $c$.
 - **Upper bound per gene.** If sequence $s$ has $n_s$ sites and site $j$ can carry one of $m_{sj}$ modifications or none,
 $$|\mathcal{F}_g| \le \sum_{s \in S_g} \prod_{j=1}^{n_s} (1 + m_{sj}).$$
+  > [!tip] In plain words
+  > Each site has one more state than its possible modifications, because it can also stay bare. Multiply the states of all the sites (Π), then add up over the sequences of the gene. Three sites with one possible modification each allow at most 8 forms.
 - **Dynamic range** in orders of magnitude: $D = \log_{10}(c_{\max}/c_{\min})$ ([[Logarithm]]).
 - **What bottom-up measures.** The occupancy of site $j$, $\theta_j = \sum_{f : j \in \mu_f} c(f) \,/\, \sum_{f} c(f)$. The map $c \mapsto (\theta_1, \dots, \theta_n)$ is not injective: many proteoform mixtures give the same occupancies.
 

@@ -48,6 +48,9 @@ $$\hat d = -\tfrac34 \ln\!\left(1 - \tfrac43 \hat p\right)$$
 
 substitutions per site, the **Jukes-Cantor distance**.[^yang][^fels]
 
+> [!tip] In plain words
+> Correct the observed difference upward, because several changes at one site show as one or none. At 10 % of differences the estimate is 0.107, hardly more; at 50 % it is 0.82. The logarithm makes the correction explode near 75 %.
+
 ## Why it matters
 
 - **The first correction for multiple hits.** It is the simplest way to turn p-distances into additive distances for [[UPGMA]] and [[Neighbor Joining]] ([[Evolutionary Distance]]).[^yang]
@@ -65,17 +68,26 @@ $$Q = \begin{pmatrix} -3\alpha & \alpha & \alpha & \alpha \\ \alpha & -3\alpha &
 
 where $J$ is the all-ones matrix. Each base leaves at total rate $3\alpha$; by symmetry $\pi = (\tfrac14, \tfrac14, \tfrac14, \tfrac14)$, and the model is reversible.[^yang]
 
+> [!tip] In plain words
+> Each row is a starting base and each column an arriving base: every change happens at the same rate $\alpha$. The diagonal is negative so that each row adds up to zero: whatever leaves one base arrives at another.
+
 ### Derivation 1: one differential equation
 
 Let $P_0(t)$ be the probability that a site starting as A is A at time $t$. In $[t, t + \mathrm{d}t]$, an A leaves with probability $3\alpha\,\mathrm{d}t$, and a non-A becomes A with probability $\alpha\,\mathrm{d}t$ (one specific target among three). So
 
 $$P_0(t + \mathrm{d}t) = P_0(t)(1 - 3\alpha\,\mathrm{d}t) + (1 - P_0(t))\,\alpha\,\mathrm{d}t \;\Rightarrow\; P_0'(t) = \alpha - 4\alpha P_0(t).$$
 
+> [!tip] In plain words
+> To be A a moment later, the site either was A and stayed, or was another base and became A. Add up the two cases. Keeping only the change per unit of time gives $P_0'$, the speed at which the chance of A moves.
+
 With $P_0(0) = 1$, the solution is
 
 $$P_0(t) = \tfrac14 + \tfrac34 e^{-4\alpha t}, \qquad P_1(t) = \tfrac13(1 - P_0(t)) = \tfrac14 - \tfrac14 e^{-4\alpha t},$$
 
 where $P_1$ is the probability of ending on one given other base, equal for the three by symmetry.[^yang]
+
+> [!tip] In plain words
+> The chance of finding the starting base again goes from 1 down toward one quarter, and the chance of each other base rises from 0 toward one quarter. In the long run the starting base is forgotten, and all four are equally likely.
 
 ### Derivation 2: the matrix exponential
 
@@ -85,11 +97,17 @@ $$P(t) = e^{Qt} = e^{-4\alpha t} I + \left(1 - e^{-4\alpha t}\right)\tfrac14 J,$
 
 the same result, checked against `scipy.linalg.expm` below ([[Matrix Exponential]]).
 
+> [!tip] In plain words
+> The whole table of chances is a mix of two tables: $I$, where nothing has changed, and $\tfrac14 J$, where all bases are equally likely. The first fades with time and the second takes over; the two weights always add up to 1.
+
 ### In units of substitutions per site
 
 A branch of time $t$ carries $d = 3\alpha t$ expected substitutions per site, so in terms of the branch length,
 
 $$P_0 = \tfrac14 + \tfrac34 e^{-4d/3}, \qquad P(\text{change}) = 3P_1 = \tfrac34\left(1 - e^{-4d/3}\right).$$
+
+> [!tip] In plain words
+> The same curves, with time replaced by the average number $d$ of changes per site. With $d = 0.1$, a site shows a different base in about 9.4 % of cases, a little less than 10 %, because some changes fall on the same site.
 
 ![[jc69-transition-probabilities.svg]]
 
@@ -100,6 +118,9 @@ $$P_0 = \tfrac14 + \tfrac34 e^{-4d/3}, \qquad P(\text{change}) = 3P_1 = \tfrac34
 Two sequences separated by a path of total length $d$ (both lineages added) differ at a site with probability $p = \tfrac34(1 - e^{-4d/3})$: by reversibility, the path behaves like one branch of length $d$ ([[Tree Rooting#Mathematical representation]]). The same expression follows from counting Poisson hits ([[Evolutionary Distance#How much is hidden: counting hits]]). Solving for $d$ and replacing $p$ by the observed $\hat p$:
 
 $$\hat d = -\tfrac34 \ln\!\left(1 - \tfrac43 \hat p\right), \qquad 0 \le \hat p < \tfrac34.$$
+
+> [!tip] In plain words
+> The previous curve read backward: from the share of differing sites to the number of changes. At 75 % or more there is no answer, because that is the level where two random sequences, with equal base frequencies, would already be.
 
 | $\hat p$ | 0.01 | 0.1 | 0.3 | 0.5 | 0.7 | 0.74 |
 |---|---:|---:|---:|---:|---:|---:|

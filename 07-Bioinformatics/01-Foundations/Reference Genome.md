@@ -109,6 +109,8 @@ flowchart LR
 - A **liftover** from $R$ to $R'$ is built from aligned blocks $(a_k, b_k, t_k)$: the 0-based half-open segment $[a_k, b_k)$ of $S_n$ aligns without gaps to $[t_k, t_k + b_k - a_k)$ of $S'_{n'}$. The lift is the **partial** function
 $$\varphi(i) = i - a_k + t_k \quad \text{if } a_k \le i < b_k, \qquad \text{undefined otherwise.}$$
 An interval lifts cleanly only if it lies inside one block; otherwise it is split or unmapped.
+  > [!tip] In plain words
+  > Inside a block aligned without gaps, going from one assembly to the other is a fixed shift. If the block starts at 1,000 in the old one and at 1,250 in the new one, position 1,100 becomes 1,350. Outside every block, there is no answer.
 - **Identity by content.** With $h(S) = \mathrm{MD5}(\mathrm{upper}(S))$, two named sequences are treated as identical when their digests are equal. A digest has 128 bits, so two different sequences match by accident with probability of order $2^{-128}$ per pair.
 
 ## Computational representation

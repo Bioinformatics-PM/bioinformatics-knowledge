@@ -114,6 +114,8 @@ With the notation of [[Ortholog#Mathematical representation]] (gene tree $G$, sp
 - **Three-point formulas.** On the unrooted tree ((A, B), O) with branch lengths $b_A, b_B, b_O$ from the central node, additive distances satisfy $d_{AB} = b_A + b_B$, $d_{AO} = b_A + b_O$, $d_{BO} = b_B + b_O$. Solving the system:
 $$b_A = \tfrac{1}{2}(d_{AB} + d_{AO} - d_{BO}),\qquad b_B = \tfrac{1}{2}(d_{AB} + d_{BO} - d_{AO}),\qquad b_O = \tfrac{1}{2}(d_{AO} + d_{BO} - d_{AB}).$$
 In particular $b_B - b_A = d_{BO} - d_{AO}$: the copy farther from the outgroup changed more since the duplication.
+  > [!tip] In plain words
+  > To get one branch, add the two distances that use it, subtract the third, and halve: the two other branches cancel. With distances AB 5, AO 9 and BO 10, the branches of A, B and O are 2, 3 and 7.
 
 ## Computational representation
 

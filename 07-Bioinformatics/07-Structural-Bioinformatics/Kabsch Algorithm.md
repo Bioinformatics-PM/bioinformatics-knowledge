@@ -67,6 +67,9 @@ Minimize over $R \in SO(3)$ and $\mathbf{t} \in \mathbb{R}^3$:
 
 $$E(R, \mathbf{t}) = \sum_{i=1}^{n} \lVert R\mathbf{p}_i + \mathbf{t} - \mathbf{q}_i \rVert^2 .$$
 
+> [!tip] In plain words
+> Turn the first structure with $R$, move it with $\mathbf{t}$, then measure how far each atom lands from its partner. Square these distances and add them up. The best superposition is the one that makes this total smallest.
+
 **1. Translation.** Setting $\partial E / \partial \mathbf{t} = 2\sum_i (R\mathbf{p}_i + \mathbf{t} - \mathbf{q}_i) = 0$ gives $\mathbf{t}^* = \bar{\mathbf{q}} - R\bar{\mathbf{p}}$, with centroids $\bar{\mathbf{p}} = \frac{1}{n}\sum_i \mathbf{p}_i$ and $\bar{\mathbf{q}} = \frac{1}{n}\sum_i \mathbf{q}_i$ (Exercise 1).
 
 **2. Reduction to a trace.** With centered points $\tilde{\mathbf{p}}_i = \mathbf{p}_i - \bar{\mathbf{p}}$, $\tilde{\mathbf{q}}_i = \mathbf{q}_i - \bar{\mathbf{q}}$, and since $\lVert R\tilde{\mathbf{p}}_i \rVert = \lVert \tilde{\mathbf{p}}_i \rVert$ for an [[Gram-Schmidt Process|orthogonal matrix]],
@@ -74,6 +77,9 @@ $$E(R, \mathbf{t}) = \sum_{i=1}^{n} \lVert R\mathbf{p}_i + \mathbf{t} - \mathbf{
 $$E(R) = \sum_i \lVert \tilde{\mathbf{p}}_i \rVert^2 + \sum_i \lVert \tilde{\mathbf{q}}_i \rVert^2 - 2\sum_i \tilde{\mathbf{q}}_i^\top R\,\tilde{\mathbf{p}}_i, \qquad \sum_i \tilde{\mathbf{q}}_i^\top R\,\tilde{\mathbf{p}}_i = \operatorname{tr}(RH),$$
 
 where $H = \sum_i \tilde{\mathbf{p}}_i \tilde{\mathbf{q}}_i^\top = \tilde{P}^\top \tilde{Q}$ is the $3 \times 3$ **cross-covariance matrix** ($\tilde{P}, \tilde{Q}$ the centered $n \times 3$ coordinate matrices). Minimizing $E$ means maximizing $\operatorname{tr}(RH)$.
+
+> [!tip] In plain words
+> Once both structures are centered, the first two sums no longer depend on the rotation. Only the last one does, so the smallest error comes with the largest $\operatorname{tr}(RH)$: partner atoms then point as much as possible in the same directions from the center.
 
 **3. SVD.** Write $H = U \Sigma V^\top$ with $U, V$ orthogonal and $\Sigma = \operatorname{diag}(\sigma_1, \sigma_2, \sigma_3)$, $\sigma_1 \ge \sigma_2 \ge \sigma_3 \ge 0$ ([[Singular Value Decomposition]]).[^strang] Then $\operatorname{tr}(RH) = \operatorname{tr}(V^\top R U\, \Sigma) = \sum_k M_{kk}\,\sigma_k$ with $M = V^\top R U$ orthogonal, so $\lvert M_{kk} \rvert \le 1$ and $\operatorname{tr}(RH) \le \sigma_1 + \sigma_2 + \sigma_3$, reached at $M = I$, i.e. $R = VU^\top$.
 
@@ -84,6 +90,11 @@ $$R^* = V \operatorname{diag}(1, 1, d)\, U^\top, \qquad \operatorname{tr}(R^*H) 
 sacrificing the smallest singular value when $d = -1$.[^kabsch78] The minimum is then
 
 $$E^* = \sum_i \lVert \tilde{\mathbf{p}}_i \rVert^2 + \sum_i \lVert \tilde{\mathbf{q}}_i \rVert^2 - 2(\sigma_1 + \sigma_2 + d\,\sigma_3), \qquad \mathrm{RMSD}^* = \sqrt{E^*/n}.$$
+
+> [!tip] In plain words
+> If the best fit is a mirror image, $d = -1$ flips one axis back, the one where it costs the least. Turning a left hand never makes it a right hand. If no mirror is involved, $d = 1$ and nothing changes.
+>
+> The error left after the best rotation: the spread of both structures, minus what the rotation manages to line up. Divide by the number of atoms and take the square root to get a typical distance between partner atoms.
 
 ## Algorithm
 

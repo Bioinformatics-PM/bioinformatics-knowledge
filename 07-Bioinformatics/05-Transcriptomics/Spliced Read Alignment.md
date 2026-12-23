@@ -68,6 +68,8 @@ The hard case is a short **overhang**: when only a few bases sit on one side of 
 - **Spliced alignment.** Seeds $(q_1, p_1, \ell_1), (q_2, p_2, \ell_2)$ with $q_2 = q_1 + \ell_1$ (contiguous in the read) are joined by an intron of length
 $$L = p_2 - (p_1 + \ell_1), \qquad L_{\min} \le L \le L_{\max}.$$
 The CIGAR is $\ell_1\mathtt{M}\,L\,\mathtt{N}\,\ell_2\mathtt{M}$, POS is $p_1 + 1$, and the reference span is $\ell_1 + L + \ell_2$; in SAM, `N` is a region skipped on the reference, which for mRNA-to-genome alignment represents an intron.[^samfields]
+  > [!tip] In plain words
+  > The first piece of the read stops at one place in the genome and the second one starts further on: the distance between them is the intron. With 40 bases placed at 1,000 and the rest at 1,540, the intron is 500 bases long.
 - **Motif.** On the + strand, the intron reads $G[p_1 + \ell_1, p_1 + \ell_1 + 2) = \mathtt{GT}$ and $G[p_2 - 2, p_2) = \mathtt{AG}$; a gene on the − strand shows the reverse complement on the + strand, $\mathtt{CT}\dots\mathtt{AC}$. The motif, not the read orientation, tells the transcript strand.
 - **Chance matches.** A random $k$-mer is expected about $2|W| / 4^k$ times in a window $W$ (both strands). For the human genome, $|W| = 3.1 \times 10^9$; for one of 55,172 local windows, about $3.1 \times 10^9 / 55{,}172 \approx 56{,}000$ (ignoring overlaps). Placing a short overhang uniquely needs $k \approx 20$ against the whole genome but $k \approx 12$ in a local window (Exercise 2).
 

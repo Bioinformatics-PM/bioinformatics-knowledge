@@ -93,6 +93,9 @@ $$c\sigma = c\,\frac{L - k + 1}{L} = c_k,$$
 
 the **k-mer coverage**, the mean number of reads containing a given k-mer. Breaks due to undersampling are therefore expected about $N e^{-c_k}$ times: a larger $k$ lowers $c_k$ and multiplies the gaps (Exercise 3), one side of the trade-off in the choice of $k$. The same $c_k$ sets the position of the main peak of the [[K-mer Spectrum]].
 
+> [!tip] In plain words
+> A read of $L$ bases contains only $L - k + 1$ k-mers, so coverage counted in k-mers is lower than in bases. With $c = 30$, reads of 100 bases and $k = 51$, half of it is lost: $c_k = 15$.
+
 ### Where the model breaks
 
 > [!warning] Model limitations
@@ -116,6 +119,9 @@ The formulas were first written for clone-based physical maps and later applied 
 
 $$\mathbb{E}[\text{contigs}] = N e^{-c\sigma}.$$
 
+> [!tip] In plain words
+> Each read has a chance $e^{-c\sigma}$ of being the last of its contig, because no other read starts soon enough after it. Multiply by the number of reads. With 10,000 reads and $c\sigma = 5$, about 67 contigs.
+
 **Reads per contig.** Starting from its first read, a contig continues with probability $1 - p$ at each read, so its read count $J$ is geometric with $\mathbb{E}[J] = 1/p = e^{c\sigma}$.
 
 **Contig length.** The contig spans its $J - 1$ joining steps plus one full read: length $= L + \sum_{i=1}^{J-1} X_i$, where each step is an exponential conditioned on $X \le \sigma L$. With $t = \sigma L$,
@@ -125,6 +131,11 @@ $$\mathbb{E}[X \mid X \le t] = \frac{1}{a} - \frac{t e^{-at}}{1 - e^{-at}},$$
 and since $\mathbb{E}[J] - 1 = e^{c\sigma} - 1$ and $(e^{c\sigma} - 1)\dfrac{e^{-c\sigma}}{1 - e^{-c\sigma}} = 1$,
 
 $$\mathbb{E}[\text{length}] = L + (e^{c\sigma} - 1)\frac{L}{c} - \sigma L = L\left[\frac{e^{c\sigma} - 1}{c} + 1 - \sigma\right].$$
+
+> [!tip] In plain words
+> The average step to the next read, knowing that this step was short enough to join. Without that condition it would be $1/a$. Leaving out the steps that are too long lowers the average, and that is what the subtraction does.
+>
+> The average number of steps times the average step, plus one full read at the end. The exponential makes contigs grow fast with coverage: with $\sigma = 0.8$, going from $c = 5$ to $c = 10$ takes them from about 11 read lengths to about 298.
 
 For $\theta = 0$, contigs times mean length gives $N e^{-c} \cdot L\frac{e^c - 1}{c} = G(1 - e^{-c})$: exactly the covered length.
 

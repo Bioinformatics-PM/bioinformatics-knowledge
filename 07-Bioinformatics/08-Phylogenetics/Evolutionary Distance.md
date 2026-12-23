@@ -88,11 +88,17 @@ Suppose each hit replaces the base by one of the three others at random. Let $s_
 
 $$s_0 = 1, \qquad s_{k+1} = \tfrac{1}{3}(1 - s_k), \qquad s_k = \tfrac14 + \tfrac34\left(-\tfrac13\right)^k.$$
 
+> [!tip] In plain words
+> $s_k$ swings around one quarter, less and less widely: 1, then 0, then 1/3, then 2/9. After many hits the starting base is forgotten, and two random bases are the same one time in four.
+
 The probability that a site hit $k$ times shows a difference is $1 - s_k$: 1, 2/3, 7/9, 20/27, ... for $k = 1, 2, 3, 4$, which approaches $3/4$. If the number of hits per site is [[Poisson Distribution|Poisson]] with mean $d$ (substitutions occurring at a constant rate along the path), averaging over $k$ gives
 
 $$E[p] = \sum_{k \ge 0} e^{-d}\frac{d^k}{k!}\,(1 - s_k) = \tfrac34\left(1 - e^{-4d/3}\right),$$
 
 because $\sum_k e^{-d} d^k (-1/3)^k / k! = e^{-d}e^{-d/3}$. This is the Jukes-Cantor relation; inverting it gives the corrected distance ([[Jukes-Cantor Model]], where it is derived from a rate matrix).
+
+> [!tip] In plain words
+> Average over all the possible numbers of hits, each weighted by its probability. The result first follows $d$, then flattens below 75 %, because hits on the same site hide one another. With $d = 1$, about 55 % of the sites are expected to differ.
 
 ### Saturation
 

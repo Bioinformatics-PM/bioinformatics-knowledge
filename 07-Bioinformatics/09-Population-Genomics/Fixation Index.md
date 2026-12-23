@@ -103,14 +103,20 @@ Under the infinite-sites model, the expected number of differences between two c
 - **Setup.** $K$ equal-sized subpopulations with frequencies $p_k$ of an allele, $\bar p = \frac{1}{K}\sum_k p_k$, $\sigma_p^2 = \frac{1}{K}\sum_k (p_k - \bar p)^2$ ([[Variance]]).
 - **Heterozygosities.** $H_S = \frac{1}{K}\sum_k 2p_kq_k$ and $H_T = 2\bar p\bar q$, so
 $$H_T - H_S = 2\left[\bar p - \bar p^2 - \tfrac{1}{K}\textstyle\sum_k p_k + \tfrac{1}{K}\sum_k p_k^2\right] = 2\sigma_p^2, \qquad F_{ST} = \frac{H_T - H_S}{H_T} = \frac{\sigma_p^2}{\bar p\bar q}.$$
+  > [!tip] In plain words
+  > The diversity of the whole, minus the average diversity inside the groups, is twice the variance of the frequencies between groups. With equal frequencies everywhere, it is 0. With two groups at 0.2 and 0.8, $F_{ST} = 0.09/0.25 = 0.36$.
 - **Hudson (two populations).** $H_w = p_1q_1 + p_2q_2$ (the mean of $2p_kq_k$), $H_b = p_1q_2 + p_2q_1$, and $H_b - H_w = (p_1 - p_2)^2$, so
 $$F_H = 1 - \frac{H_w}{H_b} = \frac{(p_1 - p_2)^2}{p_1q_2 + p_2q_1}.$$
 With $H_T = (H_w + H_b)/2$: $F_{ST} = (H_b - H_w)/(H_b + H_w) = F_H/(2 - F_H)$.
+  > [!tip] In plain words
+  > Compare how often two copies differ within a population ($H_w$) and between populations ($H_b$). With frequencies 0.2 and 0.8, the result is $0.36/0.68$, about 0.53. It is 0 when the frequencies are equal, and 1 when each population has only its own allele.
 - **Bound.** $F_{ST} = 1 - H_S/H_T \le 1 - H_S$ since $H_T \le 1$.
 - **Drift.** Two populations of $N$ diploids drift independently from $p_0$. Each has $E[p_t] = p_0$ and $\operatorname{Var}(p_t) = p_0q_0F_t$ with $F_t = 1 - (1 - 1/2N)^t$ ([[Genetic Drift#Mathematical representation]]). Hence $E[(p_1 - p_2)^2] = 2p_0q_0F_t$ and, by independence, $E[H_b] = 2p_0 - 2p_0^2 = 2p_0q_0$: the ratio of expectations is exactly $F_t$.
 - **Unbiased estimator.** From $\hat p_k$ based on $n_k$ copies, $E[(\hat p_1 - \hat p_2)^2] = (p_1 - p_2)^2 + p_1q_1/n_1 + p_2q_2/n_2$ and $E[\hat p_k\hat q_k] = \frac{n_k - 1}{n_k}p_kq_k$, so
 $$\hat N = (\hat p_1 - \hat p_2)^2 - \frac{\hat p_1\hat q_1}{n_1 - 1} - \frac{\hat p_2\hat q_2}{n_2 - 1}, \qquad \hat D = \hat p_1\hat q_2 + \hat p_2\hat q_1$$
 are unbiased for the numerator and denominator, and over loci $l$, $\hat F_H = \sum_l \hat N_l/\sum_l \hat D_l$.
+  > [!tip] In plain words
+  > Even in two identical populations, two samples rarely give exactly the same frequencies, so the raw squared difference is too large on average. The two subtracted terms remove this sampling noise, which shrinks as the samples grow.
 
 ## Computational representation
 

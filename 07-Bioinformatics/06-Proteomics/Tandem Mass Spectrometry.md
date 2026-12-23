@@ -72,6 +72,9 @@ $$b_i = \sum_{k=1}^{i} r(a_k) + m_p, \qquad y_j = \sum_{k=n-j+1}^{n} r(a_k) + m_
 
 with $m_p = 1.007276$ Da the proton mass[^codata] and $m_{\mathrm{H_2O}} = 18.010565$ Da.[^nist-aw] The y ion carries the C-terminal OH and an extra H on its new amino end, hence the water; the b ion carries only its residues and the charging proton.
 
+> [!tip] In plain words
+> Cut the chain at one place. The b ion is the left piece: its residues and one proton. The y ion is the right piece: its residues, one water and one proton. Moving the cut by one place changes the mass by exactly one residue.
+
 - **Ladders.** $b_{i+1} - b_i = r(a_{i+1})$: the b series reads the sequence from N to C. $y_{j+1} - y_j = r(a_{n-j})$: the y series, read by increasing $m/z$, reads it from C to N.
 - **Complementarity.** The two pieces of one cleavage together hold the whole peptide and two protons: $b_i + y_{n-i} = [M+H]^+ + m_p$. A pair of peaks summing to this value is a b/y pair, which helps assign peaks to a series.
 - **Charges.** An ion carrying $z$ protons appears at $m/z = (\text{neutral fragment mass} + z\,m_p)/z$. A doubly charged precursor shares its two protons between its two pieces, so its fragments are singly charged, or one is doubly charged and its partner neutral and invisible.
