@@ -93,7 +93,7 @@ $$P\Big(\sup_x |\hat F_n(x) - F(x)| > \varepsilon\Big) \le 2 e^{-2 n \varepsilon
 > [!tip] In plain words
 > $\sup_x$ picks the place where the two curves are furthest apart. The chance that even this worst gap exceeds $\varepsilon$ falls very fast with more data: for a gap of 0.1, at most 27 % with 100 observations, less than 1 in 10,000 with 500.
 
-Setting the right side to $\alpha$ gives a band $\hat F_n(x) \pm \varepsilon_n$, $\varepsilon_n = \sqrt{\ln(2/\alpha) / (2n)}$, that contains the true $F$ **everywhere at once** with probability at least $1 - \alpha$.[^wass7] For 10,000 p-values, $\varepsilon_n = 0.0136$: any gap from the diagonal larger than that is not sampling noise.
+Setting the right side to $\alpha$ gives a band $\hat F_n(x) \pm \varepsilon_n$, $\varepsilon_n = \sqrt{\ln(2/\alpha) / (2n)}$, that contains the true $F$ **everywhere at once** with probability at least $1 - \alpha$.[^wass7] For 10,000 p-values, $\varepsilon_n = 0.0136$: a gap from the diagonal larger than that is unlikely to be sampling noise alone.
 
 **The plug-in principle.** The mean, variance, median and quantiles of a sample are the same quantities computed on $\hat F_n$ instead of $F$: a sample statistic is a functional $T(\hat F_n)$ estimating $T(F)$.[^wass7] The bootstrap pushes the idea further, simulating new samples from $\hat F_n$ ([[Bootstrap]]).
 

@@ -128,7 +128,7 @@ so virulence in this model is one parameter, and comparing two organisms means c
   > [!tip] In plain words
   > The dose that infects half of the exposed hosts. As ln 2 is about 0.69, a 1 in 1,000 chance per organism gives a dose of about 690 organisms. An organism ten times better at establishing itself needs ten times fewer.
 
-Given $k_i$ infected hosts out of $n_i$ exposed at dose $d_i$, the log-likelihood of $r$ is
+Given $k_i$ infected hosts out of $n_i$ exposed at dose $d_i$, the log-likelihood of $r$ is, up to a constant that does not depend on $r$,
 
 $$\ell(r) = \sum_i \left[ k_i \ln\!\left(1 - e^{-r d_i}\right) - (n_i - k_i)\, r d_i \right],$$
 

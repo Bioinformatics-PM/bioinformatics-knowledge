@@ -113,7 +113,7 @@ $$\tfrac12\kappa\langle x^2\rangle = \tfrac12 k_BT \quad\Rightarrow\quad \kappa 
 > [!tip] In plain words
 > Let the bead jiggle, record its positions, average the squared distance to the center, and divide $k_BT$ by this average. A small jiggle reveals a stiff trap: if the bead wanders half as far, the trap is four times stiffer.
 
-Forces then follow from displacements, $F = \kappa x$. The method needs a position detector calibrated in nanometers: because $\kappa \propto 1/\langle x^2\rangle$, a 10 % error in the detector gain becomes a 21 % error in $\kappa$, and anything that removes variance (a detector that low-pass filters the signal) or adds it (drift, noise) biases $\kappa$ (Computational representation). The complementary power-spectrum method uses the dynamics of the bead as well ([[Langevin Equation]], [[Brownian Motion]]).[^neuman]
+Forces then follow from displacements, $F = \kappa x$. The method needs a position detector calibrated in nanometers: because $\kappa \propto 1/\langle x^2\rangle$, a 10 % error in the detector gain becomes an error of about 20 % in $\kappa$, and anything that removes variance (a detector that low-pass filters the signal) or adds it (drift, noise) biases $\kappa$ (Computational representation). The complementary power-spectrum method uses the dynamics of the bead as well ([[Langevin Equation]], [[Brownian Motion]]).[^neuman]
 
 ## Advanced (L3)
 

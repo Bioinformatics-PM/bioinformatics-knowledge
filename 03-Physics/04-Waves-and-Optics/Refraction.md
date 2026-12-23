@@ -35,7 +35,7 @@ sources:
 
 ## Definition
 
-**Refraction** is the change of direction of light crossing the boundary between two media in which it travels at different speeds. Each medium has a **refractive index** $n = c/v \ge 1$, the ratio of the speed of light in vacuum to its speed in the medium, and the angles from the normal on both sides obey **Snell's law**:[^up13]
+**Refraction** is the change of direction of light crossing the boundary between two media in which it travels at different speeds. Each medium has a **refractive index** $n = c/v$, the ratio of the speed of light in vacuum to its speed in the medium ($n \ge 1$ for visible light in ordinary materials), and the angles from the normal on both sides obey **Snell's law**:[^up13]
 
 $$n_1\sin\theta_1 = n_2\sin\theta_2.$$
 

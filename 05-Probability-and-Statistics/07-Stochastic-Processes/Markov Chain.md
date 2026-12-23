@@ -109,7 +109,7 @@ $$P(x) = P(x_1)\prod_{i=2}^{L} a_{x_{i-1}x_i}, \qquad a_{st} = P(x_i = t \mid x_
 
 The 16 transition probabilities (12 free, since each row sums to 1) are estimated from training sequences by counting dinucleotides, $\hat a_{st} = c_{st}/\sum_{t'} c_{st'}$ (Exercise 3). Durbin et al. estimate a "+" model from human sequences annotated as [[CpG Island|CpG islands]] and a "−" model from other regions, and score a new sequence by the log-odds ratio
 $$S(x) = \log_2 \frac{P(x \mid +)}{P(x \mid -)} = \sum_{i=2}^{L} \log_2 \frac{a^+_{x_{i-1}x_i}}{a^-_{x_{i-1}x_i}},$$
-positive values favouring an island.[^durbin3] The most informative step is C → G: in the human genome the C of a CG dinucleotide is often methylated and mutates readily to T, so CG is rare outside islands.[^durbin3] A fixed window cannot find island boundaries; letting the model itself switch between "+" and "−" states is what the [[Hidden Markov Model]] does.
+positive values favouring an island.[^durbin3] The first letter drops out because both models are given the same start probabilities. The most informative step is C → G: in the human genome the C of a CG dinucleotide is often methylated and mutates readily to T, so CG is rare outside islands.[^durbin3] A fixed window cannot find island boundaries; letting the model itself switch between "+" and "−" states is what the [[Hidden Markov Model]] does.
 
 > [!tip] In plain words
 > Each pair of neighboring letters brings points: how much more likely is it inside an island than outside? The base-2 log makes the scale easy to read: twice as likely is +1, equally likely is 0, half as likely is −1. Add up the points.

@@ -114,7 +114,7 @@ Michaelis and Menten (1913) had instead assumed that ES is in rapid equilibrium 
 
 $$\frac{t_c}{t_s} = \frac{k_{cat}[\mathrm{E}]_T}{k_1([\mathrm{S}]_0 + K_M)^2} \leq \frac{[\mathrm{E}]_T}{[\mathrm{S}]_0 + K_M},$$
 
-using $k_{cat} \leq k_1 K_M$ (from the definition of $K_M$). The SSA is accurate when $[\mathrm{E}]_T \ll [\mathrm{S}]_0 + K_M$: scarce enzyme, or substrate far below saturation. Murray treats the same problem as a singular perturbation in the small parameter $\varepsilon = e_0/s_0$, initial enzyme over initial substrate, with a fast inner solution (the transient) matched to a slow outer one (the steady state).[^murray] The numerical test below shows the reduction failing when the criterion is violated.
+using $k_{cat} \leq k_1 K_M$ (from the definition of $K_M$). The SSA is accurate when $[\mathrm{E}]_T \ll [\mathrm{S}]_0 + K_M$: enzyme scarce compared with the substrate, or at least with $K_M$. Murray treats the same problem as a singular perturbation in the small parameter $\varepsilon = e_0/s_0$, initial enzyme over initial substrate, with a fast inner solution (the transient) matched to a slow outer one (the steady state).[^murray] The numerical test below shows the reduction failing when the criterion is violated.
 
 > [!tip] In plain words
 > Two clocks are compared: how long the complex takes to settle, and how long the substrate lasts. If the first is much shorter, the approximation is good. With 1 of enzyme for 100 of $[\mathrm{S}]_0 + K_M$, the ratio is at most 1 %.

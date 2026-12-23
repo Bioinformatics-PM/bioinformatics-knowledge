@@ -142,7 +142,7 @@ Setting both derivatives to zero gives the coexistence equilibrium
 
 $$N_1^{*} = \frac{K_1 - \alpha_{12} K_2}{1 - \alpha_{12}\alpha_{21}}, \qquad N_2^{*} = \frac{K_2 - \alpha_{21} K_1}{1 - \alpha_{12}\alpha_{21}},$$
 
-which is positive and stable when $\alpha_{12}\alpha_{21} < 1$: interspecific competition weaker than intraspecific competition, the formal version of "coexistence requires different niches". When both $\alpha$ exceed 1, one population excludes the other and which one wins depends on the starting point.
+which is positive and stable when $K_1 > \alpha_{12} K_2$ and $K_2 > \alpha_{21} K_1$ (together they imply $\alpha_{12}\alpha_{21} < 1$): each population limits itself more than it limits the other, the formal version of "coexistence requires different niches". When both inequalities are reversed, one population excludes the other and which one wins depends on the starting point; when only one holds, the same population always wins.
 
 > [!tip] In plain words
 > The numbers at which neither population changes any more. With both $K$ at 100 and both $\alpha$ at 0.5, each species settles at 50 divided by 0.75, about 67: fewer than alone, but more in total.
@@ -203,7 +203,7 @@ even 5 1.609 0.2 1.0
 714.3 571.4
 ```
 
-Same richness (5), different Shannon index: diversity is not a count, it is a count weighted by evenness, and the even community reaches the maximum $H = \ln 5 = 1.609$ with evenness 1. The simulation reproduces the analytic equilibrium exactly for weak competition ($\alpha_{12}\alpha_{21} = 0.30 < 1$) and gives exclusion for strong competition.
+Same richness (5), different Shannon index: diversity is not a count, it is a count weighted by evenness, and the even community reaches the maximum $H = \ln 5 = 1.609$ with evenness 1. The simulation reproduces the analytic equilibrium exactly for weak competition (here $K_1 = K_2$, so both conditions reduce to $\alpha_{12} < 1$ and $\alpha_{21} < 1$) and gives exclusion for strong competition.
 
 ## Worked example
 

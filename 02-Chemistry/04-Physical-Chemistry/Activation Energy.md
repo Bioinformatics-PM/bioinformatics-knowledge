@@ -50,7 +50,7 @@ where $A$ is the frequency factor (how often molecules collide with a suitable o
 ## Why it matters
 
 - **Temperature dependence of biology.** Reaction rates, hence enzyme activities and growth, rise with temperature until proteins unfold.[^os6] Arrhenius plots turn such measurements into barrier heights.
-- **Why catalysts and enzymes work.** Lowering the barrier is the only way to speed a reaction without heating it ([[Catalysis]], [[Enzyme]]).
+- **Why catalysts and enzymes work.** Lowering the barrier is the only way to raise the rate constant without heating the reaction ([[Catalysis]], [[Enzyme]]).
 - **Lab practice.** Keeping samples on ice and incubating at a fixed temperature are applications of the exponential dependence of $k$ on $T$ (Exercise 4).
 - **Models.** Temperature-dependent kinetic models, and the energy landscapes of structural biology, use the same exponential factor ([[Boltzmann Distribution]], [[Transition State Theory]]).
 

@@ -84,7 +84,7 @@ the value of $x$ read as a number in base $B$, reduced modulo $q$ ([[Modular Ari
 
 $$h(x) - h(y) \equiv D(B) = \sum_{j=0}^{m-1} (x_j - y_j)\, B^{\,m-1-j} \pmod q,$$
 
-a nonzero polynomial in $B$ of degree at most $m - 1$ over the field $\mathbb{Z}_q$ (its coefficients are nonzero modulo $q$ as soon as $q$ exceeds the alphabet size). It has at most $m - 1$ roots, so $\Pr[h(x) = h(y)] \le (m - 1)/q$ ([[Randomized Algorithm#Monte Carlo: one-sided error and amplification]]). Summing over the at most $n - m + 1$ non-matching windows (linearity of [[Expected Value|expectation]]),
+a nonzero polynomial in $B$ of degree at most $m - 1$ over the field $\mathbb{Z}_q$ (where the strings differ, the coefficient stays nonzero modulo $q$ as soon as $q$ exceeds the alphabet size). It has at most $m - 1$ roots, so $\Pr[h(x) = h(y)] \le (m - 1)/q$ ([[Randomized Algorithm#Monte Carlo: one-sided error and amplification]]). Summing over the at most $n - m + 1$ non-matching windows (linearity of [[Expected Value|expectation]]),
 
 $$\mathbb{E}[\text{spurious hits}] \le \frac{(n - m + 1)(m - 1)}{q}.$$
 

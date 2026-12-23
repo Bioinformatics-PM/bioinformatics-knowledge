@@ -95,7 +95,7 @@ For preprint $i$, let $t_i$ be its posting date, $P_i$ its journal publication d
 
 $$\hat\pi_{\text{naive}} = \frac{\#\{i : P_i \le \tau\}}{n}$$
 
-is biased downward, because recent preprints have had less time. For a horizon $h$ (say one year), an unbiased estimate of $\pi(h) = P(d \le h)$ uses only the preprints with $\tau - t_i \ge h$:
+is biased downward, because recent preprints have had less time. For a horizon $h$ (say one year), an unbiased estimate of $\pi(h) = P(d \le h)$ uses only the preprints with $\tau - t_i \ge h$ (assuming that delays do not change with the posting date):
 
 $$\hat\pi(h) = \frac{\#\{i : \tau - t_i \ge h,\ d_i \le h\}}{\#\{i : \tau - t_i \ge h\}}.$$
 

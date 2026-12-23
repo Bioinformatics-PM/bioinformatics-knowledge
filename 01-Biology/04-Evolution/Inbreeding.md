@@ -88,7 +88,7 @@ $$F_I = \sum_{A}\ \sum_{\text{paths through } A} \left(\tfrac12\right)^{n}\,(1 +
 > [!tip] In plain words
 > For each route that links the two parents through a common ancestor, halve once per individual on the route, then add up the routes. If the parents are half sibs, the route has 3 individuals: with a non-inbred ancestor, $F$ is 1/8.
 
-Each step of the path is one transmission, which passes a given allele with probability 1/2; the factor $1 + F_A$ accounts for the chance that the common ancestor's own two alleles were already IBD.
+Each of the $n - 1$ individuals other than $A$ passes on the allele received along the path with probability 1/2. The two copies that leave $A$ are IBD with probability $\tfrac12(1 + F_A)$: half the time they copy the same allele, and otherwise they copy its two alleles, already IBD with probability $F_A$.
 
 ```mermaid
 flowchart TB

@@ -67,7 +67,7 @@ $$H = -\sum_{a} \frac{c_a}{w} \log_2 \frac{c_a}{w}.$$
 |---|---|---|
 | `QQQQQQQQQQQQ` | one letter | 0.00 |
 | `PSPSPSPSPSPS` | two letters, 6 each | 1.00 |
-| `QVQQCCDKFNNT` (ordinary) | 9 letters | 2.86 |
+| `QVQQCCDKFNNT` (ordinary) | 8 letters | 2.86 |
 | maximum for $w = 12$ | 12 distinct letters | $\log_2 12 = 3.58$ |
 
 The maximum of $\log_2 20 = 4.32$ bits for proteins cannot be reached in a window of 12: the window size caps the measure, so thresholds are always stated together with a window length.

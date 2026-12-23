@@ -105,7 +105,7 @@ With constant $S$, $C$ approaches the steady state $C^* = S/(Vk)$ exponentially,
 
 **Negative feedback on secretion.** Let secretion fall as the hormone rises, $S(C) = S_{\max}/(1 + C/K)$, with $K$ the concentration that halves secretion. The steady state solves $S_{\max}/(1 + C^*/K) = V k C^*$. Implicit differentiation gives the sensitivity of the level to clearance:
 
-$$\frac{\partial \ln C^*}{\partial \ln k} = -\,\frac{1 + C^*/K}{1 + 2C^*/K} \in \Big(-1, -\tfrac{1}{2}\Big].$$
+$$\frac{\partial \ln C^*}{\partial \ln k} = -\,\frac{1 + C^*/K}{1 + 2C^*/K} \in \Big(-1, -\tfrac{1}{2}\Big).$$
 
 > [!tip] In plain words
 > If clearance goes up by 1 %, by what percentage does the level change? The answer is a drop of between 0.5 % and 1 %: a lower level lifts the brake on secretion, which makes up for part of the loss.

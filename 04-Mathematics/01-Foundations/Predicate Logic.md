@@ -76,13 +76,13 @@ On a finite domain this is De Morgan's law applied to the big AND and the big OR
 ### Bio: the definition of an ORF
 
 Fix a frame with codons $c_0, c_1, \dots$, start codons $S$ and stop codons $T$ ([[Open Reading Frame#Mathematical representation]]). The pair $(a, b)$ is an ORF iff
-$$c_a \in S \;\land\; c_b \in T \;\land\; \forall k\,\big(a \le k < b \to c_k \notin T\big).$$
+$$a < b \;\land\; c_a \in S \;\land\; c_b \in T \;\land\; \forall k\,\big(a \le k < b \to c_k \notin T\big).$$
 
 > [!tip] In plain words
 > Four checks, all required. The end comes after the beginning, the first codon is a start, the last one is a stop, and no codon from the first up to the one before the end is a stop.
 
 With the recipe, its negation is
-$$c_a \notin S \;\lor\; c_b \notin T \;\lor\; \exists k\,\big(a \le k < b \land c_k \in T\big).$$
+$$a \ge b \;\lor\; c_a \notin S \;\lor\; c_b \notin T \;\lor\; \exists k\,\big(a \le k < b \land c_k \in T\big).$$
 
 > [!tip] In plain words
 > A pair is rejected as soon as one check fails: the end does not come after the beginning, the first codon is not a start, the last one is not a stop, or a stop already appears before the end.
@@ -135,7 +135,7 @@ def codons(seq: str, frame: int = 0) -> list[str]:
 
 def is_orf(c: list[str], a: int, b: int) -> bool:
     """c[a] is ATG, c[b] is a stop, and for all k with a <= k < b, c[k] is not a stop."""
-    return c[a] == "ATG" and c[b] in STOPS and all(c[k] not in STOPS for k in range(a, b))
+    return a < b and c[a] == "ATG" and c[b] in STOPS and all(c[k] not in STOPS for k in range(a, b))
 
 def witness(c: list[str], a: int, b: int):
     """Some k with a <= k < b and c[k] a stop (a counterexample to the 'for all'), else None."""
