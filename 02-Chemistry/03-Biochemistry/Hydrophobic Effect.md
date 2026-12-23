@@ -101,11 +101,15 @@ flowchart LR
 
 - **Free energy of transfer** of a solute from water to a nonpolar phase, with $R$ the gas constant, $T$ the absolute temperature and $K$ the partition coefficient:
 $$\Delta G^\circ_{w\to o} = -RT\ln K = \Delta H^\circ - T\Delta S^\circ .$$
+  > [!tip] In plain words
+  > $K$ tells how many times more concentrated the solute is in the nonpolar phase. Above 1, its ln is positive and the minus sign makes the free energy negative: the move is favorable. The right side splits this energy into heat and entropy parts.
 - **Area model.** With $A_\text{np}$ the nonpolar surface area exposed to water and $\gamma > 0$ an empirical coefficient (energy per unit area), the hydrophobic free energy is modeled as $G_\text{hyd} \approx \gamma A_\text{np}$, so a process that buries $\Delta A$ of nonpolar area gains $\Delta G_\text{hyd} \approx -\gamma\, \Delta A$.[^chothia]
 - **Why clustering buries area.** $n$ droplets of volume $v$ have total area $n \cdot a(v)$, with $a(v) = (36\pi)^{1/3} v^{2/3}$ for a sphere. One droplet of volume $nv$ has area $a(nv) = n^{2/3} a(v)$. The exposed fraction after merging is $n^{2/3}/n = n^{-1/3}$, which falls as $n$ grows.
 - **A counting picture of the entropy.** In a toy model where a shell water molecule can adopt $W_s$ hydrogen-bond-preserving orientations instead of $W_b > W_s$ in bulk, ordering $N$ shell molecules changes the entropy by ([[Boltzmann Entropy]])
 $$\Delta S = N k_B \ln \frac{W_s}{W_b} < 0, \qquad N \propto A_\text{np},$$
 so the entropy cost is proportional to the exposed area, which connects the counting argument to the area model.
+  > [!tip] In plain words
+  > A shell water molecule has fewer orientations to choose from, so the ratio is below 1 and its ln is negative: entropy is lost. If the choices drop from 6 to 3 (invented), each molecule loses about $0.69\,k_B$, and $N$ molecules lose $N$ times that.
 
 ## Computational representation
 

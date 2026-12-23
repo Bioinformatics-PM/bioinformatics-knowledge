@@ -47,6 +47,9 @@ $$A = \varepsilon\, c\, l,$$
 
 where $c$ is the molar concentration of the absorbing species, $l$ the path length (usually 1 cm) and $\varepsilon$ the **molar absorption coefficient** (molar extinction coefficient, in M⁻¹ cm⁻¹), a property of the molecule at that wavelength.[^leh] The **transmittance** is $T = I/I_0 = 10^{-A}$.
 
+> [!tip] In plain words
+> Three things make the solution absorb more: molecules that absorb strongly, more of them, and a longer path for the light. Double any one and the absorbance doubles. An absorbance of 1 lets one tenth of the light through, 2 lets one hundredth.
+
 ## Why it matters
 
 - **Sample QC before sequencing.** DNA and RNA are quantified by their absorbance at 260 nm, and their purity screened by absorbance ratios, before [[Sequencing Library Preparation]] and other assays.[^barbas]
@@ -72,6 +75,9 @@ The logarithm turns the exponential loss of light with depth into a quantity tha
 
 $$\rho_{\text{dsDNA}} \,(\mu\text{g/mL}) = A_{260} \times 50 \times \text{dilution}, \qquad \rho_{\text{RNA}} = A_{260} \times 40 \times \text{dilution}.$$
 
+> [!tip] In plain words
+> Read the absorbance, multiply by the amount that one unit stands for, then undo the dilution. A double-stranded DNA sample diluted 10 times that reads 0.2 contained 0.2 × 50 × 10, that is, 100 µg/mL.
+
 **Bio: A280 for proteins.** The aromatic side chains of tryptophan and tyrosine absorb near 280 nm, so $A_{280}$ measures protein concentration once the protein's $\varepsilon_{280}$ is known.[^leh][^berg]
 
 **Bio: the A260/A280 purity ratio.** Pure DNA has $A_{260}/A_{280} \approx 1.8$ and pure RNA about 2.0.[^barbas] Because proteins absorb most near 280 nm,[^leh][^berg] protein contamination lowers the ratio, though by less than one might expect (L2).
@@ -93,6 +99,9 @@ $$\rho_{\text{dsDNA}} \,(\mu\text{g/mL}) = A_{260} \times 50 \times \text{diluti
 Light intensity decays exponentially with depth $x$ in the sample, $I(x) = I_0\, 10^{-\varepsilon c x}$, so
 
 $$A = \log_{10}\frac{I_0}{I(l)} = \varepsilon c l.$$
+
+> [!tip] In plain words
+> Each thin slice of liquid lets the same fraction of the light through, so the fractions multiply from slice to slice. The logarithm turns these multiplications into an addition: twice the depth gives twice the absorbance.
 
 For $n$ species measured at $m$ wavelengths, $\mathbf{a} = l\, E\, \mathbf{c}$, with $\mathbf{a} \in \mathbb{R}^m$ the absorbances, $E \in \mathbb{R}^{m \times n}$ the coefficients $\varepsilon_{ji}$ of species $i$ at wavelength $j$, and $\mathbf{c} \in \mathbb{R}^n$ the concentrations; for $m = n$ and invertible $E$, $\mathbf{c} = E^{-1}\mathbf{a}/l$. With mass concentrations, $A = a\,\rho\,l$, where $a$ is the specific absorbance per µg/mL: for double-stranded DNA at 260 nm, $a = 1/50 = 0.020$ (µg/mL)⁻¹ cm⁻¹.[^barbas]
 

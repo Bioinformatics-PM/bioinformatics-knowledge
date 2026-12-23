@@ -125,6 +125,8 @@ flowchart LR
 - **Steady state of synthesis and degradation.** If a protein is made at rate $k_s$ per mRNA molecule from $m$ mRNAs and degraded with first-order rate constant $k_d$,
 $$\frac{dP}{dt} = k_s m - k_d P \quad\Rightarrow\quad P^* = \frac{k_s\, m}{k_d}, \qquad t_{1/2} = \frac{\ln 2}{k_d}.$$
 Two proteins with equal $m$ differ in abundance whenever $k_s$ or $k_d$ differ, which is why mRNA predicts protein only partly ([[Ordinary Differential Equation]]).
+  > [!tip] In plain words
+  > Protein is made at a constant pace and lost in proportion to its amount, so the level settles where loss equals production. Made at 100 per hour with a loss rate of 0.1 per hour, it settles at 1,000. A faster loss shortens the half-life.
 
 ## Computational representation
 

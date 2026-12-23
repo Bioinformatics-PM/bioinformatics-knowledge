@@ -77,6 +77,9 @@ $$r(a) > r(b) \quad \text{predicted if} \quad p_a \ge p_b,\; g_a \le g_b,\; (p_a
 
 and the reverse order for the first ionization energy. Pairs where one element is lower and further right (N and S) are incomparable: the two trends conflict and only data can decide. For main-group elements, with $v$ valence electrons ($v = g$ if $g \le 2$, $v = g - 10$ if $g \ge 13$), the usual valence is $v$ for $v \le 4$ and $8 - v$ otherwise.
 
+> [!tip] In plain words
+> Atoms get larger going down the table and smaller going right. The prediction is made only when the two rules do not conflict: $a$ is lower than $b$ or level with it, and further left or in the same column, without being the same element.
+
 ## Computational representation
 
 The table can be computed rather than stored: period and group follow from the aufbau configuration of [[Electron Configuration]].

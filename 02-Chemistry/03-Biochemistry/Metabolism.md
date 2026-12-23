@@ -143,11 +143,17 @@ NADH and NADPH carry electrons with the same chemistry; NADPH has one extra phos
 
 $$\bar{x}_C = \frac{z - n_H + 2n_O + 3n_N}{n_C}.$$
 
+> [!tip] In plain words
+> All the numbers must add up to the charge of the molecule. Fix the hydrogens, oxygens and nitrogens; what is missing belongs to the carbons, shared equally. For C₂H₆O: $-6$ for the hydrogens plus 2 for the oxygen is $-4$, so $-2$ per carbon.
+
 Oxidizing every carbon to CO₂ ($x = +4$), with N kept at −3, releases $e = n_C\,(4 - \bar{x}_C)$ electrons. For glucose, C₆H₁₂O₆: $\bar{x}_C = (0 - 12 + 12)/6 = 0$, so $e = 24$, consistent with $\mathrm{C_6H_{12}O_6 + 6\,O_2 \to 6\,CO_2 + 6\,H_2O}$, since each O₂ accepts 4 electrons.
 
 **Stoichiometric matrix.** For metabolites $i = 1..m$ and reactions $j = 1..n$, $S_{ij}$ is the coefficient of metabolite $i$ in reaction $j$ (negative if consumed, positive if produced). With flux vector $v \in \mathbb{R}^n$ and concentrations $c \in \mathbb{R}^m$,[^orth]
 
 $$\frac{dc}{dt} = S\,v, \qquad \text{steady state: } S\,v = 0.$$
+
+> [!tip] In plain words
+> Each metabolite has a balance sheet: what the reactions produce minus what they consume. Made at a rate of 5 and used at 3, it builds up at 2. At steady state every balance is zero, so the amounts stay constant while material keeps flowing.
 
 A conserved pool is a vector $\ell$ with $\ell^{\top} S = 0$: for example $\ell_{\mathrm{NAD^+}} = \ell_{\mathrm{NADH}} = 1$ (all other entries 0), because every reaction that consumes one makes the other.
 

@@ -69,6 +69,9 @@ Suppose, as a limiting model, that the protein is either empty or full: $\mathrm
 
 $$\theta = \frac{[\mathrm{L}]^n}{K^n + [\mathrm{L}]^n}, \qquad \log\frac{\theta}{1 - \theta} = n\log[\mathrm{L}] - n\log K.$$
 
+> [!tip] In plain words
+> The first part is the fraction of sites filled. The power $n$ makes the rise more abrupt: at twice $K$, the fraction is 67 % with $n = 1$ and 89 % with $n = 3$. The second part redraws the curve as a straight line of slope $n$.
+
 $K$ is the half-saturation concentration ($P_{50}$ for oxygen). Real proteins are not all-or-none, so $n$ is fitted as a free parameter, the **Hill coefficient** $n_H$, read as the slope of the **Hill plot** of $\log[\theta/(1 - \theta)]$ against $\log[\mathrm{L}]$.[^berg10]
 
 | $n_H$ | Meaning |
@@ -94,6 +97,9 @@ Other ligands tune the switch. **2,3-Bisphosphoglycerate** (BPG) binds in the ce
 The general description of $n$ sites lists the statistical weight of each occupancy level. For four sites with **intrinsic** dissociation constants $k_1, \dots, k_4$ (the affinity of one site for the first, second, third and fourth ligand) and $x = [\mathrm{L}]$,
 
 $$\mathcal{P} = 1 + \frac{4x}{k_1} + \frac{6x^2}{k_1k_2} + \frac{4x^3}{k_1k_2k_3} + \frac{x^4}{k_1k_2k_3k_4}, \qquad \theta = \frac{1}{4}\frac{d\ln\mathcal{P}}{d\ln x}.$$
+
+> [!tip] In plain words
+> Each term is the weight of one filling level, from 0 to 4 sites taken. The numbers 1, 4, 6, 4, 1 count the ways to choose the filled sites. The relative growth of the total as $x$ grows gives the average fraction filled.
 
 The binomial coefficients are the statistical factors of [[Ligand Binding#Several sites]]; equal $k_i$ give $\mathcal{P} = (1 + x/k)^4$ and a hyperbola.[^dill28] Cooperativity means intrinsic constants that **fall** with occupancy (affinity rising).
 

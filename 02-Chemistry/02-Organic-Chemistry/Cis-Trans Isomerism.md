@@ -90,6 +90,9 @@ For a double bond $C_1{=}C_2$ with substituent $a$ on $C_1$ and $b$ on $C_2$, th
 
 $$\text{cis} \iff \mathbf{p}_{a - C_1} \cdot \mathbf{p}_{b - C_2} > 0, \qquad \mathbf{p}_{\mathbf{v}} = \mathbf{v} - \frac{\mathbf{v} \cdot \mathbf{u}}{\mathbf{u} \cdot \mathbf{u}}\,\mathbf{u}.$$
 
+> [!tip] In plain words
+> From each bond arrow, remove the part that runs along the double bond and keep what sticks out sideways. Then multiply the two sideways arrows together (dot product): positive means they point to the same side, cis; negative means opposite sides, trans.
+
 Z/E is the same test applied to the highest-ranked substituent on each carbon. A molecule with $m$ independent stereogenic double bonds has $2^m$ geometric isomers.
 
 ## Computational representation

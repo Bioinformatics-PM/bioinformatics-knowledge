@@ -121,6 +121,9 @@ $$v_0 = \frac{V_{max}\,[S]}{K_M + [S]},$$
 
 where $K_M$ is the substrate concentration giving half the maximal rate. Its derivation, the meaning of $k_{cat}$ and $k_{cat}/K_M$, and fitting to data are in [[Michaelis-Menten Kinetics]]; inhibitors that change $K_M$ or $V_{max}$ are in [[Enzyme Inhibition]].
 
+> [!tip] In plain words
+> The bottom is always larger than $[S]$, so the speed approaches $V_{max}$ without reaching it. With $K_M = 2$, the enzyme runs at 50 % of its top speed when $[S] = 2$, at 80 % when $[S] = 8$ and at 90 % when $[S] = 18$.
+
 **Regulation.** Cells tune enzyme activity by allosteric control ([[Allosteric Regulation]]), multiple forms of an enzyme (isozymes) with different properties, reversible covalent modification such as phosphorylation, proteolytic activation of an inactive precursor (trypsinogen to trypsin), and by changing the amount of enzyme made.[^berg] End products often inhibit the first committed enzyme of their own pathway (feedback inhibition, [[Metabolic Pathway]]).[^os6]
 
 **Enzymes and their genes.** One EC number can correspond to several genes (isozymes, or subunits of one complex) and one gene to several EC numbers (multifunctional proteins). ATP synthase, EC 7.1.2.2, is a multi-subunit machine whose subunits in animals are encoded partly in mitochondrial DNA and partly in the nucleus ([[Mitochondrion]]).[^alberts14]
@@ -137,6 +140,9 @@ where $K_M$ is the substrate concentration giving half the maximal rate. Its der
 **Rate enhancement.** Write the rate constant as $k = A\,e^{-\Delta G^\ddagger/RT}$, where $\Delta G^\ddagger$ is the activation free energy, $R = 8.314$ J mol⁻¹ K⁻¹ the gas constant, $T$ the absolute temperature and $A$ a factor taken equal with and without enzyme ($k_BT/h$ in transition state theory).[^berg] Lowering the barrier by $\Delta\Delta G^\ddagger$ gives
 
 $$\frac{k_{\text{enz}}}{k_{\text{uncat}}} = e^{\Delta\Delta G^\ddagger/RT}, \qquad \Delta\Delta G^\ddagger_{\times 10} = RT\ln 10 \approx 5.71 \text{ kJ/mol at } 298 \text{ K}.$$
+
+> [!tip] In plain words
+> The energy sits in an exponent, so each equal cut in the barrier multiplies the speed by the same factor. Taking 5.71 kJ/mol off the barrier makes the reaction 10 times faster, twice that makes it 100 times faster, three times that 1,000.
 
 **Equilibrium is untouched.** The forward and reverse reactions pass through the same transition state, so both barriers drop by the same $\Delta\Delta G^\ddagger$ and both rate constants are multiplied by the same factor $f$: $K = k_f/k_r = (f k_f)/(f k_r)$.
 

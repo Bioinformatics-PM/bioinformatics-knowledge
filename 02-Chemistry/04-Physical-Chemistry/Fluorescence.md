@@ -86,6 +86,9 @@ From the lowest level of $S_1$, emission (rate constant $k_r$) and all nonradiat
 
 $$\tau = \frac{1}{k_r + k_{nr}}, \qquad \Phi = \frac{k_r}{k_r + k_{nr}} = k_r\,\tau .$$
 
+> [!tip] In plain words
+> An excited molecule has two ways down: emit light ($k_r$) or lose its energy without light ($k_{nr}$). The share that emits is $k_r$ over the sum. With 3 and 1 per nanosecond, 75 % emit, after a mean wait of 1 over 4, or 0.25 nanosecond.
+
 The **lifetime** $\tau$ is the mean time spent in the excited state; the **quantum yield** $\Phi$ is the fraction of excited molecules that emit, the number of photons emitted per photon absorbed. Anything that opens a new nonradiative route shortens $\tau$ and lowers $\Phi$ together.
 
 **Brightness.** What a detector sees per molecule is proportional to how strongly it absorbs times how efficiently it emits: brightness $= \varepsilon \times \Phi$, with $\varepsilon$ the molar absorption coefficient of the [[Beer-Lambert Law]]. For EGFP, $\varepsilon = 55\,900$ M⁻¹ cm⁻¹ and $\Phi = 0.60$, a brightness of 33 540 M⁻¹ cm⁻¹.[^fpbase]
@@ -97,6 +100,8 @@ The **lifetime** $\tau$ is the mean time spent in the excited state; the **quant
 - **Dynamic (collisional) quenching.** A quencher Q (molecular oxygen, iodide, acrylamide) collides with the excited fluorophore and deactivates it. It adds a nonradiative rate $k_q[\mathrm{Q}]$, which gives the **Stern-Volmer equation**:
 $$\frac{F_0}{F} = \frac{\tau_0}{\tau} = 1 + k_q\tau_0[\mathrm{Q}] = 1 + K_{SV}[\mathrm{Q}],$$
 with $F_0, \tau_0$ the intensity and lifetime without quencher. For a freely accessible fluorophore, diffusion-limited quenching gives $k_q$ near $10^{10}$ M⁻¹ s⁻¹ ([[Diffusion-Limited Reaction]]).[^lak]
+  > [!tip] In plain words
+  > The quencher opens one more way to lose energy, so brightness and lifetime are divided by the same number. That number starts at 1 and rises in a straight line with the quencher: if $K_{SV}$ is 5 per M, 0.2 M of quencher halves both.
 - **Static quenching.** Quencher and fluorophore form a nonfluorescent complex in the ground state. Intensity falls, but the molecules that still emit have the normal lifetime: $\tau_0/\tau = 1$. Lifetimes therefore tell the two mechanisms apart.[^lak]
 - **Energy transfer** to a nearby acceptor is a distance-dependent quenching ([[Förster Resonance Energy Transfer]]); **photobleaching** is the irreversible photochemical destruction of the fluorophore under illumination.[^lak]
 

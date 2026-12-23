@@ -153,15 +153,24 @@ The ambiguity is cytosolic NADH, which cannot cross the inner membrane. The **gl
 
 $$\frac{\mathrm{H^+}}{\mathrm{ATP}} = \frac{n_c}{3} + t, \qquad \mathrm{P/O}_X = \frac{h_X}{n_c/3 + t}.$$
 
+> [!tip] In plain words
+> One turn of the enzyme uses one proton per c subunit and makes 3 ATP: divide by 3, then add the transport cost. With an invented 12 subunits and 1 proton for transport, one ATP costs 5 protons, so 10 protons pay for 2.
+
 **Yield.** With $s$ ATP made by substrate-level phosphorylation and $N_X$ electron pairs from carrier $X$,
 
 $$Y = s + \sum_X N_X \cdot \mathrm{P/O}_X.$$
+
+> [!tip] In plain words
+> Total ATP is the ATP made directly plus what each carrier earns: its number of electron pairs times the ATP per pair, added up (Σ). With invented numbers, 2 made directly and 4 pairs worth 2.5 each give 12.
 
 For glucose, $s = 4$, $N_{\mathrm{NADH}} = 8$ (matrix) plus 2 (cytosol, counted as NADH or FADH₂ according to the shuttle) and $N_{\mathrm{FADH_2}} = 2$.
 
 **Thermodynamic condition.** ATP synthesis can proceed only if the protons spent release at least the free energy it costs:
 
 $$\left(\frac{n_c}{3} + t\right) F\,\Delta p \;\ge\; \Delta G_{\mathrm{ATP\,synthesis}}.$$
+
+> [!tip] In plain words
+> On the left, what the protons pay: their number times the energy released by a mole of them. On the right, the price of the ATP. If a mole of protons pays 20 kJ and the ATP costs 50 (invented), it takes at least three.
 
 **Steady state.** In a [[Stoichiometric Matrix]] with separate species $\mathrm{H^+_N}$ and $\mathrm{H^+_P}$ on each side, the steady-state condition $Sv = 0$ for protons forces the ATP synthase flux to equal (protons pumped)/(H⁺ per ATP): the P/O ratio is a consequence of the proton balance.[^orth]
 

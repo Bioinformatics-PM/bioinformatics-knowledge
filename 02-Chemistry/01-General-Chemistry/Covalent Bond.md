@@ -75,6 +75,9 @@ A **covalent bond** is a chemical bond in which two atoms share a pair of electr
 
 $$\Delta H \approx \sum_{\text{broken}} D \;-\; \sum_{\text{formed}} D.$$
 
+> [!tip] In plain words
+> Add the energy spent to break the old bonds, then subtract the energy given back by the new ones. If breaking costs 900 kJ/mol and forming returns 1,000 (invented numbers), the result is $-100$: the reaction gives off heat.
+
 Because the values are averages over many molecules, the estimate is only good to a few tens of kJ/mol; when two estimates differ by less than that, the method cannot decide ([[Enthalpy]], worked example).
 
 **Bond orders between 1 and 2.** Some measured bonds are intermediate in length between single and double: the C–N of the peptide bond, the two C–O of a carboxylate. No single drawing with integer bond orders describes them; [[Resonance (Chemistry)]] does.[^berg]

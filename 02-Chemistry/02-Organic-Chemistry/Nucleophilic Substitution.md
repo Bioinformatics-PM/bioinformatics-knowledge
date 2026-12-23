@@ -115,6 +115,8 @@ DNA bases are nucleophiles, and electrophilic alkylating agents substitute onto 
 - **Steady state.** For R–LG ⇌ R⁺ + LG⁻ (rate constants $k_a$ forward, $k_{-a}$ back) followed by R⁺ + Nu → R–Nu ($k_b$), setting $d[\mathrm{R^+}]/dt = 0$ gives
 $$v = \frac{k_a k_b [\mathrm{Nu}]\,[\mathrm{R{-}LG}]}{k_{-a}[\mathrm{LG^-}] + k_b[\mathrm{Nu}]} \approx k_a[\mathrm{R{-}LG}] \quad \text{when } k_b[\mathrm{Nu}] \gg k_{-a}[\mathrm{LG^-}],$$
 the SN1 rate law: once the carbocation forms, it is captured before the leaving group can return.
+  > [!tip] In plain words
+  > Once the carbocation exists, it either takes the leaving group back or is captured by the nucleophile. The fraction is the speed at which it is made, times the share that is captured. When capture nearly always wins, only the first step sets the speed.
 - **Both paths.** $k_\text{obs} = k_1 + k_2[\mathrm{Nu}]$; the fraction of product made by SN2 is $f_2 = k_2[\mathrm{Nu}]/k_\text{obs}$.
 - **Stereochemical outcome.** If SN2 gives complete inversion and the SN1 path a net inversion excess $e_1$ (0.2 for 80 % racemization and 20 % inversion), the product's excess of inverted configuration is $e = f_2 + (1 - f_2)\, e_1$.
 - **Barrier.** Each rate constant reflects the free energy of its highest transition state, $k \propto e^{-\Delta G^\ddagger / RT}$ ([[Transition State Theory]], [[Activation Energy]]).

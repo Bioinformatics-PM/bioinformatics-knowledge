@@ -66,6 +66,9 @@ flowchart LR
 
 $$N = \frac{m}{L\, \bar m_{bp}}\, N_A.$$
 
+> [!tip] In plain words
+> Length times the mass of one base pair gives the mass of one mole of plasmids. Divide the sample's mass by it to get moles, then multiply by Avogadro's number to get copies. For the same mass, plasmids twice as long are half as many.
+
 The base-pair mass follows from atomic weights (Deeper): about 618 g/mol. A 3,000 bp plasmid (toy size) therefore weighs $1.85 \times 10^6$ g/mol, and 1 ng contains
 
 $$\frac{10^{-9}}{3000 \times 617.9} \times 6.022 \times 10^{23} \approx 3.2 \times 10^{8} \text{ copies}.$$

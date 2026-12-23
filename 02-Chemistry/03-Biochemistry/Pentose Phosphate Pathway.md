@@ -121,6 +121,9 @@ The tripeptide **glutathione** (GSH, γ-Glu-Cys-Gly) protects cells from peroxid
 
 $$\mathrm{2\,GSH + H_2O_2 \to GSSG + 2\,H_2O}, \qquad \mathrm{GSSG + NADPH + H^+ \to 2\,GSH + NADP^+}$$
 
+> [!tip] In plain words
+> In the first reaction, two GSH each give up one hydrogen: the peroxide becomes water, and the two molecules join into GSSG. In the second, NADPH splits GSSG back into two GSH. Overall, removing one peroxide costs one NADPH.
+
 Red blood cells have no mitochondria and depend on the pentose phosphate pathway for their NADPH.[^berg]
 
 ### G6PD deficiency
@@ -138,6 +141,9 @@ When G6PD activity is low, red cells cannot regenerate enough NADPH under oxidat
 Let $a$ be the demand for NADPH and $r$ the demand for ribose 5-phosphate (per unit time). Let $o$ be the flux through the oxidative phase (G6P → Ru5P + CO₂ + 2 NADPH) and $n$ the flux of the net nonoxidative reaction $3\,\mathrm{C_5} \to 2\,\mathrm{F6P} + \mathrm{GAP}$, counted negative when it runs backward. Balances on NADPH and on pentose phosphates give
 
 $$2o = a, \qquad o - 3n = r \quad\Longrightarrow\quad o = \frac{a}{2}, \qquad n = \frac{a/2 - r}{3}.$$
+
+> [!tip] In plain words
+> Each run of the oxidative phase makes two NADPH, so $o$ is half the demand. It also makes one pentose; those not needed as ribose are used three at a time, hence the division by 3. For 12 NADPH and 3 ribose, $o = 6$ and $n = 1$.
 
 - $n < 0$ ($a < 2r$): pentoses are made from F6P and GAP (mode 1 when $a = 0$).
 - $n = 0$ ($a = 2r$): mode 2.

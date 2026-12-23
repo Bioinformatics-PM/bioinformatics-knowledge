@@ -137,11 +137,17 @@ flowchart TD
 
 $$f = \frac{1}{1 + 10^{\,pK_a - \mathrm{pH}}}.$$
 
+> [!tip] In plain words
+> Only the gap between the pH and the pKa matters. When they are equal, half of the molecules have lost the proton. When the pH is 3 units below the pKa, only about one molecule in a thousand is an enolate.
+
 **Proton transfer to a base.** For C–H + B ⇌ C⁻ + BH⁺, with $pK_a^{\mathrm{CH}}$ and $pK_a^{\mathrm{BH}}$ the constants of the two acids,
 
 $$K = 10^{\,pK_a^{\mathrm{BH}} - pK_a^{\mathrm{CH}}}, \qquad \Delta G^\circ = -RT \ln K = RT \ln 10\,\big(pK_a^{\mathrm{CH}} - pK_a^{\mathrm{BH}}\big),$$
 
 with $R$ the gas constant and $T$ the temperature: $RT \ln 10 = 5.71$ kJ/mol per pKa unit at 25 °C ([[Gibbs Free Energy]]).
+
+> [!tip] In plain words
+> The proton ends up mostly on the partner with the higher pKa, the one that holds it more tightly. Each unit of difference is a factor of 10. If BH⁺ is 2 units above C-H, $K$ is 100 and the transfer is favorable.
 
 ## Computational representation
 

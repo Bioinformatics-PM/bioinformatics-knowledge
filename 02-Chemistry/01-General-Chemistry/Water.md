@@ -76,9 +76,13 @@ sources:
 - **Molecular dipole.** Two equal bond dipoles $\mu_{OH}$ at angle $\theta$ sum to
 $$\mu = 2\,\mu_{OH} \cos\frac{\theta}{2},$$
 so $\mu = 1.22\,\mu_{OH}$ for $\theta = 104.5°$ and $\mu = 0$ for a linear molecule ($\theta = 180°$).
+  > [!tip] In plain words
+  > Water is bent, so its two O-H arrows point partly the same way. Keep the part of each arrow that runs along the middle line of the molecule and count it twice. The sideways parts are equal and opposite, so they cancel.
 - **Screened Coulomb energy.** For charges $z_1 e, z_2 e$ at distance $r$ in a medium of relative permittivity $\varepsilon_r$, per mole: $U = \dfrac{k e^2 N_A\, z_1 z_2}{\varepsilon_r\, r}$, with $k e^2 N_A = 1389.4$ kJ mol⁻¹ Å ([[Intermolecular Force#Computational representation]]).
 - **Thermal distance.** Setting $|U| = RT$ for two unit charges gives the distance beyond which thermal motion wins (the Bjerrum length), with $R$ the gas constant[^gas] and $T$ the absolute temperature:
 $$\ell_B = \frac{k e^2 N_A}{\varepsilon_r R T}.$$
+  > [!tip] In plain words
+  > Divide the strength of the electric pull by the strength of the thermal jostling. A liquid that weakens charges well (large $\varepsilon_r$) makes the distance shorter. With rounded values, $\varepsilon_r = 80$ and $RT = 2.5$ kJ/mol, it is about 7 Å.
 - **Concentration of a pure liquid.** $c = \rho / M$, with $\rho$ the density (g/L) and $M$ the molar mass (g/mol).
 
 ## Computational representation

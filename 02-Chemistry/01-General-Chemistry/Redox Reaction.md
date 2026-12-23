@@ -56,6 +56,9 @@ Oxidation states are bookkeeping, not real charges, but they rank carbon compoun
 
 $$\underset{-4}{\mathrm{CH_4}} \to \underset{-2}{\mathrm{CH_3OH}} \to \underset{0}{\mathrm{HCHO}} \to \underset{+2}{\mathrm{HCOO^-}} \to \underset{+4}{\mathrm{CO_2}}$$
 
+> [!tip] In plain words
+> Read it as a staircase: at each arrow the carbon gives up two electrons, so its number rises by 2. From methane, the most reduced, to carbon dioxide, the most oxidized, that makes eight electrons. Going from right to left, the carbon gains them back.
+
 This ladder (alcohol, aldehyde, acid) is the backbone of [[Organic Redox Reaction|organic redox chemistry]].
 
 ### Balancing with half-reactions

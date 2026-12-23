@@ -84,6 +84,9 @@ $$\Delta G = \Delta G^\circ + RT\ln Q, \qquad Q = \frac{[\mathrm{C}]^c[\mathrm{D
 
 where $\Delta G^\circ$ is the **standard** free energy change (every species in its standard state: 1 M for solutes, 1 bar for gases), $Q$ the **reaction quotient** of the current mixture, $R$ the gas constant and $T$ in kelvin.[^chem16] With $R = 8.314\,462\,618$ J mol⁻¹ K⁻¹,[^nist] $RT = 2.48$ kJ/mol at 25 °C and 2.58 kJ/mol at 37 °C.
 
+> [!tip] In plain words
+> Take the standard value and correct it for the mixture at hand. $Q$ compares products with reactants. When products are scarce, $Q$ is below 1, its ln is negative, and $\Delta G$ goes down: the forward reaction becomes more favorable.
+
 - With little product ($Q$ small), $\ln Q \ll 0$ and the reaction runs forward even if $\Delta G^\circ > 0$.
 - As products accumulate, $Q$ rises and $\Delta G$ climbs toward 0. At equilibrium $\Delta G = 0$ and $Q = K$, so $\Delta G^\circ = -RT\ln K$.[^chem16] See [[Chemical Equilibrium]].
 
@@ -113,6 +116,9 @@ For a reaction that releases $n$ protons, $Q$ contains $[\mathrm{H^+}]^n$. Fixin
 
 $$\Delta G^{\circ\prime} = \Delta G^\circ + nRT\ln(10^{-7}) = \Delta G^\circ - 39.96\,n \text{ kJ/mol}.$$
 
+> [!tip] In plain words
+> The first reference uses a strong acid, 1 M of protons; the biochemical one uses pH 7, where protons are ten million times rarer. A reaction that releases protons gains from this scarcity: 39.96 kJ/mol for each one.
+
 A reaction that releases a proton is about 40 kJ/mol more favorable at pH 7 than at pH 0 (Exercise 4); one that consumes a proton is less favorable. Reactions without $\mathrm{H^+}$ (or water) have $\Delta G^{\circ\prime} = \Delta G^\circ$.
 
 ### One scale for all processes
@@ -131,8 +137,12 @@ The same logic applies to anything with a free energy: moving a solute across a 
 - $G = H - TS$. Its differential for a mixture of species $i$ with amounts $n_i$ is $dG = V\,dP - S\,dT + \sum_i \mu_i\,dn_i$, where $\mu_i = (\partial G/\partial n_i)_{T,P,n_{j\ne i}}$ is the **chemical potential** of species $i$ ([[Chemical Potential]]).
 - A reaction $\sum_i \nu_i X_i = 0$ (stoichiometric coefficients $\nu_i$, positive for products) advancing by $d\xi$ changes $n_i$ by $\nu_i\,d\xi$. At constant $T$ and $P$:
 $$\Delta_r G \equiv \left(\frac{\partial G}{\partial \xi}\right)_{T,P} = \sum_i \nu_i \mu_i .$$
+  > [!tip] In plain words
+  > Let the reaction advance by a tiny step and watch the total free energy. Each product made adds its chemical potential, each reactant used takes its own away. A negative total means that going forward lowers $G$; zero means equilibrium.
 - With $\mu_i = \mu_i^\circ + RT\ln a_i$ ($a_i$: activity, approximately $[X_i]/1\,\mathrm{M}$ for dilute solutes, $p_i/1\,\mathrm{bar}$ for gases, 1 for solvent and pure solids):
 $$\Delta_r G = \Delta_r G^\circ + RT\ln Q, \qquad Q = \prod_i a_i^{\nu_i}, \qquad \Delta_r G^\circ = \sum_i \nu_i \mu_i^\circ .$$
+  > [!tip] In plain words
+  > Put the activity of each species into its chemical potential, then add up. The fixed parts gather into $\Delta_r G^\circ$, and the ln parts merge into a single ln of a product (Π), $Q$: products on top, reactants at the bottom.
 - The minimum of $G$ has $\Delta_r G = 0$, hence $Q_{\text{eq}} = K$ and $\Delta_r G^\circ = -RT\ln K$, so $\Delta_r G = RT\ln(Q/K)$: the sign of $\Delta_r G$ is the sign of $\ln(Q/K)$.
 - Spontaneity: $\Delta G < 0$ ⇔ $Q < K$ (forward); $\Delta G > 0$ ⇔ $Q > K$ (backward).
 

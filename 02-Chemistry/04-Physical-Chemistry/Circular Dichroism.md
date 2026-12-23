@@ -63,15 +63,24 @@ $$\Delta A = A_L - A_R = \Delta\varepsilon\, c\, l, \qquad \Delta\varepsilon = \
 
 with $c$ the molar concentration, $l$ the path length (cm) and $\Delta\varepsilon$ the molar circular dichroism (M⁻¹ cm⁻¹). $\Delta A$ is a small difference between two much larger absorbances, which is why CD needs dedicated instruments.
 
+> [!tip] In plain words
+> Measure the absorbance with left-circular light, then with right-circular light, and subtract. Concentration and path length are the same for both, so only the difference between the two absorption strengths remains. Zero means that the sample absorbs both equally at that wavelength.
+
 **Ellipticity.** Instruments report the **ellipticity** $\theta$ that the differential absorption gives to linearly polarized light. Amplitudes scale as $10^{-A/2}$, so the two circular components leave with amplitudes $E_{L,R} \propto 10^{-A_{L,R}/2}$, and
 
 $$\tan\theta = \frac{E_R - E_L}{E_R + E_L} = \tanh\!\Big(\frac{\ln 10}{4}\,\Delta A\Big) \approx \frac{\ln 10}{4}\,\Delta A \ \text{rad} \quad\Rightarrow\quad \theta(\text{deg}) = 32.98\,\Delta A .$$
+
+> [!tip] In plain words
+> The two circular parts of the light come out slightly unequal, and $\theta$ measures the imbalance: their difference divided by their sum. For small differences, this angle is in proportion to $\Delta A$, at about 33 degrees per unit of absorbance.
 
 **Normalizing per residue.** To compare proteins, divide by the molar concentration of peptide units. With $\theta$ in degrees, $l$ in cm and $c_{res}$ in mol of residues per liter, the **mean residue ellipticity** is
 
 $$[\theta]_{MR} = \frac{100\,\theta}{c_{res}\, l}\quad \text{(deg cm}^2\text{ dmol}^{-1}), \qquad c_{res} = \frac{c\ (\text{g/L})}{\text{MRW}},$$
 
 where MRW, the mean residue weight, is the molar mass divided by the number of peptide bonds (110 g/mol in the examples below). The factor 100 converts deg L mol⁻¹ cm⁻¹ into deg cm² dmol⁻¹; combining with the line above, $[\theta] = 3298\,\Delta\varepsilon$.
+
+> [!tip] In plain words
+> Divide the measured angle by the number of residues the light has met: concentration times path length. Proteins of different lengths and concentrations can then be compared. Grams per liter divided by the average mass of one residue gives the concentration in residues.
 
 **Why the far UV reports secondary structure.** The peptide bonds absorb in the far ultraviolet, and their regular arrangement in a helix or a sheet couples their transitions into characteristic CD bands:[^greenfield]
 

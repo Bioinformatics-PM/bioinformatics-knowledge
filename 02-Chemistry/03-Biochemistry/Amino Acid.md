@@ -155,6 +155,8 @@ The last column follows from the [[Henderson-Hasselbalch Equation]] (Mathematica
 - **Ionization.** For a group of acid dissociation constant $pK_a$, the protonated fraction at a given pH is $\theta = 1/(1 + 10^{\,\mathrm{pH} - pK_a})$. With $\mathcal{B}$ the basic groups (N-terminus, Lys, Arg, His: charged when protonated) and $\mathcal{C}$ the acidic groups (C-terminus, Asp, Glu, Cys, Tyr: charged when deprotonated), the net charge is
 $$Q(\mathrm{pH}) = \sum_{j \in \mathcal{B}} \frac{1}{1 + 10^{\,\mathrm{pH} - pK_j}} - \sum_{j \in \mathcal{C}} \frac{1}{1 + 10^{\,pK_j - \mathrm{pH}}}.$$
 Every term decreases with pH, so $Q$ is strictly decreasing and has a unique root, the isoelectric point $pI$: $Q(pI) = 0$, found by bisection ([[Root Finding]]).
+  > [!tip] In plain words
+  > Each fraction is the chance that one group is charged at this pH. Add them up for the groups that carry a plus, then subtract those for the groups that carry a minus. The total is positive at low pH and negative at high pH.
 - **One-hot encoding.** $e : \mathcal{A} \to \{0,1\}^{20}$, $e(a)_k = 1$ iff $a$ is the $k$-th letter; $\lVert e(a) - e(b) \rVert = \sqrt{2}$ for all $a \ne b$.
 
 ## Computational representation

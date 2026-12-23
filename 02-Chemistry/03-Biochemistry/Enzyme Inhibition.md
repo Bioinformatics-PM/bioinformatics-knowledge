@@ -75,6 +75,9 @@ Treat the inhibitor equilibria like the substrate in [[Michaelis-Menten Kinetics
 
 $$v_0 = \frac{V_{max}[S]}{\alpha K_M + \alpha'[S]} = \frac{(V_{max}/\alpha')\,[S]}{(\alpha/\alpha')K_M + [S]}.$$
 
+> [!tip] In plain words
+> Take the usual enzyme curve and add two brakes, both equal to 1 without inhibitor. $\alpha$ slows the enzyme most when substrate is scarce. $\alpha'$ slows it most when substrate is plentiful, because it divides the top speed.
+
 The inhibitor changes the **apparent** constants, and the pattern identifies the mechanism:[^berg][^lehninger]
 
 | Type | Binds | Apparent $V_{max}$ | Apparent $K_M$ | Double-reciprocal plot |
@@ -120,11 +123,17 @@ The first line is the **Cheng-Prusoff equation**. A competitive inhibitor tested
 
 $$[\mathrm{ES}] = \frac{[\mathrm{E}]_T[\mathrm{S}]}{\alpha K_M + \alpha'[\mathrm{S}]}, \qquad v_0 = k_{cat}[\mathrm{ES}] = \frac{V_{max}[\mathrm{S}]}{\alpha K_M + \alpha'[\mathrm{S}]}.$$
 
+> [!tip] In plain words
+> The total enzyme is shared among four forms, and only ES makes product. The first part finds how much ES there is; multiplying by $k_{cat}$, the pace of one enzyme, gives the speed. More inhibitor means larger $\alpha$ or $\alpha'$, so less ES.
+
 **Fractional activity and IC50.** Dividing by the uninhibited rate,
 
 $$\frac{v_0([I])}{v_0(0)} = \frac{K_M + [S]}{\alpha K_M + \alpha'[S]} = \frac{1}{1 + [I]\,\dfrac{K_M/K_i + [S]/K_i'}{K_M + [S]}} = \frac{1}{1 + [I]/\mathrm{IC50}},$$
 
 which defines $\mathrm{IC50} = (K_M + [S])/(K_M/K_i + [S]/K_i')$; the other rows of the table are its limits $K_i' \to \infty$, $K_i \to \infty$ and $K_i = K_i'$.
+
+> [!tip] In plain words
+> Divide the speed with inhibitor by the speed without it: this is the share of activity left. It depends only on how many times the IC50 has been added. At one IC50, half is left; at three, a quarter; at nine, a tenth.
 
 **Double-reciprocal form.** $1/v_0 = (\alpha K_M/V_{max})(1/[S]) + \alpha'/V_{max}$: the inhibitor multiplies the slope by $\alpha$ and the intercept by $\alpha'$.
 

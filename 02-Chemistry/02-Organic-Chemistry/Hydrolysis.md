@@ -105,6 +105,9 @@ For a linear polymer $P$ of $n$ monomers $M_1, \dots, M_n$ joined by $n - 1$ con
 
 $$f(P) = \sum_{i=1}^{n} f(M_i) - (n-1)\, f(\mathrm{H_2O}), \qquad m(P) = \sum_{i=1}^{n} m(M_i) - (n-1)\, m(\mathrm{H_2O}).$$
 
+> [!tip] In plain words
+> Add up the pieces, then take away one water for each link made. A chain of $n$ monomers has $n - 1$ links, like the gaps between fence posts. Three monomers of mass 100 make two links: 300 minus two waters of 18 is 264.
+
 Hydrolyzing $k$ bonds of $P$ gives $k + 1$ fragments $F_j$ with $\sum_j m(F_j) = m(P) + k\, m(\mathrm{H_2O})$: mass is conserved once the water is counted. Thermodynamically, for $\mathrm{A{-}B + H_2O \rightleftharpoons A{-}OH + H{-}B}$, $\Delta G = \Delta G^{\circ\prime} + RT \ln \dfrac{[\mathrm{A{-}OH}][\mathrm{H{-}B}]}{[\mathrm{A{-}B}]}$, with water absorbed into $\Delta G^{\circ\prime}$ ([[Gibbs Free Energy]]).
 
 ## Computational representation

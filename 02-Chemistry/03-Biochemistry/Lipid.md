@@ -143,6 +143,11 @@ since a saturated acid is $\mathrm{C}_n\mathrm{H}_{2n}\mathrm{O}_2$ and each dou
 
 $$\mathrm{TAG} = \mathrm{C_3H_8O_3} + \mathrm{FA}_1 + \mathrm{FA}_2 + \mathrm{FA}_3 - 3\,\mathrm{H_2O}.$$
 
+> [!tip] In plain words
+> Take twice as many hydrogens as carbons, then remove two per double bond. The omega number counts from the far end of the chain to the nearest double bond. With 18 carbons and double bonds at 9 and 12: 32 hydrogens, omega-6.
+>
+> Glycerol, the first term, has three places to attach a fatty acid. Each attachment releases one water, hence the three waters taken away. In atoms: add up the four molecules, then remove 6 hydrogens and 3 oxygens.
+
 **A geometric model of self-assembly** (a simplification for intuition). Let a lipid have tail volume $v$, tail length $l$ and head area $a_0$ at the aggregate surface, and define the shape ratio $s = v/(a_0 l)$. For $N$ molecules filling an aggregate of radius (or half-thickness) $R \le l$:
 
 | Aggregate | Volume / surface | Condition |

@@ -57,6 +57,9 @@ sources:
 
 $$\mathrm{C_6H_{12}O_6 + 6\,O_2 \to 6\,CO_2 + 6\,H_2O} \qquad\qquad \mathrm{C_6H_{12}O_6 \to 2\,C_2H_5OH + 2\,CO_2}$$
 
+> [!tip] In plain words
+> Left: one glucose is burned with six oxygen molecules into six carbon dioxide and six water. Right: without oxygen, one glucose is split into two ethanol and two carbon dioxide. In both, count the carbons: six before the arrow, six after.
+
 By inspection: balance C first (6 CO₂), then H (6 H₂O), then O, which appears in every species, last: the right side has $6 \times 2 + 6 = 18$ O, glucose brings 6, so 6 O₂. With ions, charge must balance too ([[Redox Reaction]]).
 
 **Coefficients are mole ratios.** One mole of glucose consumes 6 mol O₂ and gives 6 mol CO₂. Mass is conserved in total, not species by species: convert grams to moles with the molar mass before using the ratios.[^chem4]
@@ -78,6 +81,9 @@ flowchart LR
 Give each species an unknown coefficient and require, for every element, atoms in = atoms out. For $x_1\,\mathrm{C_6H_{12}O_6} + x_2\,\mathrm{O_2} \to x_3\,\mathrm{CO_2} + x_4\,\mathrm{H_2O}$:
 
 $$\text{C: } 6x_1 - x_3 = 0, \qquad \text{H: } 12x_1 - 2x_4 = 0, \qquad \text{O: } 6x_1 + 2x_2 - 2x_3 - x_4 = 0.$$
+
+> [!tip] In plain words
+> One line per element, and each says: atoms going in minus atoms coming out makes zero. For carbon, every glucose brings 6 and every carbon dioxide takes 1 away. The right coefficients are those that satisfy all three lines at once.
 
 This is a homogeneous [[System of Linear Equations]] $Ax = 0$: column $j$ of the [[Matrix]] $A$ lists the atoms of species $j$, negated for products. The solutions form the null space of $A$; here it is one-dimensional, spanned by $(1, 6, 6, 6)$, and the balanced equation is its smallest positive integer vector. [[Gaussian Elimination]] with exact fractions finds it mechanically (Computational representation).
 

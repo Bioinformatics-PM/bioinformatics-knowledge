@@ -56,6 +56,11 @@ with $R$ the gas constant. It follows from $\Delta G^\circ = \Delta H^\circ - T\
 
 $$\ln K = -\frac{\Delta H^\circ}{R}\,\frac{1}{T} + \frac{\Delta S^\circ}{R}, \qquad \ln\frac{K_2}{K_1} = -\frac{\Delta H^\circ}{R}\left(\frac{1}{T_2} - \frac{1}{T_1}\right).$$
 
+> [!tip] In plain words
+> This tells which way warming moves the equilibrium. If the reaction absorbs heat (positive $\Delta H^\circ$), $K$ rises with temperature; if it releases heat, $K$ falls. The second form says the same with $1/T$, and its slope no longer contains $T$.
+>
+> The first part is a straight line. The second applies it at two temperatures and subtracts, so the entropy term cancels. With $\Delta H^\circ = 50$ kJ/mol, going from 25 to 37 °C gives an ln of 0.78, so $K$ is multiplied by about 2.2.
+
 The equation is named after J. H. van 't Hoff, awarded the first Nobel Prize in Chemistry (1901) for the discovery of "the laws of chemical dynamics and osmotic pressure in solutions".[^nobel]
 
 ## Why it matters
@@ -85,6 +90,9 @@ For a unimolecular transition N ⇌ U (a protein unfolding, a hairpin opening), 
 
 $$f(T) = \frac{1}{1 + \exp\!\left[\dfrac{\Delta H^\circ}{R}\left(\dfrac{1}{T} - \dfrac{1}{T_m}\right)\right]}, \qquad \left.\frac{df}{dT}\right|_{T_m} = \frac{\Delta H^\circ}{4RT_m^2}.$$
 
+> [!tip] In plain words
+> Well below $T_m$ the exponential is huge and almost nothing is unfolded; at $T_m$ it is 1 and half is; well above, almost everything is. The second part is the steepness at the midpoint: the larger $\Delta H^\circ$, the sharper the switch.
+
 The width of the transition scales as $RT_m^2/\Delta H^\circ$: a cooperative transition with a large enthalpy is sharp (figure, panel a). Transforming $f$ into $\ln[f/(1-f)]$ turns the curve into a van 't Hoff line (panel b), which is how $\Delta H_{vH}$ is extracted from a thermal unfolding curve (`vant_hoff_fit` below).
 
 ### Bio: DNA duplexes and primer melting temperature
@@ -94,6 +102,8 @@ Heating separates the two strands of DNA, and G-C-rich DNA melts at a higher tem
 - **It is bimolecular.** For $\mathrm{A + B \rightleftharpoons D}$, $K = [\mathrm{D}]/([\mathrm{A}][\mathrm{B}])$. With both strands at $C_T/2$, half of the strands are paired at $T_m$, so $[\mathrm{D}] = [\mathrm{A}] = [\mathrm{B}] = C_T/4$ and $K(T_m) = 4/C_T$:
 $$T_m = \frac{\Delta H^\circ}{\Delta S^\circ + R\ln(C_T/4)}.$$
 The melting temperature depends on strand concentration. For a self-complementary strand $K(T_m) = 1/C_T$; for a primer in large excess at concentration $c$ over its template, $K(T_m) = 1/c$.
+  > [!tip] In plain words
+  > Divide the heat of pairing by its entropy, corrected for how rare the strands are. Both are negative. Dilution makes the ln more negative, so the bottom grows in size and $T_m$ goes down: strands that seldom meet come apart at a lower temperature.
 - **$\Delta H^\circ$ and $\Delta S^\circ$ are predicted from sequence.** In the nearest-neighbor model they are sums over the $n - 1$ dinucleotide steps of the duplex, plus an initiation term for each terminal pair and a symmetry term for self-complementary duplexes. SantaLucia put the parameter sets of seven laboratories in one format, found six in close agreement, and derived a unified set from 108 oligonucleotide duplexes, with empirical salt corrections.[^santalucia] The unified values are the `NN`, `INIT` and `SYMMETRY` entries of the code below: ten stacks, from −7.2 kcal/mol (AT/TA) to −10.6 kcal/mol (CG/GC) in $\Delta H^\circ$.
 
 They hold for 1 M NaCl (1 kcal = 4.184 kJ). The ten steps cover all sixteen dinucleotides, because a step and its reverse complement are the same stack seen from the other strand (TT/AA is AA/TT). At other salt concentrations a salt correction is applied:[^santalucia] record the parameter set, the salt correction and the strand concentration with every Tm you report.

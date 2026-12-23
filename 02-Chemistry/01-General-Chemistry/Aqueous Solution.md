@@ -66,6 +66,9 @@ Mixing silver nitrate and sodium chloride solutions forms solid AgCl. Writing st
 
 $$\mathrm{Ag^+(aq) + Cl^-(aq) \to AgCl(s)}.$$
 
+> [!tip] In plain words
+> A silver ion and a chloride ion, until now floating separately, lock together and leave the water as a solid. The letters give the state: (aq) is dissolved in water, (s) is solid. One plus and one minus cancel, so the solid is neutral.
+
 Solubility guidelines predict the product (selection):[^c4]
 
 | Usually soluble | Exceptions |

@@ -67,6 +67,9 @@ At equilibrium the solute has the same chemical potential in both phases, $\mu^\
 
 $$P = \frac{c_o}{c_w} = e^{-(\mu^\circ_o - \mu^\circ_w)/RT}, \qquad \Delta G^\circ_{w\to o} = \mu^\circ_o - \mu^\circ_w = -RT\ln P = -RT\ln 10 \cdot \log P.$$
 
+> [!tip] In plain words
+> The solute spreads until moving either way gains nothing. The energy difference sits in an exponent, so each equal gain in energy multiplies $P$ by the same factor. A solute with a $\log P$ of 2 is 100 times more concentrated in octanol than in water.
+
 At 25 °C each log unit is worth 5.71 kJ/mol ([[Hydrophobic Effect#Deeper (L2)]]): a solute of log P 3 is 17.1 kJ/mol more stable in octanol, and 99.9 % of it sits in the octanol when the volumes are equal (code). For dilute solutions $P$ does not depend on concentration (the Nernst partition law); dissociation or association of the solute breaks this.[^oecd]
 
 ### Measuring log P: the shake flask
@@ -78,6 +81,9 @@ The OECD guideline fixes what a valid measurement needs: a temperature between 2
 Most drugs are weak acids or bases. If only the neutral form enters octanol, $D$ is $P$ times the neutral fraction given by the [[Henderson-Hasselbalch Equation]]:
 
 $$\log D = \log P - \log_{10}\!\left(1 + 10^{\,\mathrm{pH} - \mathrm{p}K_a}\right) \ \text{(acid)}, \qquad \log D = \log P - \log_{10}\!\left(1 + 10^{\,\mathrm{p}K_a - \mathrm{pH}}\right) \ \text{(base)}.$$
+
+> [!tip] In plain words
+> Start from $\log P$ and take away a penalty for the charged molecules, which stay in the water. If half are charged, the penalty is 0.3; if 99 % are, it is 2. Acids pay it at high pH, bases at low pH.
 
 Beyond the pKa, on the side where the molecule is ionized, log D falls by one unit per pH unit (figure, panel b). An invented acid with pKa 4.5 and log P 3.0 has log D 3.0 at pH 2 but 0.1 at pH 7.4: at neutral pH it behaves as a hydrophilic molecule.
 

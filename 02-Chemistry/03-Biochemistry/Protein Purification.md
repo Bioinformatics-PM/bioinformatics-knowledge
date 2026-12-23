@@ -114,6 +114,9 @@ $$t_R = \frac{t_0}{1 - f} = t_0\,(1 + k), \qquad k = \frac{f}{1 - f} = \frac{n_{
 
 where $t_0$ is the time of an unretained molecule and $k$ the **retention factor**. Every mode is a way of setting $k$: pore volume accessible (gel filtration), charge pairs screened by salt (ion exchange), or a binding equilibrium. For affinity, with immobilized ligand $B$ at concentration $[B]$ in excess and dissociation constant $K_d$, the definition $K_d = [P][B]/[PB]$ gives $k = [B]/K_d$: a 1 mM ligand and a 10 µM binder give $k = 100$, a molecule held almost permanently (Exercise 5).
 
+> [!tip] In plain words
+> A molecule that is bound three quarters of the time moves only one quarter of the time, so it takes four times as long to come out. In that case $k$ is 3: at any moment, three molecules are bound for each free one.
+
 **Resolution grows only as the square root of length.** Two species with retention factors $k_1 \ne k_2$ drift apart at a constant rate, so their separation grows as the column length $\ell$. Each molecule's alternation between bound and free is a [[Random Walk]] around the mean, so a band's width grows as $\sqrt{\ell}$. Separation over width, the resolution, therefore scales as $\sqrt{\ell}$: doubling the column buys a factor 1.41 at twice the time and dilution. Changing $k$ (a better chemistry) is usually worth more than a longer column.
 
 ## Data produced
@@ -137,6 +140,9 @@ For step $i$ with total protein $P_i$ (mg) and total activity $A_i$ (units):
 $$SA_i = \frac{A_i}{P_i}, \qquad \text{yield}_i = \frac{A_i}{A_0}, \qquad \text{fold}_i = \frac{SA_i}{SA_0},$$
 
 with $i = 0$ the crude extract. A pure protein has a constant, maximal $SA$; a further step that does not raise $SA$ only loses material.
+
+> [!tip] In plain words
+> Three ratios follow a purification: activity per milligram of protein, share of the starting activity still there, and how many times purer the sample is. From 1,000 units in 100 mg to 600 units in 2 mg, the yield is 60 % and the purification 30-fold.
 
 SDS-PAGE calibration: with $R_f$ the band's migration divided by that of the dye front and $M$ the chain mass, $\log_{10} M = a + b\,R_f$ with $b < 0$, fitted on the ladder by least squares and valid only within the ladder's range.[^berg4] Retention: $t_R = t_0(1 + k)$ (Advanced).
 

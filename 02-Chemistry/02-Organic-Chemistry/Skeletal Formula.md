@@ -73,9 +73,15 @@ A molecule is a labelled graph $G = (V, E, \ell, b)$: $V$ the heavy (non-hydroge
 
 $$h(v) = \mathrm{val}(\ell(v)) - \sum_{e \ni v} b(e).$$
 
+> [!tip] In plain words
+> Each element can make a fixed number of bonds: four for carbon. Subtract the bonds already drawn, counting a double bond as 2, and hydrogens take the places left. A carbon drawn with one single and one double bond carries 1 hydrogen.
+
 **Rings plus π bonds** (degree of unsaturation). For a connected molecule, the number of rings is the cyclomatic number $r = |E| - |V| + 1$ and the number of π bonds is $\pi = \sum_e (b(e) - 1)$. Summing valences over all atoms counts every bond twice: $4C + 3N + 2O + X + H = 2(|E| + \pi + H)$, where $C, N, O, X, H$ count carbons, nitrogens, oxygens, halogens and hydrogens and $|V| = C + N + O + X$. Eliminating $|E|$:
 
 $$r + \pi = \frac{2C + 2 + N - H - X}{2} \quad \text{(oxygen, of valence 2, cancels).}$$
+
+> [!tip] In plain words
+> An open chain of $C$ carbons with single bonds only holds $2C + 2$ hydrogens. Each ring or π bond removes two, so count the missing hydrogens and divide by 2. For C₆H₆, 8 of the 14 are missing: 4 rings plus π bonds.
 
 ## Computational representation
 

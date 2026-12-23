@@ -55,6 +55,9 @@ sources:
 
 $$v_0 = \frac{V_{max}\,[S]}{K_M + [S]}, \qquad V_{max} = k_{cat}[E]_T, \qquad K_M = \frac{k_{-1} + k_{cat}}{k_1}.$$
 
+> [!tip] In plain words
+> The first part is the speed curve. The second says that top speed is the pace of one enzyme times their number: 3 enzymes at 100 per second make 300. The third compares the two ways ES disappears (top) with the way it forms (bottom).
+
 $K_M$, the **Michaelis constant**, is the substrate concentration at which $v_0 = V_{max}/2$; $k_{cat}$, the **turnover number**, is the number of substrate molecules one active site converts per second when saturated; $k_{cat}/K_M$ is the **specificity constant**.[^berg]
 
 ## Why it matters
@@ -70,6 +73,9 @@ $K_M$, the **Michaelis constant**, is the substrate concentration at which $v_0 
 
 $$\mathrm{E + S} \underset{k_{-1}}{\overset{k_1}{\rightleftharpoons}} \mathrm{ES} \xrightarrow{\;k_{cat}\;} \mathrm{E + P}$$
 
+> [!tip] In plain words
+> Enzyme and substrate meet and form a complex, ES. The complex has two exits: fall apart unchanged, or turn the substrate into product and let it go. Either way the enzyme comes out intact and can start again.
+
 The model has three assumptions.[^berg][^lehninger] (1) One intermediate ES; its breakdown to E + P is the only catalytic step, with rate constant $k_{cat}$ (also written $k_2$). (2) **Initial rate**: $v_0$ is measured before much substrate is used and before product accumulates, so $[S] \approx [S]_0$ and the reverse reaction E + P → ES is negligible. (3) Enzyme is scarce compared with substrate, so binding to the enzyme does not deplete free substrate.
 
 ### Steady-state derivation
@@ -78,12 +84,20 @@ Briggs and Haldane assumed that [ES] stays constant while substrate is consumed:
 
 1. Rate of change of the complex, written with mass-action terms ([[Rate Law]]):
 $$\frac{d[\mathrm{ES}]}{dt} = k_1[\mathrm{E}][\mathrm{S}] - (k_{-1} + k_{cat})[\mathrm{ES}] = 0.$$
+   > [!tip] In plain words
+   > The complex forms when E meets S, and disappears by falling apart or by making product. Setting the change to zero says that gains and losses balance, like a bathtub whose level stays constant because the tap matches the drain.
 2. Free enzyme is not measured; total enzyme is: $[\mathrm{E}] = [\mathrm{E}]_T - [\mathrm{ES}]$. Substitute:
 $$k_1([\mathrm{E}]_T - [\mathrm{ES}])[\mathrm{S}] = (k_{-1} + k_{cat})[\mathrm{ES}].$$
+   > [!tip] In plain words
+   > This is the same balance, gains on the left and losses on the right, with one unknown fewer. The free enzyme has been replaced by the total minus the busy part, so $[\mathrm{ES}]$ is the only concentration left to find.
 3. Divide by $k_1$ and name the ratio of rate constants $K_M = (k_{-1} + k_{cat})/k_1$:
 $$([\mathrm{E}]_T - [\mathrm{ES}])[\mathrm{S}] = K_M[\mathrm{ES}] \;\Rightarrow\; [\mathrm{ES}] = \frac{[\mathrm{E}]_T[\mathrm{S}]}{K_M + [\mathrm{S}]}.$$
+   > [!tip] In plain words
+   > The unknown, $[\mathrm{ES}]$, appears on both sides. Gather its terms on one side and divide by what multiplies it. The result is the total enzyme times the busy fraction: with $K_M = 2$ and $[\mathrm{S}] = 6$, three quarters of the enzyme is busy.
 4. Product forms from ES only: $v_0 = k_{cat}[\mathrm{ES}]$, hence
 $$v_0 = \frac{k_{cat}[\mathrm{E}]_T[\mathrm{S}]}{K_M + [\mathrm{S}]} = \frac{V_{max}[\mathrm{S}]}{K_M + [\mathrm{S}]}.$$
+   > [!tip] In plain words
+   > The speed is the number of busy enzymes times the pace of each. $V_{max}$ is a short name for the speed if every enzyme were busy. So if 40 % of the enzyme is busy, the speed is 40 % of $V_{max}$.
 
 Step 3 also says that the fraction of occupied sites is $[\mathrm{ES}]/[\mathrm{E}]_T = [\mathrm{S}]/(K_M + [\mathrm{S}])$: the same hyperbola as a binding curve ([[Ligand Binding]]), with $K_M$ in place of $K_d$.
 
@@ -122,6 +136,9 @@ $$K_M \ln\frac{[S]_0}{[S]} + ([S]_0 - [S]) = V_{max}\,t,$$
 
 valid only without product inhibition or enzyme inactivation, which Michaelis and Menten had to model for invertase.[^michaelis]
 
+> [!tip] In plain words
+> This gives the time needed for the substrate to fall from $[S]_0$ to $[S]$. The ln term counts most when substrate is scarce, the difference when it is plentiful. With $K_M$ and $V_{max}$ both 1, falling from 10 to 1 takes 2.3 plus 9.
+
 **Competing substrates.** When two substrates A and B share one enzyme, each rate is $v_X = (k_{cat}/K_M)_X\,[\mathrm{E}][\mathrm{X}]$ with the same free enzyme [E], so $v_A/v_B = (k_{cat}/K_M)_A[\mathrm{A}]\,/\,(k_{cat}/K_M)_B[\mathrm{B}]$ at any substrate level. Specificity is decided by $k_{cat}/K_M$, not by $k_{cat}$ or $K_M$ alone (Exercise 4).
 
 **From test tube to model.** In a [[Biochemical Kinetic Model]] each enzymatic step contributes a term $V_{max}[S]/(K_M + [S])$ to an ODE, and gene-regulation models use the same saturating form for transcription-factor input.[^8591] Parameters measured in vitro, at one temperature and pH, are often all a modeler has: treat them as order-of-magnitude priors, not as truths about the cell.
@@ -132,17 +149,26 @@ valid only without product inhibition or enzyme inactivation, which Michaelis an
 
 $$\frac{ds}{dt} = -k_1 e s + k_{-1} c, \qquad \frac{dc}{dt} = k_1 e s - (k_{-1} + k_{cat})c, \qquad \frac{dp}{dt} = k_{cat} c.$$
 
+> [!tip] In plain words
+> Three balance sheets, one per substance; each d/dt says how fast that substance changes. Substrate is taken by binding and returned when the complex falls apart, the complex gains and loses, and product only builds up. A computer can follow all three step by step.
+
 The Michaelis-Menten equation is the reduced model obtained by setting $dc/dt = 0$.
 
 **Lineweaver-Burk (double-reciprocal) form.** Inverting the rate law gives a straight line in $1/[S]$:[^berg]
 
 $$\frac{1}{v_0} = \frac{K_M}{V_{max}}\cdot\frac{1}{[S]} + \frac{1}{V_{max}}.$$
 
+> [!tip] In plain words
+> Plot 1 over the speed against 1 over the substrate concentration, and the curve becomes a straight line. It meets the vertical axis at 1 over $V_{max}$, and its slope is $K_M$ over $V_{max}$, so a ruler gives both constants.
+
 **Least squares.** Given $n$ measurements $(s_i, v_i)$, the fit minimizes $\mathrm{SSE}(V_{max}, K_M) = \sum_i \big(v_i - V_{max}s_i/(K_M + s_i)\big)^2$, the maximum-likelihood criterion if errors are independent, Gaussian and of equal variance ([[Maximum Likelihood Estimation]]). For fixed $K_M$ the model is linear in $V_{max}$, with $f_i = s_i/(K_M + s_i)$:
 
 $$\hat V_{max}(K_M) = \frac{\sum_i f_i v_i}{\sum_i f_i^2},$$
 
 which reduces the fit to a one-dimensional search over $K_M$.
+
+> [!tip] In plain words
+> Each measurement gives its own estimate of the top speed: the speed divided by $f_i$, the busy fraction expected at that point. The result is a weighted average of these estimates, in which the points closest to saturation count most.
 
 **Why the reciprocal plot misleads.** If $v$ has error $\sigma$, the delta method gives $\operatorname{sd}(1/v) \approx \sigma/v^2$. The slowest rates, measured at the lowest $[S]$, have the largest $1/v$ and the most inflated errors, and they sit at the far right of the plot, where they set the slope. Ordinary least squares on $1/v$ treats them as equally reliable: the estimates are biased and unstable.
 

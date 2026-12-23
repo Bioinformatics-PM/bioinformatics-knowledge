@@ -114,6 +114,8 @@ Predictors usually output three states per residue, helix, strand and coil, so t
 - **Regular segment.** If $\varphi_i = \varphi$ and $\psi_i = \psi$ for all $i$ in a segment, the rigid motion $x \mapsto Rx + t$ (rotation matrix $R$, translation $t$) mapping residue $i$ onto residue $i + 1$ is the same for every $i$. By Chasles' theorem, a rigid motion that is not a pure translation is a **screw**: a rotation by $\theta$ about an axis $u$ combined with a translation $d$ along $u$. Then
 $$\cos\theta = \frac{\operatorname{tr}R - 1}{2}, \qquad n = \frac{360°}{\theta}, \qquad d = t \cdot u, \qquad p = n\,d,$$
 with $n$ the residues per turn, $d$ the rise per residue and $p$ the pitch; taking $\theta \in (0°, 180°)$ and $u$ from the antisymmetric part of $R$, $d > 0$ means right-handed. For the α helix, $n = 3.6$ and $d = 1.5$ Å give $p = 5.4$ Å.[^berg]
+  > [!tip] In plain words
+  > The rotation $R$ gives the angle turned per residue, the shift $t$ the climb along the axis. Divide 360° by the angle to get the residues per turn, then multiply by the climb to get the height of one turn, as on a spiral staircase.
 - **Hydrogen-bond pattern.** A helix of type $k$ ($k = 3, 4, 5$ for 3₁₀, α, π) bonds C=O$(i)$ to N–H$(i + k)$. An ideal α helix of $L$ residues contains $L - 4$ such bonds; the N–H groups of its first four residues and the C=O groups of its last four have no partner inside the helix.
 - **Propensity** of amino acid $a$ for state $S$, from $N$ residues of known structures: $P_S(a) = \dfrac{N_{a,S}/N_a}{N_S/N}$, with $N_a$ the residues of type $a$, $N_S$ the residues in state $S$, and $N_{a,S}$ both. $P_S(a) > 1$ means enriched.
 

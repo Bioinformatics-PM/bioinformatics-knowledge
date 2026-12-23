@@ -112,9 +112,15 @@ The iminium plays the role of the C=O of a chemical retro-aldol, as a stronger e
 
 $$\Delta G = \Delta G^{\circ\prime} + RT \ln \prod_i [X_i]^{\nu_i}.$$
 
+> [!tip] In plain words
+> Start from the standard value and correct it for the actual mixture. Products multiply the number inside the ln, reactants divide it. So plenty of product raises $\Delta G$ and holds the reaction back, while plenty of reactant lowers it and drives the reaction forward.
+
 If all species share a common concentration $c$, with $\Delta n = \sum_i \nu_i$ (net number of molecules created),
 
 $$\Delta G = \Delta G^{\circ\prime} + \Delta n\, RT \ln c, \qquad c^{*} = e^{-\Delta G^{\circ\prime} / (\Delta n RT)} \text{ M at } \Delta G = 0.$$
+
+> [!tip] In plain words
+> When a reaction makes more molecules than it uses, dilution lowers $\Delta G$ and helps it along. The second part gives the tipping point $c^*$, where neither direction is favored: below this concentration the molecule tends to split, above it the pieces tend to join.
 
 For aldolase cleavage, $\Delta n = 1$: $\Delta G$ falls by $RT \ln 10 = 5.94$ kJ/mol per tenfold dilution at 37 °C, and $c^{*} = e^{-23.8/2.579} \approx 9.8 \times 10^{-5}$ M. Below about 0.1 mM, the cleavage is favourable. A reaction with $\Delta n = 0$ does not depend on $c$ at all.
 

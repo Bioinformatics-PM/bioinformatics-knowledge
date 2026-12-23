@@ -97,6 +97,9 @@ Mechanisms from Lehninger;[^lehninger] the fatty acid step is the mixed Claisen 
 
 $$k = \frac{n - n_0}{2}, \qquad \text{malonyl-CoA} = \text{CO}_2 = k, \qquad \text{NADPH} = 2k.$$
 
+> [!tip] In plain words
+> Each cycle adds two carbons, so the number of cycles is half the number of carbons added. Every cycle takes in one malonyl-CoA, gives off one carbon dioxide and spends two NADPH. From 2 to 10 carbons: 4 cycles and 8 NADPH.
+
 For palmitate from an acetyl primer, $n_0 = 2$, $n = 16$: $k = 7$, as in the overall equation (acetyl-CoA + 7 malonyl-CoA + 14 NADPH → palmitate + 7 CO₂ + ...).[^lehninger] Conversely, β-oxidation of a saturated acyl-CoA with an even number $n$ of carbons takes $n/2 - 1$ thiolysis steps and yields $n/2$ acetyl-CoA.
 
 **Coupled free energies.** Writing the decarboxylative condensation as condensation + decarboxylation (Hess's law),
@@ -104,6 +107,9 @@ For palmitate from an acetyl primer, $n_0 = 2$, $n = 16$: $k = 7$, as in the ove
 $$\Delta G^{\circ\prime}_{\text{KS}} = \Delta G^{\circ\prime}_{\text{condensation}} + \Delta G^{\circ\prime}_{\text{decarboxylation}},$$
 
 a positive first term is outweighed by a negative second term ([[Gibbs Free Energy]]).
+
+> [!tip] In plain words
+> Free energies of successive steps add up. With invented numbers, a climb of $+10$ kJ/mol followed by a drop of $-30$ gives $-20$ in all: losing the carbon dioxide pays for making the new bond.
 
 **Reaction center.** A Claisen condensation is three edits on the mapped molecular graph: the bond from the acyl carbon to its leaving group broken, a C–C bond formed to the α-carbon, and an H moved from the α-carbon to the leaving group ([[Nucleophilic Addition#Mathematical representation]]).
 

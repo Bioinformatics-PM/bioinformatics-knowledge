@@ -67,6 +67,9 @@ ATP is the triphosphate nucleotide of adenine; removing one phosphate gives ADP,
 
 $$\mathrm{ATP + H_2O \longrightarrow ADP + P_i} \qquad \Delta G^{\circ\prime} = -30.5 \text{ kJ/mol} \; (-7.3 \text{ kcal/mol})$$
 
+> [!tip] In plain words
+> ATP and water go in; ADP and a free phosphate come out, because water cuts off the last phosphate. The minus sign on the energy means that, under standard conditions, the reaction runs downhill and releases energy.
+
 Under the standard conditions of biochemistry ($\Delta G^{\circ\prime}$: pH 7, 1 M reactants and products), hydrolysis releases 30.5 kJ/mol; in a living cell, where ATP is kept far above its equilibrium concentration, the free-energy change is almost double, about −57 kJ/mol (−14 kcal/mol).[^os64][^berg] The exact value depends on concentrations (Deeper (L2)).
 
 Why so negative? Three structural reasons, all comparing ATP with its products:[^berg][^lehninger]
@@ -141,9 +144,15 @@ $$\Delta G = \Delta G^{\circ\prime} + RT\ln Q, \qquad K'_{\mathrm{eq}} = e^{-\De
 
 with $R = 8.314 \times 10^{-3}$ kJ mol⁻¹ K⁻¹ and $T$ in kelvin. At 37 °C, $RT = 2.58$ kJ/mol.[^berg]
 
+> [!tip] In plain words
+> The first part corrects the standard value for the actual mixture: few products and many reactants make the ln negative, which favors the reaction. The second gives the ratio of products to reactants at which $\Delta G$ reaches zero and nothing more changes overall.
+
 **Coupling is addition.** If reaction 1 ($\Delta G_1 > 0$) and ATP hydrolysis ($\Delta G_{\mathrm{ATP}} < 0$) are combined through a shared intermediate, the overall reaction has $\Delta G = \Delta G_1 + \Delta G_{\mathrm{ATP}}$ and runs forward if this sum is negative. Since $K' = e^{-\Delta G^{\circ\prime}/RT}$, adding free energies multiplies equilibrium constants:
 
 $$K'_{\text{coupled}} = K'_1 \cdot K'_{\mathrm{ATP}}.$$
+
+> [!tip] In plain words
+> The energies sit in exponents, so adding them multiplies the results. With invented values, a reluctant reaction with a constant of 0.01, coupled to one with a constant of 100,000, gets 1,000: together they go forward.
 
 **Phosphoryl transfer from tabulated values.** For $\mathrm{X{-}P + Y \to X + Y{-}P}$, $\Delta G^{\circ\prime} = \Delta G^{\circ\prime}_{\text{hyd}}(\mathrm{X{-}P}) - \Delta G^{\circ\prime}_{\text{hyd}}(\mathrm{Y{-}P})$: the transfer is favorable when the donor is higher in the table than the acceptor.
 

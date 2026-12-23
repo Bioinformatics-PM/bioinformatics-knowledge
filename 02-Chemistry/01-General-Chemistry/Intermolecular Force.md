@@ -95,11 +95,17 @@ With $k = 1/(4\pi\varepsilon_0) = 8.99 \times 10^9$ N m² C⁻²,[^uphys] charge
 
 $$U_{\text{ion-ion}} = \frac{k\,q_1 q_2}{\varepsilon_r\, r}, \qquad U_{\text{ion-dipole}} \approx -\frac{k\,q\,\mu}{\varepsilon_r\, r^2}, \qquad U_{\text{dipole-dipole}} \approx -\frac{2k\,\mu_1 \mu_2}{\varepsilon_r\, r^3}.$$
 
+> [!tip] In plain words
+> All three grow with the charges or dipoles and fade with distance, but not equally. Double the distance: ion-ion energy is divided by 2, ion-dipole by 4, dipole-dipole by 8. A negative energy means that the two partners attract each other.
+
 The last two are the best orientations (dipole pointing at the ion; two dipoles aligned head to tail). **Derivation of the ion-dipole law**: the ion sees $-\delta$ at $r - d/2$ and $+\delta$ at $r + d/2$, so $U = kq\delta\left(\frac{1}{r + d/2} - \frac{1}{r - d/2}\right) = -\frac{kq\delta d}{r^2 - d^2/4} \approx -\frac{kq\mu}{r^2}$.
 
 Dispersion with contact repulsion (Lennard-Jones, depth $\epsilon$, minimum at $r_m$):[^israel]
 
 $$U_{\text{LJ}}(r) = \epsilon\left[\left(\frac{r_m}{r}\right)^{12} - 2\left(\frac{r_m}{r}\right)^{6}\right], \qquad U_{\text{LJ}}(r_m) = -\epsilon \quad \left(\tfrac{dU}{dr} = 0 \iff r = r_m\right).$$
+
+> [!tip] In plain words
+> Two effects compete. The first term is a wall that rises steeply when the molecules touch; the second is an attraction that reaches farther. Together they draw a valley: its bottom, where the slope is zero, sits at distance $r_m$, and its depth is $\epsilon$.
 
 ## Computational representation
 

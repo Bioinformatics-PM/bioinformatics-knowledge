@@ -82,6 +82,9 @@ Cells use the same ladder. Liver oxidizes ethanol to acetaldehyde with alcohol d
 
 $$\mathrm{R_2CH{-}OH + NAD^+ \rightleftharpoons R_2C{=}O + NADH + H^+}$$
 
+> [!tip] In plain words
+> An alcohol goes in, a carbonyl compound (C=O) comes out. The carbon side loses two hydrogens: one leaves as a bare proton, H⁺, the other takes two electrons along and lands on NAD⁺, making NADH. The double arrow means it can also run backward.
+
 A basic group of the enzyme removes the O–H proton while the C–H bond pair moves, with its hydrogen nucleus, to C4 of the nicotinamide ring. The aromatic pyridinium ring of NAD⁺ ([[Heterocyclic Compound]]) becomes a neutral 1,4-dihydropyridine; NADH has two hydrogens on C4.[^lehninger] Each dehydrogenase delivers the hydride to one particular face of the ring (A or B side): the transfer is stereospecific.[^lehninger] In alcohol dehydrogenase, a Zn²⁺ ion bound to the substrate oxygen polarizes it.[^berg] Read backwards, the same step is a reduction: NADH adds a hydride to a carbonyl carbon, a nucleophilic addition with H⁻ as the nucleophile.
 
 **NAD⁺, NADP⁺, FAD.** NADP⁺ differs from NAD⁺ by a phosphate on the 2'-OH of its adenosine ribose ([[Phosphate Ester]]), a tag that lets enzymes keep the catabolic (NAD⁺) and biosynthetic (NADPH) pools apart.[^berg] FAD takes over when the reaction is too weak to reduce NAD⁺: succinate dehydrogenase oxidizes a CH₂–CH₂ to a CH=CH with FAD because the free-energy change is insufficient for NAD⁺.[^berg] Flavins can accept one or two electrons.[^lehninger] How strongly each carrier pulls electrons is measured by its [[Reduction Potential]].
@@ -119,6 +122,8 @@ The end of the [[Citric Acid Cycle]] climbs two oxidation levels on one carbon: 
 - **Per-carbon state.** For carbon $i$ with neighbors $j$, bond orders $b_{ij}$, $h_i$ attached hydrogens and formal charge $q_i$:
 $$x_i = \sum_{j \neq \mathrm{C}} b_{ij}\,\sigma_j \;-\; h_i \;+\; q_i, \qquad \sigma_j = 1 \text{ for } j \in \{\mathrm{N, O, S}\},$$
 with C–C bonds contributing 0. For a neutral carbon, $\sum_j b_{ij} + h_i = 4$.
+  > [!tip] In plain words
+  > Score each carbon: plus one for every bond to nitrogen, oxygen or sulfur (a double bond counts twice), minus one for every hydrogen, plus its own charge. A neutral carbon with one bond to O and two hydrogens scores 1 minus 2, or $-1$.
 - **Electrons transferred.** Holding the heteroatoms at fixed states, a reaction transfers $\Delta e = \sum_i x_i^{\text{products}} - \sum_i x_i^{\text{reactants}}$ electrons out of the carbon skeleton ($\Delta e > 0$: oxidation). A dehydrogenation has $\Delta e = 2$: one hydride, $\mathrm{H^- = H^+ + 2\,e^-}$, plus one proton.
 - **Average versus per-carbon.** The average state $\bar{x} = \frac{1}{c}\sum_i x_i$ of [[Redox Reaction#Mathematical representation]] gives $\Delta e$ but not where the change happened; two reactions with the same $\Delta e$ can oxidize different carbons.
 - **Energetics.** $\Delta G^{\circ\prime} = -nF\Delta E^{\circ\prime}$ with $n = 2$ for a hydride transfer ([[Reduction Potential]]).

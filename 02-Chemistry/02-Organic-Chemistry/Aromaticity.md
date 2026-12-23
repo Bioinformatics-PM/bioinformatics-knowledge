@@ -102,6 +102,9 @@ flowchart TD
 
 $$E_k = \alpha + 2\beta \cos\frac{2\pi k}{N}, \qquad k = 0, 1, \dots, N-1.$$
 
+> [!tip] In plain words
+> Picture the $N$ atoms as evenly spaced points on a circle, one of them at the very bottom, and read each height as an energy level. The bottom level is alone; the others come in pairs, except a lone top one when $N$ is even.
+
 Since $\cos(2\pi k/N) = \cos(2\pi (N-k)/N)$, there is one lowest level ($k = 0$, $E = \alpha + 2\beta$) and then **degenerate pairs**. Two electrons fill the lowest level and each further pair needs four: a closed shell takes $2 + 4n$ electrons, which is Hückel's rule. With $4n$ electrons the last pair is half-filled: antiaromatic.
 
 **Delocalization energy.** Benzene ($N = 6$) has levels $\alpha + 2\beta$, $\alpha + \beta$ (×2), $\alpha - \beta$ (×2), $\alpha - 2\beta$. Six electrons give $E_\pi = 6\alpha + 8\beta$; three isolated C=C bonds give $3 \times 2(\alpha + \beta) = 6\alpha + 6\beta$. The difference, $2\beta$, is the model's measure of aromatic stabilization (negative, since $\beta < 0$). The model ignores σ bonds and electron repulsion; it explains the pattern, not the 150 kJ/mol. See [[Molecular Orbital Theory]].

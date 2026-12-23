@@ -51,6 +51,9 @@ $$\Delta G = -nF\,\Delta E,$$
 
 with $n$ the moles of electrons transferred per mole of reaction and $F$ the Faraday constant; under standard conditions $\Delta G^\circ = -nFE^\circ_{\text{cell}}$ and $E^\circ_{\text{cell}} = (RT/nF)\ln K$.[^c174] The [[Redox Reaction]] note introduces the relation; this note explains where potentials come from, how to combine and convert them, and what they say about the respiratory chain.
 
+> [!tip] In plain words
+> Electrons that move to a couple with a higher potential release free energy, like water falling. The bigger the gap and the more electrons cross it, the more is released, hence the minus sign. Two moles of electrons across 1 V give $-193$ kJ.
+
 ## Why it matters
 
 - **The energy budget of respiration.** Oxidizing NADH with O₂ releases about 220 kJ/mol under biochemical standard conditions,[^berg] the free energy that oxidative phosphorylation turns into a proton gradient and then into ATP ([[Oxidative Phosphorylation]], [[Mitochondrion]]).
@@ -83,6 +86,9 @@ $E$ is a free energy per unit charge, so multiplying a half-reaction by 2 double
 For $\mathrm{Ox} + m\,\mathrm{H^+} + n\,e^- \to \mathrm{Red}$, fixing $[\mathrm{H^+}] = 10^{-7}$ M instead of 1 M changes the standard free energy by $+7mRT\ln 10$ ([[Gibbs Free Energy#Deeper (L2)]]), so
 
 $$E^{\circ\prime} = E^\circ - \frac{m}{n}\,\frac{RT\ln 10}{F} \times 7 = E^\circ - 0.414\,\frac{m}{n}\ \text{V at 25 °C}.$$
+
+> [!tip] In plain words
+> Each proton that the reaction needs makes it harder at pH 7, where protons are rare. The price, 0.414 V, is shared between the electrons: one proton per electron costs it all, one proton per two electrons costs half.
 
 - The hydrogen electrode itself ($m/n = 1$) sits at −0.414 V at pH 7: the biochemical scale is shifted.
 - O₂/H₂O ($m/n = 1$), +0.82 V at pH 7, corresponds to +1.23 V at pH 0 (code).

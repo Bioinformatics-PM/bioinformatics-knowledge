@@ -106,6 +106,11 @@ $$G(x) = \prod_e \Big( \sum_i f_{e,i}\, x^{A_{e,i} - A_{e,0}} \Big)^{n_e},$$
 
 whose coefficient of $x^k$ is $P(\text{M}+k)$. Keeping only carbon gives $\big((1-p) + p x\big)^{n_C}$, the binomial.
 
+> [!tip] In plain words
+> Each mass is like a shopping bill: number of atoms times the mass of one atom, added up over the elements (Σ). The first bill uses only the lightest isotopes, the second uses averages. Heavier isotopes raise the average, so the gap is never negative.
+>
+> Each atom brings a short list: the chance of no extra mass, of one extra unit, and so on. Multiplying all the lists together (Π) goes through every combination, and the power of $x$ keeps the running total of the extra mass.
+
 ## Computational representation
 
 Isotope tables are dictionaries of (mass, abundance) pairs, from a cited reference table, never retyped from memory.

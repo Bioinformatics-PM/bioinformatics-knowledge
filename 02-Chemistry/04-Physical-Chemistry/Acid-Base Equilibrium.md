@@ -110,6 +110,8 @@ Tabulated side-chain pKa values are typical values; inside a folded protein, nea
 - **Charge balance** for HA in water: $h = \dfrac{C K_a}{h + K_a} + \dfrac{K_w}{h}$. The function $f(h) = h - \dfrac{CK_a}{h + K_a} - \dfrac{K_w}{h}$ is strictly increasing ($f'(h) = 1 + \dfrac{CK_a}{(h+K_a)^2} + \dfrac{K_w}{h^2} > 0$), so the root is unique.
 - **Polyprotic acid** $\mathrm{H}_n\mathrm{A}$ with constants $K_1, \dots, K_n$: the fraction carrying $n - j$ protons is
 $$\alpha_j = \frac{h^{\,n-j}\prod_{i=1}^{j} K_i}{\sum_{m=0}^{n} h^{\,n-m}\prod_{i=1}^{m} K_i}, \qquad j = 0, \dots, n.$$
+  > [!tip] In plain words
+  > The bottom adds the weights of all the forms of the acid, from fully protonated to bare; the top is the weight of one of them. The result is its share, between 0 and 1. Many protons (large $h$) favor the forms that keep theirs.
 
 ## Computational representation
 

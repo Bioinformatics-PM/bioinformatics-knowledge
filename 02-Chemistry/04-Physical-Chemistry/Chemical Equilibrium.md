@@ -67,6 +67,9 @@ For $a\mathrm{A} + b\mathrm{B} \rightleftharpoons c\mathrm{C} + d\mathrm{D}$ in 
 
 $$K_c = \frac{[\mathrm{C}]^c_{\text{eq}}\,[\mathrm{D}]^d_{\text{eq}}}{[\mathrm{A}]^a_{\text{eq}}\,[\mathrm{B}]^b_{\text{eq}}}$$
 
+> [!tip] In plain words
+> Once the mixture has settled, multiply the product concentrations, each raised to its coefficient, and divide by the same for the reactants. A large result means that products are favored. If one A becomes one C, 2 of A and 8 of C give 4.
+
 Rules:[^chem13]
 
 1. Products over reactants, each raised to its stoichiometric coefficient.
@@ -102,6 +105,9 @@ flowchart LR
 At equilibrium $\Delta G = 0$ and $Q = K$, so[^chem16]
 
 $$\Delta G^\circ = -RT\ln K \qquad \Longleftrightarrow \qquad K = e^{-\Delta G^\circ/RT},$$
+
+> [!tip] In plain words
+> Two ways to say the same thing: how far downhill the reaction goes, and how far it leans toward products once settled. At zero, $K$ is 1. Each equal drop in energy multiplies $K$ by the same factor, because the energy sits in an exponent.
 
 with $R = 8.314\,462\,618$ J mol⁻¹ K⁻¹[^nist] and $T$ in kelvin. A negative $\Delta G^\circ$ means $K > 1$. At 25 °C, each 5.71 kJ/mol of $\Delta G^\circ$ is a factor of 10 in $K$ (computed below):
 
@@ -144,6 +150,8 @@ $K$ changes only with temperature (concentration, pressure and catalysts do not 
 - Composition from an initial state: $c_i(x) = c_i^0 + \nu_i x$. Then
 $$\frac{d}{dx}\ln Q(x) = \sum_i \frac{\nu_i^2}{c_i^0 + \nu_i x} > 0,$$
 so $\ln Q$ is strictly increasing on the interval where all $c_i \ge 0$, and $Q(x) = K$ has exactly one solution there: the equilibrium is unique, and bisection finds it.
+  > [!tip] In plain words
+  > As the reaction advances, products grow and reactants shrink, so $Q$ can only rise. The squares show it: they erase the minus sign of the reactants, so every term is positive. A curve that always climbs can cross the level $K$ only once.
 - Combination rules: reaction $r_1 + r_2$ has $K = K_1 K_2$; $n \cdot r$ has $K^n$; $-r$ has $1/K$ (because $\ln K = -\Delta G^\circ/RT$ is linear in the reaction).
 
 ## Computational representation

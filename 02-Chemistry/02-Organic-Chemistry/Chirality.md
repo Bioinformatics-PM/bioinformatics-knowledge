@@ -93,6 +93,9 @@ $$\text{label} = \begin{cases} \text{S} & \text{if } [\tau = @@] \oplus \sigma(\
 
 where $\oplus$ is exclusive or. In words: written as "lowest, 1, 2, 3", `@@` is S; each exchange of two neighbours flips the answer ([[Permutation]]).
 
+> [!tip] In plain words
+> Two yes-or-no questions decide the label: is the tag a double @, and does it take an odd number of swaps to go from the reference order to the written one? Exactly one yes gives S; two yes or two no give R.
+
 ## Computational representation
 
 A toy pipeline on hydrogen-suppressed bond lists (as in [[Functional Group]]): find stereocenters by comparing canonical branch strings, rank substituents by a simplified CIP comparison (atomic numbers sphere by sphere), and read R or S from a SMILES-style neighbour order and tag.

@@ -72,6 +72,9 @@ Both classic models explain how binding at one site changes the others through a
 
 $$\theta = \frac{x(1 + x)^{n-1} + Lcx(1 + cx)^{n-1}}{(1 + x)^n + L(1 + cx)^n}.$$
 
+> [!tip] In plain words
+> The bottom adds the weights of all the states: R or T, with any number of sites filled. The top adds the same states again, each multiplied by the share of its sites that are filled. The ratio is the average filled fraction.
+
 **Sequential model (Koshland, Némethy and Filmer, 1966).** A subunit changes shape when it binds; its changed interfaces then alter the affinity of its neighbours.[^koshland][^berg10] Mixed molecules, partly T and partly R, exist; the change propagates subunit by subunit, an [[Ising Model|Ising-like]] coupling.
 
 | | Concerted (MWC) | Sequential (KNF) |
@@ -87,6 +90,9 @@ $$\theta = \frac{x(1 + x)^{n-1} + Lcx(1 + cx)^{n-1}}{(1 + x)^n + L(1 + cx)^n}.$$
 In the concerted model a heterotropic effector acts through $L$. An inhibitor I that binds only T, at $m$ sites with dissociation constant $K_I$, multiplies every T weight by $(1 + [\mathrm{I}]/K_I)^m$; an activator A that binds only R multiplies every R weight by $(1 + [\mathrm{A}]/K_A)^m$. Both act as an apparent
 
 $$L' = L\,\frac{(1 + [\mathrm{I}]/K_I)^m}{(1 + [\mathrm{A}]/K_A)^m}.$$
+
+> [!tip] In plain words
+> $L$ is the balance between T and R. The inhibitor multiplies it, tipping toward T; the activator divides it, tipping toward R. With two sites, an inhibitor concentration equal to $K_I$ and no activator, the factor is 2 squared: $L'$ is four times $L$.
 
 Inhibitors raise $L'$ and move the substrate curve to higher concentrations; activators lower it and move the curve left. Neither touches the active site.
 
@@ -114,6 +120,9 @@ Let ligands L and E bind different sites of a protein P. Going from P to PLE by 
 $$K_L \cdot K_{E|L} = K_E \cdot K_{L|E},$$
 
 where $K_{L|E}$ is the dissociation constant of L when E is bound. If E lowers the affinity for L by a factor $f$, then L lowers the affinity for E by exactly the same factor. Hemoglobin shows both directions: H⁺ and CO₂ lower its oxygen affinity, so oxygen binding must release H⁺ (the Bohr effect, [[Le Chatelier's Principle]]); BPG binds deoxyhemoglobin preferentially, so oxygen binding expels BPG ([[Cooperativity]]). No mechanism is needed for the reciprocity, only thermodynamics.
+
+> [!tip] In plain words
+> Two roads lead from the bare protein to the protein carrying both ligands: L first or E first. They share start and end, so the products are equal. Three constants fix the fourth: 2 times 6 on one side, 3 times 4 on the other.
 
 ### Effectors change steepness as well as position
 
