@@ -121,9 +121,13 @@ The same logic ranks laboratory evidence: a co-expression pattern or an eQTL is 
 - **Fixed-effect pooling.** With weights $w_k = 1/s_k^2$, the inverse-variance estimate and its standard error are
 $$\hat\theta = \frac{\sum_k w_k \hat\theta_k}{\sum_k w_k}, \qquad \mathrm{SE}(\hat\theta) = \Big(\sum_k w_k\Big)^{-1/2}.$$
 If every $b_k = b$, then $E[\hat\theta] = \theta + b$ while $\mathrm{SE} \to 0$ as studies accumulate: the 95 % interval $\hat\theta \pm 1.96\,\mathrm{SE}$ eventually excludes $\theta$ almost surely.
+  > [!tip] In plain words
+  > Average the results of the studies, letting the precise ones count more: a study with half the standard error weighs four times as much. The more total weight there is, the smaller the standard error of the pooled result.
 - **Confounding bias of the simulation.** A confounder $Z \in \{0, 1\}$ with $P(Z{=}1) = 1/2$ raises the outcome by $\gamma = 1$; treatment $T$ is taken with probability $0.7$ if $Z = 1$ and $0.3$ otherwise. By [[Bayes' Theorem]], $P(Z{=}1 \mid T{=}1) = 0.35/0.5 = 0.7$ and $P(Z{=}1 \mid T{=}0) = 0.15/0.5 = 0.3$, so the naive difference has bias $b = \gamma\,(0.7 - 0.3) = 0.4$.
 - **Positive predictive value.** With pre-study odds $R$, power $1 - \beta$ and significance level $\alpha$, and no bias,[^ioannidis]
 $$\mathrm{PPV} = \frac{(1 - \beta) R}{(1 - \beta) R + \alpha}.$$
+  > [!tip] In plain words
+  > Of the significant results, what share is real? With one true idea for ten false ones, 80 % power and a 5 % threshold, there are 0.08 true findings for 0.05 false ones: about 62 % are true.
 
 ## Computational representation
 

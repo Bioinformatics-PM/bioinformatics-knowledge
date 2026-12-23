@@ -92,6 +92,9 @@ Let each copy be lost in a year with probability $p$ (disk failure, theft), inde
 
 $$P_{\text{loss}} = \prod_{k} \left[ d + (1 - d)\, p^{\,n_k} \right].$$
 
+> [!tip] In plain words
+> A site loses everything if the building is destroyed, or if it survives but every copy on it fails. Multiply these risks over the sites (this is what $\prod$ does): 1 % at each of two sites gives 1 chance in 10,000.
+
 - **One site.** $P_{\text{loss}} = d + (1-d)p^n > d$ for every $n$: adding copies in the same building cannot push the risk below the risk of losing the building.
 - **3-2-1 layout** $(n_1, n_2) = (2, 1)$: $P_{\text{loss}} = [d + (1-d)p^2]\,[d + (1-d)p]$, a product of two small factors.
 - **Sync.** If an accidental deletion happens with probability $u$ and propagates to every synced copy, the probability of losing the file by deletion is $u$, whatever the number of synced copies; versioned backups remove this term as long as the deletion is noticed within the retention period.

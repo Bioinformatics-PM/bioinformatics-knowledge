@@ -111,12 +111,19 @@ $$y_{ijk} = \mu + \tau_i + b_{ij} + \varepsilon_{ijk}, \qquad b_{ij} \sim \mathc
 
 all independent; $\tau_i$ is the treatment effect, $b_{ij}$ the deviation of unit $j$, $\varepsilon_{ijk}$ the measurement-level noise. Let $\sigma^2 = \sigma_b^2 + \sigma_w^2$ and the **intraclass correlation** $\rho = \sigma_b^2 / \sigma^2$, the correlation between two measurements of the same unit.
 
+> [!tip] In plain words
+> Read the small letters as an address: group $i$, unit $j$, measurement $k$. The shift $b_{ij}$ has no $k$, so it is the same for every measurement of that unit; only the last error is new each time.
+
 - **Variance of a group mean** over all $nm$ measurements:
 $$\operatorname{Var}(\bar y_{i\cdot\cdot}) = \frac{\sigma_b^2}{n} + \frac{\sigma_w^2}{nm} = \frac{\sigma^2}{nm}\,\big[1 + (m - 1)\rho\big].$$
+  > [!tip] In plain words
+  > Measurements from the same unit partly repeat each other. With 10 measurements per unit and $\rho = 0.5$, the bracket is 5.5: the variance is 5.5 times what independent measurements would give.
 - **Design effect** $D = 1 + (m - 1)\rho$: the factor by which treating measurements as independent understates the variance. The **effective sample size** per group is $nm / D$, which tends to $n / \rho$ as $m \to \infty$.
 - **Naive test.** A test that assumes variance $\sigma^2 / (nm)$ computes a statistic $\sqrt{D}$ times too large. Under the null hypothesis, with many measurements, its type I error at level $\alpha$ is
 $$\alpha_{\text{naive}} \approx 2\left[1 - \Phi\!\left(\frac{z_{1 - \alpha/2}}{\sqrt{D}}\right)\right],$$
 with $\Phi$ the standard normal CDF ([[Normal Distribution]]); it equals $\alpha$ only if $m = 1$ or $\rho = 0$.
+  > [!tip] In plain words
+  > Ignoring the units makes the standard error too small, so differences due to chance look significant too often. With $D = 4$ and a threshold of 5 %, the test gives a false alarm about 33 % of the time.
 - **Degrees of freedom.** The naive test claims $2nm - 2$; the information about $\sigma_b^2$ comes from the $2n$ units, so the correct test has $2n - 2$.
 - **Balanced equivalence.** With equal $m$, the unit means $\bar y_{ij\cdot}$ are independent with variance $\sigma_b^2 + \sigma_w^2/m$, so a t-test on them is exact; its $t^2$ equals the F statistic of the nested [[Analysis of Variance]] (treatment tested against the between-unit mean square).
 

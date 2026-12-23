@@ -119,6 +119,10 @@ $$\begin{aligned}
 \mathrm{OK} &= \{p \in P_M \cap P : h(p) = M(p)\}, &\quad \mathrm{FAILED} &= \{p \in P_M \cap P : h(p) \ne M(p)\},\\
 \mathrm{MISSING} &= P_M \setminus P, &\quad \mathrm{UNLISTED} &= P \setminus P_M.
 \end{aligned}$$
+
+> [!tip] In plain words
+> Compare the list with the disk. In both, with the same fingerprint: OK; in both, with different fingerprints: FAILED; only on the list: MISSING; only on the disk: UNLISTED.
+
 The directory **verifies** iff $\mathrm{FAILED} = \mathrm{MISSING} = \mathrm{UNLISTED} = \varnothing$. A pair $p \in \mathrm{MISSING}$, $q \in \mathrm{UNLISTED}$ with $h(q) = M(p)$ is a **rename**. For a $b$-bit digest, an accidental change goes undetected with probability about $2^{-b}$ ([[Secure Shell#Mathematical representation]]). `sha256sum -c` reports OK, FAILED and MISSING, but not UNLISTED.
 
 ## Computational representation

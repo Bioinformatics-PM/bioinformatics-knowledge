@@ -108,6 +108,8 @@ Let $H_1, \dots, H_k$ be true null hypotheses, each tested at level $\alpha$, an
 - **Selective reporting.** If the $k$ tests are independent, the probability that at least one is significant, and therefore reportable, is
 $$P\Big(\bigcup_{j=1}^{k} E_j\Big) = 1 - (1 - \alpha)^k .$$
 With $\alpha = 0.05$: $0.226$ for $k = 5$, $0.401$ for $k = 10$. Correlated outcomes inflate less, but the rate still exceeds $\alpha$ unless the outcomes always agree.
+  > [!tip] In plain words
+  > When there is no real effect, one test avoids a false alarm with probability $1 - \alpha$, and all $k$ avoid it with this number multiplied by itself $k$ times. The rest is the chance of at least one: 64 % for 20 tests at 5 %.
 - **HARKing** is the same calculation with $k$ = the number of candidate hypotheses the data could have suggested: the reported "test" is the best fit among them.
 - **Optional stopping.** Looks at sample sizes $n_1 < n_2 < \dots < n_k$ give events $E_1, \dots, E_k$ on overlapping data. The error rate $P(\bigcup E_j)$ is above $\alpha$ for $k \ge 2$, and below $1 - (1 - \alpha)^k$ because successive tests share data and are positively correlated.
 - **Union bound.** For any events, $P(\bigcup E_j) \le \sum_j P(E_j)$. Testing each look or outcome at $\alpha / k$ therefore guarantees an overall rate of at most $\alpha$ (the Bonferroni argument of [[Multiple Testing Correction]]).

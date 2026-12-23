@@ -115,6 +115,11 @@ so the odds ratio among the selected is
 
 $$\mathrm{OR}_S = \frac{\pi_{11} s_{11}\, \pi_{00} s_{00}}{\pi_{10} s_{10}\, \pi_{01} s_{01}} = \mathrm{OR} \times \underbrace{\frac{s_{11}\, s_{00}}{s_{10}\, s_{01}}}_{\text{selection factor}}.$$
 
+> [!tip] In plain words
+> Some groups enter the data more easily than others. Multiply each group's real share by its chance of being selected, then divide by the total so that the shares add up to 1 again.
+>
+> The odds ratio in the data is the real one times a factor made only of selection chances. If exposed cases enter the data twice as easily as the three other groups, a real ratio of 1 shows up as 2.
+
 - If $s_{xd} = a_x b_d$ (selection on $X$ only, on $D$ only, or on both independently and multiplicatively), the selection factor is 1 and the odds ratio is unbiased; prevalences are biased whenever $a_x$ or $b_d$ varies.
 - A case-control design has $s_{x1} = 1$ and $s_{x0} = f$: factor 1, so the odds ratio is estimable, but the disease risk is not.
 - Admission "for $X$ or for $D$", $s_{xd} = 1 - (1 - a_x)(1 - b_d)$, is not multiplicative, and gives a factor below 1: a spurious negative association (Berkson).

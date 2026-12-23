@@ -76,6 +76,9 @@ A prediction rarely follows from $H$ alone: it needs auxiliary assumptions $A$ (
 
 $$\big((H \land A) \to P\big),\ \neg P \ \vDash\ \neg(H \land A) \equiv \neg H \lor \neg A,$$
 
+> [!tip] In plain words
+> The prediction rests on the hypothesis and on the assumptions. If it fails, at least one of the two is false, but logic does not say which. Here $\land$ means "and", $\lor$ "or", $\neg$ "not", and $\vDash$ "it follows that".
+
 "the hypothesis or an auxiliary assumption is false". Popper discussed how auxiliary hypotheses can be used to protect a theory from refutation, and required that they be testable themselves.[^popper] Controls exist largely to test auxiliaries ([[Controlled Experiment]]).
 
 ## Mathematical representation

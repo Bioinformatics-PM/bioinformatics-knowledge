@@ -112,6 +112,8 @@ For unit $i$, let $Y_i(1)$ and $Y_i(0)$ be the potential outcomes under treatmen
 - **Average causal effect** $\mathrm{ACE} = E[Y(1) - Y(0)]$.
 - **Naive difference**:
 $$E[Y \mid X{=}1] - E[Y \mid X{=}0] = \underbrace{E[Y(1) - Y(0) \mid X{=}1]}_{\text{effect on the treated}} + \underbrace{E[Y(0) \mid X{=}1] - E[Y(0) \mid X{=}0]}_{\text{selection bias}}.$$
+  > [!tip] In plain words
+  > A plain comparison of treated and untreated units mixes two things: what the treatment did, and how the two groups would have differed without it. If sicker patients get the drug, the second part can hide or even reverse the first.
 - **Randomization**: if $X$ is independent of $(Y(0), Y(1))$, the bias term is 0 and the effect on the treated equals the ACE.
 - **Adjustment**: if $X$ is independent of $(Y(0), Y(1))$ within each level $z$ of a measured $Z$ (no unmeasured confounding), then $\mathrm{ACE} = \sum_z \big(E[Y \mid X{=}1, Z{=}z] - E[Y \mid X{=}0, Z{=}z]\big)\, P(Z{=}z)$.
 

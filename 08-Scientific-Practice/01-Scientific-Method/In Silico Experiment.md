@@ -126,6 +126,8 @@ A benchmark designed by the authors of one method can choose the conditions wher
 - **Scores.** False discovery proportion and true positive rate:
 $$\mathrm{FDP} = \frac{|S \setminus T|}{\max(|S|, 1)}, \qquad \mathrm{TPR} = \frac{|S \cap T|}{\max(|T|, 1)}.$$
 The **false discovery rate** is $\mathrm{FDR} = E[\mathrm{FDP}]$, the expected proportion of false rejections among rejections ([[False Discovery Rate]]).[^bh]
+  > [!tip] In plain words
+  > FDP is the share of the called genes that are wrong; TPR is the share of the truly changed genes that are found. With 50 genes called, 40 rightly, and 80 true ones in all, FDP is 20 % and TPR 50 %.
 - **Estimate and its error.** Over $n_{\text{sim}}$ independent datasets with scores $x_1, \dots, x_{n_{\text{sim}}}$: $\bar x$ and $\mathrm{MCSE} = s / \sqrt{n_{\text{sim}}}$, with $s$ the sample standard deviation.[^morris]
 - **Negative control.** If $T = \emptyset$, any call is false: $\mathrm{FDP} = 1$ when $S \neq \emptyset$, so $\mathrm{FDR} = P(S \neq \emptyset)$, the family-wise error rate. FDR equals FWER when all null hypotheses are true.[^bh]
 - **Expected FDP of unadjusted tests.** With $m_0$ null genes tested at level $\alpha$ and $m_1$ true ones found with power $1 - \beta$, $\mathrm{FDP} \approx \frac{m_0 \alpha}{m_0 \alpha + m_1 (1 - \beta)}$.

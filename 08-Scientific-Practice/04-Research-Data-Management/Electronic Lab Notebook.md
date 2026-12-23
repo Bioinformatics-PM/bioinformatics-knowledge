@@ -95,6 +95,10 @@ A notebook is a sequence of entries $e_1, \dots, e_n$ with $e_i = (i, t_i, a_i, 
 
 With a cryptographic hash $H$ (SHA-256), a fixed $h_0 = 0^{256}$ and a canonical encoding $\mathrm{enc}$, the chain is
 $$h_i = H\bigl(h_{i-1} \,\Vert\, \mathrm{enc}(e_i)\bigr), \quad i = 1, \dots, n.$$
+
+> [!tip] In plain words
+> Each fingerprint is computed from the new entry glued ($\Vert$) to the previous fingerprint. Every link therefore depends on all the entries before it: change an old one, and the recomputed fingerprints no longer match from there on.
+
 Each stored record keeps $(e_i, p_i, h_i)$ with $p_i$ the claimed previous hash. The notebook is valid when, for all $i$, $p_i = h_{i-1}$ and $h_i = H(p_i \Vert \mathrm{enc}(e_i))$. Changing $e_j$ changes $h_j$; to stay valid a forger must recompute $h_j, \dots, h_n$, which changes $h_n$. If $h_n$ was published at time $t_n$, the forgery is detected.
 
 ## Computational representation

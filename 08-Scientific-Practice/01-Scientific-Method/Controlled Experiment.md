@@ -98,6 +98,9 @@ Units $i = 1, \dots, n$ are split by random assignment into a treated set $T$ ($
 
 $$\hat\delta = \bar y_T - \bar y_C = \frac{1}{n_T} \sum_{i \in T} y_i(1) - \frac{1}{n - n_T} \sum_{i \in C} y_i(0).$$
 
+> [!tip] In plain words
+> Average the treated units, average the controls, and subtract. With treated values of 5, 7 and 9 and control values of 4, 5 and 6, the estimate is 7 minus 5, that is 2.
+
 **Unbiasedness from randomization.** Each unit is in $T$ with probability $n_T / n$, so $E[\bar y_T] = \frac{1}{n} \sum_i y_i(1)$ and $E[\bar y_C] = \frac{1}{n} \sum_i y_i(0)$: $E[\hat\delta]$ is the average effect over all units, whatever the unmeasured factors.
 
 **Confounding.** If units processed on day 2 gain $b$ whatever their group, and all treated units are processed on day 2, then $E[\hat\delta] = \text{effect} + b$: the two cannot be separated.

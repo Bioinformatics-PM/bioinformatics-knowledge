@@ -88,6 +88,10 @@ In Wason's rule-discovery task, people learn that the triple 2-4-6 fits a rule a
 
 Ioannidis models bias as the proportion $u$ of analyses that would not have produced a finding but are reported as one.[^ioannidis] Let $R$ be the pre-study odds that a tested relationship is true, $1 - \beta$ the power and $\alpha$ the significance level. A true relationship yields a reported finding with probability $(1 - \beta) + u\beta$, a null one with probability $\alpha + u(1 - \alpha)$, so
 $$\mathrm{PPV} = \frac{(1 - \beta)R + u\beta R}{R + \alpha - \beta R + u - u\alpha + u\beta R}.$$
+
+> [!tip] In plain words
+> This is the share of reported findings that are true. On top, the true findings, including those pushed through by bias; at the bottom, the false ones are added. With $u = 1$ everything is reported, and the share is no better than before the study.
+
 With $u = 0$ this reduces to the unbiased form used in [[Hypothesis]]; even a modest $u$ lowers the PPV sharply (Exercise 2).
 
 ## Computational representation

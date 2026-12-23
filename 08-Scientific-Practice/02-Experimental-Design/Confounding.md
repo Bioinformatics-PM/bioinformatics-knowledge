@@ -120,6 +120,11 @@ where $\tau$ is the treatment effect and $\beta$ the batch effect. Let $p_T$ and
 
 $$E[\bar y_T - \bar y_C] = \tau + \beta\,(p_T - p_C).$$
 
+> [!tip] In plain words
+> Each result is a base level, plus $\tau$ if the sample is treated, plus $\beta$ if it was processed in batch 1, plus noise. The indicators $g_i$ and $b_i$ work as switches: 1 turns the effect on, 0 turns it off.
+>
+> The comparison shows the treatment effect plus a share of the batch effect. If batch 1 holds 80 % of the treated samples and 30 % of the controls, half of the batch effect leaks into the result.
+
 - **Bias** $= \beta \times$ **imbalance**: zero if $\beta = 0$ (the batch does nothing) or $p_T = p_C$ (the design is balanced), equal to $\beta$ under complete confounding ($p_T = 1$, $p_C = 0$).
 - **Aliasing.** Under complete confounding the batch column of the design matrix $\mathbf{X} = [\mathbf{1}, \mathbf{g}, \mathbf{b}]$ equals the group column, so $\mathbf{X}$ has rank 2, $\mathbf{X}^\top \mathbf{X}$ is singular, and only $\tau + \beta$ is estimable.
 - **Partial confounding.** With equal group sizes and equal batch sizes, $\operatorname{Var}(\hat\tau)$ with batch in the model equals the balanced variance times $1/(1 - r^2)$, with $r = \operatorname{cor}(\mathbf{g}, \mathbf{b})$.

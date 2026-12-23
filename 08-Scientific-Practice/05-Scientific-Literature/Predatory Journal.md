@@ -92,6 +92,9 @@ A red flag behaves like a diagnostic test ([[Sensitivity and Specificity]]). Let
 
 $$\Pr(P \mid F) = \frac{s\,\pi}{s\,\pi + f\,(1 - \pi)}.$$
 
+> [!tip] In plain words
+> Of the journals that show the flag, what share is predatory? If 10 % of journals are, 90 % of those show the flag and so do 20 % of the others, the answer is 33 %: two flagged journals in three are not predatory.
+
 In odds form, each flag multiplies the prior odds by its likelihood ratio $s/f$; two flags multiply the odds by the product of their ratios only if they are conditionally independent, which real flags rarely are.
 
 **Growth.** A quantity going from $N_0$ to $N_T$ in $T$ years at a constant yearly rate $g$ satisfies $N_T = N_0 (1 + g)^T$, so $g = (N_T / N_0)^{1/T} - 1$.

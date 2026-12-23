@@ -98,6 +98,9 @@ Let $H_1, \dots, H_k$ be the named hypotheses and $H_0$ the catch-all, together 
 
 $$P(H_i \mid E) = \frac{P(E \mid H_i)\,P(H_i)}{P(E)}, \qquad P(E) = \sum_{j=0}^{k} P(E \mid H_j)\,P(H_j).$$
 
+> [!tip] In plain words
+> For each explanation, multiply how plausible it was beforehand by how well it predicts the evidence. Then divide each product by the sum of all of them, so that the probabilities add up to 1.
+
 - The best explanation is $H^\ast = \arg\max_i P(H_i \mid E)$; two rivals compare through their posterior odds, prior odds times the likelihood ratio $P(E \mid H_i) / P(E \mid H_j)$.
 - Pieces of evidence $E_1, \dots, E_m$ that are conditionally independent given each hypothesis update in sequence: $P(H_i \mid E_1, \dots, E_m) \propto P(H_i) \prod_r P(E_r \mid H_i)$.
 - **Chance as a rival.** If chance hits scoring at least $S$ occur as a Poisson count with mean $E_v$ (the E-value), then $P(\text{at least one chance hit}) = 1 - e^{-E_v} \approx E_v$ when $E_v$ is small.

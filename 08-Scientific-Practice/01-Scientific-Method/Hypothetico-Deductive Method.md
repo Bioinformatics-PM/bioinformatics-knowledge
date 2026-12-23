@@ -100,9 +100,15 @@ With hypothesis $H$, auxiliary assumptions $A$, initial conditions $C$ and predi
 
 $$H \land A \land C \vDash P, \qquad \neg P \vDash \neg H \lor \neg A \lor \neg C, \qquad P \nvDash H.$$
 
+> [!tip] In plain words
+> Hypothesis, assumptions and starting conditions together force the prediction. If the prediction fails, at least one of the three is false. If it comes true, the hypothesis is still not proven, because something else could have produced the same result.
+
 The second form is modus tollens on the conjunction; the third says that a successful prediction is not a proof (affirming the consequent). For evidence $E$ (the prediction came true), the odds form of Bayes' theorem quantifies the support:
 
 $$\frac{P(H \mid E)}{P(\neg H \mid E)} = \frac{P(H)}{P(\neg H)} \cdot \Lambda, \qquad \Lambda = \frac{P(E \mid H)}{P(E \mid \neg H)}.$$
+
+> [!tip] In plain words
+> Odds tell how many times more probable it is that $H$ is true than false, and the evidence multiplies them by $\Lambda$. Odds of 1 to 4 and a $\Lambda$ of 20 give odds of 5 to 1, a probability of 83 %.
 
 When the deduction is sound and the auxiliaries are trusted, $P(E \mid H) \approx 1$, so the value of the test is set by $P(E \mid \neg H)$: a **risky** prediction has small $P(E \mid \neg H)$ and large $\Lambda$. For conditionally independent tests, the ratios multiply: $\Lambda_{\text{total}} = \prod_i \Lambda_i$.
 

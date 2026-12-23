@@ -122,6 +122,8 @@ Models often come nested. Jukes and Cantor let every nucleotide change into each
 - **Predictive error.** On a new observation $(x, Y)$ with $Y = f(x) + \varepsilon$, $\operatorname{Var}(\varepsilon) = \sigma^2$, the expected squared error of a prediction $\hat f(x)$ decomposes as[^islr]
 $$E\big[(Y - \hat f(x))^2\big] = \sigma^2 + \big(E[\hat f(x)] - f(x)\big)^2 + \operatorname{Var}\big(\hat f(x)\big),$$
 irreducible noise plus squared bias plus variance, the expectation taken over training sets and noise.
+  > [!tip] In plain words
+  > Three sources of error add up: noise that no prediction can remove, a consistent miss because the predictions are off on average, and instability, because another training set would have given another prediction.
 - **The cost of leaving out.** In the simulation, $Y = \sum_{j=1}^{10} \beta_j x_j + \varepsilon$ with independent standard normal $x_j$. A model restricted to genes 1 and 2 can at best predict $\beta_1 x_1 + \beta_2 x_2$, and its error is at least $\sigma^2 + \sum_{j=3}^{10} \beta_j^2 = 1.2975$, since $\operatorname{Var}(\sum_j \beta_j x_j) = \sum_j \beta_j^2$ for independent unit-variance $x_j$. The full model can reach $\sigma^2 = 1$, but only with enough data to make its variance term small.
 
 ## Computational representation

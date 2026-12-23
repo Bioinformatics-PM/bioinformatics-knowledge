@@ -61,6 +61,9 @@ Garfield first proposed the idea of an impact factor in 1955.[^garfield] It was 
 
 $$\mathrm{JIF}_Y = \frac{\text{citations in } Y \text{ to items published in } Y-1 \text{ and } Y-2}{\text{substantive articles and reviews published in } Y-1 \text{ and } Y-2}$$
 
+> [!tip] In plain words
+> It is close to an average: how many times, in one year, an article from the two previous years is cited. A few very cited articles can pull it up, so it says little about any single article.
+
 Example (invented): 200 articles and reviews in 2023-2024, cited 600 times in 2025, give $\mathrm{JIF}_{2025} = 3.0$.
 
 ### The h-index
@@ -93,6 +96,9 @@ DORA's general recommendation: **do not use journal-based metrics, such as journ
 Let a researcher have $N_p$ papers with citation counts sorted in decreasing order, $c_{(1)} \ge c_{(2)} \ge \dots \ge c_{(N_p)}$. Then
 
 $$h = \max\{\, r \in \{0, \dots, N_p\} : c_{(r)} \ge r \,\}, \qquad c_{(0)} := \infty.$$
+
+> [!tip] In plain words
+> Sort the papers from most to least cited and go down the list as long as the citations are at least equal to the rank. With counts of 10, 8, 5, 4 and 1, the fourth paper still passes, the fifth does not: $h = 4$.
 
 Consequences: $0 \le h \le N_p$; since each of the top $h$ papers has at least $h$ citations, the total satisfies $C = \sum_r c_{(r)} \ge h^2$, i.e. $h \le \sqrt{C}$. Hirsch's growth model $h(n) \approx m\,n$ after $n$ years defines $m = h/n$.[^hirsch]
 

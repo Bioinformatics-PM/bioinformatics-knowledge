@@ -108,6 +108,9 @@ Rosenthal proposed to ask how many unpublished studies averaging a null result w
 
 $$N_{fs} = \frac{\left(\sum_{i=1}^{k} Z_i\right)^2}{1.645^2} - k.$$
 
+> [!tip] In plain words
+> Add up the published $Z$ values, square the sum, divide by $1.645^2$, and take away the studies already counted. With 10 studies at $Z = 2$ each, about 138 hidden null studies would bring the result back to the threshold.
+
 A large $N_{fs}$ is read as "the result is robust". But the filter itself generates large drawers. In Exercise 4, 1,000 studies of a null effect leave 22 significant ones; their fail-safe N is 945, which sounds implausibly large, yet the drawer holds 978 studies. The assumption that filed studies average $Z = 0$ is also wrong: a filter that keeps the high $Z$ leaves a drawer with a mean below zero ($-0.105$ here), so fewer filed studies suffice to cancel the published ones. This is why modern meta-analysis relies on funnel-plot methods and, better, on finding the unpublished studies (registries, [[Preregistration]]).
 
 ### File drawer versus p-hacking
@@ -127,6 +130,9 @@ Let study $i$ estimate the true effect $\theta$ with $\hat\theta_i \sim \mathcal
 $$E[\hat\theta_i \mid \text{published}] = \theta + s_i\,\frac{\phi(c)}{1 - \Phi(c)}, \qquad c = c_\alpha - \frac{\theta}{s_i},$$
 
 where $\phi$ and $\Phi$ are the standard normal density and distribution function, and $1 - \Phi(c)$ is the power. The bias term grows with $s_i$: small studies are the most inflated. The fixed-effect pooled estimate $\hat\theta = \sum w_i \hat\theta_i / \sum w_i$ with $w_i = 1/s_i^2$ averages these inflated values.
+
+> [!tip] In plain words
+> If only significant results are published, the visible ones are the lucky high draws, so their average is above the truth. When there is no effect at all ($\theta = 0$), the published average is still about 2.3 standard errors.
 
 **Egger's regression**:[^egger] $z_i = \beta_0 + \beta_1 (1/s_i) + \varepsilon_i$. Without selection $E[z_i] = \theta/s_i$, so $\beta_0 = 0$ and $\beta_1 = \theta$; $\beta_0 > 0$ means that $z$ is too large for imprecise studies.
 

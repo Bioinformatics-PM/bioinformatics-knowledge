@@ -112,6 +112,9 @@ where $K_{gj}$ is the read count. Suppose the treated samples have $m_{gj} = c\,
 - endogenous counts are unchanged, $E[K_{gj}] \approx D\, m_{g0} / \sum_g m_{g0}$: any normalization based on endogenous genes estimates a fold change of 1;
 - spike-in counts fall by the factor $c$: their size factor $\hat s_j \propto 1/c$, and $K_{gj} / \hat s_j$ recovers the factor $c$ per cell.
 
+> [!tip] In plain words
+> Sequencing shares out a fixed number of reads: each gene receives its portion of all the molecules in the tube. With 1,000,000 reads, a gene that makes up 2 % of the molecules gets about 20,000 on average.
+
 The median-of-ratios size factor of sample $j$ is $\hat s_j = \operatorname{median}_g \dfrac{K_{gj}}{\left(\prod_{l=1}^{J} K_{gl}\right)^{1/J}}$, over the genes (or spike-ins) with no zero count, $J$ being the number of samples.[^anders]
 
 ## Computational representation

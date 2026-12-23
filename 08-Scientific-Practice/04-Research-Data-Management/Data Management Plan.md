@@ -84,8 +84,17 @@ $$b = (h + 1) + (L + 1) + 2 + (L + 1) = h + 2L + 5 \text{ bytes per read},$$
 the 2 being the line `+\n`. With $n$ samples, $m$ files per sample ($m = 2$ for paired-end) and a compression ratio $r$ (uncompressed size / compressed size, measured),
 $$V_{\text{raw}} = \frac{n\, m\, N\, (h + 2L + 5)}{r}.$$
 
+> [!tip] In plain words
+> A read has a header, its bases, a plus sign, and one quality character per base, which is why $L$ counts twice. Each of the four lines ends with one invisible character. With 150 bases and a 60-byte header: 365 bytes.
+>
+> Multiply samples, files per sample, reads per file and bytes per read, then divide by the compression ratio. With 10 samples, 2 files each, 20 million reads of 365 bytes and fourfold compression: 36.5 GB.
+
 **Cost.** For data categories $k$ (raw, intermediate, results) of volume $V_k$ in TB, kept in $c_k$ copies for $t_k$ months at a price $p$ per TB per month,
 $$C = p \sum_k V_k\, c_k\, t_k.$$
+
+> [!tip] In plain words
+> For each category, multiply terabytes by copies by months; add up the categories (Σ), and multiply by the price. For instance, 2 TB in 3 copies for 12 months make 72 units; at a price of 5, the cost is 360.
+
 Irreplaceable categories get $c_k \ge 2$; regenerable ones may get $c_k = 1$ or $t_k$ shorter than the project.
 
 ## Computational representation

@@ -113,15 +113,26 @@ all independent, with $\mu$ the overall mean, $\tau_j$ the condition effects, $u
 
 $$\rho = \frac{\sigma_u^2}{\sigma_u^2 + \sigma_\varepsilon^2}.$$
 
+> [!tip] In plain words
+> Each unit is measured under both conditions, and its own level $u_i$ is in both results. Subtracting one from the other removes $u_i$, and with it all the differences between units.
+>
+> Of all the variation, this is the share that comes from differences between units. With a variance of 9 between units and 1 within, $\rho$ is 0.9: a unit that is high in one condition tends to be high in the other.
+
 The within-pair difference $d_i = y_{i2} - y_{i1} = (\tau_2 - \tau_1) + \varepsilon_{i2} - \varepsilon_{i1}$ has variance $2\sigma_\varepsilon^2 = 2\sigma^2(1 - \rho)$. Hence
 
 $$\operatorname{Var}(\bar d) = \frac{2\sigma^2(1 - \rho)}{n} \quad\text{(paired, } n \text{ units)}, \qquad \operatorname{Var}(\bar y_2 - \bar y_1) = \frac{2\sigma^2}{m} \quad\text{(unpaired, } m \text{ units per group)}.$$
+
+> [!tip] In plain words
+> Pairing removes the differences between units, so it helps most when the two measurements of a unit resemble each other. With $\rho = 0.9$, 10 pairs are as precise as 100 units per group without pairing.
 
 The two are equal when $m = n/(1 - \rho)$: one pair is worth $1/(1 - \rho)$ units per group. Plugging $\sigma_d^2 = 2\sigma^2(1-\rho)$ into the normal-approximation sample size of [[Statistical Power]] gives the number of pairs
 
 $$n \approx \frac{(z_{1-\alpha/2} + z_{1-\beta})^2 \, 2\sigma^2(1 - \rho)}{\delta^2},$$
 
 that is $(1 - \rho)$ times the size of each group of the unpaired design, with $\delta$ the true difference, $\alpha$ the significance level and $1 - \beta$ the power.
+
+> [!tip] In plain words
+> More noise calls for more pairs, and a strong resemblance within pairs calls for fewer. The $z$ terms set the price of certainty: lower risks of error cost more pairs. Looking for a difference half as large takes four times as many pairs.
 
 ## Computational representation
 

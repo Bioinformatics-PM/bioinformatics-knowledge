@@ -118,6 +118,9 @@ $$\mathrm{FRE} = 206.835 - 1.015\,\frac{W}{S} - 84.6\,\frac{Y}{W},$$
 
 where $W$ is the number of words, $S$ the number of sentences and $Y$ the number of syllables. Higher is easier, on a scale designed for 0 to 100.[^flesch] Each extra word per sentence costs 1.015 points; each extra 0.1 syllable per word costs 8.46 points. Nothing bounds the formula: a sentence of 74 words gets a negative score. It measures length, not clarity: it cannot see whether old information comes first or whether the verb carries the action.
 
+> [!tip] In plain words
+> Start from about 207 and lose points for long sentences, then for long words. With 15 words per sentence and 1.5 syllables per word, the score is about 65.
+
 ## Computational representation
 
 A readability report with crude heuristics: syllables counted as vowel groups, passives as a form of *be* followed by a word ending in *-ed* or *-en*, nominalizations by suffix. All three are approximations, good enough to compare two versions of the same text, not to grade a text.

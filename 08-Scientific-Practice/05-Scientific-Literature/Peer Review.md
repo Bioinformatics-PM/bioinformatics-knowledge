@@ -118,6 +118,9 @@ $$p_e = \sum_k p_k^A\, p_k^B,$$
 
 and the chance-corrected agreement $\kappa = \dfrac{p_o - p_e}{1 - p_e}$ is $1$ for perfect agreement and $0$ for agreement no better than chance.
 
+> [!tip] In plain words
+> For each category, multiply how often one reviewer uses it by how often the other does, then add up. If both accept half of the papers at random, they agree half of the time by luck: 0.25 on accepting plus 0.25 on rejecting.
+
 A toy model of scores explains why noise matters: if reviewer $j$ scores paper $i$ as $s_{ij} = q_i + \varepsilon_{ij}$, with true quality $q_i \sim \mathcal{N}(0, 1)$ and independent errors $\varepsilon_{ij} \sim \mathcal{N}(0, \sigma^2)$, the correlation between two reviewers' scores is $1/(1 + \sigma^2)$: with $\sigma = 1$, half of the score variance is noise.
 
 ## Computational representation

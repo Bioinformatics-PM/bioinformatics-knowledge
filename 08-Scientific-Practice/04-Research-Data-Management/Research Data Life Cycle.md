@@ -89,6 +89,9 @@ the forward edges, the closing edge reuse → plan, and the loop analyze → pro
 For each stage, $D(s)$ is the set of decisions it requires and $R(s) \subseteq D(s)$ those a project has recorded; the **open decisions** are $O(s) = D(s) \setminus R(s)$. Forward propagation becomes a rule: entering stage $s_k$ is safe only when
 $$\bigcup_{i < k} O(s_i) = \varnothing.$$
 
+> [!tip] In plain words
+> Before entering a stage, look back at all the earlier ones: none may have a decision still open. $\bigcup$ gathers the open decisions of those stages, and $\varnothing$ means that there are none.
+
 ## Computational representation
 
 The model fits in a dictionary of decision sets; an audit lists the open decisions of an invented project three months in:

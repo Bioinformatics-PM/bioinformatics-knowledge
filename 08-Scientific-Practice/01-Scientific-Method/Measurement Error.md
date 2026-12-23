@@ -73,12 +73,20 @@ Two rules follow. **Replicates never reveal systematic error**: a biased instrum
 
 **The error floor.** The mean of $n$ independent replicates has expectation $\mu + b$ and variance $\sigma^2/n$ ([[Sampling Distribution]]), so its root mean squared error is
 $$\mathrm{RMSE}(\bar{x}) = \sqrt{b^2 + \sigma^2/n} \;\xrightarrow[n \to \infty]{}\; |b|.$$
+
+> [!tip] In plain words
+> Two errors combine: a constant offset $b$ and a random scatter. Repeating the measurement shrinks the scatter but leaves the offset. On a scale that reads 2 g too high, the average of a thousand weighings is still about 2 g off.
+
 Once $\sigma/\sqrt{n} \ll |b|$, more replicates buy nothing. This is the bias-variance split of an [[Estimator]], applied to an instrument.
 
 **Constant or proportional bias.** An unsubtracted blank adds the same offset to every reading; a miscalibrated pipette multiplies every reading by the same factor. Two reference standards at different levels tell them apart (Worked example). A proportional bias cancels in a ratio of two readings made the same way, one reason relative measures such as fold changes are robust (Exercise 2).
 
 **Propagation.** For $y = f(x_1, \dots, x_k)$ with independent random errors $\sigma_j$, linearizing $f$ and adding the variances of independent terms ([[Linear Approximation]], [[Variance]]) gives
 $$\sigma_y^2 \approx \sum_{j=1}^{k} \left(\frac{\partial f}{\partial x_j}\right)^2 \sigma_j^2 .$$
+
+> [!tip] In plain words
+> For each input, multiply its error by how strongly the result reacts to that input, then square and add up. Two contributions of 3 and 4 give a total error of 5, not 7, because 9 plus 16 is 25.
+
 For a product or a ratio, relative errors add in quadrature. Systematic errors do not average: they propagate with their sign and may add up or cancel.
 
 ## Advanced (L3)
