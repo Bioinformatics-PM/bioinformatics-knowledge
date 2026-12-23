@@ -113,6 +113,10 @@ Consider the conjecture "$n^2 + n + 41$ is prime for every natural number $n$". 
 $$\frac{P \qquad P \to Q}{Q}\ (\text{modus ponens}) \qquad \frac{P \to Q \qquad Q \to R}{P \to R} \qquad \frac{\neg Q \to \neg P}{P \to Q}$$
 
   (premises above the line, conclusion below).
+
+> [!tip] In plain words
+> Rule 1: rain wets the ground, and it rains, so the ground is wet. Rule 2: two "if, then" links in a row make one longer link. Rule 3: to prove that $P$ gives $Q$, prove that without $Q$ there is no $P$.
+
 - **Quantifiers** ([[Predicate Logic]]): to prove $\forall x \in S,\ P(x)$, prove $P(x)$ for an arbitrary $x \in S$; to prove $\exists x \in S,\ P(x)$, exhibit a witness; to refute $\forall x,\ P(x)$, exhibit one $x$ with $\neg P(x)$.
 - **Finite domains.** If $S$ is finite, checking $P(x)$ for every $x \in S$ is a valid proof of $\forall x \in S,\ P(x)$ (proof by exhaustion), but says nothing about a larger domain.
 

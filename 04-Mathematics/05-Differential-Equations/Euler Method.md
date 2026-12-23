@@ -56,11 +56,17 @@ At the current point $(t_n, y_n)$, the equation gives the slope of the solution 
 
 $$y_{n+1} = y_n + h\,f(t_n, y_n), \qquad t_{n+1} = t_n + h.$$
 
+> [!tip] In plain words
+> From the current value, read the slope and walk straight along it for a short time $h$, then start again from the new point. With value 10, slope 3 and a step of 0.1, the next value is 10.3.
+
 **Where it comes from.** For a smooth solution, Taylor's theorem ([[Taylor Series]]) gives
 
 $$y(t_n + h) = y(t_n) + h\,y'(t_n) + \frac{h^2}{2}\,y''(\xi_n) = y(t_n) + h\,f(t_n, y(t_n)) + \frac{h^2}{2}\,y''(\xi_n)$$
 
 for some $\xi_n \in (t_n, t_{n+1})$. Euler keeps the first two terms.
+
+> [!tip] In plain words
+> The value one step ahead is the present value, plus slope × step, plus a small correction for the bend of the curve. Euler's method drops that correction. If a small step is halved, the dropped part becomes about four times smaller.
 
 **Two errors.** The **local truncation error**, made in one step starting from the exact value, is $\tau_{n+1} = \frac{h^2}{2}y''(\xi_n) = O(h^2)$. Over a fixed interval $T$ there are $T/h$ steps, so the **global error** $e_n = y_n - y(t_n)$ is $O(h)$: Euler is a **first-order** method.[^strogatz] Two consequences:
 
@@ -208,9 +214,15 @@ Reading the output:
 
 $$e_{n+1} = e_n + h\big[f(t_n, y_n) - f(t_n, y(t_n))\big] - \tau_{n+1} \;\Rightarrow\; |e_{n+1}| \leq (1 + hL)|e_n| + \frac{Mh^2}{2}.$$
 
+> [!tip] In plain words
+> The new error has two sources. The old error is slightly amplified, because the slope was read at a slightly wrong point. A fresh error is added, because the curve bends while the step is straight. The bars mean "size without the sign".
+
 Iterating from $e_0 = 0$ and using $(1 + hL)^n \leq e^{nhL}$:
 
 $$|e_n| \leq \frac{Mh}{2L}\left(e^{L(t_n - t_0)} - 1\right).$$
+
+> [!tip] In plain words
+> This is a ceiling: the error may be far smaller, but not larger. Halving the step halves the ceiling. A longer time makes it grow exponentially, because each step can amplify the errors made before.
 
 The bound is proportional to $h$ (first order) and grows exponentially with the time horizon: long simulations of models with strong sensitivity ($L$ large) need much smaller steps than short ones.
 

@@ -68,6 +68,9 @@ Let $A$ be an $n \times n$ matrix. A nonzero vector $v$ is an **eigenvector** of
 
 $$Av = \lambda v .$$
 
+> [!tip] In plain words
+> Applying $A$ usually turns an arrow. An eigenvector is an arrow that $A$ only multiplies by a number: with $\lambda = 3$ it becomes three times longer, with $\lambda = -1$ it flips to the opposite side.
+
 Equivalently, $(A - \lambda I)v = 0$ has a nonzero solution, which happens exactly when $A - \lambda I$ is singular, that is when $\det(A - \lambda I) = 0$. This **characteristic equation** is a polynomial equation of degree $n$ in $\lambda$, so $A$ has $n$ eigenvalues counted with multiplicity, possibly complex. The eigenvectors for one $\lambda$, together with 0, form the **eigenspace** $N(A - \lambda I)$.[^strang][^1806][^axler]
 
 ## Why it matters

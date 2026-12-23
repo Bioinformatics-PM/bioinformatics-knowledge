@@ -70,6 +70,9 @@ Reduce $A$ to echelon form ([[Gaussian Elimination]]) and count the pivots. Row 
 
 $$A = \begin{pmatrix} 1 & 1 & 1 \\ 1 & 2 & 3 \\ 1 & 3 & t \end{pmatrix} \to \begin{pmatrix} 1 & 1 & 1 \\ 0 & 1 & 2 \\ 0 & 2 & t - 1 \end{pmatrix} \to \begin{pmatrix} 1 & 1 & 1 \\ 0 & 1 & 2 \\ 0 & 0 & t - 5 \end{pmatrix}$$
 
+> [!tip] In plain words
+> Subtract row 1 from rows 2 and 3, which leaves zeros under the first 1. Then subtract twice row 2 from row 3, which leaves a zero in the second column. If the corner $t - 5$ is not zero, it is the third pivot.
+
 Three pivots unless $t = 5$, where the rank drops to 2: the third row is then $2 \times$ row 2 $-$ row 1.
 
 **Rank 1 means one pattern.** A nonzero matrix has rank 1 exactly when it is an outer product $uv^\top$: every column is a multiple of $u$, every row a multiple of $v^\top$. An expression matrix in which samples differ only by sequencing depth, $Y_{ij} = g_i s_j$ (gene level $g_i$ times depth $s_j$), is $gs^\top$, of rank 1. More generally, a rank-$r$ matrix is a sum of $r$ rank-1 matrices: each column of $A$ is a combination of its $r$ pivot columns, so $A = CR$ with $C$ the pivot columns ($m \times r$) and $R$ the nonzero rows of the reduced echelon form ($r \times n$).
@@ -153,6 +156,13 @@ $$\operatorname{rank} A = \#\text{pivots} = \dim C(A) = \dim C(A^\top) = \#\{i :
 $$\operatorname{rank} A + \dim N(A) = n \quad \text{(rank-nullity)},$$
 
 $$Ax = b \text{ solvable} \iff \operatorname{rank}[A \; b] = \operatorname{rank} A; \quad \text{unique} \iff \operatorname{rank} A = n.$$
+
+> [!tip] In plain words
+> Several counts that always agree: the pivots after elimination, the independent columns, the independent rows, and the stretching factors $\sigma_i$ that are not zero. None can exceed the number of rows or of columns: a 3 × 5 matrix has rank 3 at most.
+>
+> Each column either brings a new direction, which counts in the rank, or is a mix of the columns before it, which adds one independent way to reach zero. The two counts add up to $n$: 5 columns with rank 3 lose two dimensions.
+>
+> Glue $b$ to the matrix as one more column. If the rank does not grow, $b$ is already a mix of the columns, so a solution exists. When it exists, it is the only one if no column is a mix of the others.
 
 Products: $\operatorname{rank}(AB) \le \min(\operatorname{rank} A, \operatorname{rank} B)$; $\operatorname{rank}(A^\top A) = \operatorname{rank}(A)$; $\operatorname{rank}(uv^\top) = 1$ for nonzero $u, v$; $\operatorname{rank}(A + B) \le \operatorname{rank} A + \operatorname{rank} B$. A rank-$r$ matrix factors as $A = CR$ with $C \in \mathbb{R}^{m \times r}$, $R \in \mathbb{R}^{r \times n}$.[^strang]
 

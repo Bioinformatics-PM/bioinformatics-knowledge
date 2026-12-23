@@ -55,6 +55,9 @@ For $f(x_1, \dots, x_n)$ with continuous second partial derivatives, the **Hessi
 
 $$H_f(\mathbf{x}) = \begin{pmatrix} \dfrac{\partial^2 f}{\partial x_1^2} & \cdots & \dfrac{\partial^2 f}{\partial x_1\,\partial x_n} \\ \vdots & & \vdots \\ \dfrac{\partial^2 f}{\partial x_n\,\partial x_1} & \cdots & \dfrac{\partial^2 f}{\partial x_n^2} \end{pmatrix}, \qquad H_{ij} = \frac{\partial^2 f}{\partial x_i\,\partial x_j}.$$
 
+> [!tip] In plain words
+> A table of slopes of slopes. On the diagonal: how the slope along one input changes as that same input moves, which is the bend in that direction. Elsewhere: how the slope along one input changes when another input moves.
+
 Because the mixed partial derivatives are equal, $H$ is a [[Symmetric Matrix]].[^os4] It is the [[Jacobian Matrix]] of the [[Gradient]]: row $i$ says how $\partial f/\partial x_i$ changes with each variable. At a critical point ($\nabla f = \mathbf{0}$), the **second derivative test** reads the type of the point from $H$: in two variables, with $D = f_{xx}f_{yy} - f_{xy}^2 = \det H$, the point is a local minimum if $D > 0$ and $f_{xx} > 0$, a local maximum if $D > 0$ and $f_{xx} < 0$, a saddle if $D < 0$, and the test is inconclusive if $D = 0$.[^os4][^1802]
 
 ## Why it matters
@@ -71,6 +74,9 @@ Because the mixed partial derivatives are equal, $H$ is a [[Symmetric Matrix]].[
 The second-order [[Taylor Series|Taylor expansion]] in several variables is
 
 $$f(\mathbf{x} + \mathbf{h}) \approx f(\mathbf{x}) + \nabla f(\mathbf{x})\cdot\mathbf{h} + \tfrac12\,\mathbf{h}^\top H_f(\mathbf{x})\,\mathbf{h}.$$
+
+> [!tip] In plain words
+> Three layers: the height at the starting point, plus the tilt of the ground times the step $\mathbf{h}$, plus a correction for how the ground bends. Close to the starting point, the estimate is very good; far away, it can be badly off.
 
 Along a unit direction $\mathbf{u}$, the slice $g(t) = f(\mathbf{x} + t\mathbf{u})$ has $g''(0) = \mathbf{u}^\top H\mathbf{u}$ (apply the [[Multivariable Chain Rule]] twice): the quadratic form gives the curvature in that direction. Because $H$ is symmetric, it has real [[Eigenvalues and Eigenvectors|eigenvalues]] and perpendicular eigenvectors; the largest and smallest eigenvalues are the largest and smallest directional curvatures, reached along their eigenvectors, the **principal axes** of the contours.[^strang]
 
@@ -97,6 +103,9 @@ With one parameter, the standard error of a maximum likelihood estimate is $1/\s
 
 $$\widehat{\operatorname{Cov}}(\hat{\boldsymbol\theta}) \approx J(\hat{\boldsymbol\theta})^{-1}, \qquad \operatorname{SE}(\hat\theta_j) \approx \sqrt{\left[J(\hat{\boldsymbol\theta})^{-1}\right]_{jj}}.$$
 
+> [!tip] In plain words
+> The more sharply the log-likelihood bends at its peak, the smaller the uncertainty. With one parameter, a bend of 25 gives a variance of 1/25 = 0.04 and a standard error of 0.2. With several, inverting the whole table does the same job.
+
 Its expectation, $I(\boldsymbol\theta) = -E[H_\ell(\boldsymbol\theta)]$, is the Fisher information matrix ([[Fisher Information]]).[^18650][^yang] A sharply curved log-likelihood means a well-determined parameter; a flat one, a poorly determined parameter. Off-diagonal entries of $J^{-1}$ are covariances: correlated estimates (the worked example and Exercise 4).
 
 ### Bio: Newton's method
@@ -104,6 +113,9 @@ Its expectation, $I(\boldsymbol\theta) = -E[H_\ell(\boldsymbol\theta)]$, is the 
 Maximizing the quadratic approximation instead of the function gives the **Newton step**: setting the gradient of $\ell(\boldsymbol\theta) + \nabla\ell\cdot\mathbf{h} + \frac12\mathbf{h}^\top H\mathbf{h}$ to zero gives $H\mathbf{h} = -\nabla\ell$, so
 
 $$\boldsymbol\theta_{k+1} = \boldsymbol\theta_k - H_\ell(\boldsymbol\theta_k)^{-1}\,\nabla\ell(\boldsymbol\theta_k).$$
+
+> [!tip] In plain words
+> Around the current point, replace the log-likelihood by a dome with the same slope and the same bend, then jump to the top of that dome. A steep slope makes the jump long, a strong bend makes it short. Repeat from there.
 
 Near the optimum, the number of correct digits roughly doubles at each step (quadratic convergence).[^boyd] In practice the linear system $H\mathbf{h} = -\nabla\ell$ is solved by a factorization ([[LU Decomposition]], or Cholesky for a definite $H$) rather than by inverting $H$. In the code below, a logistic dose-response curve (invented counts of responding cells at five doses) is fitted in 5 Newton iterations, against 49 for gradient ascent with a fixed step, and the Hessian at the end gives the standard errors for free ([[Logistic Regression]], [[Newton's Method]]).
 

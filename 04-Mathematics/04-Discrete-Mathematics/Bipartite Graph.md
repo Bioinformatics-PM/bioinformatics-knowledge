@@ -73,6 +73,9 @@ Each edge has one end in $L$ and one in $R$, so $\sum_{u \in L} \deg u = \sum_{v
 
 $$A = \begin{pmatrix} 0 & B \\ B^{\mathsf T} & 0 \end{pmatrix}.$$
 
+> [!tip] In plain words
+> Number the vertices of $L$ first, then those of $R$. The two zero blocks say that no edge stays inside one side. Each edge appears twice, once in $B$ and once in its flipped copy, because it can be read from either end.
+
 A count matrix of genes by samples, or the stoichiometric matrix, is a weighted $B$.
 
 ### Projections

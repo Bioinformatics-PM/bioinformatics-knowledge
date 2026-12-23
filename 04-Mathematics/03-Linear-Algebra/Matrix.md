@@ -114,6 +114,9 @@ $(A^\top)_{ij} = a_{ji}$: an $m \times n$ matrix becomes $n \times m$, the first
 
 $$A = \begin{pmatrix} a_{11} & \cdots & a_{1n} \\ \vdots & \ddots & \vdots \\ a_{m1} & \cdots & a_{mn} \end{pmatrix} \in \mathbb{R}^{m \times n}, \qquad (A^\top)_{ij} = a_{ji}, \qquad (Ax)_i = \sum_{j=1}^{n} a_{ij} x_j.$$
 
+> [!tip] In plain words
+> In $a_{ij}$, the first index is the row and the second the column; flipping the matrix swaps them. To multiply by a list $x$, take each row, multiply its numbers by those of $x$ and add up: (2, 5) with (10, 1) gives 25.
+
 - Columns: $a_j = (a_{1j}, \dots, a_{mj})^\top$, so $Ax = \sum_j x_j a_j$. Rows: $r_i^\top = (a_{i1}, \dots, a_{in})$, so $(Ax)_i = r_i \cdot x$.
 - Symmetric: $A = A^\top$. Row-stochastic: $a_{ij} \ge 0$ and $\sum_j a_{ij} = 1$ for every $i$.
 - Count matrix $X = (x_{gj})$, $g = 1, \dots, G$ genes, $j = 1, \dots, n$ samples; library sizes $N = X^\top \mathbf{1}_G$.

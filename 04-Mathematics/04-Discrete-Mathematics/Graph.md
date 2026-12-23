@@ -85,6 +85,9 @@ A **(simple, undirected) graph** $G = (V, E)$ consists of a finite non-empty set
 
 $$\sum_{v \in V} \deg(v) = 2\,|E|.$$
 
+> [!tip] In plain words
+> Add up the number of edges at every vertex. Each edge has two ends, so it is counted twice. A triangle has 3 vertices with 2 edges each: the total is 6, twice its 3 edges.
+
 **Proof (double counting).** Count the pairs $(v, e)$ with $v$ an endpoint of edge $e$. Grouping by vertex gives $\sum_v \deg(v)$; grouping by edge gives $2|E|$, since every edge has exactly two endpoints. Both count the same set. $\square$[^lehman]
 
 Consequences:

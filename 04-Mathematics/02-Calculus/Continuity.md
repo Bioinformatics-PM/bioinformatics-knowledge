@@ -72,6 +72,9 @@ A removable discontinuity is repaired by (re)defining $f(a)$ as the limit.
 
 $$\frac{dx}{dt} = g(x) = \frac{2}{1 + x^2} - x .$$
 
+> [!tip] In plain words
+> $dx/dt$ is how fast the concentration changes: what is made minus what is removed, like a bathtub with a tap and a drain. When it is positive the level rises, when it is negative the level falls, and at exactly zero it stays put.
+
 $g$ is continuous on $[0, 3]$, $g(0) = 2 > 0$ (net production at low concentration) and $g(3) = 0.2 - 3 = -2.8 < 0$ (net degradation at high concentration). By the IVT there is a steady state $x^* \in (0, 3)$. Here one can check $x^* = 1$ exactly ($g(1) = 1 - 1 = 0$), but the argument works for any continuous production and degradation curves with these signs, including measured ones.
 
 ## Deeper (L2)
@@ -85,6 +88,9 @@ $g$ is continuous on $[0, 3]$, $g(0) = 2 > 0$ (net production at low concentrati
 $$k = \left\lceil \log_2 \frac{b - a}{\tau} \right\rceil \text{ steps,}$$
 
 whatever $f$ looks like. Bisection never fails on a valid bracket, but gains only one binary digit per step; Newton's method ([[Newton's Method]], [[Linear Approximation]]) is much faster near a root and can diverge far from it.
+
+> [!tip] In plain words
+> Count how many times the interval must be cut in half to become as small as wanted. $\log_2$ counts halvings, and the brackets round up to a whole number. Going from a width of 1 to 0.001 takes 10 halvings, since $2^{10}$ is 1024.
 
 **Existence, not uniqueness.** The IVT says *at least one* root. In the toy model, uniqueness comes from monotonicity: production $\frac{2}{1 + x^2}$ decreases and $-x$ decreases for $x > 0$, so $g$ is strictly decreasing and crosses zero once (a statement the sign of the [[Derivative]] makes routine).
 

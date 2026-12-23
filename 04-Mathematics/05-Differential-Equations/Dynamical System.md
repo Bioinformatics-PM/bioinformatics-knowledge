@@ -63,6 +63,9 @@ $$\dot m = k_m - \gamma_m m, \qquad \dot p = k_p m - \gamma_p p,$$
 
 with synthesis rates $k_m$ (mRNA per hour) and $k_p$ (proteins per mRNA per hour) and first-order removal rates $\gamma_m$, $\gamma_p$ (h⁻¹).[^gore] The number of state variables is the **dimension**. For an epidemic counted as susceptible, infected and recovered, the state is $(S, I, R)$; because $S + I + R = N$ stays constant, trajectories stay on a plane and the system is effectively two-dimensional.[^murray]
 
+> [!tip] In plain words
+> The dot means "how fast it changes". Both lines read: what comes in minus what goes out. mRNA is made at a steady rate, protein in proportion to the mRNA present, and each is lost in proportion to its own amount.
+
 ### Vector field, trajectory, flow
 
 At every state, $\mathbf f(\mathbf x)$ is a velocity: an arrow giving the direction and speed of motion. A trajectory is a curve tangent to these arrows everywhere. A time series and a trajectory are two views of one solution: the first plots each component against $t$, the second drops time and plots the components against each other.
@@ -128,6 +131,9 @@ $$\dot u = \alpha - \beta u, \qquad \dot s = \beta u - \gamma s,$$
 
 with transcription rate $\alpha$, splicing rate $\beta$ and degradation rate $\gamma$; the RNA velocity is $\dot s$.[^lamanno] At steady state $\dot s = 0$, so $u = (\gamma/\beta)\,s$, a straight line in the $(s, u)$ plane. A cell above the line holds more unspliced mRNA than the steady state requires, so $\dot s > 0$ and the gene is being induced; below the line it is being repressed. Standard protocols already capture unspliced molecules: in the datasets the authors examined, 15 to 25 % of reads contained intronic sequence.[^lamanno] Stacking the gene-wise derivatives gives each cell an arrow in expression space predicting its state on a time scale of hours; on the differentiation of mouse chromaffin cells, these predictions recapitulated the known transcriptional dynamics.[^lamanno] Exercise 5 computes a toy version.
 
+> [!tip] In plain words
+> Picture two tanks in a row. The first fills at the rate $\alpha$ and empties into the second, which has its own drain. The term $\beta u$ appears twice because what leaves the first tank enters the second. The dot means "how fast it changes".
+
 The dynamical-systems view gives two caveats. The arrows estimate $\mathbf f$ only at the observed states, under rates assumed constant per gene. And when they are drawn on a two-dimensional embedding, the picture is a projection, in which trajectories may appear to cross (Common misconceptions).
 
 ## Mathematical representation
@@ -143,6 +149,9 @@ The dynamical-systems view gives two caveats. The arrows estimate $\mathbf f$ on
 $$p(t) = p^* + \frac{k_p\,(m_0 - m^*)}{\gamma_p - \gamma_m}\,e^{-\gamma_m t} + C\,e^{-\gamma_p t}, \qquad p^* = \frac{k_p\, m^*}{\gamma_p},$$
 
 with $C$ set by $p(0) = p_0$. For the figure's rates, $m^* = 2$, $p^* = 4$ and $p(t) = 4 - 2(m_0 - 2)e^{-t} + \big(p_0 - 4 + 2(m_0 - 2)\big)e^{-t/2}$.
+
+> [!tip] In plain words
+> The protein level is its final value $p^*$ plus two leftovers from the start that melt away, one at the pace of the mRNA, the other at the pace of the protein. The slower one to fade sets the end of the approach.
 
 ## Computational representation
 

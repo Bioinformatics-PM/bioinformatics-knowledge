@@ -69,6 +69,9 @@ $$\log y = \log a + b \log x,$$
 
 a straight line on **log-log** axes with slope $b$ and intercept $\log a$ (figure, right). On linear axes the same curve is concave for $0 < b < 1$, straight for $b = 1$ and convex for $b > 1$ (figure, left).
 
+> [!tip] In plain words
+> Each time $x$ is multiplied by 10, its log (in base 10) climbs by 1, and the log of $y$ climbs by $b$. With $b = 2$, an $x$ 10 times larger always gives a $y$ 100 times larger, wherever the starting point.
+
 | Plot that gives a straight line | Model | Slope |
 |---|---|---|
 | $y$ against $x$ | $y = a + bx$ | $b$ |

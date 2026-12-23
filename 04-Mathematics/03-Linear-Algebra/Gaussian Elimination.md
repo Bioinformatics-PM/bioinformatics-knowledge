@@ -61,6 +61,9 @@ Use the first equation to remove $x_1$ from all the others, the new second equat
 $$\ell_{ik} = \frac{a_{ik}}{a_{kk}}, \qquad \text{row}_i \leftarrow \text{row}_i - \ell_{ik}\,\text{row}_k,$$
 which puts a zero at $(i, k)$. A zero pivot calls for a row exchange with a lower row that has a nonzero entry in that column; if there is none, the column has no pivot.[^strang]
 
+> [!tip] In plain words
+> Ask how many times the pivot goes into the number below it, then subtract that many copies of the pivot row. With pivot 2 and a 6 below it, subtract 3 times the pivot row: 6 − 3 × 2 = 0.
+
 **Echelon form.** The result $U$ has a staircase shape: each row's first nonzero entry (its **pivot**) lies to the right of the pivot above it, and zero rows are at the bottom. In **reduced** row echelon form (RREF) every pivot is 1 and is the only nonzero entry of its column.[^strang]
 
 **Reading the verdict.** Let $r$ be the number of pivots in the $A$ part ([[Matrix Rank]]). A row $[\,0 \;\cdots\; 0 \mid c\,]$ with $c \ne 0$ means $0 = c$: **no solution**. Otherwise, $r = n$ (a pivot in every column) gives a **unique solution** by back substitution, and $r < n$ gives **infinitely many**: the $n - r$ non-pivot columns are free variables, and each choice of their values gives one solution.

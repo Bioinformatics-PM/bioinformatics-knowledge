@@ -125,6 +125,9 @@ $$L(v) = \max_{(u, v) \in E} \big(L(u) + w(u, v)\big), \qquad N(v) = \sum_{(u, v
 
 the longest-path weight from a source $s$ (with $L(s) = 0$) and the number of paths from $s$ ($N(s) = 1$), in $O(|V| + |E|)$ time. Replacing max by min gives shortest paths, even with negative weights.[^clrs] In a graph **with** cycles, longest simple paths are a different story: a path of length $n - 1$ is a [[Hamiltonian Path]], so a fast general longest-path algorithm would solve a problem for which no efficient algorithm is known. Acyclicity is what makes the alignment recurrence polynomial. Counting with $N$ gives the number of possible alignments: 63 for two sequences of length 3 and 8,989 for length 6 (Exercise 4), the count found by enumeration in [[Sequence Alignment#Worked example]].
 
+> [!tip] In plain words
+> Take the vertices in order, so that everything before $v$ is already known. For the longest path, add each incoming edge to the best score of its start and keep the largest total. For the count, add up the paths that arrive by each edge.
+
 ### Dynamic programming is computation on a DAG
 
 The pattern is general: subproblems are vertices, "is needed to compute" is an edge, the absence of cycles is the guarantee that the recursion terminates, and any topological order is a valid filling order ([[Dynamic Programming]]). Changing the order of evaluation (row by row, column by column, anti-diagonals for parallel hardware) changes nothing in the result, because each is a topological order of the same DAG.

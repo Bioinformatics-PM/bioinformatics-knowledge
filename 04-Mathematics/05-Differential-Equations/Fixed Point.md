@@ -103,6 +103,9 @@ Let $\theta$ be a parameter. Differentiating $f(x^*(\theta), \theta) = 0$ gives 
 
 $$\frac{dx^*}{d\theta} = -\frac{f_\theta}{f_x}\bigg|_{x^*}.$$
 
+> [!tip] In plain words
+> To find how far the steady state moves, divide the push from the parameter, $f_\theta$, by the reaction of the system to a change in $x$, $f_x$, and flip the sign. A push of 1 against a reaction of −0.5 gives 2.
+
 For basal expression $\alpha_0$ added to the autoactivating gene, $f_{\alpha_0} = 1$ and $dx^*/d\alpha_0 = -1/f'(x^*)$: $+2.5$, $-4.17$ and $+4.17$ at $0$, $0.5$ and $2$ (Exercise 4). A steady state where $f'(x^*)$ is close to zero is hypersensitive to parameters, and where $f'(x^*) = 0$ the formula fails: two fixed points collide there and vanish, a saddle-node [[Bifurcation]] (Stage 3). [[Sensitivity Analysis]] generalizes this to many parameters.
 
 ### Stability is a second question
@@ -130,6 +133,10 @@ The [[Quasi-Steady-State Approximation]] sets the rate of a fast variable to zer
 $$\gamma x^3 - (\alpha_0 + \alpha)\,x^2 + \gamma K^2 x - \alpha_0 K^2 = 0,$$
 
 a cubic: at most three fixed points. For $\alpha_0 > 0$, $f(0) = \alpha_0 > 0$ and $f(x) \to -\infty$, so $f$ changes sign an odd number of times on $x > 0$: one or three steady states.
+
+> [!tip] In plain words
+> At a steady state, production equals removal. Multiplying to clear the fraction leaves an equation with powers of $x$ up to 3. The curve of its left side turns at most twice, so it crosses zero at most three times.
+
 - **Sensitivity**: $dx^*/d\theta = -f_\theta / f_x$ at $x^*$, defined when $f_x(x^*) \neq 0$.
 
 ## Computational representation

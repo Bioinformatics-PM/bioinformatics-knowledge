@@ -81,6 +81,9 @@ For a pattern $P = p_1 \dots p_m$, the matching automaton has states $0, 1, \dot
 
 $$\delta(q, a) = \sigma(p_1 \dots p_q\, a), \qquad \sigma(w) = \max\{k : p_1 \dots p_k \text{ is a suffix of } w\}.$$
 
+> [!tip] In plain words
+> After each letter, ask: what is the longest beginning of the pattern that matches the end of what was read? Its length is the new state. After a mismatch, the search falls back only as far as needed, not always to zero.
+
 State $q$ means "the last $q$ letters read are the first $q$ letters of $P$, and no longer prefix fits".[^clrs32]
 
 ```mermaid
@@ -130,6 +133,9 @@ An HMM has states $k$ with **transition probabilities** $a_{kl}$ and **emission 
 $$P(x, \pi) = a_{0\,\pi_1} \prod_{i=1}^{L} e_{\pi_i}(x_i)\, a_{\pi_i \pi_{i+1}},$$
 
 with $a_{0k}$ the probability of starting in $k$ (the last transition omitted, or to an end state).[^durbin3] Durbin et al. build their CpG-island model this way, with eight states (A, C, G, T inside and outside islands).[^durbin3] The diagram is a state machine; the probabilities make it a [[Markov Chain]] on states, and the hidden path makes it a [[Hidden Markov Model]], decoded by the [[Viterbi Algorithm]].
+
+> [!tip] In plain words
+> Walk along the path and multiply (Π) every chance met on the way: the chance of starting in the first state, then, at each position, the chance of emitting the letter seen and the chance of moving to the next state.
 
 ## Advanced (L3)
 

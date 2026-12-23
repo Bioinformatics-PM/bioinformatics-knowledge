@@ -60,6 +60,9 @@ A **complex number** is $z = a + bi$, with $a, b$ real and $i$ the **imaginary u
 
 $$(a + bi) + (c + di) = (a + c) + (b + d)i, \qquad (a + bi)(c + di) = (ac - bd) + (ad + bc)i.$$
 
+> [!tip] In plain words
+> To add, add the plain parts together and the $i$ parts together. To multiply, multiply every piece by every piece, then use $i \times i = -1$: that is where the minus sign comes from.
+
 The **conjugate** $\bar z = a - bi$ satisfies $z\bar z = a^2 + b^2 = |z|^2$, a nonnegative real number. Division multiplies by the conjugate of the denominator: $\frac{z}{w} = \frac{z\bar w}{|w|^2}$, for instance $\frac{3 + 2i}{1 - i} = \frac{(3 + 2i)(1 + i)}{2} = \frac{1 + 5i}{2}$.
 
 Quadratics always have roots: $x^2 + 2x + 5 = 0$ gives $x = \frac{-2 \pm \sqrt{-16}}{2} = -1 \pm 2i$. For a polynomial $p$ with real coefficients, $\overline{p(z)} = p(\bar z)$, so non-real roots come in **conjugate pairs**.
@@ -78,11 +81,17 @@ Put $x = i\theta$ into the series $e^x = \sum_{k \ge 0} x^k/k!$ ([[Taylor Series
 
 $$e^{i\theta} = \Big(1 - \frac{\theta^2}{2!} + \frac{\theta^4}{4!} - \cdots\Big) + i\Big(\theta - \frac{\theta^3}{3!} + \frac{\theta^5}{5!} - \cdots\Big) = \cos\theta + i\sin\theta.$$
 
+> [!tip] In plain words
+> Sort the endless sum into two piles, the terms without $i$ and the terms with $i$. The first pile is exactly the cosine, the second the sine. So $e^{i\theta}$ is the point reached by turning through an angle $\theta$ on a circle of radius 1.
+
 Consequences: $|e^{i\theta}| = \sqrt{\cos^2\theta + \sin^2\theta} = 1$, so $e^{i\theta}$ runs around the unit circle; $e^{i\pi} = -1$; $\cos\theta = \frac{e^{i\theta} + e^{-i\theta}}{2}$ and $\sin\theta = \frac{e^{i\theta} - e^{-i\theta}}{2i}$. Most important for models:
 
 $$e^{(\alpha + i\omega)t} = e^{\alpha t}(\cos\omega t + i\sin\omega t):$$
 
 the real part $\alpha$ sets growth or decay, the imaginary part $\omega$ sets the rotation, with period $2\pi/\omega$.
+
+> [!tip] In plain words
+> Size and rotation separate. The factor $e^{\alpha t}$ stretches or shrinks, while the bracket turns around a circle at a steady speed. Together they draw a spiral, going outward if $\alpha$ is positive and inward if it is negative.
 
 ### Bio: complex eigenvalues signal oscillations
 
@@ -96,6 +105,9 @@ For a linear system $\mathbf{x}' = A\mathbf{x}$ with a real $2 \times 2$ matrix 
 For samples $x_0, \dots, x_{N-1}$ taken at equal time steps, the **discrete Fourier transform** (DFT) is
 
 $$X_k = \sum_{n=0}^{N-1} x_n\, e^{-2\pi i k n/N}, \qquad k = 0, \dots, N - 1.$$
+
+> [!tip] In plain words
+> Lay a wave that makes $k$ full turns over the data, multiply point by point, and add up. The total is large when the data really go up and down at that rhythm, and close to zero when they do not.
 
 $X_k$ compares the series with a cosine and a sine making $k$ full cycles over the $N$ samples. If $x_n = m + A\cos(2\pi kn/N - \varphi)$ with $0 < k < N/2$, then $X_k = \frac{NA}{2}e^{-i\varphi}$ (Advanced): the modulus gives the amplitude $A = 2|X_k|/N$ and the argument the phase, hence the peak time. In the yeast cell-cycle study, a periodicity score derived from a Fourier algorithm, together with a correlation criterion, identified 800 cell cycle-regulated genes.[^spellman] The code below applies the same idea to an invented time course: 12 samples 10 min apart cover two 60-min cycles, so the cell-cycle signal sits at $k = 2$.
 

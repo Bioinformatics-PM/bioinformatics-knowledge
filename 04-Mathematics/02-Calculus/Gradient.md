@@ -50,6 +50,9 @@ For a function $f(x_1, \dots, x_n)$ with partial derivatives, the **gradient** a
 
 $$\nabla f(\mathbf{x}) = \left(\frac{\partial f}{\partial x_1}(\mathbf{x}), \dots, \frac{\partial f}{\partial x_n}(\mathbf{x})\right).$$
 
+> [!tip] In plain words
+> One slope per input: ∂ means "how fast $f$ changes when only this input moves". Listed together, the slopes form an arrow. On the map of a hill, it points in the steepest uphill direction, and it is longer where the hill is steeper.
+
 For a unit vector $\mathbf{u}$, the **directional derivative** $D_{\mathbf{u}}f(\mathbf{x}) = \lim_{h \to 0}\frac{f(\mathbf{x} + h\mathbf{u}) - f(\mathbf{x})}{h}$ is the rate of change of $f$ in the direction $\mathbf{u}$. When $f$ is differentiable, $D_{\mathbf{u}}f = \nabla f \cdot \mathbf{u}$; hence $\nabla f$ points in the direction of greatest increase, its length $\lVert\nabla f\rVert$ is that greatest rate, and it is perpendicular to the level curve through the point.[^os3][^1802]
 
 ## Why it matters
@@ -70,6 +73,9 @@ With $\varphi$ the angle between $\mathbf{u}$ and $\nabla f$ ([[Dot Product]]),
 
 $$D_{\mathbf{u}}f = \lVert\nabla f\rVert\,\lVert\mathbf{u}\rVert\cos\varphi = \lVert\nabla f\rVert\cos\varphi.$$
 
+> [!tip] In plain words
+> The slope felt on a hill depends on the direction walked. The cosine gives the share of the steepest slope that is met: all of it straight uphill, half of it at 60 degrees, none when walking level across the hill.
+
 - $\varphi = 0$: the largest rate, $\lVert\nabla f\rVert$, in the direction of $\nabla f$ (**steepest ascent**).
 - $\varphi = \pi$: the most negative rate, along $-\nabla f$ (**steepest descent**).
 - $\varphi = \pi/2$: rate 0. Moving perpendicular to the gradient does not change $f$ to first order, so that direction is tangent to the level curve: **the gradient is perpendicular to the contours**.[^os3]
@@ -82,6 +88,9 @@ For the five invented replicate measurements of [[Multivariable Function]] (log2
 
 $$\ell(\mu, \sigma) = -n\ln\sigma - \frac{n}{2}\ln(2\pi) - \frac{1}{2\sigma^2}\sum_{i}(x_i - \mu)^2, \qquad \nabla\ell = \left(\frac{\sum_i (x_i - \mu)}{\sigma^2},\ -\frac{n}{\sigma} + \frac{\sum_i (x_i - \mu)^2}{\sigma^3}\right).$$
 
+> [!tip] In plain words
+> The first slope is positive when the data lie above $\mu$ on average: the center should move up. The second is positive when the average squared gap to $\mu$ is larger than $\sigma^2$: the bell should get wider. At the best fit, both are zero.
+
 Setting both components to zero: the first gives $\sum_i (x_i - \mu) = 0$, so $\hat\mu = \bar x$ whatever $\sigma$; substituting into the second gives $\hat\sigma^2 = \frac{1}{n}\sum_i (x_i - \bar x)^2$. Here $(\hat\mu, \hat\sigma) = (8.1, 0.3286)$ with $\ell = -1.531$: the peak that the grid search located only approximately. The estimate divides by $n$, not by $n - 1$ as the usual sample variance does. Whether a zero of the gradient is a maximum, a minimum or a saddle is decided by second derivatives ([[Hessian Matrix]]).
 
 ### Bio: the step of gradient descent
@@ -89,6 +98,9 @@ Setting both components to zero: the first gives $\sum_i (x_i - \mu) = 0$, so $\
 To minimize a loss $L(\boldsymbol\theta)$ (a sum of squares, or $-\ell$), gradient descent iterates
 
 $$\boldsymbol\theta_{k+1} = \boldsymbol\theta_k - \eta\,\nabla L(\boldsymbol\theta_k), \qquad \eta > 0 \text{ the step size (learning rate)}.$$
+
+> [!tip] In plain words
+> The gradient points uphill, so step the other way, then look at the ground again from the new place. It is like walking down a hill in fog by feeling the slope underfoot. A steeper slope gives a longer step, and $\eta$ sets the scale.
 
 Why it works: by the first-order approximation, $L(\boldsymbol\theta - \eta\nabla L) \approx L(\boldsymbol\theta) - \eta\lVert\nabla L\rVert^2 < L(\boldsymbol\theta)$, so a small enough step always decreases the loss.[^boyd] How small depends on curvature. In the figure, a straight line $y = a + bx$ is fitted to five invented points with centered $x$ ($\sum_i x_i = 0$, $\sum_i x_i^2 = 40$). Then $\nabla L = (10(a - \hat a),\ 80(b - \hat b))$, and each step multiplies the error in $a$ by $1 - 10\eta$ and the error in $b$ by $1 - 80\eta$. With $\eta = 0.02$ these factors are $0.8$ and $-0.6$: the slope overshoots back and forth (the zigzag) while the intercept creeps in. Above $\eta = 2/80 = 0.025$, the factor for $b$ exceeds 1 in size and the iteration diverges (Exercise 4).
 

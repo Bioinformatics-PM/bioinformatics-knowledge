@@ -42,6 +42,10 @@ sources:
 
 For integers $m \le n$ and numbers $a_m, \dots, a_n$,
 $$\sum_{i=m}^{n} a_i = a_m + a_{m+1} + \dots + a_n, \qquad \prod_{i=m}^{n} a_i = a_m \times a_{m+1} \times \dots \times a_n.$$
+
+> [!tip] In plain words
+> Σ says "add up" and Π says "multiply together", for every value of the counter $i$ from the bottom number to the top one. With the numbers 2, 3 and 4, the first gives 9 and the second 24.
+
 $i$ is the **index**, a bound variable (any letter works); $m$ and $n$ are the **limits**; $a_i$ is the general **term**. Over a finite set $S$ one writes $\sum_{x \in S} f(x)$. The **empty sum** (no terms, for instance $n < m$) is 0 and the **empty product** is 1, the neutral elements of $+$ and $\times$.[^lehman]
 
 ## Why it matters
@@ -57,6 +61,9 @@ $i$ is the **index**, a bound variable (any letter works); $m$ and $n$ are the *
 
 $\sum_{i=1}^{4} i^2 = 1 + 4 + 9 + 16 = 30$ and $\prod_{i=1}^{4} i = 24 = 4!$. With the **indicator** $\mathbb{1}[\text{condition}]$, equal to 1 when the condition holds and 0 otherwise, counting becomes summing. For $s = s_1 \dots s_n$:
 $$\mathrm{GC}(s) = \frac{1}{n} \sum_{i=1}^{n} \mathbb{1}[s_i \in \{G, C\}].$$
+
+> [!tip] In plain words
+> Walk along the sequence and score 1 for each G or C, 0 for each other base. Add the scores and divide by the length. For GATC the scores are 1, 0, 0, 1, so the fraction is 2 out of 4, one half.
 
 ### Rules
 
@@ -80,14 +87,26 @@ $$P(s) = \prod_{i=1}^{n} \pi_{s_i} = \prod_{x \in \{A, C, G, T\}} \pi_x^{\,n_x},
 where $n_x$ is the number of positions holding $x$: the likelihood depends on the sequence only through its counts. The same step, $\log \prod = \sum \log$ for positive terms, turns the likelihood of the $m$ columns $x^{(1)}, \dots, x^{(m)}$ of an alignment under independent sites and parameters $\theta$ into a log-likelihood:[^f81][^durbin8]
 $$L = \prod_{j=1}^{m} P\big(x^{(j)} \mid \theta\big), \qquad \log L = \sum_{j=1}^{m} \log P\big(x^{(j)} \mid \theta\big).$$
 
+> [!tip] In plain words
+> Multiply the chances of the bases, one factor per position. Equal bases give equal factors, so it is enough to count them. The logarithm then turns the long product into a sum of four terms: each count times the log of its probability.
+>
+> Because the sites are independent, the chance of the whole alignment is the product of the chances of its columns. Multiplying many numbers below 1 gives something extremely small; taking logarithms replaces that product by a sum of ordinary-sized numbers.
+
 ## Deeper (L2)
 
 ### Double sums
 
 A double sum adds over a grid of index pairs. For finite sums the order does not matter, and a product of separate factors factorizes:
 $$\sum_{i=1}^{m} \sum_{j=1}^{n} a_{ij} = \sum_{j=1}^{n} \sum_{i=1}^{m} a_{ij}, \qquad \sum_{i} \sum_{j} a_i b_j = \Big(\sum_{i} a_i\Big)\Big(\sum_{j} b_j\Big).$$
+
+> [!tip] In plain words
+> Adding a table by rows or by columns gives the same total. When each cell is a row number times a column number, add each list first, then multiply the two totals: with 1, 2 and 3, 4, that is 3 × 7 = 21.
+
 Over the unordered pairs of $n$ sequences, the **triangular** sum can be cut by rows or by columns:
 $$\sum_{1 \le i < j \le n} a_{ij} = \sum_{i=1}^{n-1} \sum_{j=i+1}^{n} a_{ij} = \sum_{j=2}^{n} \sum_{i=1}^{j-1} a_{ij}.$$
+
+> [!tip] In plain words
+> Each pair is counted once, by keeping only the table cells above the diagonal. Add them by rows or by columns: same cells, same total. With 4 sequences there are 6 such cells, in rows of 3, 2, 1 or columns of 1, 2, 3.
 
 ![[double-sum-index-grid.svg]]
 
@@ -101,6 +120,10 @@ $\sum_{k=1}^{n} k = \frac{n(n+1)}{2}$: write the sum forwards and backwards and 
 
 When each site has an unobserved state $z$ (a genotype, a rate class, a hidden state), the probability of a site sums over states and the likelihood multiplies over sites:
 $$L = \prod_{j=1}^{m} \sum_{z} P(z)\, P\big(x^{(j)} \mid z\big), \qquad \log L = \sum_{j=1}^{m} \log \sum_{z} P(z)\, P\big(x^{(j)} \mid z\big).$$
+
+> [!tip] In plain words
+> At each site, try every possible hidden state: its chance, times the chance of the data given that state, added up. Then multiply over the sites. With two equally likely states giving the data with chances 0.2 and 0.6, the site contributes 0.4.
+
 The logarithm passes through the product, not through the inner sum: $\log \sum \ne \sum \log$ ([[Law of Total Probability]], [[Genotype Likelihood]]).
 
 ## Advanced (L3)
@@ -108,9 +131,13 @@ The logarithm passes through the product, not through the inner sum: $\log \sum 
 - **log-sum-exp.** To compute $\log \sum_z e^{\ell_z}$ from log-probabilities $\ell_z$ without underflow, factor out $M = \max_z \ell_z$:
 $$\log \sum_z e^{\ell_z} = M + \log \sum_z e^{\ell_z - M}.$$
 The identity is exact, and the largest term becomes $e^0 = 1$, so the inner sum lies between 1 and the number of terms. It lets mixture and hidden-state likelihoods be computed entirely on the log scale ([[Numerical Stability]], [[Hidden Markov Model]]).
+  > [!tip] In plain words
+  > Set the largest value $M$ aside, add up the others relative to it, then put $M$ back at the end. For two values of −1000, a computer rounds each $e^{-1000}$ to 0, but this route gives −1000 + 0.693, about −999.3.
 - **Distributivity is an algorithm.** A sum over all joint values of hidden variables of a product of factors can be reorganized by pulling factors out of inner sums:
 $$\sum_{z_1} \sum_{z_2} f(z_1)\, g(z_1, z_2) = \sum_{z_1} f(z_1) \sum_{z_2} g(z_1, z_2).$$
 Applied along a chain or a tree, this replaces a sum over exponentially many joint assignments by a recursion with polynomially many terms. It is the principle of the forward algorithm of hidden Markov models and of Felsenstein's computation of a tree likelihood from the tips to the root ([[Felsenstein Pruning Algorithm]], [[Dynamic Programming]]).[^f81][^durbin3]
+  > [!tip] In plain words
+  > In the inner sum, $f(z_1)$ never changes, so it can wait outside and be multiplied once at the end. It is the same saving as writing 5 × (2 + 3) instead of 5 × 2 + 5 × 3: one multiplication instead of two.
 
 ## Mathematical representation
 

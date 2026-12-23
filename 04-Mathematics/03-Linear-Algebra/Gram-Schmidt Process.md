@@ -63,6 +63,9 @@ For $k = 1, \dots, n$:
 
 $$e_k = a_k - \sum_{i=1}^{k-1} r_{ik}\, q_i, \qquad r_{ik} = q_i^\top a_k \ (i < k), \qquad r_{kk} = \lVert e_k \rVert, \qquad q_k = \frac{e_k}{r_{kk}}.$$
 
+> [!tip] In plain words
+> Take the next arrow and remove its shadow on each direction already built. What is left stands at right angles to all of them. Measure its length, then divide by it to get an arrow of length 1.
+
 - $e_k$ is $a_k$ minus its [[Orthogonal Projection|orthogonal projection]] onto $\operatorname{span}(q_1, \dots, q_{k-1})$, so it is orthogonal to every earlier $q_i$ (take the dot product with $q_j$: all terms cancel except $q_j^\top a_k - r_{jk} = 0$).
 - $r_{kk} > 0$ exactly when $a_k$ is not a combination of $a_1, \dots, a_{k-1}$; a zero $e_k$ signals a dependent column ([[Matrix Rank]]).
 - Rearranged, $a_k = r_{1k} q_1 + \dots + r_{kk} q_k$: column $k$ of $A$ uses only the first $k$ columns of $Q$, so $R = (r_{ik})$ is upper triangular and $A = QR$ ([[QR Decomposition]]).[^strang][^tb]

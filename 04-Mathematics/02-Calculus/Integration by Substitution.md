@@ -41,6 +41,9 @@ If $g$ is differentiable with continuous derivative on $[a, b]$ and $f$ is conti
 
 $$\int f\big(g(x)\big)\,g'(x)\,dx = \int f(u)\,du \Big|_{u = g(x)}, \qquad \int_a^b f\big(g(x)\big)\,g'(x)\,dx = \int_{g(a)}^{g(b)} f(u)\,du .$$
 
+> [!tip] In plain words
+> Rename the inner expression $u$, and measure along $u$ instead of $x$. The factor $g'(x)$ is the exchange rate between small steps in $x$ and small steps in $u$. The two end points must be converted as well.
+
 In differential notation: set $u = g(x)$, $du = g'(x)\,dx$.
 
 ## Why it matters
@@ -83,6 +86,9 @@ Let $X \sim \mathcal{N}(\mu, \sigma^2)$ with density $\frac{1}{\sigma\sqrt{2\pi}
 
 $$P(a \le X \le b) = \int_a^b \frac{e^{-(x-\mu)^2/(2\sigma^2)}}{\sigma\sqrt{2\pi}}\,dx = \int_{(a-\mu)/\sigma}^{(b-\mu)/\sigma} \frac{e^{-z^2/2}}{\sqrt{2\pi}}\,dz = \Phi\!\left(\frac{b - \mu}{\sigma}\right) - \Phi\!\left(\frac{a - \mu}{\sigma}\right).$$
 
+> [!tip] In plain words
+> Convert each limit into a number of standard deviations from the mean. Any normal curve then becomes the same standard bell, for which $\Phi$ gives the area to the left of a point. Subtract two such areas to get the part in between.
+
 For a gene whose log2 expression is modeled as $\mathcal{N}(8, 0.5^2)$ (invented), $P(X > 9) = 1 - \Phi(2) \approx 0.0228$.[^blitz5]
 
 ### Log-transforming a density
@@ -90,6 +96,9 @@ For a gene whose log2 expression is modeled as $\mathcal{N}(8, 0.5^2)$ (invented
 Let $X > 0$ be an intensity whose natural log $Y = \ln X$ is $\mathcal{N}(\mu, \sigma^2)$. For $0 < c < d$, $P(c \le X \le d) = P(\ln c \le Y \le \ln d) = \int_{\ln c}^{\ln d} f_Y(y)\,dy$. Substituting $y = \ln x$, $dy = dx/x$:
 
 $$P(c \le X \le d) = \int_c^d f_Y(\ln x)\,\frac{1}{x}\,dx, \qquad\text{so}\qquad f_X(x) = \frac{1}{x\sigma\sqrt{2\pi}}\, e^{-(\ln x - \mu)^2/(2\sigma^2)} .$$
+
+> [!tip] In plain words
+> $X$ lies between $c$ and $d$ exactly when its logarithm lies between $\ln c$ and $\ln d$. Going back from the log scale stretches the axis by a factor $x$, so the density is divided by $x$ to keep the same area.
 
 This is the **log-normal** density.[^blitz8] The factor $1/x$ is the substitution's $g'$: probabilities are preserved, density values are not. The same reasoning on the log2 scale, and its consequences for means and modes, is in [[Probability Density Function#Changing variables]].
 

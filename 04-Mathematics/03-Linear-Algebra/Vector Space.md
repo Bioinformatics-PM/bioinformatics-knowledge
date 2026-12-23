@@ -105,6 +105,10 @@ If $Ax_p = b$, then $A(x_p + z) = b \iff Az = 0$: the solutions of $Ax = b$ are 
 
 **Compositions as a vector space.** A composition of $D$ parts lives in the simplex $\mathcal{S}^D = \{x \in \mathbb{R}^D : x_i > 0, \sum_i x_i = 1\}$, which is not a subspace of $\mathbb{R}^D$. With the closure $\mathcal{C}(y) = y / \sum_i y_i$, define new operations, **perturbation** and **powering**:
 $$x \oplus y = \mathcal{C}(x_1 y_1, \dots, x_D y_D), \qquad \alpha \odot x = \mathcal{C}(x_1^\alpha, \dots, x_D^\alpha).$$
+
+> [!tip] In plain words
+> To "add" two compositions, multiply them part by part, then divide by the total so that the parts sum to 1 again. To "multiply" one by a number, raise each part to that power and rescale. Adding an even mix changes nothing.
+
 With them, $\mathcal{S}^D$ satisfies every axiom; its zero is $(\tfrac1D, \dots, \tfrac1D)$ and the opposite of $x$ is $\mathcal{C}(1/x_1, \dots, 1/x_D)$ (Exercise 6). The **centered log-ratio** $\operatorname{clr}(x)_i = \log\big(x_i / g(x)\big)$, with $g(x)$ the geometric mean of the parts, turns $\oplus$ into $+$ and $\odot$ into ordinary scaling, and maps $\mathcal{S}^D$ onto the subspace $\{z \in \mathbb{R}^D : \sum_i z_i = 0\}$, the null space of $\mathbf{1}^\top$, of dimension $D - 1$. A multiplicative change of a microbiome profile becomes a vector addition, and ordinary linear tools apply to the clr coordinates. This geometry underlies the log-ratio methods of [[Compositional Data Analysis]], which sequencing-based microbiome data call for.[^gloor]
 
 ## Mathematical representation

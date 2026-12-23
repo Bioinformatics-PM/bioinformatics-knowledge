@@ -90,11 +90,17 @@ $$\det A = (-1)^s\, u_{11}u_{22}\cdots u_{nn},$$
 
 with $s$ the number of exchanges and $u_{ii}$ the pivots ([[LU Decomposition#Mathematical representation]]). This costs about $n^3/3$ operations. The **cofactor expansion** along the first row, $\det A = \sum_j (-1)^{1+j} a_{1j} \det A_{1j}$ ($A_{1j}$: $A$ without row 1 and column $j$), is fine by hand for $n \le 3$ but unfolds into $n!$ products: 3,628,800 for $n = 10$, $2.4 \times 10^{18}$ for $n = 20$. NumPy's `det` uses the LU factorization from LAPACK `getrf` (docstring printed below).[^lapack]
 
+> [!tip] In plain words
+> Once the matrix is reduced to a triangle, multiply the numbers on its diagonal. Then change the sign once for each time two rows were swapped. With 2, 3 and 4 on the diagonal and one swap, the determinant is −24.
+
 ### Determinants and transformed densities
 
 Let $X$ have density $f_X$ on $\mathbb{R}^n$ and $Y = g(X)$ with $g$ invertible and differentiable. Probabilities of corresponding regions are equal, and small regions near $x$ have their volume multiplied by $|\det J_g(x)|$, so[^blitz]
 
 $$f_Y(y) = f_X\big(g^{-1}(y)\big)\, \big|\det J_{g^{-1}}(y)\big| = \frac{f_X(x)}{|\det J_g(x)|}, \qquad x = g^{-1}(y).$$
+
+> [!tip] In plain words
+> To get the density at $y$, find the point $x$ it comes from, read the density there, and divide by how much the map stretches volumes around that point. Where space is squeezed to half its volume, the density doubles.
 
 For a linear map $Y = AX + b$, $J_g = A$ everywhere: $f_Y(y) = f_X\big(A^{-1}(y - b)\big)/|\det A|$. Stretching space by a factor 5 spreads the same probability over 5 times the volume, so the density is divided by 5. In one dimension this is the factor $|dg^{-1}/dy|$ of [[Probability Density Function#Mathematical representation]].
 
@@ -107,6 +113,9 @@ Determinants of large matrices overflow or underflow: 400 independent traits of 
 $$\log f(y) = -\tfrac{k}{2}\log(2\pi) - \tfrac12 \log\det\Sigma - \tfrac12 (y - \mu)^\top \Sigma^{-1}(y - \mu),$$
 
 is always evaluated in this form (Exercise 4 derives it from the change of variables).[^blitz]
+
+> [!tip] In plain words
+> Three terms to add: a constant that depends only on how many values there are, a term that goes down as the bell gets wider, and a term that goes down as $y$ moves away from the center $\mu$, measured against the spread.
 
 ### What the determinant does not measure
 

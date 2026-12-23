@@ -54,6 +54,8 @@ Let $V$ be a subspace of $\mathbb{R}^m$. The **orthogonal projection** of $b \in
 - **Onto a line** through $a \ne 0$: $p = \dfrac{a^\top b}{a^\top a}\,a$, with projection matrix $P = \dfrac{aa^\top}{a^\top a}$.
 - **Onto the column space** of $A \in \mathbb{R}^{m \times n}$ with independent columns: $p = A\hat x$ with $\hat x = (A^\top A)^{-1}A^\top b$, and
 $$P = A(A^\top A)^{-1}A^\top.$$
+  > [!tip] In plain words
+  > $P$ is a machine that drops any point straight down onto the surface built from the columns of $A$. Read from right to left: compare the point with each column, correct for the lengths and overlaps of the columns, then rebuild a point from them.
 
 A projection matrix satisfies $P^2 = P$ (projecting twice changes nothing) and, for an orthogonal projection, $P^\top = P$.[^strang] Projections and least squares belong to Unit II of MIT 18.06SC.[^1806]
 
@@ -72,6 +74,9 @@ Look for $p = \hat x a$. The error must be perpendicular to $a$:
 
 $$a^\top(b - \hat x a) = 0 \implies \hat x = \frac{a^\top b}{a^\top a}.$$
 
+> [!tip] In plain words
+> The gap between $b$ and its shadow is at right angles to $a$, so their dot product is zero. Solving gives $\hat x$, the number of copies of $a$ in the shadow. For $a = (1, 0)$ and $b = (3, 4)$, that number is 3.
+
 Example: $a = \mathbf{1} = (1, 1, 1)$, $b = (3, 5, 10)$. Then $\hat x = 18/3 = 6$, the mean; $p = (6, 6, 6)$ and $e = (-3, -1, 4)$, which sums to 0. The vector of means is the projection onto $\mathbf{1}$, the centered data are the error.
 
 ![[orthogonal-projection-line-plane.svg]]
@@ -81,6 +86,9 @@ Example: $a = \mathbf{1} = (1, 1, 1)$, $b = (3, 5, 10)$. Then $\hat x = 18/3 = 6
 Let the columns $a_1, \dots, a_n$ of $A$ be a basis of $V$, and look for $p = A\hat x$. The error must be perpendicular to every column, $a_j^\top(b - A\hat x) = 0$, all at once:
 
 $$A^\top(b - A\hat x) = 0 \iff A^\top A\,\hat x = A^\top b.$$
+
+> [!tip] In plain words
+> One condition per column, written on a single line: the gap between $b$ and its shadow has a zero dot product with each column of $A$. Rearranged, this gives as many equations as unknowns, so it can be solved like an ordinary system.
 
 These are the **normal equations**. When the columns are independent, $A^\top A$ is invertible ([[Matrix Rank]]), so $\hat x = (A^\top A)^{-1}A^\top b$ and $p = A(A^\top A)^{-1}A^\top b$.[^strang] Do not cancel $A$ against $A^{-1}$: $A$ is rectangular and has no inverse; only when $A$ is square and invertible does $P$ reduce to $I$ (the subspace is everything).
 
@@ -99,6 +107,9 @@ For any $v \in V$, $b - v = (b - p) + (p - v)$ with $b - p \perp V$ and $p - v \
 $$\lVert b - v \rVert^2 = \lVert b - p \rVert^2 + \lVert p - v \rVert^2 \ge \lVert b - p \rVert^2,$$
 
 with equality only for $v = p$. The projection solves the problem "closest point of $V$ to $b$", which is [[Least Squares]] seen from the data side.
+
+> [!tip] In plain words
+> This is Pythagoras, with the right angle at $p$. The path from $b$ to any other point $v$ of the surface is the long side. If the straight drop is 3 and $v$ lies 4 away from $p$, that path is 5.
 
 ## Advanced (L3)
 
@@ -123,6 +134,13 @@ $$P = A(A^\top A)^{-1}A^\top, \quad P^2 = P, \quad P^\top = P, \quad PA = A, \qu
 $$b = \underbrace{Pb}_{\in C(A)} + \underbrace{(I - P)b}_{\in N(A^\top)}, \qquad \lVert b \rVert^2 = \lVert Pb \rVert^2 + \lVert (I - P)b \rVert^2,$$
 
 $$Pb = \arg\min_{v \in C(A)} \lVert b - v \rVert, \qquad \operatorname{trace} P = \operatorname{rank} P = n.$$
+
+> [!tip] In plain words
+> The facts that make a projection, one by one. Projecting twice is the same as once. The table is symmetric. The columns of $A$ already lie on the surface, so they do not move. A point at right angles to the surface drops to zero.
+>
+> Any $b$ splits into two pieces: its shadow on the surface, and the gap between the two. These pieces meet at right angles, so their squared lengths add up. If they measure 3 and 4, then $b$ measures 5.
+>
+> The words "arg min" mean "the point that makes this smallest": the shadow is the point of the surface closest to $b$. The trace, the sum of the diagonal of $P$, gives the dimension of that surface: 1 for a line, 2 for a plane.
 
 With orthonormal $Q$ spanning $V$: $P = QQ^\top$. Onto a line: $P = aa^\top / a^\top a$, rank 1. $P$ depends only on the subspace, not on the basis: replacing $A$ by $AT$ with $T$ invertible gives the same $P$ (Exercise 6).
 

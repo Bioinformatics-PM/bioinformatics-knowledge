@@ -64,6 +64,9 @@ A function $F$ is an **antiderivative** of $f$ on an interval $I$ if $F'(x) = f(
 
 $$y(t) = F(t) - F(t_0) + y_0 .$$
 
+> [!tip] In plain words
+> The difference between the two values of $F$ is the total change since the start, gain or loss. Add it to the starting value to get the value at time $t$. At the start nothing has changed yet, so the result is $y_0$.
+
 ```mermaid
 flowchart LR
     Y["quantity y(t)"] -- "differentiate" --> R["rate y'(t) = f(t)"]

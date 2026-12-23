@@ -48,6 +48,9 @@ Let $f$ be defined on $[a, b]$. Choose a **partition** $a = x_0 < x_1 < \dots < 
 
 $$\int_a^b f(x)\,dx = I .$$
 
+> [!tip] In plain words
+> ∫ is "add up over a continuous range". Cut the area under the curve into thin strips, count each as a rectangle, height times width (negative below the axis), and add them up. As the strips get thinner, the total settles on the integral.
+
 Every continuous function on $[a, b]$ is integrable.[^os1][^mit]
 
 ## Why it matters
@@ -104,6 +107,9 @@ On each piece, $\lvert f(x) - f(x_{i-1}) \rvert \le M_1 (x - x_{i-1})$ where $M_
 Real curves are known only at measured points $(t_0, y_0), \dots, (t_m, y_m)$, often unevenly spaced (dense around a drug's peak, sparse later). The **trapezoid rule** joins them by straight lines:
 
 $$\int_{t_0}^{t_m} y\,dt \approx \sum_{j=1}^{m} (t_j - t_{j-1})\,\frac{y_{j-1} + y_j}{2}.$$
+
+> [!tip] In plain words
+> Between two measurements, draw a straight line. The area under it is the time gap times the average of the two heights: heights of 4 and 6 measured 2 hours apart contribute 2 × 5 = 10. Then add up all the pieces.
 
 Its bias follows the curvature: where the curve is concave (around a peak) the chords lie below it and the rule underestimates; where it is convex (an exponential decline) the chords lie above and it overestimates. The same rule integrates an empirical ROC curve, whose points are $(\mathrm{FPR}, \mathrm{TPR})$ pairs (Exercise 4).
 

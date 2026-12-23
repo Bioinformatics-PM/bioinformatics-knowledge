@@ -46,6 +46,9 @@ $$\begin{aligned} \text{minimize}\quad & \mathbf{c}^\top\mathbf{x} \\ \text{subj
 
 with $\mathbf{c} \in \mathbb{R}^n$ the cost vector, $G\mathbf{x} \le \mathbf{h}$ a set of linear inequalities (read row by row) and $A\mathbf{x} = \mathbf{b}$ linear equalities. Maximizing $\mathbf{c}^\top\mathbf{x}$ is minimizing $-\mathbf{c}^\top\mathbf{x}$. The feasible set, an intersection of half-spaces and hyperplanes, is a **polyhedron** ([[Optimization Problem]]).[^boyd-theory]
 
+> [!tip] In plain words
+> Choose the amounts in $\mathbf{x}$ to make the total cost as small as possible: each amount times its unit cost, added up. The choice must respect limits ("at most") and exact requirements ("equal to"), as when looking for the cheapest mix that meets a recipe.
+
 ## Why it matters
 
 - **Flux balance analysis.** A metabolic network is written as a stoichiometric matrix $S$ (metabolites by reactions) and a flux vector $\mathbf{v}$. At steady state $S\mathbf{v} = \mathbf{0}$; each flux has lower and upper bounds (irreversibility, measured uptake rates); an objective such as the flux into a biomass reaction is maximized. This is an LP ([[Flux Balance Analysis]], [[Stoichiometric Matrix]]).[^orth]

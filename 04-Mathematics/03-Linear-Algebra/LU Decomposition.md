@@ -64,6 +64,9 @@ The worked example of [[Gaussian Elimination]] reduced $A$ to $U$ with multiplie
 
 $$A = \begin{pmatrix} 2 & 1 & -1 \\ -3 & -1 & 2 \\ -2 & 1 & 2 \end{pmatrix} = \underbrace{\begin{pmatrix} 1 & 0 & 0 \\ -\tfrac32 & 1 & 0 \\ -1 & 4 & 1 \end{pmatrix}}_{L}\underbrace{\begin{pmatrix} 2 & 1 & -1 \\ 0 & \tfrac12 & \tfrac12 \\ 0 & 0 & -1 \end{pmatrix}}_{U}.$$
 
+> [!tip] In plain words
+> $U$ is the result of the elimination and $L$ its recipe: multiplying them replays the steps backwards. Check the second row: −1.5 times (2, 1, −1) plus (0, 0.5, 0.5) gives back (−3, −1, 2).
+
 **Why it works.** Elimination built row $i$ of $U$ as row $i$ of $A$ minus multiples of the rows of $U$ above it: $u_i^\top = a_i^\top - \sum_{j<i} \ell_{ij} u_j^\top$. Read backwards, $a_i^\top = \sum_{j<i} \ell_{ij} u_j^\top + u_i^\top$: each row of $A$ is a combination of rows of $U$ with the coefficients of row $i$ of $L$, which is the row picture of the product $LU$ ([[Matrix Multiplication]]). Row 3: $-1\,(2, 1, -1) + 4\,(0, \tfrac12, \tfrac12) + (0, 0, -1) = (-2, 1, 2)$.
 
 In matrix form, elimination is $E_{32}E_{31}E_{21}A = U$, so $A = E_{21}^{-1}E_{31}^{-1}E_{32}^{-1}U$. Each $E_{ij}^{-1}$ adds back what $E_{ij}$ subtracted, and in this order their product places every multiplier in its slot unchanged: it is $L$.[^strang] The forward product $E = E_{32}E_{31}E_{21} = L^{-1}$ mixes them: its $(3, 1)$ entry is $\ell_{32}\ell_{21} - \ell_{31} = -5$.
@@ -145,6 +148,8 @@ The worst-case matrix is well conditioned ($\kappa \approx 27$), yet the compute
 - $A \in \mathbb{R}^{n \times n}$; $P$ a permutation matrix (the identity with its rows reordered, $P^{-1} = P^\top$); $L$ unit lower triangular ($\ell_{ii} = 1$, $\ell_{ij} = 0$ for $j > i$); $U$ upper triangular ($u_{ij} = 0$ for $i > j$); $PA = LU$.
 - **Entry formulas.** Without exchanges, $a_{ij} = \sum_{k=1}^{\min(i,j)} \ell_{ik}u_{kj}$, hence
 $$u_{ij} = a_{ij} - \sum_{k<i} \ell_{ik}u_{kj} \quad (i \le j), \qquad \ell_{ij} = \frac{1}{u_{jj}}\Big(a_{ij} - \sum_{k<j} \ell_{ik}u_{kj}\Big) \quad (i > j).$$
+  > [!tip] In plain words
+  > Fill the two triangles cell by cell. Take the number of $A$ and subtract what the cells already filled contribute: the rest is the new entry. For $L$, also divide by the pivot, because the product will multiply that entry by it.
 - **Existence and uniqueness.** Let $A_k$ be the upper-left $k \times k$ block. Block multiplication gives $A_k = L_k U_k$, so $\det A_k = u_{11} \cdots u_{kk}$. An invertible $A$ therefore has an LU factorization without exchanges if and only if every $A_k$ is invertible, and that factorization is unique (Exercise 4).[^tb]
 - **Determinant.** With $s$ row exchanges, $\det P = (-1)^s$ and $\det A = (-1)^s\, u_{11}u_{22} \cdots u_{nn}$.
 

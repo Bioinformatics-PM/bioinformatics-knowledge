@@ -87,6 +87,9 @@ The complement $c$ on $\Sigma = \{A, C, G, T\}$ swaps A↔T and C↔G, so $c(c(x
 $$\mathrm{rc}(\mathrm{rc}(s))_i = c\big(\mathrm{rc}(s)_{n+1-i}\big) = c\big(c(s_{n+1-(n+1-i)})\big) = c(c(s_i)) = s_i,$$
 so $\mathrm{rc} \circ \mathrm{rc} = \mathrm{id}$: rc is an **involution**, hence a bijection whose inverse is itself (proof in Mathematical representation).
 
+> [!tip] In plain words
+> Reverse and complement a strand, then do it again. The position is flipped twice, so it comes back to $i$; the letter is swapped twice, so it comes back too. ACCG becomes CGGT, which becomes ACCG again.
+
 ### Composition and inverse
 
 $(g \circ f)(a) = g(f(a))$ requires the codomain of $f$ to lie in the domain of $g$. "Translate the minus strand" is $\mathrm{translate} \circ \mathrm{rc}$; the other order, rc of a protein, is meaningless. An **inverse** $f^{-1} : B \to A$, with $f^{-1} \circ f = \mathrm{id}_A$ and $f \circ f^{-1} = \mathrm{id}_B$, exists exactly when $f$ is bijective. Compositions of injections are injective and of surjections surjective, so compositions of bijections are bijections, with $(g \circ f)^{-1} = f^{-1} \circ g^{-1}$.

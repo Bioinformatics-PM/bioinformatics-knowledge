@@ -50,6 +50,9 @@ To find the extrema of a differentiable $f(\mathbf{x})$, $\mathbf{x} \in \mathbb
 
 $$\nabla f(\mathbf{x}) = \lambda\,\nabla g(\mathbf{x}), \qquad g(\mathbf{x}) = c,$$
 
+> [!tip] In plain words
+> Picture a path (the constraint) drawn on a hill ($f$). At its highest point the path is level, so the steepest slope of the hill points straight across it, along the same line as $\nabla g$. The number $\lambda$ is the ratio between the two arrows.
+
 $n + 1$ equations in the $n + 1$ unknowns $\mathbf{x}, \lambda$. The number $\lambda$ is the **Lagrange multiplier**. Equivalently, look for stationary points of the **Lagrangian** $\mathcal{L}(\mathbf{x}, \lambda) = f(\mathbf{x}) - \lambda\,(g(\mathbf{x}) - c)$: $\partial\mathcal{L}/\partial\mathbf{x} = \mathbf{0}$ is the first condition, $\partial\mathcal{L}/\partial\lambda = 0$ the constraint. The method applies at points where $\nabla g \ne \mathbf{0}$, and it yields candidates, which must still be compared or classified.
 
 ## Why it matters
@@ -89,6 +92,9 @@ $$\frac{d f^*}{dc} = \lambda,$$
 
 because along the family of optima $\frac{df^*}{dc} = \nabla f\cdot\frac{d\mathbf{x}^*}{dc} = \lambda\nabla g\cdot\frac{d\mathbf{x}^*}{dc} = \lambda\frac{d}{dc}g(\mathbf{x}^*(c)) = \lambda$. The multiplier is the marginal value of the constrained resource, its **shadow price**.[^boyd]
 
+> [!tip] In plain words
+> $\lambda$ is a price: how fast the best value rises when the limit $c$ rises. With $\lambda = 50$, moving $c$ from 1 to 1.01 raises the best value by about 0.5.
+
 ### Several constraints
 
 With constraints $g_1 = c_1, \dots, g_m = c_m$ ($m < n$, gradients linearly independent), the condition becomes $\nabla f = \sum_j \lambda_j\nabla g_j$: at the optimum, $\nabla f$ lies in the span of the constraint gradients, one multiplier per constraint.[^os3]
@@ -101,6 +107,8 @@ The [[Shannon Entropy]] $H(\mathbf{p}) = -\sum_i p_i\ln p_i$ measures how spread
 - **A fixed average** $\sum_i p_i s_i = \bar s$ of some score $s_i$: with multipliers $\lambda_0$ (normalization) and $\lambda_1$ (average), $-\ln p_i - 1 = \lambda_0 + \lambda_1 s_i$, so
 $$p_i = \frac{e^{-\lambda_1 s_i}}{Z}, \qquad Z = \sum_j e^{-\lambda_1 s_j}.$$
 With $s_i$ an energy, this is the Boltzmann distribution, with $\lambda_1 = 1/k_BT$ ([[Boltzmann Distribution]]).[^jaynes] With $s_b = 1$ for G and C and 0 for A and T, it is the maximum entropy genome of a given GC content (worked example).
+  > [!tip] In plain words
+  > Give each option a weight, multiplied by the same factor each time its score goes up by 1, then divide by the total $Z$ so that the probabilities add up to 1. A positive $\lambda_1$ favors low scores; at zero, all options are equal.
 
 ## Advanced (L3)
 

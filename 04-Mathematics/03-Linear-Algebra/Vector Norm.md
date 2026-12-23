@@ -70,6 +70,10 @@ The **unit ball** $\{v : \lVert v \rVert \le 1\}$ has a different shape for each
 
 **Comparing norms.** For every $v \in \mathbb{R}^n$:
 $$\lVert v \rVert_\infty \le \lVert v \rVert_2 \le \lVert v \rVert_1 \le \sqrt n\,\lVert v \rVert_2 \le n\,\lVert v \rVert_\infty.$$
+
+> [!tip] In plain words
+> Three ways to measure a list, signs ignored: its largest entry, its straight-line length, and the sum of its entries. They always come in this order. For (3, 4), the whole chain reads 4, 5, 7, 7.07, 8.
+
 (The middle inequality follows from expanding $(\sum |v_i|)^2$, the next one from Cauchy-Schwarz with the all-ones vector.) The unit balls are nested accordingly (figure). Two norms never disagree by more than a factor depending on $n$, but in high dimension that factor is large.
 
 **Scale dominates.** In $d_2(x, y)^2 = \sum_i (x_i - y_i)^2$ each gene contributes its squared difference. A highly expressed gene whose count moves from 10,000 to 11,000 (+10 %) contributes $10^6$, while a gene going from 20 to 60 (threefold) contributes 1,600: raw-count distances mostly measure the few largest genes. A log transform first (Exercise 4), or standardizing each gene, makes distances reflect relative changes ([[Count Normalization]]).

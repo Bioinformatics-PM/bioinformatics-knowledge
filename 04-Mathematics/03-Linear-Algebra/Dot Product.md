@@ -65,6 +65,10 @@ The **dot product** of $u, v \in \mathbb{R}^n$ is the number $u \cdot v = u_1 v_
 
 **Correlation is a centered cosine.** With $\bar u$ the mean of the components and $\tilde u = u - \bar u\,\mathbf{1}$ the centered vector,
 $$r(u, v) = \frac{\sum_i (u_i - \bar u)(v_i - \bar v)}{\sqrt{\sum_i (u_i - \bar u)^2}\,\sqrt{\sum_i (v_i - \bar v)^2}} = \frac{\tilde u \cdot \tilde v}{\lVert \tilde u \rVert\,\lVert \tilde v \rVert}.$$
+
+> [!tip] In plain words
+> In each list, subtract the average, so that every value becomes "above" or "below". Multiply the two lists pair by pair and add up (Σ): positive if they tend to be above together. Dividing by the two lengths keeps the result between −1 and 1.
+
 Pearson's $r$ is the cosine of the angle between centered profiles, so it detects anti-correlation that raw cosine on positive data cannot (Worked example).
 
 **Projection onto a line.** The multiple of $u$ closest to $v$ is $\frac{u \cdot v}{u \cdot u}\,u$, and $v$ minus it is orthogonal to $u$.[^strang] This is the first step of [[Orthogonal Projection]] and [[Least Squares]].

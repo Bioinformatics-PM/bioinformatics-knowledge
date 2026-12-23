@@ -77,6 +77,9 @@ Five replicate measurements of the log2 expression of one gene (invented): $x_i$
 
 $$\ell(\mu, \sigma) = \sum_{i=1}^{n} \ln f(x_i; \mu, \sigma) = -n\ln\sigma - \frac{n}{2}\ln(2\pi) - \frac{1}{2\sigma^2}\sum_{i=1}^{n}(x_i - \mu)^2, \qquad \mu \in \mathbb{R},\ \sigma > 0.$$
 
+> [!tip] In plain words
+> Each pair $(\mu, \sigma)$ is one possible bell, scored by how well it explains the five values. The last term punishes a bell that is off center or too narrow, the $\ln\sigma$ term a bell that is too wide. The best bell balances the two.
+
 ![[normal-log-likelihood-contours.svg]]
 
 - **One peak**, at $(\mu, \sigma) \approx (8.1, 0.33)$ with $\ell \approx -1.53$; the [[Gradient]] note finds it exactly.

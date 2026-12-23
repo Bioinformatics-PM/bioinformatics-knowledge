@@ -74,11 +74,17 @@ Laws combine into short proofs. Absorption: $x + xy = x \cdot 1 + x y = x(1 + y)
 
 $$x + \bar x y = (x + \bar x)(x + y) = 1 \cdot (x + y) = x + y \qquad \text{(distributivity, complement, identity)}.$$
 
+> [!tip] In plain words
+> Read + as "or" and the bar as "not". "$x$, or $y$ without $x$" covers the same cases as "$x$ or $y$": when $x$ is true the answer is already yes, so asking for "not $x$" next to $y$ adds nothing.
+
 ### Simplifying an expression
 
 The **majority** function of three inputs is 1 when at least two inputs are 1: rows 011, 101, 110, 111 of its truth table, so $f = \bar x y z + x \bar y z + x y \bar z + x y z$. Copy $xyz$ three times (idempotence) and pair it with each other term:
 
 $$f = (\bar x + x) yz + x(\bar y + y)z + xy(\bar z + z) = yz + xz + xy.$$
+
+> [!tip] In plain words
+> Each pair joins two cases that differ by one input only, so that input no longer matters and drops out. What remains reads: $y$ and $z$ are on, or $x$ and $z$, or $x$ and $y$.
 
 Twelve literals became six. Read biologically (invented rule): a gene expressed when at least two of its three activators are present.
 
@@ -123,6 +129,9 @@ There is no fixed point: the negative loop oscillates. A mutual-repression **tog
 - For $a = (a_1, \dots, a_n) \in \mathbb{B}^n$, write $x^1 = x$ and $x^0 = \bar x$. The minterm $m_a(x) = \prod_{i=1}^n x_i^{a_i}$ equals 1 iff $x = a$; the maxterm $M_a(x) = \sum_{i=1}^n x_i^{1 - a_i}$ equals 0 iff $x = a$. Then
 
 $$f(x) = \sum_{a \,:\, f(a) = 1} m_a(x) = \prod_{a \,:\, f(a) = 0} M_a(x) \qquad \text{(canonical DNF and CNF).}$$
+
+> [!tip] In plain words
+> Here Σ means "or" and Π means "and". A yes/no rule can be fully described in two ways: list the rows where the answer is 1 ("it is one of these"), or list the rows where it is 0 ("it is none of these").
 
 - **Shannon expansion**: $f(x_1, \dots, x_n) = x_1\, f(1, x_2, \dots, x_n) + \bar x_1\, f(0, x_2, \dots, x_n)$, checked by setting $x_1 = 1$ and $x_1 = 0$. Expanding on each variable in turn yields the canonical DNF, an inductive proof that it always exists ([[Mathematical Induction]]).
 - **Boolean network**: $x(t+1) = F(x(t))$ with $F = (F_1, \dots, F_n) : \mathbb{B}^n \to \mathbb{B}^n$, where $F_i$ depends only on the regulators of gene $i$. An **attractor** is a cycle $x, F(x), \dots, F^p(x) = x$ ($p = 1$: a fixed point). With $2^n$ states, every trajectory repeats a state within $2^n$ steps (pigeonhole), so every trajectory ends in an attractor.

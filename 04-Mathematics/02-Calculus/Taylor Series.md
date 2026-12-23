@@ -48,6 +48,9 @@ Let $f$ have $n$ derivatives at $a$. The **Taylor polynomial** of degree $n$ of 
 
 $$P_n(x) = \sum_{k=0}^{n} \frac{f^{(k)}(a)}{k!}\,(x - a)^k = f(a) + f'(a)(x - a) + \frac{f''(a)}{2}(x - a)^2 + \dots$$
 
+> [!tip] In plain words
+> Build a copy of the curve around $a$, layer by layer: first the same height, then the same slope, then the same bend, and so on. $f^{(k)}$ means the derivative taken $k$ times, and dividing by the factorial makes each match exact.
+
 If $f$ has derivatives of all orders, the **Taylor series** is the power series $\sum_{k=0}^{\infty} \frac{f^{(k)}(a)}{k!}(x - a)^k$; at $a = 0$ it is called a **Maclaurin series**. The **remainder** is $R_n(x) = f(x) - P_n(x)$. **Taylor's theorem**: if $f^{(n+1)}$ exists between $a$ and $x$, then $R_n(x) = \frac{f^{(n+1)}(c)}{(n+1)!}(x - a)^{n+1}$ for some $c$ between $a$ and $x$ (Lagrange form). The series equals $f(x)$ exactly when $R_n(x) \to 0$.[^os2]
 
 ## Why it matters
@@ -82,6 +85,9 @@ If $\lvert f^{(n+1)} \rvert \le M$ between $a$ and $x$, Lagrange's form gives
 
 $$\lvert R_n(x) \rvert \le \frac{M\,\lvert x - a \rvert^{n+1}}{(n + 1)!}.$$
 
+> [!tip] In plain words
+> The error is at most the size of the next term of the sum, computed with the largest derivative $M$. With $M = 1$, a distance of 0.1 and $n = 2$, it is at most 0.001 divided by 6, about 0.00017.
+
 For $e^{0.1}$ around $a = 0$, all derivatives are $e^c \le e^{0.1}$:
 
 | $n$ | $P_n(0.1)$ | true error | bound $e^{0.1}\,0.1^{n+1}/(n+1)!$ |
@@ -110,9 +116,15 @@ Under the Jukes-Cantor (JC69) model, all substitutions between the four nucleoti
 
 $$d = -\frac34 \ln\left(1 - \frac43 p\right), \qquad p < \frac34 .$$
 
+> [!tip] In plain words
+> $p$ is the fraction of positions that differ, $d$ the estimated number of changes per position. Some positions changed more than once, which hides changes, so $d$ is larger than $p$. With 30 % of differences, it is about 0.383 changes per site.
+
 With $u = \frac43 p$ and $\ln(1 - u) = -\sum_{k \ge 1} u^k / k$:
 
 $$d = \frac34 \sum_{k \ge 1} \frac{1}{k}\left(\frac{4p}{3}\right)^k = p + \frac23 p^2 + \frac{16}{27} p^3 + \dots$$
+
+> [!tip] In plain words
+> Written as a sum, the distance is the raw difference $p$ plus corrections that are small when $p$ is small. For $p = 0.1$, the first three terms are 0.1, 0.0067 and 0.0006, which already give 0.1073.
 
 - **Small divergence:** $d \approx p$. Multiple substitutions at the same site are rare, so counting differences counts substitutions.
 - **The correction:** $\frac23 p^2$ to second order, always positive: $p$ underestimates $d$, by about $\frac23 p$ in relative terms.
@@ -130,11 +142,17 @@ If an estimator $\hat\theta$ is concentrated near $\theta$, expand $g(\hat\theta
 
 $$\operatorname{Var}\big(g(\hat\theta)\big) \approx g'(\theta)^2 \operatorname{Var}(\hat\theta).$$
 
+> [!tip] In plain words
+> Where $g$ is steep, a small error on the estimate becomes a large one after the transformation; where $g$ is flat, the error shrinks. With a slope of 0.5, the standard error is about halved, and the variance divided by about 4.
+
 **JC distance.** With $n$ aligned sites and $\hat p = k/n$, $\operatorname{Var}(\hat p) = p(1 - p)/n$ ([[Binomial Distribution]]) and $d'(p) = \frac{1}{1 - 4p/3}$, so
 
 $$\operatorname{Var}(\hat d) \approx \frac{p(1 - p)}{n\,(1 - 4p/3)^2},$$
 
 the variance formula given for the JC69 distance in the references.[^yang] The factor $(1 - 4p/3)^{-2}$ explodes near saturation: distances between divergent sequences are not only larger but much noisier. The simulation below checks the approximation at $n = 500$, $p = 0.2$.
+
+> [!tip] In plain words
+> The top divided by $n$ is the noise of counting differences on a limited number of sites. The bracket at the bottom amplifies it: at $p = 0.3$ the variance is multiplied by about 2.8, at $p = 0.6$ by 25.
 
 ## Advanced (L3)
 

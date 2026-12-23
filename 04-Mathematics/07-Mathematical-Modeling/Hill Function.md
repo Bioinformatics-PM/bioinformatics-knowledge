@@ -59,6 +59,9 @@ $$f_{\text{act}}(x) = \frac{x^n}{K^n + x^n}, \qquad f_{\text{rep}}(x) = \frac{K^
 
 where $K > 0$ is the input giving half-maximal response (threshold) and $n > 0$ the **Hill coefficient**, which sets the steepness. Systems biology writes the production rate of a gene regulated by $x$ as $\beta f(x)$, its **input function**, with maximal rate $\beta$, often plus a basal (leaky) rate $\beta_0$.[^8591] The same function, with the Hill equation of binding, describes cooperative ligand binding ([[Cooperativity]]), and in pharmacology the concentration-response (sigmoid $E_{\max}$) model.[^pk]
 
+> [!tip] In plain words
+> The input $x$ is compared with the threshold $K$; the larger $n$ is, the more the answer looks like an on/off switch. At twice the threshold, the activator gives 67 % of the maximum with $n = 1$, and 94 % with $n = 4$. The repressor mirrors it.
+
 ## Why it matters
 
 - **The language of gene-circuit models.** Every node of an ODE model of a [[Gene Regulatory Network]] needs an input function; Hill functions are the default because they capture threshold and steepness with two interpretable parameters.[^8591] They are fitted to reporter measurements of promoter activity against regulator levels ([[Gene Regulation]], [[Transcription Factor]]).
@@ -83,6 +86,9 @@ The **logarithmic sensitivity** (response coefficient) measures the percentage c
 
 $$S(x) = \frac{d\ln f}{d\ln x} = n\,(1 - f(x)) \quad\text{(activator)}, \qquad -n\,f_{\text{act}}(x) \quad\text{(repressor)}.$$
 
+> [!tip] In plain words
+> If the input rises by 1 %, the output rises by about $S$ %. An activator with $n = 4$, at a quarter of its maximum, has $S = 3$: 1 % more input gives about 3 % more output. For a repressor $S$ is negative: the output falls.
+
 At low input $S \approx n$: the activator works as a [[Power Law]], $f \approx (x/K)^n$, so doubling a scarce regulator multiplies output by $2^n$. At the threshold $S = n/2$; well above it, $S \to 0$ (saturation). A response with $S > 1$ amplifies relative changes and is called **ultrasensitive**; Hill coefficients above 1 are one source of it.
 
 ### The steady state of a regulated gene
@@ -92,6 +98,9 @@ A gene whose product $y$ is made at rate $\beta f(x)$ and removed at rate $\alph
 $$y^* = \frac{\beta}{\alpha}f(x),$$
 
 so the steady-state level **inherits the shape of the input function**, scaled by $\beta/\alpha$, and is reached with the response time $\ln 2/\alpha$, independent of $x$. With leakiness, $y^* = (\beta_0 + \beta f(x))/\alpha$, and the dynamic range of the promoter is $(\beta_0 + \beta)/\beta_0$.
+
+> [!tip] In plain words
+> The level stops changing when as much is removed as is made, which happens at the production rate divided by the removal rate. Making 10 units per hour and removing 0.2 of the stock per hour leads to a level of 50.
 
 ## Advanced (L3)
 
@@ -115,6 +124,9 @@ with basal rate $s$ and removal rate $\alpha$. Steady states are the intersectio
 
 - **$n = 1$**: production is concave, so production minus $\alpha x$ is concave and, with $g(0) = s > 0$, crosses zero exactly once for $x > 0$: one steady state, **no switch**, whatever the parameters.
 - **$n \ge 2$**: the S-shaped production curve can cross the line three times, two stable states (low and high expression) separated by an unstable one, for a window of $\alpha$ (0.436 to 0.552 when $s = 0.05$, $n = 2$). Outside the window one state remains ([[Bifurcation]], [[Fixed Point]]).
+
+> [!tip] In plain words
+> A constant trickle $s$, a self-boost that switches on as $x$ grows, and a removal proportional to $x$. With a sharp boost ($n \ge 2$) and a removal neither too strong nor too weak, the same gene can stay low or high, depending on where it starts.
 
 Inside the bistable window the state depends on history: **hysteresis**. Raising the basal rate switches the gene on at one threshold; lowering it switches it off at a lower one (Exercise 5). Ozbudak and colleagues observed this in the lactose network of *E. coli*: LacY imports the inducer TMG, which induces more LacY, a positive feedback that makes single cells bistable, with a hysteretic response to inducer and glucose that could be converted into a graded one.[^ozbudak] Feedback and bistability are the subject of a dedicated lecture of the MIT systems biology course.[^8591]
 

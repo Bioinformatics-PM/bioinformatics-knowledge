@@ -49,6 +49,9 @@ $$L(x) = f(a) + f'(a)(x - a),$$
 
 and $f(x) \approx L(x)$ for $x$ near $a$. In differential form, a small change $dx$ of the input produces approximately the change $dy = f'(x)\,dx$ of the output; the **differential** $dy$ approximates the true change $\Delta y = f(x + dx) - f(x)$.[^calc1][^1801]
 
+> [!tip] In plain words
+> Start from the known height at $a$, then follow the slope up to $x$ as if the curve were straight. For the square root of 102, start from 10 at 100, where the slope is 0.05: the estimate is 10.1, and the true value 10.0995.
+
 ## Why it matters
 
 - **Small-rate shortcuts.** $\ln(1 + r) \approx r$, $e^{-x} \approx 1 - x$ and $1 - (1 - \mu)^L \approx L\mu$ are used constantly with growth rates, error rates and mutation rates.
@@ -82,6 +85,9 @@ The code below shows their quality: errors near $5 \times 10^{-5}$ at $x = 0.01$
 
 $$\frac{\Delta y}{y} \approx \frac{x f'(x)}{f(x)}\cdot\frac{\Delta x}{x}.$$
 
+> [!tip] In plain words
+> The first fraction says by how many percent the output moves when the input moves by 1 %. For the area of a square it is 2: an error of 3 % on the side becomes an error of about 6 % on the area.
+
 For $y = \log_2 x$, $\Delta y \approx \frac{\Delta x}{x\ln 2}$: a 10 % relative error on an intensity or a count becomes $\pm 0.144$ on the $\log_2$ scale, whatever the value of $x$ (simulation below: 0.146).
 
 **qPCR fold changes.** The $2^{-\Delta\Delta C_T}$ method estimates relative expression as $F = 2^{-\Delta\Delta C_T}$, assuming efficiencies near 100 %.[^livak] Since $\frac{dF}{d(\Delta\Delta C_T)} = -F\ln 2$, an uncertainty $\delta$ on $\Delta\Delta C_T$ gives a relative uncertainty $\frac{\Delta F}{F} \approx 0.69\,\delta$: a quarter of a cycle is about 17 % on the fold change (Worked example; [[Quantitative Polymerase Chain Reaction]]).
@@ -93,6 +99,9 @@ For $y = \log_2 x$, $\Delta y \approx \frac{\Delta x}{x\ln 2}$: a 10 % relative 
 $$|f(x) - L(x)| \le \frac{M}{2}(x - a)^2,$$
 
 a consequence of Taylor's theorem with remainder ([[Taylor Series]]).[^calc2] The error is quadratic: halving the distance to $a$ divides the error bound by four. For $\ln(1 + x)$ on $[0, 0.1]$, $f''(t) = -\frac{1}{(1 + t)^2}$ so $M = 1$ and the bound is $0.005$; the actual error at $0.1$ is $0.00469$.
+
+> [!tip] In plain words
+> The gap between the curve and its tangent comes from the bend of the curve, and $M$ is a ceiling on that bend. A gentle bend or a short distance means a small gap: with $M = 2$ and a distance of 0.1, at most 0.01.
 
 **Which side?** If $f'' < 0$ (concave) the tangent lies above the graph, if $f'' > 0$ (convex) below. Hence the exact inequalities $\ln(1 + x) \le x$ for $x > -1$ and $e^x \ge 1 + x$ for all $x$: the linear approximation of a log ratio always overstates it, and $L\mu$ always overstates the probability of at least one mutation. Knowing the direction of the bias is often as useful as its size.
 
@@ -106,11 +115,17 @@ a consequence of Taylor's theorem with remainder ([[Taylor Series]]).[^calc2] Th
 
 $$\operatorname{Var}\big(g(X)\big) \approx g'(\mu)^2\,\sigma^2 .$$
 
+> [!tip] In plain words
+> Near its mean, $g$ is almost a straight line, so it stretches small variations by its slope $g'(\mu)$. A variance is in squared units, so the slope is squared: a slope of 3 makes the spread about 3 times larger, the variance about 9 times.
+
 With $g = \ln$, $\operatorname{Var}(\ln X) \approx \sigma^2/\mu^2$: on the log scale, the variance is the squared coefficient of variation, which is why log-transformed intensities with constant relative error have constant variance. With $g = \sqrt{\ }$ on a Poisson count, the variance is about $1/4$ whatever the mean ([[Poisson Distribution#Advanced (L3)]]). One order further, $E[g(X)] \approx g(\mu) + \frac{1}{2}g''(\mu)\sigma^2$: since $\ln$ is concave, the mean of logs is below the log of the mean ([[Expected Value]]). The general version is in [[Taylor Series]].
 
 **Newton's method: solving the linearization.** To solve $g(x) = 0$, replace $g$ by its tangent at the current guess $x_k$ and solve $L(x) = 0$:
 
 $$x_{k+1} = x_k - \frac{g(x_k)}{g'(x_k)}.$$
+
+> [!tip] In plain words
+> From the current guess, follow the tangent line until it crosses zero, and take that point as the next guess. To solve $x^2 - 2 = 0$ from a first guess of 1.5, the next ones are 1.41667, then 1.41422; the true value is 1.41421.
 
 On the self-repression model $g(x) = \frac{2}{1 + x^2} - x$ of [[Continuity]], starting at $x_0 = 2$, the errors are $2.1 \times 10^{-1}$, $9.3 \times 10^{-3}$, $2.2 \times 10^{-5}$, $1.2 \times 10^{-10}$ (Exercise 5): near the root the error is roughly squared at each step, against one binary digit per step for bisection. Far from a root, or where $g'$ is near zero, the tangent can send the iterate anywhere ([[Newton's Method]], [[Root Finding]]).
 

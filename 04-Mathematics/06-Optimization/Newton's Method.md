@@ -65,15 +65,24 @@ The same construction solves equations. To find a root of $g$, follow the tangen
 
 $$\theta_{k+1} = \theta_k - \frac{f'(\theta_k)}{f''(\theta_k)}.$$
 
+> [!tip] In plain words
+> Around the current point, the function looks like a bowl; jump to the bottom of that bowl. The length of the jump is the slope divided by the bend: with a slope of 6 and a bend of 2, move 3 downhill.
+
 **Several variables.** The model $f(\boldsymbol\theta_k) + \nabla f^\top\mathbf{h} + \frac12\mathbf{h}^\top H\mathbf{h}$, with $H = \nabla^2 f(\boldsymbol\theta_k)$ positive definite, is minimized by the **Newton step** $\mathbf{h}$ solving $H\mathbf{h} = -\nabla f(\boldsymbol\theta_k)$ ([[Hessian Matrix#Bio: Newton's method]]):[^boyd]
 
 $$\boldsymbol\theta_{k+1} = \boldsymbol\theta_k - \left[\nabla^2 f(\boldsymbol\theta_k)\right]^{-1}\nabla f(\boldsymbol\theta_k).$$
+
+> [!tip] In plain words
+> The same jump to the bottom of a bowl, with several unknowns. The gradient gives the slope in each direction, and the inverse Hessian corrects it for the bend: long steps along directions where the ground is nearly flat, short ones where it curves sharply.
 
 For a log-likelihood $\ell$ to be maximized, apply it to $f = -\ell$; the formula is the same with $\ell$ in place of $f$ ($\ell''$ is then negative near the maximum).
 
 **Quadratic convergence.** Apply Newton-Raphson to $g = f'$ with root $\theta^*$, $g'(\theta^*) \ne 0$, and write $e_k = \theta_k - \theta^*$. Expanding $0 = g(\theta^*) = g(\theta_k) - g'(\theta_k)e_k + \frac12 g''(\xi)e_k^2$ for some $\xi$ between $\theta^*$ and $\theta_k$, and dividing by $g'(\theta_k)$:
 
 $$e_{k+1} = e_k - \frac{g(\theta_k)}{g'(\theta_k)} = \frac{g''(\xi)}{2g'(\theta_k)}\,e_k^2.$$
+
+> [!tip] In plain words
+> The new error is the square of the old one, times a number that depends on the curve. If that number is 1, an error of 0.1 becomes 0.01, but an error of 3 becomes 9: fast near the solution, unsafe far from it.
 
 Once $\lvert e_k\rvert$ is small, the error is squared at each step: $10^{-2}, 10^{-4}, 10^{-8}, 10^{-16}$. This is quadratic convergence, against the linear convergence of gradient descent.[^boyd]
 
@@ -84,6 +93,9 @@ Once $\lvert e_k\rvert$ is small, the error is squared at each step: $10^{-2}, 1
 $$\boldsymbol\beta_{k+1} = (X^\top WX)^{-1}X^\top W\mathbf{z}, \qquad \mathbf{z} = X\boldsymbol\beta_k + W^{-1}(\mathbf{y} - \boldsymbol\mu),$$
 
 a regression of the **working response** $\mathbf{z}$ on $X$ with weights $W$, recomputed at every iteration: iteratively reweighted least squares (IRLS).[^nelder] Because this Hessian does not involve $\mathbf{y}$, it equals its expectation, so Newton's method and Fisher scoring (which uses the expected [[Fisher Information]]) coincide for canonical links. Poisson regression has $W = \operatorname{diag}(\mu_i)$, logistic regression $W = \operatorname{diag}(p_i(1 - p_i))$.
+
+> [!tip] In plain words
+> Each round is a weighted line fit. Build a corrected target $\mathbf{z}$: the current prediction, plus the gap to the data put on the same scale. Fit it, giving more weight to the cases with a large $W$, then rebuild the target and fit again.
 
 ## Algorithm
 

@@ -40,6 +40,9 @@ sources:
 
 $$\int_a^\infty f(x)\,dx = \lim_{t \to \infty} \int_a^t f(x)\,dx .$$
 
+> [!tip] In plain words
+> Stop at a finite point $t$, compute the area up to there, then push $t$ further and further. For the curve $e^{-x}$ from 0, the area is 0.63 up to 1, 0.95 up to 3, and tends to 1: endless curve, finite area.
+
 The integral **converges** if the limit exists and is finite, and **diverges** otherwise. $\int_{-\infty}^b$ is defined the same way, and $\int_{-\infty}^{\infty} f = \int_{-\infty}^{c} f + \int_{c}^{\infty} f$ converges only if **both** pieces converge (for any $c$).
 
 **Type 2 (unbounded integrand).** If $f$ is continuous on $(a, b]$ and unbounded near $a$, $\int_a^b f = \lim_{t \to a^+} \int_t^b f$; similarly at $b$, or at an interior point by splitting there.[^os2][^mit]
@@ -80,6 +83,9 @@ If $0 \le f(x) \le g(x)$ for $x \ge a$: if $\int_a^\infty g$ converges, so does 
 $e^{-x^2/2}$ has no elementary antiderivative ([[Antiderivative]]), so convergence comes from comparison. Since $(\lvert x \rvert - 1)^2 \ge 0$, $\frac{x^2}{2} \ge \lvert x \rvert - \frac12$, hence $0 < e^{-x^2/2} \le e^{1/2 - \lvert x \rvert}$, and
 
 $$\int_{-\infty}^{\infty} e^{1/2 - \lvert x \rvert}\,dx = 2\sqrt{e} \approx 3.30 \quad\Longrightarrow\quad \int_{-\infty}^{\infty} e^{-x^2/2}\,dx \text{ converges (and is below 3.30).}$$
+
+> [!tip] In plain words
+> The bell curve never rises above another curve whose total area is known, about 3.30. A lower curve encloses a smaller area, so the area under the bell is finite too, even before its exact value is known.
 
 Its exact value is $\sqrt{2\pi} \approx 2.5066$, which is why the standard normal density carries the factor $1/\sqrt{2\pi}$.[^blitz5] The value is obtained by squaring the integral and switching to polar coordinates ([[Multiple Integral]]); the numerical check below reaches it with $[-8, 8]$.
 

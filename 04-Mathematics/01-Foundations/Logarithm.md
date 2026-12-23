@@ -90,6 +90,9 @@ Taking $\log_2$ of $N(t) = N_0 \cdot 2^{t/T_d}$ gives
 $$\log_2 N(t) = \log_2 N_0 + \frac{t}{T_d},$$
 a straight line in $t$ with slope $1/T_d$ doublings per unit time. On a log axis (right panel), exponential growth and decay become lines, and the slope gives the doubling time or half-life. A **power law** $y = c x^b$ becomes a line on **log-log** axes, $\log y = \log c + b \log x$ ([[Power Law]]).
 
+> [!tip] In plain words
+> $\log_2$ counts doublings, so on this scale a quantity that doubles at a regular pace climbs by 1 every $T_d$. With 8 cells doubling every 3 hours, the heights are 3 at the start, 4 after 3 hours, 5 after 6 hours.
+
 ### Reading a log scale
 
 On a log axis, **equal distances are equal ratios**: 1 to 10 is as far as 10 to 100. One unit of $\log_{10}$ is an order of magnitude, one unit of $\log_2$ a doubling. Quantities that range from thousands to billions, such as genome sizes, are plotted this way ([[Genome]]).
