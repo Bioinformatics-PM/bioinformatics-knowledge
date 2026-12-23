@@ -54,6 +54,10 @@ sources:
 
 A (discrete-time) **Markov chain** is a sequence of random variables $X_0, X_1, X_2, \dots$ with values in a finite or countable **state space** $S$ that satisfies the **Markov property**: for every $n$ and all states,
 $$P(X_{n+1} = j \mid X_n = i, X_{n-1} = i_{n-1}, \dots, X_0 = i_0) = P(X_{n+1} = j \mid X_n = i).$$
+
+> [!tip] In plain words
+> The bar means "given". Knowing the whole history (left) or only the present state (right) gives the same chances. It is like a board game with dice: the next square depends on where the piece is, not on how it got there.
+
 Given the present, the past brings no further information about the future.[^blitz11][^6041] When $p_{ij} = P(X_{n+1} = j \mid X_n = i)$ does not depend on $n$, the chain is **time-homogeneous**, and the $p_{ij}$ form its **transition matrix** $P$, whose rows sum to 1 ([[Transition Matrix]]). A chain is specified by $P$ and the distribution of $X_0$. Andrey Markov introduced these chains in 1906.[^blitz11]
 
 ## Why it matters
@@ -86,6 +90,10 @@ From 1 copy, the next generation draws 2 copies, each the allele with probabilit
 
 By the chain rule of [[Conditional Probability]] and then the Markov property, the probability of a whole path is the initial probability times the transition probabilities along it:
 $$P(X_0 = x_0, X_1 = x_1, \dots, X_n = x_n) = P(X_0 = x_0)\prod_{t=1}^{n} p_{x_{t-1}x_t}.$$
+
+> [!tip] In plain words
+> Follow the path and multiply (Π) the chance of the first state by the chance of each move. A start with chance 0.5, then moves with chances 0.2 and 0.9, give 0.5 × 0.2 × 0.9 = 0.09.
+
 For long paths the product underflows floating point, so it is computed as a sum of logarithms. Two consequences used throughout this MOC:
 
 - **Holding times are geometric.** A chain in state $i$ stays there for exactly $k$ steps with probability $p_{ii}^{k-1}(1 - p_{ii})$: a [[Geometric Distribution]] with mean $1/(1 - p_{ii})$, which is why an HMM state imposes geometric lengths on the features it models.[^durbin3]
@@ -95,14 +103,25 @@ For long paths the product underflows floating point, so it is computed as a sum
 
 In the first-order model of Durbin et al., the probability of a sequence $x = x_1 \dots x_L$ is[^durbin3]
 $$P(x) = P(x_1)\prod_{i=2}^{L} a_{x_{i-1}x_i}, \qquad a_{st} = P(x_i = t \mid x_{i-1} = s).$$
+
+> [!tip] In plain words
+> Read the sequence from left to right and multiply (Π). For CGT: the chance of starting with C, times the chance that G follows C, times the chance that T follows G.
+
 The 16 transition probabilities (12 free, since each row sums to 1) are estimated from training sequences by counting dinucleotides, $\hat a_{st} = c_{st}/\sum_{t'} c_{st'}$ (Exercise 3). Durbin et al. estimate a "+" model from human sequences annotated as [[CpG Island|CpG islands]] and a "−" model from other regions, and score a new sequence by the log-odds ratio
 $$S(x) = \log_2 \frac{P(x \mid +)}{P(x \mid -)} = \sum_{i=2}^{L} \log_2 \frac{a^+_{x_{i-1}x_i}}{a^-_{x_{i-1}x_i}},$$
 positive values favouring an island.[^durbin3] The most informative step is C → G: in the human genome the C of a CG dinucleotide is often methylated and mutates readily to T, so CG is rare outside islands.[^durbin3] A fixed window cannot find island boundaries; letting the model itself switch between "+" and "−" states is what the [[Hidden Markov Model]] does.
+
+> [!tip] In plain words
+> Each pair of neighboring letters brings points: how much more likely is it inside an island than outside? The base-2 log makes the scale easy to read: twice as likely is +1, equally likely is 0, half as likely is −1. Add up the points.
 
 ### Allele counts as a Markov chain
 
 With $2N$ gene copies and $X_t$ copies of allele A in generation $t$, the Wright-Fisher model draws the next generation binomially:[^hartl]
 $$p_{ij} = P(X_{t+1} = j \mid X_t = i) = \binom{2N}{j}\left(\frac{i}{2N}\right)^{j}\left(1 - \frac{i}{2N}\right)^{2N - j}, \qquad i, j \in \{0, \dots, 2N\}.$$
+
+> [!tip] In plain words
+> Each copy of the next generation is drawn at random from the current one, so it is an A with chance $i/2N$, like the toss of a loaded coin. From 2 copies out of 4, the chance of having 2 again is 6/16 = 0.375.
+
 States 0 (loss) and $2N$ (fixation) are absorbing. The chain is Markov because the next generation is sampled from the current allele frequency only; how the population got there is irrelevant. Since $E[X_{t+1} \mid X_t] = X_t$, the expected count never changes, and an allele at initial frequency $p_0$ is eventually fixed with probability $p_0$ (Exercise 5; [[Absorbing Markov Chain]] computes such probabilities exactly).[^hartl]
 
 ## Advanced (L3)

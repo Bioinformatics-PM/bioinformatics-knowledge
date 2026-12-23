@@ -110,6 +110,11 @@ $$R = x_{(n)} - x_{(1)}, \qquad s^2 = \frac{1}{n-1}\sum_{i=1}^{n} (x_i - \bar x)
 
 $$\mathrm{IQR} = \hat Q(0.75) - \hat Q(0.25), \qquad \mathrm{MAD} = \operatorname*{median}_i \,\lvert x_i - \operatorname{med}(x)\rvert, \qquad \mathrm{CV} = \frac{s}{\bar x}.$$
 
+> [!tip] In plain words
+> $R$ is the largest value minus the smallest. The variance $s^2$ averages the squared distances to the mean, dividing by $n - 1$, and its square root $s$ returns to the original units. For 2, 4 and 9: $R = 7$, $s^2 = 13$ and $s$ is about 3.6.
+>
+> IQR: the width of the middle half of the data. MAD: the median distance to the median, so one wild value hardly matters. CV: the standard deviation as a share of the mean, so 5 for a mean of 50 is 10 %.
+
 **MAD constant.** For $X \sim \mathcal{N}(\mu, \sigma^2)$ ([[Normal Distribution]]), the median $c$ of $|X - \mu|$ satisfies $P(|Z| \le c/\sigma) = \tfrac12$ with $Z$ standard normal, so $\Phi(c/\sigma) = \tfrac34$ and $c = \sigma\,\Phi^{-1}(3/4) \approx 0.6745\,\sigma$, where $\Phi$ is the standard normal cumulative distribution function. Hence $\hat\sigma_{\mathrm{MAD}} = \mathrm{MAD}/\Phi^{-1}(3/4) \approx 1.4826\,\mathrm{MAD}$.
 
 **Poisson reference.** If $X$ is Poisson with mean $\mu$, $\operatorname{Var}(X) = \mu$ ([[Variance]]), so $\mathrm{CV}^2 = \mu/\mu^2 = 1/\mu$, and observed over expected $\mathrm{CV}^2$ equals $s^2/\bar x$.

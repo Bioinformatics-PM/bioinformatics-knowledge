@@ -147,6 +147,9 @@ With prevalence $\pi = P(D)$, sensitivity $s_e = P(+ \mid D)$ and specificity $s
 
 $$\mathrm{PPV} = \frac{s_e\,\pi}{s_e\,\pi + (1 - s_p)(1 - \pi)}, \qquad \mathrm{NPV} = \frac{s_p(1 - \pi)}{s_p(1 - \pi) + (1 - s_e)\,\pi}.$$
 
+> [!tip] In plain words
+> PPV: among positive results, the share that is right. NPV: among negative results, the share that is right. Both change with the prevalence $\pi$, even for the same test. With $s_e = s_p = 0.9$ and $\pi = 0.1$, PPV is only 0.5, but NPV is 0.99.
+
 As $\pi \to 0$, $\mathrm{PPV} \approx s_e\,\pi/(1 - s_p)$: the PPV is proportional to the prevalence and inversely proportional to the false positive rate.
 
 **Estimation.** In a validation with $n_1$ affected samples of which $x$ test positive, $X \sim \mathrm{Bin}(n_1, s_e)$ and $\hat s_e = x/n_1$ ([[Binomial Distribution]]). The exact (Clopper-Pearson) $1 - \alpha$ interval has bounds given by Beta quantiles: lower $= B^{-1}(\alpha/2;\ x,\ n_1 - x + 1)$, upper $= B^{-1}(1 - \alpha/2;\ x + 1,\ n_1 - x)$. When $x = n_1$, the one-sided lower bound solves $s^{n_1} = \alpha$, so $s = \alpha^{1/n_1}$, and since $\ln 0.05 \approx -3$, the error rate $1 - s \approx 3/n_1$ (the rule of three).

@@ -54,6 +54,9 @@ $$P(K = k) = \binom{n}{k}\,\frac{B(k + a,\; n - k + b)}{B(a, b)}, \qquad k = 0, 
 
 where $B$ is the beta function. With $m = a/(a+b)$ and $\rho = 1/(a+b+1)$, its mean is $nm$ and its variance $n\,m(1-m)\,[1 + (n-1)\rho]$ (derived in Mathematical representation).
 
+> [!tip] In plain words
+> This is the chance of $k$ successes when the success rate varies from unit to unit. The first factor counts the orders in which the successes can come. The fraction is the chance of one such order, averaged over all possible rates.
+
 ## Why it matters
 
 - **Methylation levels from bisulfite reads.** At each CpG, each replicate gives $k$ methylated reads out of $n$. The DSS method models these counts with a binomial layer for the random sampling of DNA fragments and a beta layer for the biological variation between replicates, and shares information across CpG sites because replicates are few ([[Bisulfite Sequencing]], [[DNA Methylation]]).[^feng]
@@ -86,6 +89,9 @@ The variance $n\,m(1-m)\,[1 + (n-1)\rho]$ is the binomial variance times $1 + (n
 
 $$\operatorname{Var}\!\left(\frac{K}{n}\right) = \underbrace{\frac{m(1-m)(1-\rho)}{n}}_{\text{read sampling}} + \underbrace{m(1-m)\,\rho}_{\text{between units}} \;\xrightarrow[n \to \infty]{}\; m(1-m)\,\rho.$$
 
+> [!tip] In plain words
+> The spread of the fraction has two parts. More reads shrink the first toward zero. The second stays, because the units themselves differ: past some depth, reading the same unit again tells almost nothing more about the average $m$.
+
 ![[beta-binomial-spread-vs-depth.svg]]
 
 With $m = 0.7$ and $\rho = 0.05$ (illustrative), the formula gives an SD of the fraction of 0.131 at 30 reads (binomial: 0.084) and still 0.103 at 1,000 reads (binomial: 0.015), close to the limit $\sqrt{0.7 \times 0.3 \times 0.05} = 0.102$. Sequencing deeper removes the read-sampling term only; the biological term shrinks only with more units, which is why differential methylation and variant studies need replicates (Exercise 5).
@@ -104,6 +110,9 @@ $$\hat p_j = \frac{a + k_j}{a + b + n_j} = \frac{\kappa}{\kappa + n_j}\, m + \fr
 
 a weighted average of the global mean and the unit's own fraction: units with few reads are pulled more toward $m$. Estimating the prior from the data themselves is [[Empirical Bayes]]; putting a further distribution on $(a, b)$ gives a [[Bayesian Hierarchical Model]], the route Gelman and colleagues take for their binomial-beta model of tumour rates across many laboratory experiments.[^gelman] DSS shares information across CpGs in this hierarchical spirit, with a lognormal-beta-binomial model and a Wald test per site.[^feng]
 
+> [!tip] In plain words
+> The prior acts like $\kappa$ imaginary reads with average $m$, added to the real ones. With $m = 0.5$, $\kappa = 10$ and 2 successes in 2 reads, the estimate is (5 + 2) / (10 + 2), about 0.58, and not 1.
+
 ### The bounded cousin of the negative binomial
 
 Unbounded counts (reads per gene) use the gamma-Poisson mixture, the [[Negative Binomial Distribution]]; counts out of a known total (methylated out of covering reads, variant out of total reads) use the beta-binomial. Both add a mixing distribution to a one-parameter count model, so both have more variance than their base model with the same mean.
@@ -114,6 +123,9 @@ Unbounded counts (reads per gene) use the gamma-Poisson mixture, the [[Negative 
 
 $$P(K = k) = \int_0^1 \binom{n}{k} p^k (1-p)^{n-k}\, \frac{p^{a-1}(1-p)^{b-1}}{B(a,b)}\,dp = \binom{n}{k}\frac{B(a + k,\, b + n - k)}{B(a, b)}.$$
 
+> [!tip] In plain words
+> For each rate $p$ between 0 and 1, take the chance of $k$ successes at that rate, weight it by how common that rate is, and add up over all rates (∫). The powers of $p$ and $1 - p$ merge, which gives a beta function again.
+
 **Moments.** Write $K = \sum_{i=1}^n X_i$, with $X_i$ the indicator that read $i$ is a success. Given $p$, the $X_i$ are independent Bernoulli($p$). Unconditionally, $E[X_i] = E[p] = m$, $\operatorname{Var}(X_i) = m(1-m)$, and for $i \neq j$
 
 $$\operatorname{Cov}(X_i, X_j) = E[p^2] - m^2 = \operatorname{Var}(p) = \frac{m(1-m)}{\kappa + 1}, \qquad \operatorname{Corr}(X_i, X_j) = \frac{1}{\kappa+1} = \rho,$$
@@ -122,6 +134,11 @@ using the beta variance $m(1-m)/(\kappa+1)$. Summing the $n$ variances and $n(n-
 
 $$E[K] = nm, \qquad \operatorname{Var}(K) = n\,m(1-m) + n(n-1)\,m(1-m)\,\rho = n\,m(1-m)\,[1 + (n-1)\rho].$$
 
+> [!tip] In plain words
+> Two reads of the same unit share the same hidden rate $p$: if it is high, both tend to be successes. $\rho$ measures how alike this makes them. It is close to 0 when all units have nearly the same rate.
+>
+> The average count is the number of reads times the average rate. For the variance, add the variance of each read, then the link between every pair of reads. With $n = 100$ and $\rho = 0.1$, the variance is 10.9 times what it would be without the links.
+
 **Limits.** $\kappa \to \infty$ ($\rho \to 0$): $\mathrm{Bin}(n, m)$. $a = b = 1$: $P(K = k) = \binom{n}{k}\frac{k!\,(n-k)!}{(n+1)!} = \frac{1}{n+1}$, uniform on $\{0, \dots, n\}$.
 
 **Likelihood for many units.** For data $(k_j, n_j)$, $j = 1, \dots, J$:
@@ -129,6 +146,9 @@ $$E[K] = nm, \qquad \operatorname{Var}(K) = n\,m(1-m) + n(n-1)\,m(1-m)\,\rho = n
 $$\ell(a, b) = \sum_{j=1}^{J} \big[\log B(a + k_j,\, b + n_j - k_j) - \log B(a, b)\big] + \text{const},$$
 
 maximized numerically, usually on unconstrained scales such as $\operatorname{logit} m$ and $\operatorname{logit} \rho$.
+
+> [!tip] In plain words
+> This scores how well $a$ and $b$ explain all the units together: take the log of the probability of each count and add up (Σ). Logs turn a product of many small numbers into a sum. The best $a$ and $b$ give the highest total.
 
 ## Computational representation
 

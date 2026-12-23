@@ -71,6 +71,9 @@ Take the invented counts of the [[Matrix]] note, transposed to samples × genes:
 
 $$S = \begin{pmatrix} 17.667 & -10.333 & -1.333 \\ -10.333 & 12.667 & -5.333 \\ -1.333 & -5.333 & 6.667 \end{pmatrix}, \qquad R = \begin{pmatrix} 1 & -0.691 & -0.123 \\ -0.691 & 1 & -0.580 \\ -0.123 & -0.580 & 1 \end{pmatrix}.$$
 
+> [!tip] In plain words
+> The diagonal of $S$ holds the variance of each gene, the other cells how two genes vary together. All of these are negative here: when one gene is high, the others tend to be low. $R$ rescales them between −1 and 1, for comparison.
+
 ### What every covariance matrix satisfies
 
 - **Symmetric**: $s_{jk} = s_{kj}$, because covariance is symmetric ([[Symmetric Matrix]]).[^blitz]

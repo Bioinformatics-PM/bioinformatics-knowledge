@@ -50,6 +50,9 @@ A random variable $X \in (0, 1)$ has the **beta distribution** with shape parame
 
 $$f(x) = \frac{x^{a-1}(1-x)^{b-1}}{B(a, b)}, \quad 0 < x < 1, \qquad B(a, b) = \int_0^1 u^{a-1}(1-u)^{b-1}\,du = \frac{\Gamma(a)\,\Gamma(b)}{\Gamma(a+b)}.$$
 
+> [!tip] In plain words
+> A flexible curve for an unknown proportion. Raising $a$ pushes the weight toward 1, raising $b$ toward 0; when both are large the curve is a narrow peak. $B(a, b)$ is the area under the top part (∫): dividing by it makes the total 1.
+
 Its mean is $a/(a+b)$ and its variance $\dfrac{ab}{(a+b)^2(a+b+1)}$. $\mathrm{Beta}(1, 1)$ is the [[Uniform Distribution]] on $(0, 1)$.[^blitz8]
 
 ## Why it matters
@@ -76,6 +79,9 @@ If $p \sim \mathrm{Beta}(a, b)$ and, given $p$, $K \sim \mathrm{Bin}(n, p)$ ([[B
 
 $$p \mid K = k \;\sim\; \mathrm{Beta}(a + k,\; b + n - k).$$
 
+> [!tip] In plain words
+> The two numbers of a beta act like successes and failures already seen before the experiment; the new ones are added to them. Starting from 2 and 2, then seeing 3 successes in 10 trials, gives 5 and 9.
+
 The successes add to $a$, the failures to $b$. With a flat prior $\mathrm{Beta}(1, 1)$ and 7 reads carrying the alternative allele out of 20, the posterior is $\mathrm{Beta}(8, 14)$, with mean $8/22 = 0.364$ and 95 % of its mass between 0.181 and 0.570 (code below): 20 reads cannot distinguish a heterozygote at 0.5 from a subclonal variant at 0.25. The general theory of such updates, and the distribution of $K$ once $p$ is averaged out, are in [[Conjugate Prior]] and [[Beta-Binomial Model]].
 
 ### Proportions of gamma amounts
@@ -86,6 +92,9 @@ $$\frac{X}{X + Y} \sim \mathrm{Beta}(a, b),$$
 
 independently of the total $X + Y$ ([[Gamma Distribution]]).[^blitz8] A proportion of two positive amounts is therefore beta when the amounts are gamma. This is the argument behind the name of the methylation Beta-value: if the methylated and unmethylated intensities are gamma-distributed, their proportion is beta.[^du] It is also the simplest way to simulate a beta (Computational representation).
 
+> [!tip] In plain words
+> The fraction is the share of the total that comes from $X$, always between 0 and 1. The larger $a$ is compared with $b$, the larger this share tends to be: on average, $a$ parts out of $a + b$.
+
 ## Advanced (L3)
 
 ### Allele frequencies across subpopulations
@@ -93,6 +102,9 @@ independently of the total $X + Y$ ([[Gamma Distribution]]).[^blitz8] A proporti
 Let $\bar p$ be the frequency of an allele in a whole population, and $p$ its frequency in one randomly chosen subpopulation. Wright's fixation index measures the variance of $p$ among subpopulations relative to its maximum: $\operatorname{Var}(p) = F_{ST}\,\bar p(1 - \bar p)$ ([[Fixation Index]]).[^hartl] The Balding-Nichols model takes $p$ beta-distributed around $\bar p$, with $F_{ST}$ as its single differentiation parameter.[^balding] Matching the mean $\bar p$ and the variance $F\bar p(1-\bar p)$ with $m(1-m)/(\kappa + 1)$ gives $\kappa = (1 - F)/F$:
 
 $$p \sim \mathrm{Beta}\Big(\bar p\,\frac{1 - F}{F},\; (1 - \bar p)\,\frac{1 - F}{F}\Big).$$
+
+> [!tip] In plain words
+> The allele frequency differs from one subpopulation to another, around the average $\bar p$. The factor $(1 - F)/F$ sets how tightly: at $F = 0.01$ it is 99 and the curve is a narrow peak, at $F = 0.5$ it is 1 and the curve piles up at both ends.
 
 Small $F$ gives a large $\kappa$ and subpopulations close to $\bar p$; $F$ near 1 gives a U-shaped beta, with the allele nearly fixed or lost in most subpopulations (Worked example). An allele count in a sample from one subpopulation then mixes binomial sampling with this beta scatter ([[Beta-Binomial Model]]).
 

@@ -69,6 +69,9 @@ sources:
 
 $$r = \frac{1}{n - 1} \sum_{i=1}^{n} z_{x,i}\, z_{y,i}.$$
 
+> [!tip] In plain words
+> A point 2 standard deviations above the mean in $x$ and 1.5 above in $y$ adds 3 to the sum; a point 2 above and 1 below takes away 2. The result reaches $-1$ or 1 only when the points form a perfect line.
+
 A point above both means, or below both, contributes a positive product; a point above one mean and below the other contributes a negative product. $r$ is the balance.
 
 **Reading $r$.**[^os12]
@@ -136,6 +139,9 @@ The remedy is to look at differences: plot $y - x$ against $(x + y)/2$, the Blan
 For paired data $(x_i, y_i)$, $i = 1, \dots, n$, with means $\bar x, \bar y$ and standard deviations $s_x, s_y$ (denominator $n - 1$, see [[Measure of Dispersion]]):
 
 $$r = \frac{\sum_{i}(x_i - \bar x)(y_i - \bar y)}{\sqrt{\sum_i (x_i - \bar x)^2}\,\sqrt{\sum_i (y_i - \bar y)^2}} = \frac{s_{xy}}{s_x s_y}, \qquad s_{xy} = \frac{1}{n-1}\sum_i (x_i - \bar x)(y_i - \bar y).$$
+
+> [!tip] In plain words
+> The top adds up how much $x$ and $y$ move away from their means together. The bottom measures how much each one moves on its own. Dividing removes the units, so lengths in centimeters or in inches give the same $r$.
 
 - **Geometry.** With centered vectors $\mathbf{u} = (x_i - \bar x)_i$ and $\mathbf{v} = (y_i - \bar y)_i$, $r = \frac{\mathbf{u} \cdot \mathbf{v}}{\lVert \mathbf{u} \rVert \lVert \mathbf{v} \rVert} = \cos\theta$ ([[Dot Product]]). The Cauchy-Schwarz inequality gives $|r| \le 1$, with equality exactly when $\mathbf{v} = c\,\mathbf{u}$, i.e. the points lie on a line.
 - **Invariance.** For $b, d \ne 0$: $r(a + bx,\ c + dy) = \operatorname{sign}(bd)\, r(x, y)$, because centering removes $a$ and $c$ and the scale factors cancel between numerator and denominator.

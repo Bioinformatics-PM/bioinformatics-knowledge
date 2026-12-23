@@ -77,6 +77,9 @@ For a gene measured in $n$ biological replicates, the [[Negative Binomial Distri
 
 $$\hat\mu = \bar k, \qquad \hat\alpha = \frac{s^2 - \bar k}{\bar k^2}.$$
 
+> [!tip] In plain words
+> The mean is estimated by the average. For the dispersion, take the variance beyond what counting noise explains, and divide by the squared mean. With a mean of 100 and a variance of 1,100, the excess is 1,000, so $\hat\alpha = 0.1$.
+
 Dividing the variance by $\mu^2$ shows the meaning: $\mathrm{CV}^2 = 1/\mu + \alpha$, a Poisson term that vanishes with depth plus the biological term, so $\sqrt{\alpha}$ is the coefficient of variation of true expression between replicates.
 
 **Unequal depths.** Raw counts of samples sequenced at different depths differ for technical reasons. Divide each count by its size factor $s_j$ ([[Size Factor Estimation]]); the normalized counts $q_j = k_j/s_j$ have variance $\mu/s_j + \alpha\mu^2$, so the Poisson part to subtract is $\bar q \cdot \overline{(1/s)}$, not $\bar q$ (Mathematical representation).[^anders] Ignoring depth inflates the dispersion: in the Worked example it more than triples it.
@@ -113,6 +116,9 @@ $$\mathrm{Var}(\hat d) \approx \frac{\mathrm{Var}(\hat p)}{p'(d)^2} = \frac{p(1-
 
 which explodes as $p$ approaches the saturation value 3/4.[^yang]
 
+> [!tip] In plain words
+> Noise in the observed share passes to the distance through the slope of the curve. Near saturation the curve is almost flat, so a tiny change in share means a large change in distance. With $n = 1000$, the error is 0.011 at $p = 0.1$, 0.22 at $p = 0.7$.
+
 ### Moments versus likelihood
 
 A moment estimator uses only a few summaries of the data; the likelihood uses the whole distribution, so in large samples the maximum likelihood estimator is at least as precise ([[Fisher Information]]). In small samples the comparison involves bias too. For the dispersion with 6 replicates (mean 100, $\alpha = 0.1$, code below):
@@ -130,6 +136,8 @@ The likelihood estimate is less variable and has the lower RMSE, but it is biase
 - **Negative binomial with size factors.** Let $K_j \sim \mathrm{NB}(s_j\mu, \alpha)$ independent and $Q_j = K_j/s_j$. Then $E[Q_j] = \mu$ and $\mathrm{Var}(Q_j) = (s_j\mu + \alpha s_j^2\mu^2)/s_j^2 = \mu/s_j + \alpha\mu^2$. For independent variables with a common mean, the sample variance is unbiased for the average variance (because $\sum_j (Q_j - \bar Q)^2 = \sum_j (Q_j - \mu)^2 - n(\bar Q - \mu)^2$ has expectation $\frac{n-1}{n}\sum_j \mathrm{Var}(Q_j)$), so
 $$E[S_Q^2] = \mu\,\overline{(1/s)} + \alpha\mu^2, \qquad \hat\alpha = \frac{S_Q^2 - \bar Q\,\overline{(1/s)}}{\bar Q^2}, \qquad \overline{(1/s)} = \frac1n\sum_j \frac{1}{s_j}.$$
 With equal depths ($s_j = 1$) this reduces to $(S^2 - \bar K)/\bar K^2$.
+  > [!tip] In plain words
+  > Samples sequenced to different depths carry different amounts of counting noise, and the average of $1/s_j$ sums that up. Subtract this noise from the observed variance, then divide what is left by the squared mean: that estimates the biological dispersion.
 - **Gamma.** $\bar x = kc$ and $v = kc^2$ give $\hat c = v/\bar x$, $\hat k = \bar x^2/v$.
 
 ## Computational representation

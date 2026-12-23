@@ -49,6 +49,9 @@ $$\operatorname{Var}(X) = E\big[(X - \mu)^2\big] = E[X^2] - \mu^2,$$
 
 and the **standard deviation** is $\sigma = \sqrt{\operatorname{Var}(X)}$, expressed in the units of $X$. For a discrete variable, $\operatorname{Var}(X) = \sum_x (x - \mu)^2\, p_X(x)$.[^blitz4][^1805-5a][^stat110]
 
+> [!tip] In plain words
+> Take the distance from each value to the mean, square it, and average. The shortcut gives the same number: the average of the squares minus the square of the average. For 0 and 10, equally likely, it is $50 - 25 = 25$.
+
 ## Why it matters
 
 - **Noise models are variance models.** Count-based differential expression models a gene's reads with a negative binomial, whose variance grows faster than its mean; assuming Poisson variance for biological replicates underestimates the noise and produces false positives ([[Differential Expression Analysis]], [[Overdispersion]]).[^holmes8]
@@ -99,6 +102,9 @@ The count of a word $w$ of length $k$ is a sum of window indicators ([[Expected 
 
 $$\operatorname{Var}(N_w) = \sum_i \operatorname{Var}(I_i) + 2 \sum_{i < j} \operatorname{Cov}(I_i, I_j),$$
 
+> [!tip] In plain words
+> Add the variance of each window taken alone, then twice the covariance of each pair of windows. A word that can overlap itself, like AAAA, comes in clusters: some sequences hold many and others few, which widens the spread of the count.
+
 where only pairs at distance $d < k$ contribute: $\operatorname{Cov} = P(I_i = I_{i+d} = 1) - p^2$, and $P(I_i = I_{i+d} = 1)$ is $4^{-(k+d)}$ if $w$ overlaps itself at shift $d$, and 0 otherwise. Exact values for random 10 kb sequences (code below), all with mean 39.05:
 
 | Word | Self-overlap shifts | Variance | SD |
@@ -122,6 +128,9 @@ Conditioning on the true expression level $\Lambda$ of a sample ([[Conditional E
 
 $$\operatorname{Var}(X) = \underbrace{E[\operatorname{Var}(X \mid \Lambda)]}_{\text{technical (sampling)}} + \underbrace{\operatorname{Var}(E[X \mid \Lambda])}_{\text{biological}}.$$
 
+> [!tip] In plain words
+> Two sources of variation add up. The first is the noise of counting at a fixed true level, averaged over samples. The second is how much the true level differs between samples. If they are 100 and 300, three quarters of the variance is biological.
+
 With $X \mid \Lambda \sim \mathrm{Pois}(\Lambda)$ and $\Lambda$ gamma-distributed with mean $\mu$ and variance $\alpha\mu^2$ (shape $1/\alpha$, scale $\alpha\mu$), $\operatorname{Var}(X) = \mu + \alpha\mu^2$: the gamma-Poisson, or [[Negative Binomial Distribution]].[^holmes8] The general inequality $\operatorname{Var}(X) \ge E[X]$ for Poisson mixtures is derived in [[Poisson Distribution#Advanced (L3)]].
 
 ### Delta method and variance stabilization
@@ -141,6 +150,8 @@ The sample variance $S^2 = \frac{1}{n-1}\sum_{i=1}^{n} (X_i - \bar X)^2$ is unbi
 - **Indicator.** $\mathbf{1}_A^2 = \mathbf{1}_A$, so $\operatorname{Var}(\mathbf{1}_A) = P(A) - P(A)^2 = P(A)\big(1 - P(A)\big)$.
 - **Word count.** With $m = n - k + 1$ windows, $p = 4^{-k}$, and $c_d = 1$ if $w_{d+1} \dots w_k = w_1 \dots w_{k-d}$ (self-overlap at shift $d$), else 0:
 $$\operatorname{Var}(N_w) = m\,p(1-p) + 2\sum_{d=1}^{k-1} (m - d)\left(c_d\, 4^{-(k+d)} - p^2\right).$$
+  > [!tip] In plain words
+  > The first term is the variance if the windows were unrelated. The sum corrects it, one distance $d$ at a time, over the $m - d$ pairs of windows that far apart: upward if the word can overlap itself at that shift, slightly downward if it cannot.
 - **Delta method.** $\operatorname{Var}(g(X)) \approx g'(\mu)^2 \sigma^2$. **Chebyshev.** $P(\lvert X - \mu \rvert \ge c\sigma) \le 1/c^2$.
 
 ## Computational representation

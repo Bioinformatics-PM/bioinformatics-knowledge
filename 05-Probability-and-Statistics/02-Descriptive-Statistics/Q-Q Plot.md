@@ -84,6 +84,9 @@ A **quantile-quantile (Q-Q) plot** plots the quantiles of one distribution again
 
 $$\lambda = \frac{\operatorname{median}(\chi^2_{\text{obs}})}{0.4549}.$$
 
+> [!tip] In plain words
+> Compare the middle test statistic with the middle value expected when no test has a real signal. An observed median of 0.50 gives $\lambda = 1.10$: the middle statistic is 10 % larger than it should be.
+
 The median is used because it is barely moved by the few true signals. $\lambda \approx 1$ for calibrated tests; genomic control divides every statistic by $\lambda$ to remove a uniform inflation.[^devlin] $\lambda$ is sensitive: a median p-value of 0.45 instead of 0.50 already gives $\lambda = 1.25$ (Exercise 2).
 
 ## Advanced (L3)

@@ -74,6 +74,9 @@ d_{\text{complete}}(A, B) = \max_{a \in A,\, b \in B} d(a, b), \qquad
 d_{\text{average}}(A, B) = \frac{1}{|A|\,|B|} \sum_{a \in A} \sum_{b \in B} d(a, b).
 $$
 
+> [!tip] In plain words
+> Measure every distance between a member of $A$ and a member of $B$. Single linkage keeps the smallest, complete linkage the largest, average linkage the mean of them all. With distances 1, 2, 4 and 5, the three answers are 1, 5 and 3.
+
 **Update rules.** After merging $A$ and $B$, the distance from $A \cup B$ to any other cluster $C$ follows from the old distances alone, so the data are never revisited:
 
 $$
@@ -84,6 +87,9 @@ d(A \cup B, C) =
 \dfrac{|A|\, d(A, C) + |B|\, d(B, C)}{|A| + |B|} & \text{average.}
 \end{cases}
 $$
+
+> [!tip] In plain words
+> Take the two old distances to $C$ and keep the smaller, the larger, or their average weighted by cluster size. With $A$ (3 members) at distance 4 and $B$ (1 member) at distance 8, the three answers are 4, 8 and 5.
 
 For average linkage, split the double sum over $A \cup B$ into the part over $A$ and the part over $B$: $\sum_{A \cup B} \sum_C = |A||C|\, d(A, C) + |B||C|\, d(B, C)$, then divide by $(|A| + |B|)|C|$. The weights $|A|$, $|B|$ make every original pair count equally, hence "unweighted" in UPGMA (unweighted pair group method with arithmetic mean).[^durbin]
 

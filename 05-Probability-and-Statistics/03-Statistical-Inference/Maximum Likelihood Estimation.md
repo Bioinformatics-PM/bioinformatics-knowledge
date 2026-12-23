@@ -94,6 +94,9 @@ New mutations are rare events over many sites: if $K$ de novo mutations are foun
 
 $$\hat\mu = \frac{k}{E}, \qquad \ell''(\hat\mu) = -\frac{k}{\hat\mu^2} \;\Rightarrow\; \mathrm{SE}(\hat\mu) = \frac{\hat\mu}{\sqrt{k}}.$$
 
+> [!tip] In plain words
+> The rate is the number of events divided by the exposure. The sharper the peak of the log-likelihood (its second derivative), the smaller the error. The relative error depends only on the number of events: 100 events give 10 %, 400 give 5 %.
+
 An invented trio with 60 de novo SNVs over $2 \times 2.5 \times 10^9$ callable site-generations gives $\hat\mu = 1.20 \times 10^{-8}$ per site per generation, with a relative standard error of $1/\sqrt{60} = 13\,\%$; the trio sequencing study of Kong et al. measured $1.20 \times 10^{-8}$ ([[Mutation Rate]]).[^kong] Precision depends on the number of events counted, not on the number of sites.
 
 **Invariance.** The MLE of a function of $\theta$ is that function of $\hat\theta$. In a fluctuation test, the number of mutations per culture is Poisson with mean $m$, so a culture has no mutant with probability $e^{-m}$. Recording only which cultures have mutants, the MLE of that probability is the observed fraction, and the MLE of $m$ is minus its logarithm. In one series of Luria and Delbrück, 11 of 20 cultures had no resistant colony:[^luria] $\hat m = -\ln(11/20) = 0.598$ mutations per culture.
@@ -105,6 +108,9 @@ Under the JC69 model, two sequences separated by $d$ expected substitutions per 
 $$\hat d = -\frac34\ln\left(1 - \frac43\,\frac{k}{n}\right),$$
 
 the same as the moment estimator ([[Method of Moments#Advanced (L3)]]). For 180 differences over 1,000 sites, $\hat d = 0.2058$, and a golden-section search on $\ell(d)$ finds the same value (code below), a useful check of any optimizer.
+
+> [!tip] In plain words
+> Take the observed share of differing sites, then correct it for sites that changed more than once. The correction is small for similar sequences and large for distant ones: a share of 0.10 becomes 0.107, but 0.50 becomes 0.82.
 
 ### Bio: branch lengths of a tree, numerically
 

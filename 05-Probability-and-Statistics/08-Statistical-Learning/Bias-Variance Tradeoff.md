@@ -55,6 +55,9 @@ Model the response as $Y = f(X) + \varepsilon$, with noise $\varepsilon$ of mean
 
 $$\mathbb E\big[(Y_0 - \hat f(x_0))^2\big] = \underbrace{\sigma^2}_{\text{irreducible}} + \underbrace{\big(\mathbb E[\hat f(x_0)] - f(x_0)\big)^2}_{\text{squared bias}} + \underbrace{\operatorname{Var}\big(\hat f(x_0)\big)}_{\text{variance}}.$$
 
+> [!tip] In plain words
+> The average squared error adds up three things. Think of darts: the target itself shakes (noise), the throws are centered away from the target (bias), and they scatter around their own center (variance).
+
 - **Irreducible error**: even the true $f$ cannot predict the noise of a new observation.
 - **Bias**: how far the *average* prediction, over all training sets the study could have drawn, is from the truth. A straight line fitted to a curved relationship is biased whatever the sample size.
 - **Variance**: how much the prediction changes from one training set to another. A model that chases individual points has high variance.
@@ -92,6 +95,9 @@ Fix the training inputs $x_1, \dots, x_n$ and let $N_k(x_0)$ be the $k$ nearest.
 
 $$\operatorname{Var}\big(\hat f(x_0)\big) = \frac{\sigma^2}{k}, \qquad \operatorname{Bias}\big(\hat f(x_0)\big) = \frac1k \sum_{i \in N_k(x_0)} f(x_i) - f(x_0).$$
 
+> [!tip] In plain words
+> Averaging $k$ neighbors divides the variance of the noise by $k$: from 4 down to 1 with $k = 4$. But the neighbors are not exactly at $x_0$. The bias is the average of the true values where they stand, minus the true value at $x_0$.
+
 Variance falls as $1/k$; bias grows as the neighbourhood reaches inputs where $f$ differs from $f(x_0)$. The code computes both exactly and checks the total by simulation.
 
 ### Linear models: variance counts parameters
@@ -106,6 +112,9 @@ $$\rho\, s^2 + \frac{1 - \rho}{B}\, s^2,$$
 
 while its bias is that of a single prediction. Bagging averages models fitted to bootstrap samples to reduce variance, and random forests decorrelate the trees (lower $\rho$) to reduce it further.[^isl8] The first term explains why adding trees stops helping: correlation sets a floor.
 
+> [!tip] In plain words
+> Averaging only shrinks what differs between the predictions. What they share, the first term, stays however many are averaged. With $s^2 = 1$, $\rho = 0.3$ and 100 predictions, the variance is 0.3 + 0.007 = 0.307, not 0.01.
+
 ### Beyond the U
 
 For heavily over-parameterized models that interpolate the training data (neural networks, minimum-norm least squares with $p \gg n$), test error can fall again after the interpolation threshold: **double descent**.[^isl10] The decomposition still holds at each complexity; what changes is that past the threshold, the method's implicit preference for small-norm solutions controls variance. [[Overfitting#Interpolation without disaster]] shows the threshold on simulated expression data.
@@ -116,9 +125,15 @@ Let $\mathcal D$ be the random training set, $\hat f = \hat f_{\mathcal D}$, and
 
 $$Y_0 - \hat f(x_0) = \varepsilon_0 + \big(f(x_0) - \bar f(x_0)\big) + \big(\bar f(x_0) - \hat f(x_0)\big).$$
 
+> [!tip] In plain words
+> The miss on a new observation is cut into three pieces: the noise of that observation, the usual miss of the method, and the luck of this training set. The average prediction $\bar f$ is subtracted once and added once, so the total is unchanged.
+
 Square and take expectations. The three cross terms vanish: $\varepsilon_0$ has mean 0 and is independent of the other two; $f(x_0) - \bar f(x_0)$ is a constant; $\bar f(x_0) - \hat f(x_0)$ has mean 0 by definition of $\bar f$. Hence
 
 $$\mathbb E\big[(Y_0 - \hat f(x_0))^2\big] = \sigma^2 + \big(f(x_0) - \bar f(x_0)\big)^2 + \mathbb E\big[(\hat f(x_0) - \bar f(x_0))^2\big].$$
+
+> [!tip] In plain words
+> Squaring the three pieces gives three squares and some cross products. The cross products are zero on average, so only the squares are left: noise, squared bias and variance. The sign $\mathbb E$ means "average over training sets and new observations".
 
 The **expected test error** of the method is this quantity averaged over the distribution of $x_0$. The decomposition is a property of the **method** (training procedure plus sample size), not of one fitted model.
 

@@ -51,6 +51,9 @@ $$P(X = k) = (1-p)^{k-1}\,p, \qquad k = 1, 2, 3, \dots$$
 
 with tail $P(X > k) = (1-p)^k$, mean $E[X] = 1/p$ and variance $\operatorname{Var}(X) = (1-p)/p^2$.[^openstax][^blitz] Some texts count the **failures before** the first success, $Y = X - 1$ on $\{0, 1, 2, \dots\}$, with mean $(1-p)/p$; Blitzstein and Hwang call $Y$ geometric and $X$ "First Success".[^blitz]
 
+> [!tip] In plain words
+> The first $k - 1$ tries fail and the next one succeeds, so multiply $k - 1$ chances of failure by one chance of success. The first six of a fair die comes exactly on the third roll with chance $5/6 \times 5/6 \times 1/6$, about 0.116.
+
 ## Why it matters
 
 - **Waiting for a signal along a sequence.** In random sequence each codon is a stop with probability $3/64$, so the number of codons read until the first stop is $\mathrm{Geom}(3/64)$: the null model behind minimum ORF lengths ([[Genetic Code#Mathematical representation]], [[Open Reading Frame]], [[02-sequence-translation]]).
@@ -65,6 +68,9 @@ with tail $P(X > k) = (1-p)^k$, mean $E[X] = 1/p$ and variance $\operatorname{Va
 $X = k$ means $k - 1$ failures followed by a success; by independence, $P(X = k) = (1-p)^{k-1}p$. Likewise $X > k$ means the first $k$ trials all fail, so $P(X > k) = (1-p)^k$, and summing tails gives the mean ([[Expected Value#Tail sums and waiting times]]):
 
 $$E[X] = \sum_{k \ge 0} P(X > k) = \sum_{k \ge 0} (1-p)^k = \frac{1}{p}.$$
+
+> [!tip] In plain words
+> Add the chances of needing more than 0 tries, more than 1, more than 2, and so on. Each term is the previous one times $1 - p$, and such a shrinking sum has a known total. If 1 try in 5 works, expect 5 tries.
 
 A sequence of such trials is a [[Bernoulli Process]]; the gaps between its successes are independent geometric variables.[^6041] The PMF **always decreases**: its mode is 1 whatever $p$. A waiting time with mean 1,000 is still most likely to be 1, its median $\lceil \ln 0.5 / \ln(1-p) \rceil \approx 0.69/p$ lies below the mean, and its standard deviation $\sqrt{1-p}/p$ is nearly as large as the mean when $p$ is small.
 
@@ -81,6 +87,9 @@ A sequence of such trials is a [[Bernoulli Process]]; the gaps between its succe
 For all $m, n \ge 0$,
 
 $$P(X > m + n \mid X > m) = \frac{(1-p)^{m+n}}{(1-p)^m} = P(X > n).$$
+
+> [!tip] In plain words
+> The first $m$ failures have already happened, so their chance appears both on top and at the bottom, and cancels. Only the chance of $n$ more failures is left. A fair coin that landed tails ten times in a row keeps no memory of it.
 
 Having waited $m$ trials in vain changes nothing about the wait still to come. The geometric is the only distribution on $\{1, 2, \dots\}$ with this property (proof in Mathematical representation);[^blitz] its continuous counterpart is the [[Exponential Distribution]], which it approaches when each trial is a short time step.
 
@@ -117,6 +126,9 @@ In a [[Pair Hidden Markov Model]] a gap opens with probability $\delta$ and exte
 A run of base $b$ of length at least $\ell$ starts at a given position when the previous base is not $b$ and the next $\ell$ bases are: probability $(1 - \pi_b)\pi_b^{\ell}$. In a sequence of length $n$ the expected number of such runs is about $n(1-\pi_b)\pi_b^{\ell}$, which falls to 1 at
 
 $$\ell^* = \log_{1/\pi_b}\big(n(1 - \pi_b)\big).$$
+
+> [!tip] In plain words
+> Each extra base makes a run $1/\pi_b$ times rarer. The logarithm counts how many such steps bring the expected number of runs down to 1. With four equally frequent bases, a sequence 4 times longer adds only one base to this length.
 
 For $n = 10^6$ uniform bases, $\ell^* = \log_4(750{,}000) = 9.8$: a run of 10 A's is expected about once per megabase by chance. Long runs are rare and nearly independent, so their number is approximately Poisson ([[Poisson Distribution]]) and $P(\text{longest} \ge \ell) \approx 1 - \exp\!\big(-n(1-\pi_b)\pi_b^{\ell}\big)$ (Exercise 3). The longest run grows like $\log n$ and its fluctuations do not shrink with $n$: the same logic as the significance of the best alignment score between random sequences ([[Extreme Value Distribution]], [[E-Value]]).
 

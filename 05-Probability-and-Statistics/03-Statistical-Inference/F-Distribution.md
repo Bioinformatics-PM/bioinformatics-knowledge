@@ -45,6 +45,9 @@ $$F = \frac{U_1/d_1}{U_2/d_2}$$
 
 follows the **F distribution** with $d_1$ numerator and $d_2$ denominator degrees of freedom, $F(d_1, d_2)$. It takes only non-negative values, is skewed to the right, and has a different shape for each pair of degrees of freedom.[^os] Its main use is the ratio of two variance estimates: in the test of two variances and in the one-way analysis of variance.[^os]
 
+> [!tip] In plain words
+> Take two independent measures of spread, each averaged over its degrees of freedom, and divide one by the other. When both describe the same spread, the ratio stays around 1; the fewer the degrees of freedom, the more it jumps.
+
 ## Why it matters
 
 - **ANOVA.** Comparing the expression of a gene across three tissues, five time points or four genotypes is a one-way ANOVA; its F statistic is referred to an F distribution ([[Analysis of Variance]]).[^os]
@@ -59,6 +62,9 @@ follows the **F distribution** with $d_1$ numerator and $d_2$ denominator degree
 For a normal sample of size $n$, $(n - 1)S^2/\sigma^2 \sim \chi^2_{n-1}$ ([[Chi-Square Distribution]]). For two independent normal samples with the same variance, $\sigma$ cancels in the ratio:
 
 $$\frac{S_1^2}{S_2^2} = \frac{\chi^2_{n_1-1}/(n_1 - 1)}{\chi^2_{n_2-1}/(n_2 - 1)} \sim F(n_1 - 1,\ n_2 - 1).$$
+
+> [!tip] In plain words
+> Divide one sample variance by the other. If the true variances are equal, the unknown $\sigma$ disappears, and the ratio varies in a known way around 1. A ratio far outside that range then suggests that the true variances differ.
 
 Both numerator and denominator have mean 1, so the ratio fluctuates around 1, but how much depends on the degrees of freedom (code below):
 
@@ -85,6 +91,9 @@ The normality assumption is not a formality. With 10 samples per group and **equ
 One-way ANOVA compares $k$ group means with the ratio of two variance estimates:[^os]
 
 $$F = \frac{\text{MS}_{\text{between}}}{\text{MS}_{\text{within}}} = \frac{\sum_i n_i(\bar y_i - \bar y)^2/(k - 1)}{\sum_i \sum_j (y_{ij} - \bar y_i)^2/(N - k)}.$$
+
+> [!tip] In plain words
+> On top, how far the group means are from the overall mean. At the bottom, how scattered the values are inside the groups. Each sum is divided by its degrees of freedom. $F$ is large when the inside scatter cannot explain gaps that wide.
 
 The denominator estimates $\sigma^2$ from the spread inside groups, whatever the means. The numerator estimates $\sigma^2$ too, **if** all means are equal; otherwise it is inflated by the differences between means. Under $H_0$ (normal, independent groups with equal variances), $F \sim F(k - 1, N - k)$, and large values reject.[^os]
 
@@ -113,6 +122,9 @@ For $x > 0$, the density of $F(d_1, d_2)$ is
 $$f(x) = \frac{1}{B\!\left(\frac{d_1}{2}, \frac{d_2}{2}\right)} \left(\frac{d_1}{d_2}\right)^{d_1/2} x^{d_1/2 - 1} \left(1 + \frac{d_1}{d_2}x\right)^{-(d_1 + d_2)/2},$$
 
 where $B(a, b) = \Gamma(a)\Gamma(b)/\Gamma(a + b)$ is the Beta function; the code checks it against SciPy. **Mean.** By independence, $E[F] = E[U_1/d_1]\,E[d_2/U_2] = 1 \times d_2\,E[1/U_2]$, and $E[1/\chi^2_{d}] = 1/(d - 2)$ for $d > 2$, so $E[F] = d_2/(d_2 - 2)$: slightly above 1, and infinite for $d_2 \le 2$. **ANOVA decomposition.** $\sum_{ij}(y_{ij} - \bar y)^2 = \sum_i n_i(\bar y_i - \bar y)^2 + \sum_{ij}(y_{ij} - \bar y_i)^2$; under $H_0$ the two parts divided by $\sigma^2$ are independent $\chi^2_{k-1}$ and $\chi^2_{N-k}$, and their ratio, each divided by its degrees of freedom, is $F(k - 1, N - k)$.
+
+> [!tip] In plain words
+> The height of the curve at each possible ratio $x$. The power of $x$ shapes the start near 0, and the last factor brings the curve down slowly for large ratios, hence the long right tail. The factor in front makes the total area 1.
 
 ## Computational representation
 

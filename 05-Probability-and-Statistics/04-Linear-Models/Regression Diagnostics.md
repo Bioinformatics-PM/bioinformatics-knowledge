@@ -83,6 +83,9 @@ $$h_{ii} = \frac{1}{n} + \frac{(x_i - \bar x)^2}{\sum_j (x_j - \bar x)^2},$$
 
 between $1/n$ and 1, with average $p'/n$ for $p'$ coefficients ($p' = 2$ here).[^isl3] Leverage depends only on $x$. A high-leverage point pulls the line toward itself, so its residual is small even when its $y$ is wrong: $\operatorname{Var}(e_i) = \sigma^2(1 - h_{ii})$ (panel D, leverage 0.78).
 
+> [!tip] In plain words
+> Every point gets the same base share, $1/n$, plus a part that grows with the distance of its $x$ from the average. A point far to the side holds the end of a lever: a small push there tilts the whole line.
+
 ### Outliers: unusual $y$ given $x$
 
 Because residuals have unequal variances, compare them on a common scale. The **standardized residual** is $r_i = e_i / \big(s\sqrt{1 - h_{ii}}\big)$; the **studentized residual** $t_i$ replaces $s$ by $s_{(i)}$, the residual standard error of the fit without point $i$. Observations with studentized residuals beyond about 3 in absolute value are possible outliers.[^isl3] An outlier is a question, not a verdict: check the sample record (swap, contamination, failed library) before deciding, and report the fit with and without it.
@@ -94,6 +97,9 @@ A point is **influential** when deleting it changes the fit. Cook's distance mea
 $$D_i = \frac{\sum_j \big(\hat y_j - \hat y_{j(i)}\big)^2}{p'\,s^2} = \frac{r_i^2}{p'}\,\frac{h_{ii}}{1 - h_{ii}},$$
 
 where $\hat y_{j(i)}$ is the fitted value of point $j$ without point $i$.[^cook] The second form shows that influence needs both ingredients: a large standardized residual and a high leverage. Cook built the measure on confidence ellipsoids:[^cook] if $D_i$ equals the $q$-quantile of the $F_{p',\,n-p'}$ distribution, deleting point $i$ moves the estimated coefficients to the edge of the $q \times 100\,\%$ joint confidence region ([[F-Distribution]]).
+
+> [!tip] In plain words
+> Refit without point $i$ and see how far all the fitted values move: square these shifts, add up and rescale. The second form gives the same number without refitting. For equal $r_i$, a leverage of 0.5 counts 9 times more than one of 0.1.
 
 ### Bio: counts break constant variance
 

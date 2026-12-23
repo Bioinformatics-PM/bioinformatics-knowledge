@@ -129,9 +129,13 @@ A single imputed dataset treats invented values as measured: standard errors are
 - **Ignorability.** The distribution of what is seen is
 $$f(Y_{\text{obs}}, R \mid \theta, \phi) = \int f(Y_{\text{obs}}, Y_{\text{mis}} \mid \theta)\, f(R \mid Y_{\text{obs}}, Y_{\text{mis}}, \phi)\, dY_{\text{mis}}.$$
 Under MAR the second factor does not involve $Y_{\text{mis}}$ and leaves the integral: $f(Y_{\text{obs}}, R \mid \theta, \phi) = f(R \mid Y_{\text{obs}}, \phi)\, f(Y_{\text{obs}} \mid \theta)$. If $\theta$ and $\phi$ are distinct, the likelihood of $\theta$ is proportional to $f(Y_{\text{obs}} \mid \theta)$: the mechanism can be ignored. Under MNAR it cannot leave the integral.
+  > [!tip] In plain words
+  > The missing values are unknown, so every value they could have is considered, and the results are added up (∫). Each is weighted twice: by how plausible it is with the data, and by how likely the observed pattern of gaps would then be.
 - **Mean imputation.** With $n_o$ observed values of sample variance $s^2$ and $n - n_o$ values filled with their mean, the filled values add no squared deviation, so the variance of the filled vector is $s^2 (n_o - 1)/(n - 1) < s^2$.
 - **Left-censoring of a normal variable.** If $Y \sim \mathcal{N}(\mu, \sigma^2)$ and values below $L$ are missing, with $\alpha = (L - \mu)/\sigma$, $\varphi$ and $\Phi$ the standard normal density and CDF: a fraction $\Phi(\alpha)$ is missing, and the observed values have mean $\mu + \sigma\, \varphi(\alpha)/(1 - \Phi(\alpha)) > \mu$. The censored log-likelihood of $n_o$ observed values $y_i$ and $n_c$ censored ones is
 $$\ell(\mu, \sigma) = \sum_{i=1}^{n_o} \log\!\Big(\tfrac{1}{\sigma}\varphi\big(\tfrac{y_i - \mu}{\sigma}\big)\Big) + n_c \log \Phi\big(\tfrac{L - \mu}{\sigma}\big).$$
+  > [!tip] In plain words
+  > An observed value counts through the height of the bell curve at its position. For a missing one, only one thing is known: it lies below $L$. So it counts through the whole area to the left of $L$. The logarithms are then added.
 - **Heterozygotes at low depth.** Ignoring sequencing errors, each of $d$ reads of a heterozygote shows either allele with probability 1/2, so it shows only one allele with probability $2 \times 0.5^d$.
 
 ## Computational representation

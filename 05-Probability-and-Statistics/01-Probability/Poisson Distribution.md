@@ -55,6 +55,9 @@ A random variable $X$ with values in $\{0, 1, 2, \dots\}$ has the **Poisson dist
 
 $$P(X = k) = \frac{e^{-\lambda} \lambda^k}{k!}, \qquad k = 0, 1, 2, \dots$$
 
+> [!tip] In plain words
+> The chance of seeing exactly $k$ events when $\lambda$ are expected on average. With 2 expected: no event 13.5 % of the time, one 27 %, two 27 %, three 18 %. Beyond that, the factorial at the bottom grows so fast that large counts become very rare.
+
 It models the number of events in a fixed interval of time or space when events occur independently at a constant average rate; its mean and its variance both equal $\lambda$.[^openstax][^blitz][^stat110]
 
 ## Why it matters
@@ -106,6 +109,9 @@ Real counts often vary more than a Poisson with the same mean. The reason is usu
 
 $$\operatorname{Var}(X) = E[\operatorname{Var}(X \mid \lambda)] + \operatorname{Var}(E[X \mid \lambda]) = E[\lambda] + \operatorname{Var}(\lambda) \;\ge\; E[X].$$
 
+> [!tip] In plain words
+> Two sources of spread add up: the counting noise at a given rate, averaged over the units, and the differences between the rates themselves. If rates average 100 with a standard deviation of 20, the variance is $100 + 400 = 500$, five times that of a plain Poisson.
+
 With a gamma-distributed $\lambda$ the mixture is exactly the [[Negative Binomial Distribution]], the count model of RNA-seq differential expression.[^holmes] For de novo mutations, Kong et al. found that the father's age drives most of the variation between children, about two extra mutations per year of paternal age:[^kong] children of fathers of different ages form a Poisson mixture (Exercise 5).
 
 ### The Poisson paradigm
@@ -126,11 +132,17 @@ $$E[X] = \sum_{k \ge 1} k \frac{e^{-\lambda}\lambda^k}{k!} = \lambda \sum_{k \ge
 
 so $\operatorname{Var}(X) = E[X(X-1)] + E[X] - E[X]^2 = \lambda^2 + \lambda - \lambda^2 = \lambda$.
 
+> [!tip] In plain words
+> In the first sum, $k$ cancels one factor of the factorial, and one $\lambda$ comes out in front. What is left adds up all the Poisson chances, so it totals 1. The second sum works the same way, with two factors $\lambda$ taken out.
+
 **Generating function.** $G_X(s) = E[s^X] = e^{\lambda(s - 1)}$. For independent $X, Y$, $G_{X+Y} = G_X G_Y = e^{(\lambda + \mu)(s-1)}$, the generating function of $\mathrm{Pois}(\lambda + \mu)$.
 
 **Poisson as the limit of the binomial.** Let $X_n \sim \mathrm{Bin}(n, \lambda/n)$ and fix $k$. Then
 
 $$P(X_n = k) = \binom{n}{k}\left(\frac{\lambda}{n}\right)^k\left(1 - \frac{\lambda}{n}\right)^{n-k} = \frac{\lambda^k}{k!} \cdot \underbrace{\frac{n(n-1)\cdots(n-k+1)}{n^k}}_{\to 1} \cdot \underbrace{\left(1 - \frac{\lambda}{n}\right)^{n}}_{\to e^{-\lambda}} \cdot \underbrace{\left(1 - \frac{\lambda}{n}\right)^{-k}}_{\to 1}.$$
+
+> [!tip] In plain words
+> Cut an hour into $n$ tiny slots, each with a small chance $\lambda/n$ of an event. As the slots get finer, the binomial chances settle on the Poisson ones. For $\lambda = 2$, the chance of no event is 0.1351 with 1,000 slots, 0.1353 in the limit.
 
 The first bracket is a product of $k$ factors $(n - j)/n \to 1$ ($k$ is fixed); the second uses $(1 + x/n)^n \to e^{x}$ ([[Limit]]); the third has a fixed exponent. Hence $P(X_n = k) \to e^{-\lambda}\lambda^k/k!$ for every $k$.
 

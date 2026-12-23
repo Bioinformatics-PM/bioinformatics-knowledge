@@ -48,6 +48,9 @@ $$\hat F_n(x) = \frac{1}{n} \sum_{i=1}^{n} \mathbf 1[x_i \le x],$$
 
 the [[Cumulative Distribution Function]] of the distribution that puts mass $1/n$ on each observation.[^wass7] It is a right-continuous step function, 0 below the smallest observation and 1 from the largest on, with a jump of $1/n$ at each observation ($k/n$ at a value observed $k$ times).
 
+> [!tip] In plain words
+> Count the observations at or below $x$, and divide by $n$. The symbol $\mathbf 1$ is worth 1 when its condition holds and 0 otherwise. With the values 2, 5, 5 and 9, the function equals 3/4 at $x = 6$.
+
 ## Why it matters
 
 - **Comparing distributions between conditions.** Overlaid ECDFs compare expression distributions of a gene across conditions, or of all genes across libraries before and after [[Count Normalization]], with no bin to choose and samples of different sizes on the same 0-1 scale.
@@ -78,11 +81,17 @@ the [[Cumulative Distribution Function]] of the distribution that puts mass $1/n
 
 $$\mathbb E[\hat F_n(x)] = F(x), \qquad \operatorname{Var}[\hat F_n(x)] = \frac{F(x)\,(1 - F(x))}{n}.$$
 
+> [!tip] In plain words
+> On average over many samples ($\mathbb E$), the observed share of values up to $x$ equals the true share. Its spread shrinks as $n$ grows: for a true share of 0.5 and 100 observations, the variance is 0.0025, a standard deviation of 0.05.
+
 The estimate is unbiased, and its standard error is largest at the median, where it equals $1/(2\sqrt n)$.
 
 **Uniform convergence and a band.** The Glivenko-Cantelli theorem states that $\sup_x |\hat F_n(x) - F(x)| \to 0$ almost surely: the whole curve converges, not only each point.[^wass7] The Dvoretzky-Kiefer-Wolfowitz (DKW) inequality makes this quantitative for every $n$ and every $F$:[^wass7]
 
 $$P\Big(\sup_x |\hat F_n(x) - F(x)| > \varepsilon\Big) \le 2 e^{-2 n \varepsilon^2}.$$
+
+> [!tip] In plain words
+> $\sup_x$ picks the place where the two curves are furthest apart. The chance that even this worst gap exceeds $\varepsilon$ falls very fast with more data: for a gap of 0.1, at most 27 % with 100 observations, less than 1 in 10,000 with 500.
 
 Setting the right side to $\alpha$ gives a band $\hat F_n(x) \pm \varepsilon_n$, $\varepsilon_n = \sqrt{\ln(2/\alpha) / (2n)}$, that contains the true $F$ **everywhere at once** with probability at least $1 - \alpha$.[^wass7] For 10,000 p-values, $\varepsilon_n = 0.0136$: any gap from the diagonal larger than that is not sampling noise.
 
@@ -91,6 +100,9 @@ Setting the right side to $\alpha$ gives a band $\hat F_n(x) \pm \varepsilon_n$,
 **Estimating the null fraction.** If a proportion $\pi_0$ of tests are null and the others have p-value CDF $F_1$, the p-value CDF is $F(t) = \pi_0\, t + (1 - \pi_0)\, F_1(t)$. Above some $\lambda$ almost all true effects already have $p < \lambda$, so $F_1(\lambda) \approx 1$ and
 
 $$\hat\pi_0 = \frac{1 - \hat F_n(\lambda)}{1 - \lambda}.$$
+
+> [!tip] In plain words
+> Beyond $\lambda$, nearly all p-values come from true nulls, which spread evenly, so a share $1 - \lambda$ of the nulls lands there. Dividing the observed share by it gives the proportion of nulls. If 45 % of p-values exceed 0.5, that is 0.45/0.5, or 90 %.
 
 Because $F_1(\lambda) < 1$ in practice, $\hat\pi_0$ errs upward (conservatively): 0.911 for a true 0.9 in the simulation below. Estimates of $\pi_0$ sharpen [[False Discovery Rate]] procedures.
 

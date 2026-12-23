@@ -58,6 +58,9 @@ Given data $x$, a likelihood $p(x \mid \theta)$ and a prior $\pi(\theta)$, the *
 
 $$\hat\theta_{\text{MAP}} = \arg\max_\theta \pi(\theta \mid x) = \arg\max_\theta \big[\log p(x \mid \theta) + \log \pi(\theta)\big].$$
 
+> [!tip] In plain words
+> Draw the posterior curve and take the value under its highest point: "arg max" means "the value that gives the largest result". Taking logs does not move the peak, and it turns the product likelihood × prior into a sum.
+
 The evidence $p(x)$ in [[Bayes' Theorem]] does not depend on $\theta$, so it plays no role: no integral is needed, only an optimization.
 
 ## Why it matters
@@ -75,6 +78,9 @@ Compared with [[Maximum Likelihood Estimation]], MAP adds one term:
 
 $$\underbrace{\log \pi(\theta \mid x)}_{\text{maximized by MAP}} = \underbrace{\log p(x \mid \theta)}_{\text{maximized by MLE}} + \underbrace{\log \pi(\theta)}_{\text{penalty}} + \text{const}.$$
 
+> [!tip] In plain words
+> Each value of $\theta$ gets a score in two parts: how well it explains the data, and how plausible it was beforehand. MLE looks at the first part only. The constant is the same for all values, so it does not change the winner.
+
 - With a **flat prior**, the penalty is constant and MAP = MLE (on that parameterization).
 - With an **informative prior**, values the prior finds implausible are penalized; the estimate moves from the MLE toward the prior mode, more so when the data are few. As data accumulate, the log-likelihood grows with $n$ while the log-prior stays fixed, and MAP approaches the MLE.
 
@@ -83,6 +89,9 @@ $$\underbrace{\log \pi(\theta \mid x)}_{\text{maximized by MAP}} = \underbrace{\
 With $k$ successes in $n$ trials and a $\mathrm{Beta}(a, b)$ prior, the posterior is $\mathrm{Beta}(a + k, b + n - k)$ ([[Conjugate Prior]]),[^1805] and its mode gives (for $a + k > 1$ and $b + n - k > 1$):
 
 $$\hat p_{\text{MLE}} = \frac{k}{n}, \qquad \hat p_{\text{MAP}} = \frac{k + a - 1}{n + a + b - 2}, \qquad E[p \mid k] = \frac{k + a}{n + a + b}.$$
+
+> [!tip] In plain words
+> The prior acts like imaginary trials added to the real ones. With 3 successes in 4 trials and $a = b = 2$, the MLE is 3/4 = 0.75, the MAP is 4/6, about 0.67, and the posterior mean is 5/8 = 0.625.
 
 ![[map-likelihood-prior-posterior.svg]]
 
@@ -93,6 +102,9 @@ With 2 alternative alleles among 10 chromosomes and a $\mathrm{Beta}(4, 4)$ prio
 For a position of a motif, let $c_x$ be the count of base $x \in \{A, C, G, T\}$ among $N$ aligned sites. With a [[Dirichlet Distribution]] prior of parameters $\alpha_x$ on the four probabilities $\theta_x$ (the multivariate beta), the posterior is Dirichlet($c_x + \alpha_x$) and[^durbin11]
 
 $$\hat\theta_x^{\text{MAP}} = \frac{c_x + \alpha_x - 1}{N + \sum_y \alpha_y - 4}, \qquad E[\theta_x \mid c] = \frac{c_x + \alpha_x}{N + \sum_y \alpha_y}.$$
+
+> [!tip] In plain words
+> Add imaginary sightings of each base to the real counts, then divide by the new total: a base never seen can keep a small chance. With 8 sites, a count of 0 and every $\alpha_x = 2$, the MAP is 1/12 and the mean 2/16.
 
 Adding a pseudocount $\beta_x$ to each count, $\hat\theta_x = (c_x + \beta_x)/(N + \sum_y \beta_y)$, is therefore the MAP under Dirichlet($\beta_x + 1$) and the posterior mean under Dirichlet($\beta_x$). Laplace's rule (add 1 to every count) is the MAP under Dirichlet(2, 2, 2, 2) and the posterior mean under the uniform Dirichlet(1, 1, 1, 1).[^durbin5] Pseudocounts can also be proportional to the background composition, $\beta_x = A\,q_x$, so that an unseen base defaults to its genomic frequency (Exercise 3). The total pseudocount weighs like that many extra sites: with $N = 8$ sites, 4 pseudocounts are half as much evidence as the data.
 
@@ -105,6 +117,9 @@ In linear regression $y_i = x_i^\top \beta + \varepsilon_i$ with $\varepsilon_i 
 $$-\log \pi(\beta \mid y) = \frac{1}{2\sigma^2}\Big[\sum_i (y_i - x_i^\top\beta)^2 + \lambda \sum_j \beta_j^2\Big] + \text{const}, \qquad \lambda = \frac{\sigma^2}{\tau^2},$$
 
 so the MAP is the ridge estimate; a Laplace (double-exponential) prior gives the $L_1$ penalty of the lasso, whose mode sets some coefficients exactly to zero.[^isl] A tighter prior (small $\tau$) means a larger penalty (Exercise 5). DESeq2's dispersion step follows the same logic with a prior whose centre is estimated from all genes, an [[Empirical Bayes]] MAP.[^love]
+
+> [!tip] In plain words
+> Two things are kept small at once: the squared gaps between data and predictions, and the size of the coefficients. $\lambda$ sets the balance: near zero, only the data count; when it is large, the coefficients are pulled toward 0.
 
 ### What the mode does not do
 

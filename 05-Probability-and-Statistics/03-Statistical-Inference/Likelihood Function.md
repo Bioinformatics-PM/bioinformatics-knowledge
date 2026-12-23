@@ -78,6 +78,9 @@ A sample of $n$ chromosomes contains $k$ copies of the alternative allele. If ch
 
 $$L(p) \propto p^k(1-p)^{n-k}, \qquad \ell(p) = k\ln p + (n-k)\ln(1-p).$$
 
+> [!tip] In plain words
+> The data are fixed, and each possible $p$ is scored by how well it predicts them: one factor $p$ per alternative copy, one factor $1 - p$ per other copy. The sign $\propto$ means "proportional to". The logarithm turns the product into a sum.
+
 With 46 alternative alleles among 200 chromosomes (invented; the sample of [[Confidence Interval#Core (L1)]]):
 
 | $p$ | 0.15 | 0.20 | 0.23 | 0.25 | 0.30 |
@@ -100,6 +103,9 @@ The data are most probable at $p = 0.23 = 46/200$, and 11.7 times more probable 
 Under [[Hardy-Weinberg Equilibrium]], a sample of $N$ unrelated people with genotype counts $n_{AA}, n_{Aa}, n_{aa}$ has probabilities $p^2, 2p(1-p), (1-p)^2$ per person,[^hartl] so
 
 $$\ell(p) = (2n_{AA} + n_{Aa})\ln p + (2n_{aa} + n_{Aa})\ln(1-p) + n_{Aa}\ln 2.$$
+
+> [!tip] In plain words
+> Every person contributes two alleles: two factors $p$ for AA, one $p$ and one $1 - p$ for Aa, two factors $1 - p$ for aa. The first two terms count these. The last one does not contain $p$, so it shifts the curve up without moving its peak.
 
 This is the allele-count log-likelihood plus a constant: two samples with the same allele counts carry the same evidence about $p$, whatever their genotype counts. With 6 AA, 34 Aa and 60 aa people (46 A alleles among 200), the two log-likelihoods differ by exactly $34 \ln 2 = 23.567$ at every $p$ (code below). The genotype counts still matter for other questions, such as testing Hardy-Weinberg itself ([[Chi-Square Test]]).
 

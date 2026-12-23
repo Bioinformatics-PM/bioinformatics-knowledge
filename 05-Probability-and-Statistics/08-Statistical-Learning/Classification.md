@@ -99,6 +99,9 @@ $$p > \frac{c_{\mathrm{FP}}}{c_{\mathrm{FP}} + c_{\mathrm{FN}}},$$
 
 which is $0.5$ for equal costs. A missed tumor nine times as costly as a false alarm gives a threshold of $0.1$.
 
+> [!tip] In plain words
+> Predict positive as soon as a miss would cost more, on average, than a false alarm. The more expensive a miss, the lower the bar. If a miss costs 4 and a false alarm 1, a probability above 1/5 is enough.
+
 ### Prevalence shift
 
 A classifier trained on a balanced set (half tumors, half normals) and deployed in a screening population with 1 % tumors returns probabilities that are far too high. By Bayes' theorem in odds form, posterior odds = prior odds × likelihood ratio, so the posterior odds of the trained model must be multiplied by $\frac{0.01/0.99}{0.5/0.5}$ before thresholding. Generative models make this correction explicit; for any model, the probabilities are only as valid as the class frequencies they were trained on.
@@ -114,6 +117,9 @@ A classifier is **calibrated** if, among the inputs to which it assigns probabil
 - **Generative classifier.** With priors $\pi_k = P(Y = k)$ and class densities $f_k$, Bayes' theorem gives[^isl4]
 
 $$p_k(x) = \frac{\pi_k f_k(x)}{\sum_{l=1}^{K} \pi_l f_l(x)}.$$
+
+> [!tip] In plain words
+> For each class, multiply how common it is by how well it explains $x$, then divide by the total. A rare class can win: 0.1 × 6 = 0.6 beats 0.9 × 0.2 = 0.18, and gives the rare class 77 %.
 
 - **Logistic model** ($K = 2$). $p(x) = \sigma(\beta_0 + \beta^\top x)$ with $\sigma(t) = 1/(1 + e^{-t})$, equivalently $\log\frac{p(x)}{1 - p(x)} = \beta_0 + \beta^\top x$: the log-odds are linear in $x$.[^isl4] Fitting it is the subject of [[Logistic Regression]] and of the cross-entropy [[Loss Function]].
 - **Softmax** ($K \ge 2$). From real-valued scores $z_1, \dots, z_K$: $p_k = e^{z_k} / \sum_{l} e^{z_l}$. Adding a constant to every score leaves the probabilities unchanged.

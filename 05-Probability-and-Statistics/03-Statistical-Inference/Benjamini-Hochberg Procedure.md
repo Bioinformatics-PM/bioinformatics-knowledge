@@ -62,6 +62,11 @@ $$\tilde p_{(i)} = \min_{j \ge i} \min\left(1, \frac{m\, p_{(j)}}{j}\right),$$
 
 and $H_{(i)}$ is rejected at level $q$ exactly when $\tilde p_{(i)} \le q$. The minimum over $j \ge i$ makes them monotone in the p-values.
 
+> [!tip] In plain words
+> Each rank has its own threshold: $q/m$ for the smallest p-value, twice that for the second, and so on. $k$ is the last rank that passes. With 5 tests and $q = 0.05$, the thresholds are 0.01, 0.02, 0.03, 0.04 and 0.05.
+>
+> Multiply each p-value by the number of tests, divide by its rank, and cap at 1. Then each rank takes the smallest result found there or further down. For 0.01, 0.04 and 0.045, this gives 0.03, 0.06 and 0.045, then 0.03, 0.045 and 0.045.
+
 ## Algorithm
 
 ```text
@@ -189,6 +194,9 @@ BY factor for m = 20,000: 10.48, so BY runs BH at q = 0.0048
 $$E\left[\frac{\mathbf 1\{H_i \text{ rejected}\}}{\max(R, 1)}\right] = \sum_{k=1}^m \frac1k P\Big(p_i \le \frac{kq}{m},\ R^{(i)} = k\Big) = \sum_{k=1}^m \frac1k \cdot \frac{kq}{m} P(R^{(i)} = k) = \frac qm,$$
 
 using that $R^{(i)}$ depends only on the other p-values, independent of $p_i$, and $\sum_k P(R^{(i)} = k) = 1$. Summing over the $m_0$ true nulls gives $\mathrm{FDR} = \frac{m_0}{m}\,q = \pi_0 q$. The simulations reproduce it: mean FDP 0.0457 for $\pi_0 q = 0.045$ in the [[False Discovery Rate]] note, 0.0445 in Exercise 5. The gap $q - \pi_0 q$ is unused error budget, which the adaptive variants recover by estimating $\pi_0$.
+
+> [!tip] In plain words
+> A rejected null counts for $1/k$ when the list holds $k$ rejections. A longer list is easier to enter, in proportion to $k$, but each entry weighs less, also in proportion to $k$. The two effects cancel, so each true null contributes $q/m$ on average.
 
 ## Exercises
 

@@ -76,6 +76,9 @@ To go from $i$ to $j$ in $m + n$ steps, the chain must be in some state $k$ at s
 
 $$P(X_{m+n} = j \mid X_0 = i) = \sum_{k} P(X_m = k \mid X_0 = i)\,P(X_{m+n} = j \mid X_m = k) = \sum_k (P^m)_{ik}(P^n)_{kj}.$$
 
+> [!tip] In plain words
+> Cut the trip in two at some state $k$: multiply the chance of getting there by the chance of going on to $j$, then add up all the possible stops (Σ). With two stops: 0.5 × 0.2 + 0.5 × 0.6 = 0.4.
+
 The right-hand side is the $(i, j)$ entry of the product $P^mP^n$ ([[Matrix Multiplication]]).[^6041] Applying it repeatedly with $m = 1$ gives $P^{(n)} = P^n$: matrix powers sum over all intermediate paths at once, instead of listing the $k^{n-1}$ paths one by one.
 
 ```mermaid
@@ -97,6 +100,9 @@ flowchart LR
 Given an observed sequence $x_1 \dots x_L$, count the overlapping pairs: $n_{ij}$ = number of positions $t$ with $x_t = i$, $x_{t+1} = j$, and $n_i = \sum_j n_{ij}$. The maximum-likelihood estimate is the row-normalized count matrix,[^durbin3]
 
 $$\hat P_{ij} = \frac{n_{ij}}{n_i}.$$
+
+> [!tip] In plain words
+> Of all the times the sequence was in state $i$ and moved on, which share went to $j$? If A is followed by some letter 20 times, and 5 of these times by G, the estimate is 5/20 = 0.25.
 
 Three remarks turn this formula into correct practice:
 

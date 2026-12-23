@@ -79,6 +79,9 @@ $$E[U] = \frac{n_1 n_2}{2}, \qquad \mathrm{Var}(U) = \frac{n_1 n_2 (n + 1)}{12}$
 
 (derived in Mathematical representation). For the example, $E[U] = 15$, $\mathrm{Var}(U) = 30$, and with a continuity correction $z = (29 - 15 - 0.5)/\sqrt{30} = 2.46$, $p = 0.0137$: close to the exact 0.0087 even at this size.
 
+> [!tip] In plain words
+> $U$ counts, among all $n_1 n_2$ pairs, those where the value of the first group beats that of the second. If the groups do not differ, that is half of them on average. With 10 and 10 values, expect 50, give or take about 13.
+
 Tied values receive midranks, and ties reduce the variance of $U$, which must be corrected. Ties are the rule in single-cell data, where many cells have zero reads for a gene.
 
 ### Bio: marker genes between single-cell clusters
@@ -114,6 +117,9 @@ $$N(u; n_1, n_2) = N(u - n_2; n_1 - 1, n_2) + N(u; n_1, n_2 - 1),$$
 
 with $N(0; n_1, 0) = N(0; 0, n_2) = 1$. Dynamic programming over this recursion gives exact p-values in $O(n_1^2 n_2^2)$ time instead of enumerating $\binom{n}{n_1}$ arrangements ([[Dynamic Programming]]); the code checks it against enumeration and SciPy (Exercise 3).
 
+> [!tip] In plain words
+> Take the largest value away, and a smaller version of the same problem is left, so a table can be filled from the smallest sizes up. With 2 and 2 values, each $u$ from 0 to 4 has 1 arrangement, except $u = 2$, which has 2.
+
 ## Frontier (M1)
 
 ### Marker gene selection in practice
@@ -131,6 +137,9 @@ Marker selection is a different task from differential expression between condit
 **Null moments.** $W$ is the sum of $n_1$ values drawn without replacement from $\{1, \dots, n\}$, whose variance is $(n^2 - 1)/12$. Hence $E[W] = n_1(n+1)/2$ and, with the finite-population correction $(n - n_1)/(n - 1)$,
 
 $$\mathrm{Var}(W) = n_1 \frac{n^2 - 1}{12} \cdot \frac{n - n_1}{n - 1} = \frac{n_1 n_2 (n + 1)}{12} = \mathrm{Var}(U).$$
+
+> [!tip] In plain words
+> The number of draws, times the variance of one rank drawn at random, times a correction below 1 because a rank already drawn cannot come back. $U$ is $W$ minus a constant, so it has the same variance.
 
 With tie groups of sizes $t_k$: $\mathrm{Var}(U) = \frac{n_1 n_2}{12}\left[(n + 1) - \frac{\sum_k (t_k^3 - t_k)}{n(n - 1)}\right]$.
 

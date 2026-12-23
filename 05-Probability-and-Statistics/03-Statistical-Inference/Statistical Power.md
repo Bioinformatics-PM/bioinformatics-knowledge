@@ -79,6 +79,9 @@ Comparing two groups of $n$ samples each, with between-sample SD $\sigma$, the d
 
 $$1 - \beta = \Phi\!\left(\frac{\delta}{\sigma\sqrt{2/n}} - z_{1-\alpha/2}\right) + \Phi\!\left(-\frac{\delta}{\sigma\sqrt{2/n}} - z_{1-\alpha/2}\right), \qquad n \approx \frac{2(z_{1-\alpha/2} + z_{1-\beta})^2\sigma^2}{\delta^2}.$$
 
+> [!tip] In plain words
+> The real difference $\delta$ is compared with the noise of a difference between two means. The sample size on the right depends on the square of $\sigma/\delta$: detecting an effect half as large takes four times more samples.
+
 For a doubling of expression ($\delta = 1$ on the log2 scale) with $\sigma = 0.8$, the formula asks for 11 samples per group for 80 % power. With few samples the normal approximation is optimistic, because the t-test must also estimate $\sigma$ ([[Student's t-Distribution]]): the exact t-test power is 0.220 with 3 per group (against 0.334 for the approximation) and 0.796 with 11, so 12 per group are needed (code below). Welch's test, which does not assume equal variances, has even less power with 3 per group (0.166 by simulation).
 
 ### Bio: how many RNA-seq replicates?
@@ -86,6 +89,9 @@ For a doubling of expression ($\delta = 1$ on the log2 scale) with $\sigma = 0.8
 Model the reads of one gene with a [[Negative Binomial Distribution|negative binomial]]: mean $\mu$ reads per sample and variance $\mu + \varphi\mu^2$, where $\varphi$ is the dispersion (written $\alpha$ in other notes; here $\alpha$ is the significance level).[^love] By the delta method, the log of a mean of $n$ replicates has variance about $(1/\mu + \varphi)/n$ ([[Variance#Advanced (L3)]]), so the estimated log fold change between groups with means $\mu$ and $\mu \cdot \mathrm{FC}$ has
 
 $$\mathrm{Var}(\widehat{\ln \mathrm{FC}}) \approx \frac{1}{n}\left(\frac{1}{\mu} + \frac{1}{\mu\,\mathrm{FC}} + 2\varphi\right).$$
+
+> [!tip] In plain words
+> Three noises add up: counting in the first group, counting in the second, and biological variation in both. Dividing by $n$ reduces them all. With $\mu = 100$, a fold change of 2 and $\varphi = 0.1$, the bracket holds 0.015 of counting noise and 0.2 of biology.
 
 Two consequences follow. **Depth** only reduces the $1/\mu$ terms: once $1/\mu$ is small next to $\varphi$, more reads change almost nothing. **Replicates** divide the whole variance by $n$, including the biological part. With $\varphi = 0.1$ and a per-gene threshold $\alpha = 0.001$ (code below), a two-fold change in a gene with 100 reads per sample is detected with probability 0.24 with 3 replicates per group, 0.65 with 6 and 0.97 with 12, and 8 replicates reach 80 %. Ten times more reads only moves these to 0.27, 0.69 and 0.98; at 10 reads, 13 replicates are needed; a 1.5-fold change at 100 reads needs 23.
 

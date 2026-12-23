@@ -53,6 +53,9 @@ $$\mathrm{VIF}_j = \frac{1}{1 - R_j^2},$$
 
 where $R_j^2$ is the [[Coefficient of Determination]] of $x_j$ regressed on all the other predictors. The minimum is 1 (no collinearity); values above 5 or 10 are a common rule of thumb for a problematic amount.[^isl3] **Exact** collinearity, $R_j^2 = 1$, is linear dependence of the columns of $X$: the design is rank-deficient and the coefficients are not identifiable ([[Design Matrix]], [[Matrix Rank]]).
 
+> [!tip] In plain words
+> Try to predict $x_j$ from the other predictors. The better this works, the less $x_j$ brings of its own, and the less certain its coefficient. With $R_j^2 = 0.9$, the variance of that coefficient is 10 times what it would be without any overlap.
+
 ## Why it matters
 
 - **Linked SNPs.** Nearby variants are inherited together on [[Haplotype|haplotypes]], so their genotype dosages are correlated ([[Linkage Disequilibrium]]). A joint model of two such SNPs cannot say which one carries the association: the statistical side of [[Fine-Mapping]].
@@ -140,6 +143,8 @@ The VIFs are the variance ratios found for the same allocations in [[Design Matr
 - **Dosage correlation is LD.** Let $a_h, b_h \in \{0, 1\}$ indicate the alleles $A$ and $B$ on haplotype $h \in \{1, 2\}$ of a person, with $P(a_h = 1) = p_A$ and $P(a_h = b_h = 1) = p_{AB}$, so $\operatorname{Cov}(a_h, b_h) = p_{AB} - p_Ap_B = D$.[^hartl] Dosages are $x_A = a_1 + a_2$, $x_B = b_1 + b_2$. With the two haplotypes independent (random union of gametes), $\operatorname{Cov}(x_A, x_B) = 2D$ and $\operatorname{Var}(x_A) = 2p_A(1 - p_A)$, so
 $$\operatorname{corr}(x_A, x_B) = \frac{D}{\sqrt{p_A(1 - p_A)\,p_B(1 - p_B)}} = r,$$
 the correlation of the two alleles on a haplotype. In the example $D = 0.279 - 0.3 \times 0.3 = 0.189$ and $r = 0.189/0.21 = 0.9$.
+  > [!tip] In plain words
+  > The factor 2, for the two haplotypes of a person, appears above and below and cancels. What is left is $D$, how far the two alleles travel together more (or less) often than chance predicts, rescaled to lie between −1 and 1.
 
 ## Computational representation
 

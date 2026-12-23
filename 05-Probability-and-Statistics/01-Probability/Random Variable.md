@@ -80,6 +80,9 @@ $$X(\omega) = \mathbb{1}(2 \le s_1 \le 5) + \mathbb{1}(2 \le s_2 \le 5),$$
 
 where $\mathbb{1}(\cdot)$ is 1 when the condition holds and 0 otherwise. For $\omega = (2, 1, \text{alt}, \text{ref})$, only the first read covers the site: $X(\omega) = 1$, and $Y(\omega) = 1$ alternative read.
 
+> [!tip] In plain words
+> Each read adds 1 if it covers position 5 and 0 if it does not, so the depth is a count: 0, 1 or 2. Luck decides the outcome $\omega$; once $\omega$ is known, the rule that turns it into a number is fixed.
+
 ### Events defined by a random variable
 
 $\{X = 0\}$ is the set of outcomes in which neither read covers the site: both starts in $\{1, 6, 7\}$, with any alleles, $3 \times 3 \times 4 = 36$ outcomes, so $P(X = 0) = 36/196 = 9/49$. Likewise $P(X = 1) = 24/49$, $P(X = 2) = 16/49$ and $P(X \ge 1) = 40/49$. The events $\{X = x\}$ for different values $x$ are disjoint and together cover $\Omega$: a random variable always defines a partition, the kind used by the [[Law of Total Probability]]. The table of the $P(X = x)$ is the distribution of $X$ ([[Probability Distribution]]).

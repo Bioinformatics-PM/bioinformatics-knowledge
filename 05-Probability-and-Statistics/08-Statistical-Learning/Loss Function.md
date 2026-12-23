@@ -73,6 +73,9 @@ Given training data $(x_i, y_i)$ and a model $f_\theta$ with parameters $\theta$
 
 $$\hat\theta = \arg\min_\theta \; \frac{1}{n}\sum_{i=1}^{n} L\big(y_i, f_\theta(x_i)\big) \;\big[+\, \lambda\, \mathrm{penalty}(\theta)\big].$$
 
+> [!tip] In plain words
+> Among all the settings $\theta$ of the model, keep those with the lowest average loss between predictions and true answers. The optional last term adds a cost, often for large parameters, and $\lambda$ says how heavy that cost is.
+
 The average is the **empirical risk** (training loss). [[Least Squares]] is this recipe with squared loss and a linear $f_\theta$; ridge regression adds $\lambda \sum_j \beta_j^2$ ([[Regularization]]).[^isl6] The training loss is what the optimizer sees; the loss on new data is what matters ([[Train-Test Split]], [[Overfitting]]).
 
 ### The catalog
@@ -119,6 +122,9 @@ For a true class distribution $q$ and a predicted one $p$, the expected log loss
 $$H(q, p) = -\sum_k q_k \log p_k = H(q) + D_{\mathrm{KL}}(q \,\Vert\, p),$$
 
 the [[Shannon Entropy]] of the truth plus the [[Kullback-Leibler Divergence]] from prediction to truth. $H(q)$ does not depend on the model, so minimizing cross-entropy minimizes the divergence, and $D_{\mathrm{KL}} \ge 0$ with equality only at $p = q$. The irreducible part $H(q)$ is the log-loss analog of the Bayes error.
+
+> [!tip] In plain words
+> The average loss is a part that no model can avoid, because the outcome itself is uncertain, plus a part paid for wrong probabilities. For a fair coin predicted at 90 % heads (natural logs): 1.20 = 0.69 + 0.51.
 
 ### Choosing a loss for biological data
 

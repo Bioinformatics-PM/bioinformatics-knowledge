@@ -53,6 +53,9 @@ $$E[X] = \sum_x x \, p_X(x),$$
 
 the sum running over the support of $X$, provided $\sum_x |x| \, p_X(x) < \infty$; otherwise $E[X]$ is not defined. For a continuous variable with density $f$, $E[X] = \int x f(x)\, dx$ ([[Probability Density Function]]). It is often written $\mu$ or $\mu_X$.[^blitz4][^1805-4b][^stat110]
 
+> [!tip] In plain words
+> Multiply each possible value by its chance, and add up (Σ). Likely values count more, rare ones less. For a fair die, each face from 1 to 6 times 1/6 gives 3.5, the average that a very long series of rolls approaches.
+
 ## Why it matters
 
 - **Expected counts are the null baseline.** "Is this motif over-represented?", "how many restriction sites should this genome have?", "how many hits would a random database give?" all compare an observed count with its expected value under a random model ([[K-mer]], [[Sequence Motif]], [[Restriction Enzyme]]). [[05-sequence-search]] needs the expected number of random k-mer hits.
@@ -76,6 +79,9 @@ For any random variables $X$ and $Y$, **dependent or not**, and constants $a, b,
 
 $$E[aX + bY + c] = a\,E[X] + b\,E[Y] + c.$$
 
+> [!tip] In plain words
+> The average of a combination is the same combination of the averages. If $X$ averages 3 and $Y$ averages 5, then twice $X$ plus $Y$ plus 1 averages 12, even when $X$ and $Y$ influence each other.
+
 In the 3-mer, $X = I_1 + I_2 + I_3$ where $I_j = 1$ if position $j$ is A and $0$ otherwise. Each $E[I_j] = 1/4$, so $E[X] = 3/4$ without writing the PMF.
 
 ### Indicators: from probabilities to expected counts
@@ -96,6 +102,9 @@ With independent, uniform bases, each window equals $w$ with probability $(1/4)^
 
 $$E[N_w] = \sum_{i=1}^{n-k+1} P(I_i = 1) = \frac{n - k + 1}{4^k}.$$
 
+> [!tip] In plain words
+> Count the places where the word could sit, $n - k + 1$, and multiply by the chance of a match at one place, 1 in $4^k$. For a 3-letter word in 66 random letters: 64 places, 1 chance in 64 at each, so one match on average.
+
 The indicators are **dependent** (if window 1 reads ACG, window 2 starts with CG and cannot), yet linearity does not care. For GAATTC in 10 kb: $9995/4096 = 2.44$, the value the simulation in [[Probability Distribution#Computational representation]] recovers (2.452). The formula assumes a random model; real genomes are the data it is compared with.
 
 ## Deeper (L2)
@@ -106,6 +115,9 @@ The expectation of $g(X)$ is computed from the PMF of $X$ directly (the *law of 
 
 $$E[g(X)] = \sum_x g(x)\, p_X(x).$$
 
+> [!tip] In plain words
+> Apply $g$ to each possible value first, multiply by its chance, then add up. Averaging first and applying $g$ afterward often gives something else: for 0 and 10, equally likely, the average of the squares is 50, but the square of the average is 25.
+
 For nonlinear $g$, in general $E[g(X)] \ne g(E[X])$. With invented counts 1, 10 and 100, equally likely: $E[X] = 37$ and $\log_{10} 37 = 1.57$, but $E[\log_{10} X] = 1$. For a concave $g$ such as the logarithm, $E[g(X)] \le g(E[X])$ (Jensen's inequality):[^blitz] averaging log-expression values gives the log of a geometric mean, smaller than the arithmetic mean ([[Data Transformation]]). The gap between $E[X^2]$ and $E[X]^2$ is the [[Variance]].
 
 **Products need independence.** If $X$ and $Y$ are independent, $E[XY] = E[X]\,E[Y]$; linearity of sums needs nothing, products do.[^blitz4] In a random 3-mer, let $X$ count A and $Y$ count T. A position cannot be both, so $XY$ sums $\mathbf{1}\{\text{pos } i = A\}\mathbf{1}\{\text{pos } j = T\}$ over the 6 ordered pairs $i \ne j$: $E[XY] = 6/16 = 3/8$, while $E[X]E[Y] = 9/16$. The difference, $-3/16$, is their [[Covariance]].
@@ -115,6 +127,9 @@ For nonlinear $g$, in general $E[g(X)] \ne g(E[X])$. With invented counts 1, 10 
 For $X$ with values in $\{0, 1, 2, \dots\}$, $X = \sum_{j \ge 1} \mathbf{1}\{X \ge j\}$, so
 
 $$E[X] = \sum_{j \ge 1} P(X \ge j).$$
+
+> [!tip] In plain words
+> A value of 3 passes three thresholds: at least 1, at least 2, at least 3. So counting thresholds passed gives back the value itself. Adding the chances of passing each threshold therefore gives the average value.
 
 This gives waiting times without the PMF: the number of codons read until the first stop in random sequence has $P(X \ge j) = (61/64)^{j-1}$, hence $E[X] = 64/3$ (Exercise 4, [[Genetic Code]], [[Geometric Distribution]]).
 

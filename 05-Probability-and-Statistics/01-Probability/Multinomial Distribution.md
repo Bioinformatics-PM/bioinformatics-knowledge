@@ -57,6 +57,9 @@ $$P(X_1 = x_1, \dots, X_m = x_m) = \frac{n!}{x_1!\,x_2!\cdots x_m!}\;p_1^{x_1}p_
 
 with $E[X_i] = np_i$, $\operatorname{Var}(X_i) = np_i(1-p_i)$ and $\operatorname{Cov}(X_i, X_j) = -np_ip_j$ for $i \ne j$. With $m = 2$ it is the [[Binomial Distribution]].
 
+> [!tip] In plain words
+> The powers give the chance of one particular order of results; the fraction counts how many orders lead to the same counts. Three rolls of a fair die giving a 1, a 2 and a 3: 6 orders, each with chance 1/216, so 1/36.
+
 ## Why it matters
 
 - **Motif columns.** The counts of A, C, G and T in one column of aligned binding sites (a column of a position frequency matrix) are a multinomial draw; the estimated probabilities, with pseudocounts, give the [[Position Weight Matrix]] used to scan genomes for a [[Sequence Motif]], and profile HMMs estimate their match-state emissions from alignment columns the same way ([[Profile Hidden Markov Model]]).[^compeau][^durbin5] Nucleotide counts along a sequence are likewise modeled as multinomial.[^holmes1]
@@ -106,6 +109,11 @@ $$P(n_{AA}, n_{Aa}, n_{aa} \mid n_A) = \frac{n!\; n_A!\; n_a!\; 2^{n_{Aa}}}{n_{A
 
 which contains no unknown parameter: this is why the exact Hardy-Weinberg test can be computed without knowing $p$ ([[Hardy-Weinberg Equilibrium#Testing a sample]]).
 
+> [!tip] In plain words
+> Each person carries two alleles, so the sample is really a list of $2n$ alleles: one factor $p$ for every A, one factor $q$ for every a. Each heterozygote also brings a factor 2, because A can come from either parent.
+>
+> Once the number of A alleles is fixed, what is left is how alleles are paired into people. This is the share of equally likely pairings that give these genotype counts. With 2 people and 2 A alleles among 4, two heterozygotes have chance 2/3.
+
 ## Frontier (M1)
 
 ### Dirichlet priors for alignment columns
@@ -120,6 +128,9 @@ $$\operatorname{Var}(X_i) = n\bar p_i(1 - \bar p_i)\,\frac{n + A}{1 + A},$$
 
 the multinomial variance inflated by a factor that grows with $n$ (Exercise 4): the multi-category version of the [[Beta-Binomial Model]] and the analogue of the [[Negative Binomial Distribution]] for counts with a fixed total ([[Overdispersion]]).
 
+> [!tip] In plain words
+> In front of the fraction is the usual multinomial variance. The fraction says how much the variation between samples inflates it. With $A = 99$, it is 1 for a single draw, 2 at $n = 101$, and 11 at $n = 1001$.
+
 ## Mathematical representation
 
 - **Normalization** by the multinomial theorem: $\sum_{x_1 + \dots + x_m = n} \frac{n!}{x_1!\cdots x_m!}\prod_i p_i^{x_i} = (p_1 + \dots + p_m)^n = 1$.
@@ -129,6 +140,8 @@ the multinomial variance inflated by a factor that grows with $n$ (Exercise 4): 
 
 $$P\Big(X = x \,\Big|\, \sum_i X_i = n\Big) = \frac{\prod_i e^{-\lambda_i}\lambda_i^{x_i}/x_i!}{e^{-\Lambda}\Lambda^n/n!} = \frac{n!}{\prod_i x_i!}\prod_i\Big(\frac{\lambda_i}{\Lambda}\Big)^{x_i}.$$
 
+> [!tip] In plain words
+> Take independent Poisson counts, and keep only the cases where their total is $n$. The exponentials cancel. What remains describes $n$ events sorted into categories, each falling into category $i$ with a chance equal to that category's share of the total rate.
 
 ## Computational representation
 

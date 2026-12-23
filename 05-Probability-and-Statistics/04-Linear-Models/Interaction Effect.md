@@ -54,6 +54,9 @@ $$Y = \beta_0 + \beta_1 x_1 + \beta_2 x_2 + \beta_3\, x_1 x_2 + \varepsilon,$$
 
 makes the effect of $x_1$ equal to $\beta_1 + \beta_3 x_2$.[^isl3] $\beta_3$ is the **interaction effect**; $\beta_3 = 0$ is the additive model.
 
+> [!tip] In plain words
+> The first terms add separate effects, each the same whatever the other predictor does. The last term is the extra effect of having both. With coefficients 2, 3, 4 and both predictors at 1, they add 9 instead of 5.
+
 ## Why it matters
 
 - **"Does the response differ between strains?"** is an interaction question, and gene expression designs with two factors answer it with an interaction term or an equivalent contrast.[^law] It is how a [[Differential Expression Analysis]] finds genes whose drug response depends on genotype, sex or time.

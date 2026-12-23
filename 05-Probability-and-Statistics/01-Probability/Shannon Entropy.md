@@ -51,6 +51,9 @@ $$H(X) = -\sum_{x} p(x) \log_2 p(x) = E\big[-\log_2 p(X)\big],$$
 
 with the convention $0 \log 0 = 0$. With base-2 logarithms the unit is the **bit**; with natural logarithms it is the **nat**. Entropy depends only on the probabilities, not on the labels of the outcomes: it is a property of a distribution.
 
+> [!tip] In plain words
+> An outcome with chance 1/2 is worth 1 bit of surprise, 1/4 is worth 2, 1/8 is worth 3: the rarer, the more surprising. Entropy is the average surprise. A fair coin has 1 bit; a coin showing heads 90 % of the time has 0.47.
+
 ## Why it matters
 
 - **Motif positions and sequence logos.** The information content of a DNA motif position is $2 - H$ bits; a sequence logo draws it as the height of each letter stack ([[Sequence Logo]], [[Position Weight Matrix]], [[Transcription Factor]]).[^schneider][^compeau]
@@ -85,6 +88,9 @@ $H_{\text{nats}} = H_{\text{bits}} \ln 2$ (1 bit = 0.693 nat). Information theor
 If a binding site is drawn as aligned instances, each column $\ell$ has base frequencies $f(b, \ell)$ and entropy $H(\ell)$. Its **information content** against a uniform background is[^schneider]
 
 $$R(\ell) = \log_2 4 - H(\ell) = 2 - H(\ell) \text{ bits.}$$
+
+> [!tip] In plain words
+> Not knowing the base at all is 2 bits of uncertainty: two yes-or-no questions pick one letter among four. Subtract the uncertainty that remains in the column. If only A and G occur, equally often, 1 bit remains, so the column carries 1 bit.
 
 In a sequence logo the stack at position $\ell$ has height $R(\ell)$, and each letter's height is $f(b, \ell)\,R(\ell)$.[^schneider][^compeau] A fully conserved position carries 2 bits; a position where all four bases are equally used carries 0. Summed over positions, $R$ measures how specific the whole site is (worked example). When the genome itself is not uniform, the right quantity is the relative entropy against the background ([[Kullback-Leibler Divergence]]).
 

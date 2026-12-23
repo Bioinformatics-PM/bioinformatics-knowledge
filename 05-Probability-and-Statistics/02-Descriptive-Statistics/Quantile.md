@@ -57,6 +57,9 @@ For a proportion $p$ between 0 and 1, a **$p$-quantile** is a value with a fract
 
 $$i = \frac{k}{100}\,(n + 1).$$
 
+> [!tip] In plain words
+> Turn a percentage into a position in the sorted list. With 19 values, the 25th percentile is at position $0.25 \times 20 = 5$: the fifth smallest value. With 20 values it is at 5.25, a quarter of the way from the fifth to the sixth.
+
 If $i$ is a whole number, the percentile is $x_{(i)}$; otherwise interpolate between the two neighbouring values. The **interquartile range** $\mathrm{IQR} = Q_3 - Q_1$ is the spread of the middle half of the data ([[Measure of Dispersion]]).
 
 **Bio: depth at 20 positions of a target (invented).**

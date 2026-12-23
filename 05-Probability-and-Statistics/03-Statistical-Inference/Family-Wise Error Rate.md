@@ -90,6 +90,8 @@ Eight genes from a screen are re-measured by qPCR on new samples, and the lab wa
 - **FWER** of a rejection rule $\mathcal R$: $P(\mathcal R \cap I_0 \neq \emptyset)$.
 - **Bonferroni**: $\mathcal R = \{i : p_i \le \alpha/m\}$ and, by Boole's inequality $P(\bigcup A_i) \le \sum P(A_i)$ ([[Probability Space]], [[Inclusion-Exclusion Principle]]),
 $$P(V \ge 1) = P\Big(\bigcup_{i \in I_0} \{p_i \le \tfrac{\alpha}{m}\}\Big) \le \sum_{i \in I_0} \frac{\alpha}{m} = \frac{m_0}{m}\,\alpha \le \alpha.$$
+  > [!tip] In plain words
+  > The chance of at least one false alarm is at most the sum of the chances of each one ($\bigcup$ means "at least one of them"). Each test gets a share $\alpha/m$ of the allowed risk: 0.0025 each for 20 tests at 0.05.
 - **Šidák** (independent tests): per-test level $c$ with $1 - (1 - c)^m = \alpha$, i.e. $c = 1 - (1 - \alpha)^{1/m}$; $c \ge \alpha/m$ since $(1 - \alpha/m)^m \ge 1 - \alpha$ (Bernoulli's inequality).
 - **Holm**: $k^* = \min\{k : p_{(k)} > \alpha/(m - k + 1)\}$ (or $m + 1$ if none), reject $H_{(1)}, \dots, H_{(k^* - 1)}$.
 - **Adjusted p-values**: Bonferroni $\tilde p_i = \min(1, m p_i)$; Holm $\tilde p_{(k)} = \max_{j \le k} \min(1, (m - j + 1) p_{(j)})$. Holm's are never larger than Bonferroni's.

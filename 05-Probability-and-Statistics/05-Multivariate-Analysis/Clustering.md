@@ -114,6 +114,8 @@ K-means and hierarchical clustering are the two classic families taught first;[^
 - **Within-cluster variation** (squared Euclidean, $p$ features):[^isl]
 $$W(C_k) = \frac{1}{\lvert C_k \rvert} \sum_{i, i' \in C_k} \sum_{j=1}^{p} (x_{ij} - x_{i'j})^2 = 2 \sum_{i \in C_k} \lVert x_i - \bar x_k \rVert^2,$$
 where $\bar x_k$ is the mean of cluster $k$; k-means minimizes $\sum_k W(C_k)$. (The identity follows from expanding $\lVert (x_i - \bar x_k) - (x_{i'} - \bar x_k) \rVert^2$ and using $\sum_{i \in C_k} (x_i - \bar x_k) = 0$; the code drops the common factor 2.)
+  > [!tip] In plain words
+  > Two ways to measure how spread out a cluster is: compare its members with each other and divide by their number, or compare each with the center and double. They always agree. For a cluster of two values, 1 and 3, both give 4.
 - **Number of partitions**: $S(n, K) = K\,S(n-1, K) + S(n-1, K-1)$, with $S(n, n) = 1$ and $S(n, 0) = 0$ for $n > 0$ (the last object either joins one of $K$ existing clusters or forms its own). The total over all $K$ is the Bell number $B_n$. For fixed $K$, $S(n, K) \sim K^n / K!$.
 - **Clusters from uniform noise.** For $X \sim U(0, 1)$, $\operatorname{Var}(X) = 1/12$; each half $U(0, \tfrac12)$, $U(\tfrac12, 1)$ has variance $1/48$. Splitting at the median divides the within-group variation by 4: a 75% reduction with no clusters. In the unit square, splitting along one axis reduces $1/12 + 1/12$ to $1/48 + 1/12$, a 37.5% reduction.
 - **Kleinberg's setting**: a clustering function maps each distance function $d$ on a set $S$ of $n$ points to a partition $f(d)$ of $S$; the theorem states that no $f$ is simultaneously scale-invariant, rich and consistent.[^kleinberg]

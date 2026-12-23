@@ -54,6 +54,9 @@ $$P\big(\lvert \bar X_n - \mu \rvert \ge \varepsilon\big) \longrightarrow 0 \qua
 
 that is, $\bar X_n$ converges to $\mu$ in probability. It follows from two inequalities valid for any distribution: **Markov's**, $P(Y \ge a) \le E[Y]/a$ for $Y \ge 0$ and $a > 0$, and **Chebyshev's**, $P(\lvert X - \mu \rvert \ge c) \le \sigma^2/c^2$.[^blitz10][^1805-6b][^6041][^stat110]
 
+> [!tip] In plain words
+> Choose any margin $\varepsilon$, however small. The chance that the average of $n$ draws misses the true mean by that margin or more shrinks toward 0 as $n$ grows. One die roll is often far from 3.5; the average of a million almost never is.
+
 ## Why it matters
 
 - **Allele fractions from deep coverage.** Each read at a heterozygous site carries the alternative allele with probability close to 1/2; the observed fraction is a sample mean of these 0/1 indicators, so it concentrates around the true fraction as depth grows, with standard deviation $\sqrt{f(1-f)/n}$ ([[Binomial Distribution]], [[Sequencing Coverage]], [[Variant Calling]]).
@@ -72,6 +75,9 @@ For $Y \ge 0$, $a\,\mathbf 1\{Y \ge a\} \le Y$; taking expectations gives $P(Y \
 Applying Markov to $(X - \mu)^2$ with $a = c^2$:
 
 $$P(\lvert X - \mu \rvert \ge c) = P\big((X - \mu)^2 \ge c^2\big) \le \frac{E[(X-\mu)^2]}{c^2} = \frac{\sigma^2}{c^2}.$$
+
+> [!tip] In plain words
+> Large gaps cannot be frequent, because their squares would push the average square above $\sigma^2$. With $\sigma = 10$, a gap of 50 or more has a chance of at most $100/2500$, or 4 %, whatever the shape of the distribution.
 
 A variable is rarely far from its mean in units of its standard deviation: at most 1/4 of the probability lies beyond 2 SD, at most 1/9 beyond 3 SD.[^blitz10] Its use for z-scores of k-mer counts is shown in [[Variance]].
 

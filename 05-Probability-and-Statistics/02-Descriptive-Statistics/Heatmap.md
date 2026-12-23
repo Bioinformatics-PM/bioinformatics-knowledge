@@ -115,6 +115,9 @@ A correlation or distance matrix between samples is symmetric, with the same ord
 
 $$\lVert z_a - z_b \rVert^2 = \sum_j z_{aj}^2 + \sum_j z_{bj}^2 - 2 \sum_j z_{aj} z_{bj} = 2m(1 - r_{ab}).$$
 
+> [!tip] In plain words
+> The distance between two rows of z-scores depends only on their correlation: 0 when $r_{ab} = 1$, larger as the correlation drops, largest at $r_{ab} = -1$. The closest rows are therefore the most correlated ones.
+
 - **Seriation.** For a distance $d$ between rows, the cost of an order is $L(\pi) = \sum_{k=1}^{n-1} d\big(\pi(k), \pi(k+1)\big)$; optimal leaf ordering minimizes $L$ over the $2^{n-1}$ orders compatible with a given tree.
 
 ## Computational representation

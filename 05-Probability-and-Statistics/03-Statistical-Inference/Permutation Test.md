@@ -113,6 +113,8 @@ GSEA permutes the phenotype labels and recomputes the enrichment score of each s
 - **Permutation set**: $\mathcal G$, the $\binom{n}{n_A}$ relabelings $\ell^g$ with $n_A$ labels $A$ (or a group of sign flips, or within-block permutations).
 - **Exact p-value** (two-sided):
 $$p = \frac{1}{|\mathcal G|} \sum_{g \in \mathcal G} \mathbf 1\big\{|T(x, \ell^g)| \ge |T(x, \ell)|\big\}.$$
+  > [!tip] In plain words
+  > Relabel the data in every possible way, recompute the statistic each time, and take the share of relabelings at least as extreme as the real one. With 20 possible relabelings, if 2 are that extreme, the real one included, $p = 0.1$.
 - **Monte Carlo p-value** with $g_1, \dots, g_B$ drawn uniformly from $\mathcal G$: $\hat p = \dfrac{1 + \sum_{b=1}^B \mathbf 1\{|T(x, \ell^{g_b})| \ge |T(x, \ell)|\}}{B + 1}$.
 - **Validity**: under $H_0$ the observed labeling is a uniform draw from $\mathcal G$ (exchangeability), so the rank of $T(x, \ell)$ among the $|\mathcal G|$ values is uniform (ties count against the observed value). Hence $P_{H_0}(p \le \alpha) \le \alpha$ for every $\alpha$. The same argument, applied to the $B + 1$ statistics $\{T(x, \ell), T(x, \ell^{g_1}), \dots\}$, which are exchangeable under $H_0$, makes $\hat p$ valid for any $B$.
 - **Monte Carlo error**: $b \sim \mathrm{Binomial}(B, p)$, so $\mathrm{SE}(\hat p) \approx \sqrt{p(1 - p)/B}$ ([[Binomial Distribution]]).

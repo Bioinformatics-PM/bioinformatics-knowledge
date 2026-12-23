@@ -64,6 +64,9 @@ $$
 
 the total squared Euclidean distance of points to their cluster mean. ISL writes the same objective as $\sum_j \frac{1}{|C_j|} \sum_{i, i' \in C_j} \lVert x_i - x_{i'} \rVert^2$, which equals $2W$ ([[Clustering#Mathematical representation]]).[^isl]
 
+> [!tip] In plain words
+> In each cluster, take the straight-line distance from every point to the center, square it and add up; then add the clusters. Tight groups give a small total. If 1 and 3 form a group, and 10 and 12 another, the total is 4.
+
 **Why the two steps work.**
 
 1. **Assignment.** For fixed centers, each term $\lVert x_i - \mu_{j} \rVert^2$ is smallest when $x_i$ goes to its nearest center, so reassigning cannot increase $W$.

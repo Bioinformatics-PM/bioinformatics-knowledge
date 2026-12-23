@@ -74,6 +74,9 @@ $$S^2 = \frac{1}{n(n-1)} \sum_{i < j} (X_i - X_j)^2,$$
 
 the average of $(X_i - X_j)^2/2$ over the $n(n-1)/2$ distinct pairs. The plug-in version averages over all $n^2$ ordered pairs, including the $n$ pairs of an observation with itself, which contribute 0: that dilution is exactly the factor $(n-1)/n$. The same structure reappears below for genetic diversity.
 
+> [!tip] In plain words
+> Take every pair of different observations, square the gap between them, halve it, and average over the pairs; the mean is never needed. For 2, 4 and 9, the squared gaps are 4, 25 and 49. Their sum, 78, divided by $3 \times 2$ gives 13.
+
 ### Variance and mean squared error
 
 Bias is not the only error. Dividing the sum of squares by $c$ gives a family of estimators; for normal data their sampling distributions are scaled [[Chi-Square Distribution|chi-square]] curves:
@@ -127,14 +130,20 @@ When thousands of genes are each estimated from few replicates, pulling every es
 
 - **Error decomposition.** Writing $\hat\theta - \theta = (\hat\theta - E\hat\theta) + (E\hat\theta - \theta)$ and squaring, the cross term has expectation 0:
 $$\mathrm{MSE}(\hat\theta) = E[(\hat\theta - \theta)^2] = \mathrm{Var}(\hat\theta) + \mathrm{bias}(\hat\theta)^2.$$
+  > [!tip] In plain words
+  > Think of darts: they miss because they scatter (variance), or because the whole group sits off target (bias). The average squared error adds the two, with the bias squared. A variance of 4 and a bias of 3 give $4 + 9 = 13$.
 - **Consistency from MSE.** By Markov's inequality, $P(|\hat\theta_n - \theta| > \varepsilon) \le \mathrm{MSE}(\hat\theta_n)/\varepsilon^2$, so $\mathrm{MSE} \to 0$ implies consistency.
 - **Variance estimators.** $SS = \sum (X_i - \bar X)^2$ has $E[SS] = (n-1)\sigma^2$. For normal data $SS/\sigma^2 \sim \chi^2_{n-1}$, so $\mathrm{Var}(SS/c) = 2(n-1)\sigma^4/c^2$ and
 $$\frac{\mathrm{MSE}(SS/c)}{\sigma^4} = \frac{2(n-1)}{c^2} + \left(\frac{n-1}{c} - 1\right)^2 = \frac{(n-1)(n+1)}{c^2} - \frac{2(n-1)}{c} + 1,$$
 a quadratic in $u = 1/c$ minimized at $u = 1/(n+1)$.
+  > [!tip] In plain words
+  > What is the best number $c$ to divide the sum of squares by? The first term is the scatter, the second the squared bias, which is 0 for $c = n - 1$. Dividing by a little more adds some bias but removes more scatter.
 - **Pairwise form.** $\sum_{i<j} (X_i - X_j)^2 = n\,SS$, so $S^2 = \frac{1}{n(n-1)}\sum_{i<j}(X_i - X_j)^2$; each term has $E[(X_i - X_j)^2] = 2\sigma^2$.
 - **Gene diversity.** With counts $N_k$ among $n$ chromosomes, $N_k \sim \mathrm{Bin}(n, p_k)$ marginally, so $E[\hat p_k^2] = p_k^2 + p_k(1-p_k)/n$ and, since $\sum_k p_k(1 - p_k) = H$,
 $$E\Big[1 - \sum_k \hat p_k^2\Big] = H - \frac{H}{n} = \frac{n-1}{n}H.$$
 The number of ordered pairs of distinct chromosomes carrying different alleles is $\sum_k N_k(n - N_k) = n^2 - \sum_k N_k^2$; dividing by $n(n-1)$ gives $\frac{n}{n-1}(1 - \sum_k \hat p_k^2)$.
+  > [!tip] In plain words
+  > The diversity computed directly from a sample is too low on average, because it also counts each chromosome paired with itself, a pair that never differs. With 10 chromosomes it gives on average 90 % of the true value, so multiplying by 10/9 corrects it.
 - **Watterson.** $E[S] = a_n\theta$, $\mathrm{Var}(S) = a_n\theta + b_n\theta^2$,[^watterson] hence $\mathrm{Var}(\hat\theta_W) = \theta/a_n + b_n\theta^2/a_n^2$, with $a_n \approx \ln n + 0.577$ and $b_n \to \pi^2/6$.
 
 ## Computational representation

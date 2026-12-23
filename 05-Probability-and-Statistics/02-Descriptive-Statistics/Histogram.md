@@ -87,6 +87,9 @@ The count in a bin is binomial: $n_k \sim \mathrm{Bin}(n, p_k)$ with $p_k$ the p
 
 $$\mathbb E[\hat f(x)] = \frac{p_k}{h}, \qquad \operatorname{Var}[\hat f(x)] = \frac{p_k(1 - p_k)}{n h^2} \approx \frac{f(x)}{n h}.$$
 
+> [!tip] In plain words
+> On average over many samples ($\mathbb E$), a bar shows the mean density over its bin, so a wide bin blurs the details. The spread depends on $n h$: halving the bin width roughly doubles the variance of the height, unless the data double too.
+
 Narrow bins reduce the bias (the average of $f$ over the bin approaches $f(x)$) but increase the variance; wide bins do the reverse. The relative standard deviation of a bar is about $1/\sqrt{n h f(x)}$, one over the square root of the expected count: the bin width should shrink as $n$ grows, more slowly than $1/n$. [[Kernel Density Estimation]] replaces the hard bins by smooth kernels and makes the same trade-off through a bandwidth.
 
 ### Modes as populations

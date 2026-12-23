@@ -87,6 +87,9 @@ A single extreme value inflates the standard deviation that is used to judge it.
 
 $$\tilde z = \frac{x - \operatorname{med}(x)}{1.4826\,\operatorname{MAD}}.$$
 
+> [!tip] In plain words
+> Count the distance from $x$ to the median in units of typical distance to the median, rescaled. For 8, 9, 10, 11 and 40, the median is 10 and the MAD is 1, however extreme the last value: 40 scores $30/1.4826$, about 20.
+
 The factor $1.4826 = 1/\Phi^{-1}(0.75)$ makes $1.4826\,\mathrm{MAD}$ estimate $\sigma$ for normal data. The failed well gets $\tilde z = 67$. This is the basis of robust outlier rules ([[Outlier]]).
 
 ### The reference group defines the score

@@ -54,6 +54,9 @@ Let $\pi(\theta \mid x)$ be the [[Posterior Distribution]] of a parameter $\thet
 
 $$P(\theta \in C \mid x) = \int_C \pi(\theta \mid x)\,d\theta = 1 - \alpha.$$
 
+> [!tip] In plain words
+> Add up the posterior probability over all the values in the set $C$ (∫). If the total is 0.95, $C$ is a 95 % credible set: given the data, the model and the prior, $\theta$ is in it with probability 0.95.
+
 Two choices are standard:[^gelman][^1805]
 
 - the **equal-tailed** (central) interval $[q_{\alpha/2},\, q_{1-\alpha/2}]$, between two posterior [[Quantile|quantiles]], leaving probability $\alpha/2$ in each tail;
@@ -130,6 +133,9 @@ The worked example reproduces the floor in a toy model.
 **Coverage on average over the prior.** Let $C(x)$ satisfy $P(\theta \in C(x) \mid x) = 1-\alpha$ for every $x$. If $\theta \sim \pi$ and $X \mid \theta \sim p(x \mid \theta)$, then
 
 $$P\big(\theta \in C(X)\big) = E_X\big[P(\theta \in C(X) \mid X)\big] = E_X[1 - \alpha] = 1 - \alpha.$$
+
+> [!tip] In plain words
+> Imagine drawing a true value from the prior, then data from it, then building the set, again and again. Whatever the data, the set holds the true value with probability $1 - \alpha$, so the average over all data is $1 - \alpha$ too.
 
 The frequentist coverage at a fixed $\theta$, $P(\theta \in C(X) \mid \theta) = \sum_x p(x \mid \theta)\,\mathbf{1}[\theta \in C(x)]$, is not constrained and varies with $\theta$.
 

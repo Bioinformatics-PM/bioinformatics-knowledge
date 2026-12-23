@@ -94,6 +94,8 @@ Let $X_i \overset{\text{iid}}{\sim} \mathrm{Bernoulli}(p)$, $q = 1 - p$.
 - **First arrival**: $P(T_1 = t) = q^{t-1}p$ and $P(T_1 > t) = q^t$ (no success in the first $t$ trials), for $t = 1, 2, \dots$
 - **$k$-th arrival** (Pascal distribution): the $k$-th success at trial $t$ means $k-1$ successes in the first $t-1$ trials and a success at trial $t$:
 $$P(Y_k = t) = \binom{t-1}{k-1}p^k q^{t-k}, \quad t \ge k; \qquad E[Y_k] = \frac{k}{p}, \quad \operatorname{Var}(Y_k) = \frac{kq}{p^2}.$$
+  > [!tip] In plain words
+  > Trial $t$ must be a success, and the trials before it must hold the other $k - 1$, in any order. With $p = 0.5$, the second success comes on trial 3 with probability 2 × 0.125 = 0.25. On average, it takes 2 / 0.5 = 4 trials.
 - **Duality**: $\{Y_k \le n\} = \{S_n \ge k\}$: the $k$-th success has happened by trial $n$ exactly when there are at least $k$ successes among the first $n$ trials.
 - **Splitting** with retention probability $r$: $X_iB_i$ with $B_i \sim \mathrm{Bernoulli}(r)$ independent gives $\mathrm{Bernoulli}(pr)$. **Merging**: $\max(X_i, Z_i)$ with $Z_i \sim \mathrm{Bernoulli}(q')$ independent gives $\mathrm{Bernoulli}(1 - (1-p)(1-q')) = \mathrm{Bernoulli}(p + q' - pq')$.
 - **Estimation**: the maximum likelihood estimate of $p$ from $n$ trials is $\hat p = S_n/n$ ([[Maximum Likelihood Estimation]]).

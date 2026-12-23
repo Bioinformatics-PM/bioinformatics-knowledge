@@ -51,6 +51,9 @@ $$R^2 = 1 - \frac{\mathrm{RSS}}{\mathrm{TSS}}, \qquad \mathrm{TSS} = \sum_i (y_i
 
 the proportion of the variability of $y$ that is explained by the regression.[^isl3] It lies between 0 and 1, and in simple linear regression it equals $r^2$, the square of the [[Correlation]] between $x$ and $y$.[^isl3][^os12]
 
+> [!tip] In plain words
+> Compare the errors left by the fitted line with those made by always predicting the mean. If the squared errors total 100 with the mean and 30 with the line, $R^2$ is 0.7. A value of 0 means the line does no better.
+
 ## Why it matters
 
 - **eQTL effect size.** For one gene and one variant, $R^2$ of expression on genotype dosage is the share of the gene's expression variance, across the individuals of one tissue, that goes with that variant. eQTL mapping fits this regression, with covariates, for every gene-variant pair,[^shabalin] and atlases such as GTEx map the associations tissue by tissue.[^gtex]
@@ -65,6 +68,9 @@ the proportion of the variability of $y$ that is explained by the regression.[^i
 Each deviation from the mean splits into a part along the fitted line and a residual: $y_i - \bar y = (\hat y_i - \bar y) + (y_i - \hat y_i)$. For a least-squares fit with an intercept the cross terms cancel (proof in Mathematical representation), so the squares add up:
 
 $$\underbrace{\sum_i (y_i - \bar y)^2}_{\mathrm{TSS}} = \underbrace{\sum_i (\hat y_i - \bar y)^2}_{\mathrm{ESS}} + \underbrace{\sum_i (y_i - \hat y_i)^2}_{\mathrm{RSS}}, \qquad R^2 = \frac{\mathrm{ESS}}{\mathrm{TSS}}.$$
+
+> [!tip] In plain words
+> For each point, the distance to the mean is a step from the mean to the line, plus a step from the line to the point. Squared and added up, they still give the total. If TSS is 50 and RSS 10, $R^2$ is 0.8.
 
 TSS measures how far the data are from the simplest model, a constant mean; ESS (the explained, or regression, sum of squares) how far the fitted values move away from that constant; RSS what is left.
 
@@ -86,6 +92,9 @@ An [[Expression Quantitative Trait Locus|eQTL]] analysis asks, gene by gene, whe
 **$R^2$ depends on the population, not only on the effect.** For an additive variant with allele frequency $p$ in [[Hardy-Weinberg Equilibrium]], the dosage $G \sim \mathrm{Bin}(2, p)$ has variance $2p(1-p)$, so with per-allele effect $\beta$ and residual variance $\sigma^2$ the population value is
 
 $$R^2 = \frac{2p(1-p)\,\beta^2}{2p(1-p)\,\beta^2 + \sigma^2}.$$
+
+> [!tip] In plain words
+> The variance that the variant explains, divided by the total variance. $2p(1-p)$ says how much the genotype varies between people: most when both alleles are equally common, hardly at all when one is rare. Something that hardly varies cannot explain much variation.
 
 The same effect $\beta = 0.5\,\sigma$ explains 11 % of the variance at $p = 0.5$ and 2.3 % at $p = 0.05$ (Exercise 3): a rare variant explains little variance even with a large effect, and a variant's $R^2$ changes between populations with different allele frequencies. [[Heritability]] is the same kind of ratio, additive genetic variance over phenotypic variance, summed over all loci;[^hartl] the $R^2$ of one variant is its share in one sample. Any predictor behaves alike: widening the range of $x$ raises $R^2$ without changing the slope or the noise ([[Correlation#Deeper (L2)]]).
 

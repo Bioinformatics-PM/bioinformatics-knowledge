@@ -54,6 +54,9 @@ A **stationary distribution** of a Markov chain with [[Transition Matrix]] $P$ i
 
 $$\pi P = \pi, \quad\text{i.e.}\quad \pi_j = \sum_i \pi_i P_{ij} \text{ for every state } j.$$
 
+> [!tip] In plain words
+> After one step, the share of each state is the same as before: arrivals make up for departures. The chain itself keeps moving; only the proportions stand still, like a city whose population is steady while people move in and out.
+
 If $X_0 \sim \pi$, then $X_n \sim \pi$ for every $n$. Every chain with finitely many states has at least one stationary distribution. If the chain is **irreducible** (every state can be reached from every other), it is unique; if it is also **aperiodic**, the distribution of $X_n$ converges to $\pi$ whatever the starting state, $\lim_{n\to\infty}(P^n)_{ij} = \pi_j$.[^blitz11][^6041]
 
 ## Why it matters
@@ -72,6 +75,9 @@ $\pi P = \pi$ is a linear system: $k$ equations ("probability flowing into $j$ e
 **Equilibrium GC content.** Group the bases into weak (A, T) and strong (G, C). Suppose each step a weak base becomes strong with probability $u$ and a strong base becomes weak with probability $v$. The GC fraction $g_n$ obeys $g_{n+1} = g_n(1 - v) + (1 - g_n)u$, whose fixed point is
 
 $$g^* = \frac{u}{u + v}.$$
+
+> [!tip] In plain words
+> At balance, as many bases turn from weak to strong as the other way round. The strong share is then $u$ compared with $u + v$. With $u = 0.001$ and $v = 0.003$, it is 0.25: one base in four is G or C.
 
 Mutational pressure alone sets the long-run GC content: a bias toward A/T ($v > u$) drives any sequence below 50% GC, whatever its starting composition. The gap $g_n - g^*$ is multiplied by $1 - u - v$ at each step, so a sequence relaxes toward equilibrium geometrically. Real genomes differ widely in GC proportion between species, and along human chromosomes around a mean of about 41%;[^griffiths][^lander] a mutation model predicts one equilibrium, so an observed composition is evidence about the forces acting, not a guarantee that equilibrium has been reached.
 

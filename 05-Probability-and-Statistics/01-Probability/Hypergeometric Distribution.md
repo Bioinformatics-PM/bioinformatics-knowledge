@@ -55,6 +55,9 @@ $$P(X = k) = \frac{\binom{K}{k}\binom{N-K}{n-k}}{\binom{N}{n}}, \qquad \max(0,\,
 
 with mean $nK/N$ and variance $n\,\frac{K}{N}\big(1 - \frac{K}{N}\big)\frac{N-n}{N-1}$. Blitzstein and Hwang write it $\mathrm{HGeom}(w, b, n)$, for an urn with $w = K$ white and $b = N - K$ black balls.[^blitz3]
 
+> [!tip] In plain words
+> Count the samples that fit, and divide by the number of possible samples. The top picks $k$ items among the marked and the rest among the unmarked. Drawing 3 balls from 10, of which 4 are red: exactly 1 red has chance $4 \times 15 / 120 = 0.5$.
+
 ## Why it matters
 
 - **Gene Ontology and pathway enrichment.** With $N$ genes tested, $K$ of them annotated to a term and a list of $n$ differentially expressed genes, the overlap $k$ is hypergeometric when the list is unrelated to the term. The p-value $P(X \ge k)$ is the hypergeometric test, the same test as a one-sided Fisher's exact test ([[Over-Representation Analysis]], [[Gene Ontology]], [[Gene Ontology Annotation]]).[^rivals][^go]
@@ -117,6 +120,9 @@ The hypergeometric test needs a list, so its results depend on the threshold tha
 - **Variance.** For two draws $s \ne t$, $P(I_s = I_t = 1) = q\,\frac{K-1}{N-1}$, so $\operatorname{Cov}(I_s, I_t) = q\frac{K-1}{N-1} - q^2 = -\frac{q(1-q)}{N-1}$. Hence
 
 $$\operatorname{Var}(X) = nq(1-q) - n(n-1)\frac{q(1-q)}{N-1} = nq(1-q)\,\frac{N-n}{N-1}.$$
+
+> [!tip] In plain words
+> The first part is the variance if the draws were independent. The second takes a little away for each pair of draws, because removing a marked item leaves fewer for the others. Drawing the whole population, $n = N$, leaves no variation at all.
 
 - **Symmetry.** In factorials, $\dfrac{\binom{K}{k}\binom{N-K}{n-k}}{\binom{N}{n}} = \dfrac{K!\,(N-K)!\,n!\,(N-n)!}{k!\,(K-k)!\,(n-k)!\,(N-K-n+k)!\,N!}$, which is unchanged when $K$ and $n$ are swapped.
 - **Binomial limit.** With falling factorials $x^{\underline{j}} = x(x-1)\cdots(x-j+1)$, $P(X = k) = \binom{n}{k}\dfrac{K^{\underline{k}}\,(N-K)^{\underline{n-k}}}{N^{\underline{n}}}$. If $N \to \infty$ with $K/N \to p$ and $n$ fixed, each of the $n$ ratios of factors tends to $p$ or $1 - p$, so $P(X = k) \to \binom{n}{k}p^k(1-p)^{n-k}$ ([[Limit]]).

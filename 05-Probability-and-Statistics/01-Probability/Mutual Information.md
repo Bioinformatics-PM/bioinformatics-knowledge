@@ -52,6 +52,9 @@ For two discrete random variables with joint pmf $p(x, y)$ and marginals $p(x)$,
 
 $$I(X; Y) = \sum_{x, y} p(x, y)\log_2\frac{p(x, y)}{p(x)\,p(y)} = H(X) - H(X \mid Y) = H(X) + H(Y) - H(X, Y).$$
 
+> [!tip] In plain words
+> Compare how often each pair of values occurs with how often it would if the two variables were unrelated, take the log of the ratio, and average over the pairs. The result is how much, on average, knowing $Y$ reduces the uncertainty about $X$.
+
 It is the [[Kullback-Leibler Divergence|relative entropy]] of the joint distribution from the product of its marginals, $I(X; Y) = D(p_{XY} \,\|\, p_X \otimes p_Y)$. It is symmetric, non-negative, and zero if and only if $X$ and $Y$ are independent.[^mackay]
 
 ## Why it matters
@@ -101,6 +104,9 @@ $$G = 2N \ln 2 \cdot \hat I(X; Y) \quad (\hat I \text{ in bits}),$$
 
 so testing independence and estimating mutual information are the same computation ([[Likelihood Ratio Test]], [[Chi-Square Test]]). Exercise 4 checks this with SciPy.
 
+> [!tip] In plain words
+> The test statistic $G$ is the mutual information multiplied by the amount of data. The same weak link, 0.01 bit, gives $G$ of about 1.4 with 100 pairs and about 139 with 10,000 pairs.
+
 ### Corrections for alignments: phylogeny and entropy
 
 In protein alignments, related sequences share residues by descent, and high-entropy columns give high mutual information with many partners. Dunn and colleagues estimate this background from the alignment itself, the **average product correction**:[^dunn]
@@ -108,6 +114,9 @@ In protein alignments, related sequences share residues by descent, and high-ent
 $$\mathrm{MIp}(a, b) = \mathrm{MI}(a, b) - \frac{\overline{\mathrm{MI}}(a)\;\overline{\mathrm{MI}}(b)}{\overline{\mathrm{MI}}},$$
 
 where $\overline{\mathrm{MI}}(a)$ is the mean mutual information of column $a$ with all other columns and $\overline{\mathrm{MI}}$ the mean over all pairs. MIp identified substantially more coevolving positions than earlier methods.[^dunn]
+
+> [!tip] In plain words
+> Take the link measured between two columns, and subtract what their usual level of linkage with all columns predicts. If the two columns average 0.2 and 0.3, and the whole alignment 0.2, the amount subtracted is 0.3. Only pairs linked beyond their habits stay high.
 
 ## Frontier (M1)
 

@@ -83,6 +83,9 @@ $$P(A) = \frac{|A|}{|\Omega|},$$
 
 the **naive definition** of probability: count the favourable outcomes, divide by the total.[^blitz1] Counting is then the whole job, which is why [[Combinatorics]] comes first. The assumption of equal likelihood is part of the model and must be justified, not assumed out of habit.[^blitz1]
 
+> [!tip] In plain words
+> Here $|A|$ means the number of outcomes in $A$. Two tosses of a fair coin have 4 equally likely results, and 2 of them show exactly one head: chance 2/4. Counting "no head, one head, two heads" as three equal cases would be wrong.
+
 **Bio: a random 8-mer against a given site.** With independent, uniform bases every 8-mer is equally likely, $|\Omega| = 4^8 = 65{,}536$, and for a fixed site $s$:
 
 - exact match: $P(\{s\}) = 1/65{,}536 \approx 1.53 \times 10^{-5}$;
@@ -112,6 +115,9 @@ $$p(\omega) = \prod_{i=1}^{k} \pi_{\omega_i},$$
 
 the random-sequence model used as the null hypothesis of alignment scoring.[^durbin2] In a 60 % GC genome, `GCGGCCGC` is 4.3 times more probable than under the uniform model and `ATATATAT` 6 times less (Exercise 4). The naive definition is the special case $p(\omega) = 1/|\Omega|$.
 
+> [!tip] In plain words
+> The chance of a word is the product of the frequencies of its letters, one per position (Π means multiply together). With A at 0.3 and C at 0.2, the word ACA has chance $0.3 \times 0.2 \times 0.3 = 0.018$.
+
 ### Countable and continuous sample spaces
 
 - **Countable**: the number of reads starting at a given position can be $0, 1, 2, \dots$ with no fixed upper limit, so $\Omega = \{0, 1, 2, \dots\}$; countable additivity is then needed, not just finite additivity.
@@ -129,6 +135,9 @@ the random-sequence model used as the null hypothesis of alignment scoring.[^dur
 Let $(\Omega, \mathcal{F}, P)$ be a probability space: $\Omega$ a non-empty set, $\mathcal{F}$ a $\sigma$-algebra of subsets of $\Omega$ (all subsets when $\Omega$ is finite), and $P : \mathcal{F} \to \mathbb{R}$ with
 
 $$\text{(A1) } P(A) \ge 0, \qquad \text{(A2) } P(\Omega) = 1, \qquad \text{(A3) } P\Big(\bigcup_{i \ge 1} A_i\Big) = \sum_{i \ge 1} P(A_i) \text{ if } A_i \cap A_j = \varnothing \ (i \ne j).$$
+
+> [!tip] In plain words
+> Three rules. No chance is negative. One of the possible outcomes is certain to happen, so the total is 1. For events that can never happen together, the chance that one of them happens ($\bigcup$) is the sum of their chances.
 
 **Proofs of the consequences.**
 

@@ -51,6 +51,9 @@ Events $A$ and $B$ are **independent** if
 
 $$P(A \cap B) = P(A)\, P(B).$$
 
+> [!tip] In plain words
+> The chance that both happen is one chance times the other. A fair coin and a fair die give heads and a six together with chance $1/2 \times 1/6$, one time in 12. If the true joint chance is not the product, the two events are linked.
+
 When $P(B) > 0$ this is equivalent to $P(A \mid B) = P(A)$: learning $B$ leaves the probability of $A$ unchanged.[^blitz2][^1805-3] Events $A_1, \dots, A_n$ are **(mutually) independent** if the product rule holds for every subfamily: $P(A_{i_1} \cap \dots \cap A_{i_k}) = P(A_{i_1}) \cdots P(A_{i_k})$ for all $2 \le k \le n$ and distinct indices; **pairwise** independence (only $k = 2$) is weaker.[^blitz2] Events $A$ and $B$ are **conditionally independent given $C$** if $P(A \cap B \mid C) = P(A \mid C)\, P(B \mid C)$.[^blitz2]
 
 ## Why it matters
@@ -71,6 +74,9 @@ Compute both sides of $P(A \cap B) = P(A)P(B)$. With two uniform, independently 
 For independent events the probability that all occur is the product of their probabilities; with a [[Logarithm]], products become sums. For an alignment of $m$ columns $x^{(1)}, \dots, x^{(m)}$ under a tree $T$ with parameters $\theta$, the independent-sites assumption gives[^f81][^durbin8]
 
 $$L(T) = \prod_{j=1}^{m} P\big(x^{(j)} \mid T, \theta\big), \qquad \log L(T) = \sum_{j=1}^{m} \log P\big(x^{(j)} \mid T, \theta\big).$$
+
+> [!tip] In plain words
+> Multiply the chances of all the columns (Π) to get the chance of the whole alignment. That product becomes extremely small, so take logarithms: in powers of 10, $0.01 \times 0.001$ becomes $-2 - 3 = -5$. The best tree is the same on both scales.
 
 Identical columns contribute identical factors, so an alignment can be compressed into its distinct site patterns and their counts.
 
@@ -109,6 +115,9 @@ Each allele alone is transmitted with probability $1/2$, so $P(A)P(B) = 1/4$, wh
 Independence can hold given a third event and fail without it, or the reverse. At a biallelic site with genotype frequencies $P(CC) = 0.81$, $P(CT) = 0.18$, $P(TT) = 0.01$ (invented) and error-free reads, each read shows `T` with probability 0, $1/2$, 1 given the genotype, and two reads are drawn independently **given** the genotype. Then $P(T_1) = 0.18 \times 0.5 + 0.01 = 0.1$, but
 
 $$P(T_1 \cap T_2) = 0.18 \times 0.25 + 0.01 \times 1 = 0.055 \ne 0.1^2 = 0.01.$$
+
+> [!tip] In plain words
+> Two routes lead to two T reads: a CT person, where each read shows T half the time, or a TT person, where both always do. Together they give 0.055, more than five times what two unrelated reads would give.
 
 The two reads are dependent: a `T` in the first read signals a genotype carrying `T`, which makes a second `T` likely. They are only conditionally independent given the genotype. Computing $P(T_1)$ required summing over genotypes ([[Law of Total Probability]]).
 

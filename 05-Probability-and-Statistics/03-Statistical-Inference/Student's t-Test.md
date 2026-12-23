@@ -53,6 +53,9 @@ $$t = \frac{\text{estimate} - \text{value under } H_0}{\text{estimated standard 
 
 compared with [[Student's t-Distribution]]. Three versions cover most designs: the **one-sample** test ($H_0: \mu = \mu_0$), the **two-sample** test for independent groups ($H_0: \mu_1 = \mu_2$), in its **Welch** form when the two variances may differ, and the **paired** test, a one-sample test on within-pair differences.[^os10][^1805] The test is exact for normal data and originates in Student's 1908 paper.[^student]
 
+> [!tip] In plain words
+> The gap between what was found and what $H_0$ predicts, counted in units of the usual error of the estimate. With an estimate of 6, a predicted value of 0 and a standard error of 2, the gap is 3 standard errors.
+
 ## Why it matters
 
 - **The default for small experiments with continuous outcomes**: qPCR fold changes, log-expression of a candidate gene, enzyme activities, growth rates ([[Hypothesis Testing]]).[^ph525]
@@ -81,6 +84,9 @@ $H_0: \mu = \mu_0$. With $n$ observations, sample mean $\bar x$ and sample SD $s
 
 $$t = \frac{\bar x - \mu_0}{s/\sqrt n}, \qquad \nu = n - 1.$$
 
+> [!tip] In plain words
+> How many standard errors separate the sample mean from the value claimed by $H_0$. The bottom shrinks when the values are steadier (small $s$) or more numerous (large $n$), and $t$ grows. The degrees of freedom $\nu$ say which t curve to compare it with.
+
 Bio: four independent qPCR experiments give log2 fold changes 1.8, 2.4, 1.5, 2.1 (invented). $\bar x = 1.95$, $s = 0.387$, $t = 1.95/(0.387/2) = 10.07$ with 3 degrees of freedom, $p = 0.002$: the gene is induced.[^os9]
 
 ### Two independent groups: Welch's test
@@ -88,6 +94,9 @@ Bio: four independent qPCR experiments give log2 fold changes 1.8, 2.4, 1.5, 2.1
 $H_0: \mu_1 = \mu_2$. With group sizes $n_1, n_2$ and sample variances $s_1^2, s_2^2$:
 
 $$t = \frac{\bar x_1 - \bar x_2}{\sqrt{s_1^2/n_1 + s_2^2/n_2}}, \qquad \nu = \frac{\left(s_1^2/n_1 + s_2^2/n_2\right)^2}{\dfrac{(s_1^2/n_1)^2}{n_1 - 1} + \dfrac{(s_2^2/n_2)^2}{n_2 - 1}}.$$
+
+> [!tip] In plain words
+> The gap between the two means, divided by its standard error, to which each group brings its own variance over its own size. The long expression for $\nu$ gives fewer degrees of freedom when most of the uncertainty comes from one small group.
 
 The degrees of freedom are estimated from the data and are usually not an integer.[^os10] The older Student version pools the two variances into one and uses $\nu = n_1 + n_2 - 2$; it assumes equal variances (Deeper).
 
@@ -98,6 +107,9 @@ When each unit is measured twice, compute the differences $d_i = x_i - y_i$ and 
 $$t = \frac{\bar d}{s_d/\sqrt n}, \qquad \nu = n - 1,$$
 
 with $n$ the number of pairs.
+
+> [!tip] In plain words
+> Each pair becomes one number, its difference, so whatever makes one unit higher than another in both measurements disappears. With a mean difference of 2, $s_d = 3$ and 9 pairs, the standard error is 1 and $t = 2$.
 
 ### Bio: tumor versus matched normal tissue
 

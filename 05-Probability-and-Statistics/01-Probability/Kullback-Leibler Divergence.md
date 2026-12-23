@@ -49,6 +49,9 @@ $$D(p \,\|\, q) = \sum_{x} p(x) \log_2 \frac{p(x)}{q(x)},$$
 
 with $0 \log(0/q) = 0$ and $D = \infty$ if $q(x) = 0$ for some $x$ with $p(x) > 0$. It is non-negative, zero only when $p = q$, and **not symmetric**: in general $D(p \,\|\, q) \ne D(q \,\|\, p)$.[^mackay] Kullback and Leibler introduced it as the mean information per observation for discriminating in favour of one distribution against another.[^kl51]
 
+> [!tip] In plain words
+> For each outcome, compare its chance under $p$ with its chance under $q$. The $\log_2$ of the ratio is $+1$ for twice as likely and $-1$ for half as likely. Then average these scores, counting each outcome as often as $p$ produces it.
+
 ## Why it matters
 
 - **Motif against the genomic background.** The information of a binding site relative to the base composition of its genome is a relative entropy; against a uniform background it reduces to the $2 - H$ of [[Shannon Entropy]] and [[Sequence Logo|sequence logos]] ([[Position Weight Matrix]]).
@@ -64,6 +67,9 @@ with $0 \log(0/q) = 0$ and $D = \infty$ if $q(x) = 0$ for some $x$ with $p(x) > 
 For an observation $x$, the **log-odds score** $s(x) = \log_2 \frac{p(x)}{q(x)}$ is the evidence, in bits, that $x$ came from $p$ rather than $q$. Position weight matrices and substitution matrices are tables of such scores. The divergence is its average under $p$:
 
 $$D(p \,\|\, q) = E_p[s(X)], \qquad E_q[s(X)] = \sum_x q(x)\log_2\frac{p(x)}{q(x)} = -D(q \,\|\, p).$$
+
+> [!tip] In plain words
+> Each outcome gets a score: $+3$ if it is 8 times more likely under $p$ than under $q$, $-3$ if it is 8 times less likely. The scores are then averaged twice, once with outcomes as frequent as in $p$, once as in $q$.
 
 Data from $p$ score positive on average, data from $q$ negative, and the two divergences measure how far apart the two score distributions sit.
 
@@ -100,6 +106,9 @@ Let $\hat p$ be the empirical distribution of a sample $x_1, \dots, x_n$ and $q_
 
 $$D(\hat p \,\|\, q_\theta) = \sum_x \hat p(x)\log_2 \hat p(x) - \sum_x \hat p(x)\log_2 q_\theta(x) = -H(\hat p) - \frac{1}{n}\sum_{i=1}^n \log_2 q_\theta(x_i).$$
 
+> [!tip] In plain words
+> The log of a ratio is a difference, so the divergence splits in two. The first piece depends only on the data. The second is minus the average log-probability that the model gives to the observations: the better it predicts them, the smaller the divergence.
+
 The first term does not depend on $\theta$, so minimizing the divergence is maximizing the log-likelihood ([[Maximum Likelihood Estimation]]). The second term, $H(\hat p, q_\theta)$, is the **cross-entropy** minimized when training classifiers. Note the direction: maximum likelihood minimizes $D(\text{data} \,\|\, \text{model})$, which punishes models that give low probability to observed outcomes.
 
 ### Symmetric and bounded variants
@@ -107,6 +116,9 @@ The first term does not depend on $\theta$, so minimizing the divergence is maxi
 The **Jeffreys divergence** $D(p \,\|\, q) + D(q \,\|\, p)$ is symmetric but still infinite with zeros. The **Jensen-Shannon divergence** compares both distributions with their average $m = (p + q)/2$:
 
 $$\mathrm{JS}(p, q) = \tfrac12 D(p \,\|\, m) + \tfrac12 D(q \,\|\, m).$$
+
+> [!tip] In plain words
+> Build the distribution $m$ halfway between the two, measure how far each one is from it, and average the two results. Swapping $p$ and $q$ changes nothing. And $m$ is never zero where $p$ or $q$ is positive, so nothing becomes infinite.
 
 Since $m(x) \ge p(x)/2$, each term is at most $\log_2 2 = 1$ bit: JS is symmetric, finite and between 0 and 1 bit. For the uniform distribution and an invariant G column, $D(u \,\|\, g) = \infty$ while $\mathrm{JS} = 0.549$ bit.
 
@@ -124,6 +136,10 @@ Let $p, q$ be pmfs on a finite set $\mathcal{X}$.
 $$-D(p \,\|\, q)\ln 2 = \sum_{p(x) > 0} p(x)\ln\frac{q(x)}{p(x)} \le \sum_{p(x) > 0} p(x)\left(\frac{q(x)}{p(x)} - 1\right) = \sum_{p(x) > 0} q(x) - 1 \le 0,$$
 
 with equality iff $q(x) = p(x)$ for all $x$.
+
+> [!tip] In plain words
+> The aim is to show that the divergence is never negative. The curve $\ln t$ never rises above the straight line $t - 1$, and touches it only at $t = 1$. Replacing one by the other leaves a sum of probabilities minus 1, which cannot exceed 0.
+
 - **Cross-entropy**: $H(p, q) = -\sum_x p(x)\log_2 q(x) = H(p) + D(p \,\|\, q)$.
 - **Uniform reference**: $D(p \,\|\, u) = \log_2 |\mathcal{X}| - H(p)$.
 - **Product distributions**: if $p = \prod_\ell p_\ell$ and $q = \prod_\ell q_\ell$ (independent positions), $D(p \,\|\, q) = \sum_\ell D(p_\ell \,\|\, q_\ell)$.
