@@ -99,14 +99,23 @@ Each of the three nuclear RNA polymerases uses its own kind of promoter ([[Trans
 $$\gamma_+(x) = g + x - \mathbb{1}[x > 0], \qquad \gamma_-(x) = g - x + \mathbb{1}[x > 0],$$
 on the `+` and `-` strands. The window from $-u$ to $+d$ is, as a 0-based half-open ([[BED Format|BED]]) interval, $[g - 1 - u,\; g - 1 + d)$ on `+` and $[g - d,\; g + u)$ on `-`.
 
+> [!tip] In plain words
+> The numbering skips 0, so $-1$ and $+1$ are neighbors. The bracketed term is 1 for positive $x$ and 0 otherwise, which closes that gap. On the plus strand with $g = 100$, $+1$ falls on 100 and $-1$ on 99.
+
 **Two-box score.** For a sequence $x$ read 5' → 3' on the coding strand, with Hamming distance $h$, start $i$ of the −35 box and spacer $s$ in an allowed set $\mathcal{S}$:
 $$S(i, s) = h\big(x_{i..i+5}, \texttt{TTGACA}\big) + h\big(x_{i+6+s\,..\,i+11+s}, \texttt{TATAAT}\big), \qquad (\hat{\imath}, \hat{s}) = \arg\min_{i,\, s \in \mathcal{S}} S(i, s).$$
+
+> [!tip] In plain words
+> Place the first box at $i$, skip $s$ bases, place the second box, and count the letters that differ from the two ideal boxes. Try every position and every allowed spacer, and keep the placement with the fewest differences.
 
 **Chance matches.** In a uniform random sequence, a 6-mer lies within $k$ mismatches of a given consensus with probability $P_k = \sum_{m=0}^{k} \binom{6}{m} 3^m / 4^6$. The expected number of chance two-box matches on both strands of a sequence of length $L$ is about $2 L\, |\mathcal{S}|\, P_k^2$ (edges and overlaps ignored): two boxes multiply two small probabilities.
 
 **CpG observed/expected.** With $N_{XY}$ the count of dinucleotide $XY$ over the $n - 1$ positions and $N_X$ the count of base $X$ in a sequence of length $n$,
 $$\rho_{CG} = \frac{f_{CG}}{f_C\, f_G}, \qquad f_{CG} = \frac{N_{CG}}{n - 1},\; f_C = \frac{N_C}{n},\; f_G = \frac{N_G}{n},$$
 the relative abundance of CG,[^karlin] about 1 when C and G are adjacent as often as their frequencies predict.
+
+> [!tip] In plain words
+> Compare how often C is followed by G with what the frequencies of C and G predict. With 20 % of C and 20 % of G, chance predicts 4 %. If only 1 % is seen, the ratio is 0.25: CG is four times rarer than expected.
 
 ## Computational representation
 

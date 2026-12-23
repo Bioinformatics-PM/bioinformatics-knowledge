@@ -130,6 +130,9 @@ $$\rho = \frac{N}{L}, \qquad f_{\mathrm{exon}} = \frac{1}{L}\sum_{g=1}^{N}\sum_{
 
 and the number of **operon-like pairs** is the number of consecutive genes $g, g+1$ with $s_g = s_{g+1}$ and a gap $a_{g+1,1} - b_{g,k_g} - 1 \le \Delta$ for a chosen threshold $\Delta$.
 
+> [!tip] In plain words
+> Three summaries of a region: genes per base, share of the bases covered by exons (add up all exon lengths, divide by $L$), and average number of introns per gene. A gene with 4 exons has 3 introns, one in each gap.
+
 ## Computational representation
 
 Gene models are stored as features with coordinates and strands ([[GFF Format]]). The function below summarizes organization for two invented regions, one bacterium-like and one eukaryote-like:

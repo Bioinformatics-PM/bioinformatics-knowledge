@@ -113,11 +113,19 @@ and must carry an enzyme in the particle when
 
 $$\pi_c = \big[E_c \neq \varnothing \ \wedge \ \text{first}(E_c) \notin H\big].$$
 
+> [!tip] In plain words
+> List every copying step the virus needs, to make its mRNA ($E_c$) or new genomes ($R_c$), then cross out those the host cell already performs. The sign ∪ means "together" and the backslash means "except".
+>
+> The signs ∧ and ∉ mean "and" and "is not in". The answer is yes when the genome must be copied to give mRNA and the host cannot do the first step: nothing starts unless the enzyme arrives with the genome.
+
 **Sense.** Over $\{A, C, G, U\}$, with the reverse complement $\mathrm{rc}$ of [[DNA#Mathematical representation]], a single-stranded genome $g$ (written 5' → 3') gives the mRNA
 
 $$m = g \ \text{if + sense}, \qquad m = \mathrm{rc}(g) \ \text{if − sense},$$
 
 and since $\mathrm{rc}$ is an involution, $g = \mathrm{rc}(m)$: a − sense genome can be annotated by translating its reverse complement ([[Genetic Code]]).
+
+> [!tip] In plain words
+> A plus-sense genome already reads as mRNA. A minus-sense genome must be read backward, each letter swapped for its partner: GCAU gives AUGC.
 
 ## Computational representation
 

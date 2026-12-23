@@ -141,11 +141,15 @@ Because the broken chromatid copies the homolog, the region around the break can
 - **Two loci.** Let a double heterozygote carry haplotypes $AB$ and $ab$ (coupling) and let $r$ be the recombination fraction. Its gametes have probabilities
 $$P(AB) = P(ab) = \frac{1 - r}{2}, \qquad P(Ab) = P(aB) = \frac{r}{2}.$$
 With $r = 1/2$ the four gametes are equally likely: the two loci are independent ([[Independence (Probability)]]).
+  > [!tip] In plain words
+  > The two parental gametes share the probability $1 - r$ equally, and the two recombinant ones share $r$. With $r = 0.1$, each parental type makes up 45 % of the gametes and each recombinant type 5 %.
 - **Estimation.** Among $n$ test-cross offspring, the number of recombinants is $K \sim \mathrm{Binomial}(n, r)$ ([[Binomial Distribution]]). The maximum likelihood estimate is $\hat r = K/n$, with standard error $\sqrt{\hat r(1 - \hat r)/n}$.
 - **Unknown phase.** Swapping the labels "parental" and "recombinant" replaces $\hat r$ by $1 - \hat r$; since $r \le 1/2$, the estimate is $\min(\hat r, 1 - \hat r)$.
 - **Decay of associations.** In a large randomly mating population, let $p_{AB}$ be the frequency of haplotype $AB$, $p_A$ and $p_B$ the allele frequencies, and $D = p_{AB} - p_A p_B$ the [[Linkage Disequilibrium|linkage disequilibrium]]. A gamete carries an intact parental haplotype with probability $1 - r$; with probability $r$ it is recombinant, its two alleles coming from two different, independently drawn chromosomes. Hence
 $$p'_{AB} = (1 - r)\,p_{AB} + r\,p_A p_B \quad\Rightarrow\quad D' = (1 - r)\,D, \qquad D_t = (1 - r)^t D_0.$$
 Allele frequencies do not change; only their association decays.[^hartl] The half-life of $D$ is $t_{1/2} = \ln 2 / \left(-\ln(1 - r)\right)$ generations, close to $0.69/r$ for small $r$.
+  > [!tip] In plain words
+  > A share $1 - r$ of the gametes passes the pair intact; in the rest, the two alleles are paired at random. So each generation keeps a fraction $1 - r$ of the association $D$. With $r = 0.5$, only 1/8 is left after three generations.
 
 ## Computational representation
 

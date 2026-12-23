@@ -120,9 +120,13 @@ In humans: one diploid cell with 46 chromosomes replicates its DNA once (92 chro
 - **Gametes without crossing over.** Write the diploid genome as pairs $(M_i, P_i)$, $i = 1, \dots, n$, of maternal and paternal homologs. A gamete is $G = (X_1, \dots, X_n)$ with independent $X_i \in \{M_i, P_i\}$, each value with probability 1/2. The $2^n$ gametes are equally likely; for humans ($n = 23$), $P(G = (M_1, \dots, M_{23})) = 2^{-23} \approx 1.2 \times 10^{-7}$.
 - **Recombination fraction.** For two loci on one chromosome, let $N$ be the number of crossovers between them on the bivalent, and assume each crossover joins one random chromatid of each homolog, independently of the others. A given chromatid takes part in each crossover with probability 1/2, so it undergoes $\mathrm{Binomial}(N, 1/2)$ exchanges between the loci, and it is recombinant when that number is odd, which has probability exactly 1/2 whenever $N \ge 1$. Hence the recombination fraction is
 $$r = \tfrac12\, P(N \ge 1) \le \tfrac12.$$
+  > [!tip] In plain words
+  > With no crossover between the loci, no gamete is recombinant. With one or more, half of them are, on average. So $r$ is half the chance of having at least one crossover, and it can never exceed 50 %.
 - **Haldane's map function.** Let the map distance $d$ (in Morgans) be the expected number of crossovers per chromatid between the loci; since each crossover involves two of the four chromatids, $E[N] = 2d$. If crossovers form a Poisson process, $P(N \ge 1) = 1 - e^{-2d}$ and
 $$r = \tfrac12\left(1 - e^{-2d}\right), \qquad d = -\tfrac12 \ln(1 - 2r).$$
 For small $d$, $r \approx d$: 1 centimorgan (0.01 Morgan) corresponds to a recombination fraction of 1 %.[^griffiths]
+  > [!tip] In plain words
+  > The first form turns a map distance into a recombination fraction, the second goes back. Over long distances $r$ levels off at 1/2, because a second crossover can undo the first. A distance of 0.5 Morgan gives $r$ of about 0.32.
 - **Complete interference.** If every bivalent of map length $1/2$ Morgan has exactly one crossover at a uniform position, then $P(N \ge 1) = 2d$ and $r = d$ for $d \le 1/2$: a linear map, the opposite extreme to Haldane's.
 
 ## Computational representation

@@ -101,6 +101,9 @@ Let a character take states on the leaves of a rooted tree $T$, with $k$ distinc
 
 $$P(\text{same derived base}) = \frac{3}{9} = \frac{1}{3}.$$
 
+> [!tip] In plain words
+> Picture two people who each throw a three-sided die. Whatever the first one gets, the second one matches it one time in three.
+
 ## Computational representation
 
 The simulation evolves two copies of a random ancestral sequence independently and counts identical sites, separating those that kept the ancestral base from those identical in a derived base (homoplasy). Standard library only; data simulated.

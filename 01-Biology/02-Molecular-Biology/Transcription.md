@@ -141,11 +141,17 @@ $$\tau(t) = \upsilon(\operatorname{rc}(t)) = \upsilon(c) \in \Sigma_R^n,$$
 
 using $\operatorname{rc}(\operatorname{rc}(c)) = c$.
 
+> [!tip] In plain words
+> Reverse-complementing the template gives back the coding strand, and writing U for T makes it RNA. So the transcript reads like the coding strand, although the polymerase copies the other one.
+
 **Splicing.** Let $p$ be a pre-mRNA and $E = \{[a_1, b_1), \dots, [a_k, b_k)\}$ its exons, with $a_1 < b_1 \le a_2 < \dots < b_k$ (0-based, half-open). The mature mRNA is the concatenation $m = p[a_1{:}b_1] \, p[a_2{:}b_2] \cdots p[a_k{:}b_k]$, of length $|m| = \sum_{i=1}^{k} (b_i - a_i)$. Introns are the gaps $[b_i, a_{i+1})$; a canonical intron satisfies $p[b_i{:}b_i+2] = GU$ and $p[a_{i+1}-2{:}a_{i+1}] = AG$.
 
 **Errors.** If each nucleotide is wrong independently with probability $\varepsilon$, the number of errors in a transcript of length $L$ is $\text{Binomial}(L, \varepsilon)$, and
 
 $$P(\text{error-free}) = (1 - \varepsilon)^L \approx e^{-\varepsilon L}.$$
+
+> [!tip] In plain words
+> A perfect transcript needs every nucleotide right, so multiply the chance of one correct letter by itself $L$ times. When the length is such that one error is expected on average, about 37 % of transcripts are perfect.
 
 With $\varepsilon \approx 10^{-4}$,[^alberts] a 2,000-nt transcript is error-free with probability $\approx 0.82$.
 

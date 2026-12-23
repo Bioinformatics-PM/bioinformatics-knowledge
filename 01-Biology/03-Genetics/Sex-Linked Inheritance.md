@@ -132,6 +132,8 @@ In birds, females are the heterogametic sex (ZW) and males ZZ, so it is females 
 - **Risks** for an X-linked recessive allele $a$ and carrier mother $X^AX^a$: $P(\text{son affected}) = \frac12$; $P(\text{daughter carrier} \mid \text{father } X^AY) = \frac12$; $P(\text{child affected}) = \frac12 \cdot \frac12 = \frac14$ if sexes are equally likely.
 - **Allele frequency** from $N_f$ females with alt counts $g_j \in \{0, 1, 2\}$ and $N_m$ males with $h_k \in \{0, 1\}$:
 $$\hat q = \frac{\sum_j g_j + \sum_k h_k}{2N_f + N_m}.$$
+  > [!tip] In plain words
+  > Count the copies of the allele and divide by the number of X chromosomes: two per female, one per male. With 10 females carrying 3 copies in total and 10 males carrying 3, that is 6 out of 30, or 20 %.
 - **Hardy-Weinberg on X**: males $P(X^a Y) = q$; females $P(X^aX^a) = q^2$, $P(X^AX^a) = 2pq$; sex ratio of affected $= q / q^2 = 1/q$.
 
 ## Computational representation

@@ -120,9 +120,15 @@ In animal cells the nuclear envelope breaks down at the start of [[Mitosis]], wh
 
 $$\frac{dN}{dt} = k_s - k_e N, \qquad \frac{dC}{dt} = k_e N - k_d C.$$
 
+> [!tip] In plain words
+> Picture two bathtubs in a row. The nucleus fills at a constant rate and drains in proportion to what it holds. Its outflow is the inflow of the cytoplasm, which drains too. Each level settles when what comes in equals what goes out.
+
 Setting both derivatives to zero gives the steady state $N^* = k_s / k_e$ and $C^* = k_s / k_d$, so the nuclear fraction is
 
 $$f_{\mathrm{nuc}} = \frac{N^*}{N^* + C^*} = \frac{k_d}{k_e + k_d}.$$
+
+> [!tip] In plain words
+> The share of the RNA found in the nucleus: copies there divided by copies everywhere. If export is 9 times faster than degradation, one copy in ten is nuclear.
 
 It does not depend on $k_s$: a fast-exported, stable RNA is mostly cytoplasmic, and slowing export (smaller $k_e$) raises the nuclear fraction. This is a model, not a measurement: real RNAs are also degraded in the nucleus.
 

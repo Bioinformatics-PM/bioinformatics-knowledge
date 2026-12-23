@@ -111,14 +111,25 @@ These ideas are developed as algorithms in [[Spliced Read Alignment]], [[Pseudoa
 **Isoform likelihood.** Let $T$ be the transcripts of a gene, $\tilde\ell_t$ the effective length of $t$ (the number of possible read start positions), and $\alpha_t$ the fraction of reads coming from $t$, with $\sum_t \alpha_t = 1$. Read $r$ is compatible with the set $C_r \subseteq T$. If a read from $t$ starts uniformly among its $\tilde\ell_t$ positions,
 $$\mathcal{L}(\alpha) = \prod_{r} \sum_{t \in C_r} \frac{\alpha_t}{\tilde\ell_t}.$$
 
+> [!tip] In plain words
+> For each read, add up (Σ) the chances of getting it from every transcript that could have produced it. Then multiply over all reads (Π). The best mix $\alpha$ is the one that makes this product largest.
+
 **EM algorithm** ([[Expectation-Maximization Algorithm]]). Alternate:
 $$\text{E-step: } z_{rt} = \frac{\alpha_t/\tilde\ell_t}{\sum_{u \in C_r} \alpha_u/\tilde\ell_u} \ (t \in C_r), \qquad \text{M-step: } \alpha_t \leftarrow \frac{1}{N} \sum_r z_{rt},$$
 where $N$ is the number of reads; reads with the same $C_r$ can be grouped and counted once. The molecule fraction of $t$ is
 $$\tau_t = \frac{\alpha_t/\tilde\ell_t}{\sum_u \alpha_u/\tilde\ell_u}, \qquad \mathrm{TPM}_t = 10^6\,\tau_t.$$
 
+> [!tip] In plain words
+> Two steps take turns. First, split each ambiguous read between its possible transcripts, in proportion to the current estimates. Then set each transcript's share to the average of what it received. Repeat until the numbers stop moving: the fit never gets worse on the way.
+>
+> For the same number of molecules, a long transcript yields more reads than a short one. Dividing by the length removes this advantage; dividing by the total turns the results into shares. TPM is the same share, counted per million molecules.
+
 **Inclusion level.** For a cassette exon with $I$ reads on its two inclusion junctions and $S$ reads on the single skipping junction,
 $$\hat\psi = \frac{I/2}{I/2 + S},$$
 the factor 2 correcting for inclusion being observable at two junctions, skipping at one.
+
+> [!tip] In plain words
+> The estimated share of transcripts that keep the exon: half of the inclusion reads, divided by that half plus the skipping reads. With $I = 60$ and $S = 10$, that is 30 out of 40, or 75 %.
 
 ## Computational representation
 

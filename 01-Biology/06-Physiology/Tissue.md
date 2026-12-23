@@ -91,11 +91,17 @@ Let $\mu_{gc}$ be the mean expression of gene $g$ in cell type $c$ and $\pi_c$ t
 
 $$x_g = \sum_c \pi_c\, \mu_{gc}.$$
 
+> [!tip] In plain words
+> A tissue's expression is a weighted average of its cell types, each counted according to its share of the mRNA. With 80 % from a type at level 10 and 20 % from a type at level 100, that is 8 + 20 = 28.
+
 For tissue specificity, with $x_{gt} \ge 0$ the expression of gene $g$ in tissue $t$, one simple score (used here for illustration) is the share of the top tissue,
 
 $$s_g = \frac{\max_t x_{gt}}{\sum_t x_{gt}} \in \Big[\tfrac{1}{T}, 1\Big],$$
 
 where $T$ is the number of tissues: $s_g = 1/T$ for perfectly uniform expression, $s_g = 1$ for a single-tissue gene.
+
+> [!tip] In plain words
+> The strongest tissue's expression, as a share of the gene's total over all tissues. Levels of 8, 1 and 1 in three tissues give 8 out of 10, or 0.8: mostly one tissue.
 
 ## Computational representation
 

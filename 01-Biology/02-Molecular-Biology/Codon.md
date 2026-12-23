@@ -107,6 +107,8 @@ amino acid     M   H   D   W   stop
 - **Index.** With $r(T) = 0$, $r(C) = 1$, $r(A) = 2$, $r(G) = 3$, the map
 $$\iota(c_1 c_2 c_3) = 16\, r(c_1) + 4\, r(c_2) + r(c_3)$$
 is a bijection $\mathcal{C} \to \{0, \dots, 63\}$. Example: $\iota(ATG) = 16 \cdot 2 + 4 \cdot 0 + 3 = 35$.
+  > [!tip] In plain words
+  > Give each letter a digit from 0 to 3 and read the codon as a three-digit number. The places are worth 16, 4 and 1, the way they are worth 100, 10 and 1 in everyday numbers. Every codon gets its own number.
 - **Segmentation.** A CDS $x = x_1 \dots x_{3\ell}$ has codons $c_k = x_{3k-2}\, x_{3k-1}\, x_{3k}$, $k = 1, \dots, \ell$. Position $p$ maps to codon $k(p) = \lceil p/3 \rceil$ and in-codon position $j(p) = ((p-1) \bmod 3) + 1$; conversely $p = 3(k - 1) + j$.
 - **Minus strand.** If a single-exon CDS occupies genome positions $[a, b]$ (1-based, inclusive) on the `-` strand, genome position $x$ is CDS position $p = b - x + 1$, and the CDS base there is the complement of the genome base.
 - **Neighbourhood.** $N(c) = \{c' \in \mathcal{C} : c' \text{ differs from } c \text{ at exactly one position}\}$ has $|N(c)| = 9$, so there are $61 \times 9 = 549$ single-base substitutions from sense codons.

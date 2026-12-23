@@ -93,6 +93,9 @@ $$w = \frac{p_{AB}\, p_{ab}}{p_{AB}\, p_{ab} + p_{Ab}\, p_{aB}}$$
 
 (both haplotype pairs have the factor 2 under random union of gametes, which cancels). Frequencies are not known, so they are estimated iteratively with the [[Expectation-Maximization Algorithm]]: split each double heterozygote between the two configurations in proportions $w$ and $1 - w$ (E-step), recount haplotypes (M-step), repeat. When the loci are in strong linkage disequilibrium, $w$ is close to 0 or 1 and population data phase the double heterozygote confidently; near linkage equilibrium, $w \approx 1/2$ and they cannot (Exercise 4).
 
+> [!tip] In plain words
+> Two pairings give the same double heterozygote: AB with ab, or Ab with aB. Multiply the two frequencies within each pairing, then take the first product as a share of both. Products of 0.15 and 0.05 give 75 %.
+
 ### Measuring phasing accuracy
 
 A useful error count is the number of **switches**: the positions where an inferred haplotype must jump to the other homolog to follow the truth. Long-range errors matter for compound heterozygosity calls; a few switches over a chromosome matter little for imputation, which works on local segments.

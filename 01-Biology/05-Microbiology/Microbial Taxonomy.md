@@ -106,6 +106,9 @@ Genus, family, order, class and phylum are clades in a phylogeny, chosen by trad
 
 $$\mathrm{ANI}(Q \to R) = \frac{100}{|H|} \sum_{i \in H} \mathrm{id}(f_i), \qquad \text{coverage} = \frac{|H|}{m}.$$
 
+> [!tip] In plain words
+> The first number averages the similarity of the fragments that found a match; the second says what share of the fragments found one. Read them together: 99 % similar over a tenth of the genome is not the same as 99 % over nearly all of it.
+
 Three properties to keep in mind:
 
 1. **It is not symmetric.** $\mathrm{ANI}(Q \to R) \neq \mathrm{ANI}(R \to Q)$ in general, because the fragments come from different genomes; tools report the mean of the two directions or state the direction.

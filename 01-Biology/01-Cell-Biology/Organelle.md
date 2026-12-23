@@ -152,6 +152,9 @@ $$\bar A(g) = A(g) \cup \bigcup_{t \in A(g)} \mathrm{anc}(t),$$
 
 and the number of genes at term $u$ is $n(u) = |\{g : u \in \bar A(g)\}|$. Propagation guarantees $n(\text{parent}) \ge n(\text{child})$ for every edge.
 
+> [!tip] In plain words
+> Take the terms given to the gene, then add every broader term above each of them. The sign ∪ means "put together, without duplicates". A gene labeled "nuclear membrane" is then also labeled "nucleus" and "organelle".
+
 ## Computational representation
 
 Annotation databases store localization as terms of an ontology graph rather than as free text. A toy version, with propagation:

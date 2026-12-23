@@ -159,6 +159,9 @@ Single-cell RNA-seq detects only a fraction of the transcripts of each cell, wit
 $$G = \{\mathbf{x} : x_j > t_j \ \forall j \in P,\ x_k \le t_k \ \forall k \in N\},$$
 and a gating hierarchy is a sequence of such sets, each inside its parent; frequencies are reported relative to the parent gate. Misclassification comes from the overlap of positive and negative intensity distributions around $t_j$.
 
+> [!tip] In plain words
+> A gate is a checklist: the cell must be above the threshold for every positive marker, and at or below it for every negative one. The sign ∀ means "for every". The gate holds the cells that pass all the tests.
+
 **NK decision** (boolean model): with activation $A$ (stress ligands present) and inhibition $I$ (normal MHC class I present), the cell kills when $A \wedge \lnot I$.
 
 **Sparse detection.** If a cell expresses a marker gene but each cell detects it with probability $q$, a per-cell rule "gene detected" recalls only a fraction $q$ of the cells; a cluster of $n$ cells detects it in about $nq$ cells, and the cluster-level detection rate estimates $q$ with standard error $\sqrt{q(1-q)/n}$, small for large clusters.

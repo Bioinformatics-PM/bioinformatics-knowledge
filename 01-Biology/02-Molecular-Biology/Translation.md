@@ -135,6 +135,9 @@ $$p = g(c_0)\, g(c_1) \cdots g(c_{K-1}), \qquad |p| = K,$$
 
 with $K - 1$ peptide bonds.
 
+> [!tip] In plain words
+> Translate the codons one after the other, from the start codon to the last one before the stop, and write the amino acids side by side. The bars mean "length": the protein has $K$ amino acids, one per codon read.
+
 **Accuracy.** With an independent error probability $\varepsilon$ per amino acid, $P(\text{protein of length } n \text{ is error-free}) = (1-\varepsilon)^n \approx e^{-\varepsilon n}$.
 
 **Cost.** $E \approx 4(n - 1)$ high-energy phosphate bonds for elongation, plus initiation and termination.
@@ -144,6 +147,9 @@ with $K - 1$ peptide bonds.
 $$N = \alpha \, T = \frac{\alpha L}{v},$$
 
 and the protein output rate at steady state is $\alpha$. Initiation, not elongation, sets the output, which is why most translational control acts on initiation.
+
+> [!tip] In plain words
+> The number present is the number entering per second times the seconds each one stays, like customers in a shop. One ribosome entering every 10 seconds and staying 60 seconds makes 6 on the mRNA, on average.
 
 ## Computational representation
 

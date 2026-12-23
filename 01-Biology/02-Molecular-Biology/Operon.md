@@ -106,12 +106,24 @@ The lac permease brings in the inducer that induces more permease: a **positive 
 
 **Repression.** Let $r$ be the concentration of active repressor and $K_d$ its dissociation constant from the operator. At equilibrium the operator is free with probability
 $$P_{\text{free}} = \frac{1}{1 + r/K_d}.$$
+
+> [!tip] In plain words
+> The more repressor, the less often the operator is free. With $r$ equal to $K_d$ it is free half of the time, with 9 times $K_d$ one tenth of the time, with 99 times $K_d$ one hundredth.
+
 If the inducer, at concentration $I$, inactivates repressor following a [[Hill Function]] with half-effect concentration $K_I$ and Hill coefficient $n$,[^mit8591] and $R$ is the total repressor,
 $$r(I) = \frac{R}{1 + (I/K_I)^n}, \qquad E(I) = E_{\max}\, P_{\text{free}}\big(r(I)\big), \qquad \frac{E(\infty)}{E(0)} = 1 + \frac{R}{K_d}.$$
+
+> [!tip] In plain words
+> Two effects in a chain: the inducer lowers the active repressor, and less repressor means a free operator more often. The last part compares full induction with none: if $R$ is 100 times $K_d$, expression rises 101-fold.
+
 More repressor gives tighter repression but needs more inducer to lift it (Exercise 4). Statistical-mechanics versions of this [[Two-State Model]], which also count the repressor's nonspecific binding to the rest of the genome, are developed in *Physical Biology of the Cell*.[^phillips]
 
 **Positive feedback.** Let $y$ be the permease level (proportional to the internal inducer), $a$ a basal induction set by the external inducer, and self-activation cooperative:
 $$\frac{dy}{dt} = a + \beta \frac{y^n}{K^n + y^n} - y.$$
+
+> [!tip] In plain words
+> The level rises through a basal input $a$ and through its own boost, and falls in proportion to itself. The boost is weak at low $y$ and strong at high $y$, so a cell may settle low or high, depending on where it starts.
+
 Steady states solve $a + \beta y^n/(K^n + y^n) = y$; with $n \ge 2$ there can be three, two stable and one unstable between them: bistability.
 
 ## Computational representation

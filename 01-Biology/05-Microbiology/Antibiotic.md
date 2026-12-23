@@ -102,6 +102,11 @@ $$\psi(\mathrm{MIC}) = 0 \iff \mathrm{MIC} = \mathrm{EC}_{50}\left(\frac{\mu}{k_
 
 which exists only if $k_{\max} > \mu$: a drug whose maximal kill rate is below the growth rate has no MIC, and fast-growing populations are harder to suppress. Over a time $t$ the population size follows $N(t) = N_0 e^{\psi(c) t}$.
 
+> [!tip] In plain words
+> Growth minus killing. Without drug, only growth is left. As the concentration rises, killing climbs, reaches half its maximum at $\mathrm{EC}_{50}$, then levels off at $k_{\max}$: beyond that, more drug hardly kills any faster.
+>
+> The concentration at which killing exactly balances growth. If the drug can kill at twice the growth rate, the fraction is 1 and the MIC equals $\mathrm{EC}_{50}$. A higher maximal kill rate lowers the MIC; faster growth raises it.
+
 Measured MICs are reported on a two-fold dilution grid ($0.125, 0.25, 0.5, 1, 2, \dots$ µg/mL), so an observed MIC is the smallest grid point above the true root, and a "four-fold increase" means two dilution steps. Resistance is quantified in these steps: $\log_2(\mathrm{MIC}_{\text{mutant}} / \mathrm{MIC}_{\text{wild type}})$.
 
 ## Computational representation

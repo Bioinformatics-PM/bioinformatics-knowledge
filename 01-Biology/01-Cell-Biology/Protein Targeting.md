@@ -147,9 +147,13 @@ Every layer outputs a hypothesis. In GO, computed localizations carry their own 
 - **Cleavage-site score.** For a cut after residue $i$, write $s_{(k)}$ for the residue at position $k$ relative to the cut ($k = -p, \dots, -1$ before it, $k = +1, \dots, +q$ after it). A position-specific score is
 $$S(i) = \sum_{k} \log \frac{f_k\big(s_{(k)}\big)}{b\big(s_{(k)}\big)},$$
 with $f_k(a)$ the frequency of amino acid $a$ at position $k$ in known cleavage sites and $b(a)$ its background frequency; the predicted site is $\arg\max_i S(i)$. The (−3,−1) rule is the limit where $f_{-3}$ and $f_{-1}$ vanish outside small uncharged residues, so that any other residue there gives $S = -\infty$.
+  > [!tip] In plain words
+  > For each position around the cut, ask how much more often this amino acid appears in real sites than elsewhere, and take the logarithm. Then add up. Positive terms speak for a cut here, negative ones against it.
 - **Base rates.** For a class of prevalence $\pi$, a predictor with sensitivity $\mathrm{Se}$ and specificity $\mathrm{Sp}$ has precision (positive predictive value)
 $$\mathrm{PPV} = \frac{\mathrm{Se}\,\pi}{\mathrm{Se}\,\pi + (1 - \mathrm{Sp})(1 - \pi)},$$
 by [[Bayes' Theorem]]: when $\pi$ is small, even a small false-positive rate $1 - \mathrm{Sp}$ fills the predictions with errors ([[Precision and Recall]]).
+  > [!tip] In plain words
+  > Among all positive predictions, the share that is right: true hits divided by true hits plus false alarms. If 1 % of proteins belong to the class, with sensitivity and specificity both at 90 %, only about 8 % of the predictions are right.
 - **Chance motifs.** If residues were independent and uniform, a given C-terminal tripeptide such as SKL would end a protein with probability $20^{-3} = 1/8000$, so about 2.5 times in a proteome of 20,000 proteins by chance alone.
 
 ## Computational representation

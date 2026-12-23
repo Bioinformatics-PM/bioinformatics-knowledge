@@ -91,6 +91,9 @@ $$M = z\left(\frac{m}{z} - m_p\right),$$
 
 with $m_p = 1.007276$ Da the proton mass.[^nist]
 
+> [!tip] In plain words
+> The instrument shows mass divided by charge, and each charge comes from one added proton. Remove the proton's mass, then multiply by the number of charges. A peak at 501 with charge 2 means a molecule of about 1,000 Da.
+
 ![[mass-spectrum-isotope-spacing-charge.svg]]
 
 The figure shows one toy peptide at three charge states. Its peak heights also show that for a peptide of about 100 carbons the second peak is taller than the monoisotopic one, a trap for peak-picking (Common misconceptions).
@@ -100,6 +103,9 @@ The figure shows one toy peptide at three charge states. Its peak heights also s
 In a time-of-flight (TOF) analyser, ions accelerated through a potential difference $V$ all receive the same energy per charge, $zeV = \frac12 mv^2$ ([[Kinetic Energy]], [[Electric Potential]]), then drift over a length $L$:
 
 $$t = \frac{L}{v} = L\sqrt{\frac{m}{2zeV}} \;\propto\; \sqrt{m/z}.$$
+
+> [!tip] In plain words
+> Ions of the same charge all receive the same energy, so heavier ones fly more slowly and arrive later. The time grows with the square root of $m/z$: an ion 4 times heavier takes twice as long.
 
 Light ions arrive first. Over 1 m after 20 kV, an ion of $m/z$ 1000 takes about 16 µs (Computational representation): a full spectrum every few tens of microseconds. Other analysers separate by other physics (Advanced).
 

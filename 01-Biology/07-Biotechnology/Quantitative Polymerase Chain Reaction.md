@@ -100,6 +100,8 @@ Let $C_{g,s}$ be the mean $C_q$ of gene $g$ in sample $s$, $E_g$ the efficiency 
 - **Quantity from cycles.** $N_0 \propto (1 + E_g)^{-C_{g,s}}$ for a fixed threshold. The change of gene $g$ from control to treated is $Q_g = (1 + E_g)^{C_{g,K} - C_{g,T}}$.
 - **Efficiency-corrected ratio** (Pfaffl's model, in the vault's notation where Pfaffl writes $1 + E$ as $E$):[^pfaffl]
 $$\text{ratio} = \frac{Q_t}{Q_r} = \frac{(1 + E_t)^{C_{t,K} - C_{t,T}}}{(1 + E_r)^{C_{r,K} - C_{r,T}}}.$$
+  > [!tip] In plain words
+  > How much the target gene changed, divided by how much the reference gene changed. With perfect doubling, a target seen 3 cycles earlier rose 8-fold; if the reference also came 1 cycle earlier (2-fold), the real change is 8 divided by 2, so 4-fold.
 - **$\Delta\Delta C_q$ as a special case.** With $E_t = E_r = 1$: ratio $= 2^{-[(C_{t,T} - C_{r,T}) - (C_{t,K} - C_{r,K})]} = 2^{-\Delta\Delta C_q}$.[^livak]
 - **Several reference genes.** With $k$ reference genes, the normalization factor is the geometric mean $\mathrm{NF} = \big(\prod_{j=1}^{k} Q_{r_j}\big)^{1/k}$,[^vandesompele] and ratio $= Q_t/\mathrm{NF}$. On the log scale, $\log \mathrm{NF}$ is the arithmetic mean of the $\log Q_{r_j}$: a gene that drifts by a factor $f$ moves NF by only $f^{1/k}$ (Exercise 4).
 - **Uncertainty.** With $n_K$ and $n_T$ biological replicates of $\Delta C_q$ (sample standard deviations $s_K$, $s_T$), $\widehat{\Delta\Delta C_q} \pm t_{0.975,\,\nu}\sqrt{s_K^2/n_K + s_T^2/n_T}$ is a confidence interval in cycles, with $\nu = n_K + n_T - 2$ when the variances are similar ([[Student's t-Test]]). Applying $x \mapsto 2^{-x}$ to its ends gives an **asymmetric** interval for the fold change.

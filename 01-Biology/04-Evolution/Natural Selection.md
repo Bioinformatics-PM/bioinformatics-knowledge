@@ -104,6 +104,9 @@ Consider a haploid population (bacteria, or a single gene copy followed through 
 
 $$p' = \frac{p\,w_A}{p\,w_A + q\,w_a} = \frac{p(1+s)}{1+ps}.$$
 
+> [!tip] In plain words
+> Multiply the share of $A$ by its advantage, then divide by the new total so that the shares add up to 1 again. Starting from 50 % with $s = 0.1$, that is 0.55 out of 1.05, about 52 %.
+
 Three properties follow by algebra.
 
 1. **Speed is proportional to variation.** $\Delta p = p' - p = \dfrac{s\,p\,q}{1 + s\,p} \approx s\,p\,q$ for small $s$: change is slow when $A$ is rare, fastest near $p = 1/2$, slow again near fixation.
@@ -132,13 +135,22 @@ Let a trait $z$ have frequency distribution $f(z)$ and let $w(z)$ be the fitness
 
 $$\ln\frac{p_t}{q_t} = \ln\frac{p_0}{q_0} + t \ln(1+s) \quad\Longrightarrow\quad p_t = \frac{p_0 (1+s)^t}{p_0 (1+s)^t + q_0}.$$
 
+> [!tip] In plain words
+> The log-odds climb in a straight line, by the same step every generation. Turned back into a frequency, the line becomes an S-shaped curve: slow while $A$ is rare, fast in the middle, slow again near 100 %.
+
 The number of generations from $p_0$ to $p_1$ is
 
 $$T = \frac{\operatorname{logit}(p_1) - \operatorname{logit}(p_0)}{\ln(1+s)}, \qquad \operatorname{logit}(p) = \ln\frac{p}{1-p}.$$
 
+> [!tip] In plain words
+> The distance to cover, measured in log-odds, divided by the step made each generation. With $s = 0.1$, multiplying the odds by 10 takes about 24 generations, whether $A$ starts rare or common.
+
 **Quantitative trait.** With mean $\mathbb{E}[z]$ before selection, the mean after selection is $\mathbb{E}^*[z] = \mathbb{E}[z\,w]/\bar w$, so
 
 $$S = \mathbb{E}^*[z] - \mathbb{E}[z] = \frac{\operatorname{Cov}(z, w)}{\bar w}.$$
+
+> [!tip] In plain words
+> How far selection moves the average trait. The covariance is positive when individuals with more of the trait also tend to have higher fitness: the mean goes up. Negative, it goes down. Dividing by $\bar w$ expresses fitness relative to the average.
 
 The mean moves only if trait and fitness covary (directional selection). Stabilizing selection ($w$ peaked at the mean) reduces the variance with $S \approx 0$; disruptive selection ($w$ lowest at the mean) increases it.
 

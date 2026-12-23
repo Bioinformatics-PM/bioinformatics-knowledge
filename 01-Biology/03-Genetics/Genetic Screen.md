@@ -114,6 +114,9 @@ Starting from a mutant, a second screen for **suppressors** (mutations that rest
 
 $$\frac{m}{1 - e^{-m}} = \frac{A}{G}, \qquad \hat N = \frac{G}{1 - e^{-m}}, \qquad P(\text{gene missed}) = e^{-m}.$$
 
+> [!tip] In plain words
+> Genes that were never hit leave no trace, so the average number of alleles per observed gene is too high. The first equation finds the true average $m$; the others give the total number of genes and the chance of missing one: 5 % for $m = 3$.
+
 To miss each gene with probability at most $\alpha$, one needs $m \ge \ln(1/\alpha)$ alleles per gene on average.
 
 **Pooled screens.** For guide $g$ with read counts $c_g^{\text{pre}}$ and $c_g^{\text{post}}$, the log fold change is $\mathrm{LFC}_g = \log_2 \frac{c_g^{\text{post}} + 0.5}{c_g^{\text{pre}} + 0.5} - \operatorname{median}_{h \in \mathcal{C}} \log_2 \frac{c_h^{\text{post}} + 0.5}{c_h^{\text{pre}} + 0.5}$, centred on the non-targeting controls $\mathcal{C}$ (0.5 is a pseudocount). A gene's score is the median of its guides' LFCs, robust to one failed guide.

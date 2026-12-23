@@ -116,9 +116,15 @@ flowchart LR
 $$\theta = \frac{[\mathrm{F}]}{[\mathrm{F}] + K_d} = \frac{1}{1 + e^{(\Delta G - \mu)/k_BT}},$$
 where $\Delta G = k_BT \ln(K_d/c_0)$ is the binding free energy relative to a standard concentration $c_0$ and $\mu = k_BT \ln([\mathrm{F}]/c_0)$ the factor's chemical potential ([[Boltzmann Distribution]]). $\theta = 1/2$ when $[\mathrm{F}] = K_d$. With $n$ cooperative sites, $\theta \approx [\mathrm{F}]^n / ([\mathrm{F}]^n + K^n)$.
 
+> [!tip] In plain words
+> The same share of time, written with concentrations, then with energies. In the second form, tighter binding (lower $\Delta G$) or more factor (higher $\mu$) makes the exponential smaller, which pushes the occupancy toward 1.
+
 **Position weight matrix.** From $N$ aligned sites of length $k$, with $N_{i,b}$ the count of base $b$ at position $i$, pseudocount $\alpha$ and background frequency $q_b$:
 $$p_{i,b} = \frac{N_{i,b} + \alpha}{N + 4\alpha}, \qquad W_{i,b} = \log_2 \frac{p_{i,b}}{q_b}, \qquad S(x) = \sum_{i=1}^{k} W_{i, x_i},$$
 and the information content of position $i$ (uniform background) is $\mathrm{IC}_i = 2 + \sum_b p_{i,b} \log_2 p_{i,b}$ bits ([[Shannon Entropy]]).[^compeau]
+
+> [!tip] In plain words
+> Count the bases at each position, turn the counts into frequencies (the small $\alpha$ avoids zeros), and compare with the background on a log scale. To score a sequence, look up the value of its letter at each position and add up.
 
 **Chance matches.** If $P_0(S \ge t)$ is the probability that a random $k$-mer drawn from the background scores at least $t$, a genome of length $L$ scanned on both strands has about $2L\,P_0(S \ge t)$ chance matches.
 

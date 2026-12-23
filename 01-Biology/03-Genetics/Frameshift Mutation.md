@@ -65,6 +65,9 @@ Let $\Delta$ be the net length change (inserted minus deleted bases). A base tha
 
 $$\varphi = \Delta \bmod 3 \in \{0, 1, 2\}.$$
 
+> [!tip] In plain words
+> The word mod gives the remainder after dividing by 3, and only that remainder matters for the reading frame. Adding 3 or 6 bases leaves 0 and keeps the frame. Adding 4 shifts it exactly like adding 1.
+
 | $\Delta$ | $\varphi$ | Downstream reading |
 |---|---:|---|
 | −3, +3, −6, ... | 0 | in frame: codons regrouped only at the site |

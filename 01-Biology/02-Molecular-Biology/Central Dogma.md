@@ -113,6 +113,8 @@ The durable core is therefore narrow and strong: **no known mechanism copies a p
 - $g$ maps $4^3 = 64$ codons onto 21 symbols, so it is **not injective**. Writing $d(a) = |g^{-1}(a)|$ (the number of codons for $a$), a protein $p = a_1 \dots a_m$ has exactly
 $$|\lambda^{-1}(p)| = \prod_{i=1}^{m} d(a_i)$$
 coding sequences. Information is lost at translation, which is why the protein → nucleic acid direction cannot be a function.
+  > [!tip] In plain words
+  > Count the ways to spell one protein in codons. Each amino acid offers $d$ spellings, and the choices multiply (that is Π). Three amino acids with 2, 4 and 6 codons give 2 × 4 × 6 = 48 different sequences.
 - The dogma as a graph: let $G = (V, E)$ with $V = \{\text{DNA}, \text{RNA}, \text{protein}\}$ and $(x, y) \in E$ if a sequence transfer $x \to y$ exists. The dogma states that protein has **out-degree 0**: $\{(\text{protein}, y) : y \in V\} \cap E = \varnothing$.
 
 ## Computational representation

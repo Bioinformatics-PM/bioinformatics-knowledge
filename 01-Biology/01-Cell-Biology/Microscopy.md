@@ -63,6 +63,9 @@ $$d = \frac{0.61\,\lambda}{n\sin\theta} = \frac{0.61\,\lambda}{\mathrm{NA}},$$
 
 where $\lambda$ is the wavelength of the light, $n$ the refractive index of the medium between specimen and objective lens (air or immersion oil), $\theta$ half the angular width of the cone of rays collected by the objective, and $\mathrm{NA} = n\sin\theta$ its **numerical aperture**.[^alberts-mic] With violet light ($\lambda = 0.4$ µm) and $\mathrm{NA} = 1.4$, $d$ is just under 0.2 µm: the practical limit of light microscopy.[^alberts-mic]
 
+> [!tip] In plain words
+> The smallest distance at which two points still show up as two. It shrinks with a shorter wavelength, or with a lens that collects a wider cone of light. With $\lambda = 500$ nm and an NA of 1, it is 305 nm.
+
 ![[rayleigh-resolution-profiles.svg]]
 
 By the Rayleigh criterion, two points are just resolved when the center of one diffraction pattern falls on the first dark ring of the other.[^up] At that separation the recorded intensity dips to about 74% between the two peaks; closer, the dip vanishes (computed in the L2 section below).
@@ -103,6 +106,9 @@ Figure values: cell sizes,[^os42] mitochondria,[^alberts14] membrane thickness,[
 Fraunhofer diffraction by a circular aperture gives the intensity of the Airy pattern at radius $r$ from the image of a point (derivation in [[Diffraction Limit]]):
 
 $$I(v) = I_0\left[\frac{2 J_1(v)}{v}\right]^2, \qquad v = \frac{2\pi\,\mathrm{NA}\,r}{\lambda},$$
+
+> [!tip] In plain words
+> The brightness of the image of a point, going outward from its center. $v$ is the distance from the center, rescaled by the lens and the color. The brightness falls to zero, then comes back weakly several times: a bright disk, then faint rings.
 
 where $J_1$ is the Bessel function of the first kind of order 1 and $I_0$ the central intensity. The first dark ring is the first zero of $J_1$, $v_0 = 3.8317$, at $r = \frac{3.8317}{2\pi}\frac{\lambda}{\mathrm{NA}} = 0.61\,\frac{\lambda}{\mathrm{NA}}$: the Rayleigh distance. Two points at that distance give, at their midpoint, $2 I(v_0/2)$:
 

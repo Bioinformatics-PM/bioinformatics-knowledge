@@ -104,6 +104,9 @@ Model a **coccus** as a sphere of radius $r$ and a **bacillus** as a cylinder of
 
 $$S_{\text{sphere}} = 4\pi r^2,\quad V_{\text{sphere}} = \tfrac{4}{3}\pi r^3,\qquad S_{\text{rod}} = 2\pi r \ell + 4\pi r^2,\quad V_{\text{rod}} = \pi r^2 \ell + \tfrac{4}{3}\pi r^3 .$$
 
+> [!tip] In plain words
+> A rod is a tube with half a ball at each end, so its surface and its volume are those of the tube plus those of one full ball. With a length $\ell$ of 0, the rod is the sphere again.
+
 For the sphere $S/V = 3/r$. For the rod, $S/V$ decreases with $\ell$ but tends to $2/r$, not to 0, as $\ell \to \infty$: growing in length at constant width keeps the surface-to-volume ratio high, whereas a sphere's $S/V$ falls as $V^{-1/3}$, one physical consequence of shape for exchange with the environment ([[Cell#Why cells are small]]).
 
 ## Computational representation

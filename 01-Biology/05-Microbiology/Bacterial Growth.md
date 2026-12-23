@@ -62,6 +62,9 @@ With binary fission, $n$ generations multiply the population by $2^n$:[^m91]
 
 $$N = N_0 \cdot 2^{n}, \qquad n = \frac{t}{g}.$$
 
+> [!tip] In plain words
+> First count the generations: elapsed time divided by the time for one division, $g$. Then double that many times. With $g = 30$ minutes, 3 hours make 6 doublings, so 100 cells become 6,400.
+
 Under optimal laboratory conditions, *Escherichia coli* can divide about every 20 minutes.[^m91] The exponential itself (rules, base $e$, half-life) is in [[Exponential Function]]; this note is about reading it in real cultures.
 
 ### The four phases
@@ -98,6 +101,9 @@ $$\mu(S) = \mu_{\max} \frac{S}{K_s + S},$$
 
 where $\mu_{\max}$ is the maximal rate and $K_s$ the concentration giving half of it, the same form as the Michaelis-Menten equation for enzymes. A density-dependent slowdown toward a plateau is modelled by [[Logistic Growth]].
 
+> [!tip] In plain words
+> When food is scarce, growth follows the amount of food. When food is plentiful, cells already grow nearly as fast as they can, and more food changes little. At $S = 4K_s$, growth runs at 80 % of its maximum.
+
 ## Advanced (L3)
 
 **Growth from read coverage.** Korem and colleagues showed that the sequencing coverage of a bacterial genome has a single peak at the replication origin and a single trough, and that the peak-to-trough ratio (PTR) quantifies growth rate. They validated it in vitro, in vivo and in complex communities, and for several gut species found that PTRs, but not relative abundances, were associated with inflammatory bowel disease and type II diabetes.[^korem]
@@ -105,6 +111,9 @@ where $\mu_{\max}$ is the maximal rate and $K_s$ the concentration giving half o
 **Why the peak exists (a model).** Assume steady exponential growth with doubling time $\tau$, and a chromosome copied from one origin in a fixed time $C$, as in the replication model of [[Prokaryote#Mathematical representation]]. A copy of the terminus completed now was started at the origin $C$ earlier, when the population was $2^{C/\tau}$ times smaller. Hence
 
 $$\mathrm{PTR} = \frac{\text{origin copies}}{\text{terminus copies}} = 2^{C/\tau}, \qquad \tau = \frac{C}{\log_2 \mathrm{PTR}}.$$
+
+> [!tip] In plain words
+> Count how many doublings fit into the copying time $C$: the origin is ahead of the terminus by that many doublings. If copying lasts exactly one doubling time, the ratio is 2. The second form goes from a measured ratio back to the doubling time.
 
 With $C \approx 42$ min for *E. coli*,[^os14] $\tau = 20$ min gives PTR $\approx 4.3$, and $\tau = 60$ min gives 1.6. A PTR above 2 means $C > \tau$: new rounds of replication start before earlier ones finish. The model assumes a constant $C$ and steady growth; a real analysis treats PTR as a relative index ([[DNA Replication]]).
 

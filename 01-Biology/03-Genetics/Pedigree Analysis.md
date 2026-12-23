@@ -118,6 +118,9 @@ $$P(C \mid 3 \text{ unaffected sons}) = \frac{\frac12 \left(\frac12\right)^3}{\f
 
 and the risk for her next son falls from $\frac12 \times \frac12 = \frac14$ to $\frac19 \times \frac12 = \frac1{18}$. Each unaffected son is evidence against carrier status.
 
+> [!tip] In plain words
+> Picture 16 women in her situation, each with three sons: 8 carriers and 8 non-carriers. All 8 non-carriers have three unaffected sons, but on average only 1 of the 8 carriers does. Among these 9 women, 1 is a carrier.
+
 ### Incomplete penetrance
 
 If carriers of a dominant allele are affected only with probability $f$, the **penetrance** ([[Genetic Disease]]), an unaffected child of an affected heterozygote may still carry the allele:[^griffiths]
@@ -125,6 +128,9 @@ If carriers of a dominant allele are affected only with probability $f$, the **p
 $$P(\text{carrier} \mid \text{unaffected}) = \frac{\frac12 (1 - f)}{\frac12 (1 - f) + \frac12} = \frac{1 - f}{2 - f},$$
 
 which is 1/6 for $f = 0.8$. An unaffected relative can therefore transmit the allele, and the pedigree skips a generation, mimicking recessive inheritance.
+
+> [!tip] In plain words
+> Among unaffected children, find the share of silent carriers. If every carrier shows the trait ($f = 1$), an unaffected child cannot be one: the chance is 0. If carriers never show it ($f = 0$), being unaffected teaches nothing and the chance stays 1/2.
 
 ### Consanguinity
 
@@ -143,6 +149,8 @@ Children of related parents can receive two copies of one ancestral allele (**id
 - The joint distribution factorizes over the pedigree:
 $$P(\mathbf G, \mathbf Y) = \prod_{i \in \text{founders}} P(G_i) \prod_{i \notin \text{founders}} P(G_i \mid G_{f(i)}, G_{m(i)}) \prod_{i} P(Y_i \mid G_i).$$
 A risk is a ratio of sums over configurations: $P(G_t = g \mid \mathbf Y_{\text{obs}}) = \sum_{\mathbf G:\, G_t = g} P(\mathbf G, \mathbf Y_{\text{obs}}) \big/ \sum_{\mathbf G} P(\mathbf G, \mathbf Y_{\text{obs}})$.
+  > [!tip] In plain words
+  > The probability of the whole family picture is one long product (Π): the genotypes of those who enter from outside, times what each child receives from its parents, times how each person's genotype shows in their phenotype.
 - **Inbreeding by path counting.** For each common ancestor $A$ of the two parents, with $n_1$ and $n_2$ generations from each parent up to $A$, $F = \sum_A \left(\tfrac12\right)^{n_1 + n_2 + 1}(1 + F_A)$.[^hartl] First cousins share two grandparents, each with $n_1 = n_2 = 2$ and $F_A = 0$: $F = 2 \times \left(\frac12\right)^5 = \frac1{16}$.
 
 ## Computational representation

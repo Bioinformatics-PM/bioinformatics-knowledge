@@ -126,17 +126,26 @@ Only women transmit mtDNA, and each transmits one copy, so a population of $N$ a
 
 $$\mathbb{E}[H'] = h, \qquad \mathrm{Var}(H') = \frac{h(1-h)}{n}, \qquad P(\text{homoplasmic}) = h^n + (1-h)^n.$$
 
+> [!tip] In plain words
+> On average the child's fraction equals the mother's, but luck moves it, and more so when few copies pass. The last part is the chance that all $n$ founders are of one kind: half of the time for $h = 1/2$ and $n = 2$.
+
 Over $g$ successive bottlenecks, $\mathbb{E}[H'(1-H') \mid H] = H(1-H)(1 - 1/n)$ gives
 
 $$\mathrm{Var}(H_g) = h(1-h)\left[1 - \left(1 - \tfrac{1}{n}\right)^g\right],$$
 
 and since $\mathbb{E}[H_g] = h$ for all $g$, the probability that the lineage eventually becomes homoplasmic mutant is $h$.
 
+> [!tip] In plain words
+> The spread between lineages grows with each bottleneck, fast at first, then leveling off at $h(1-h)$. By then nearly every lineage is pure, all mutant or all normal. A narrower bottleneck (smaller $n$) gets there sooner.
+
 **Effective size.** With $N$ adults and equal sex ratio, $N_{\mathrm{mt}} = N/2$ transmitted copies against $2N$ autosomal copies: $N_{\mathrm{mt}} / N_{\mathrm{auto}} = 1/4$.
 
 **Coalescent.** In a haploid [[Wright-Fisher Model]] of $N$ copies, two lineages pick the same parent with probability $1/N$ per generation, so their coalescence time is geometric with mean $N$ generations. With $k$ lineages, a merger happens at rate about $\binom{k}{2}/N$, and the time to the most recent common ancestor of $n$ sequences has expectation[^yang]
 
 $$\mathbb{E}[T_{\mathrm{MRCA}}] = \sum_{k=2}^{n} \frac{N}{\binom{k}{2}} = 2N\left(1 - \frac{1}{n}\right).$$
+
+> [!tip] In plain words
+> Go back in time and add up the waiting times between mergers, from $n$ lineages down to one. Mergers come quickly while many pairs exist. The last wait, with two lineages left, takes $N$ generations on average, at least half of the total.
 
 **Dating.** Two mtDNAs separated for $T$ years have accumulated differences on both branches: with $\mu$ substitutions per site per year, the expected divergence per site is $d \approx 2\mu T$, so $\hat T = d/(2\mu)$ ([[Molecular Clock]]).
 

@@ -140,6 +140,9 @@ The bacterium *Mycoplasma genitalium* lives with a genome of about 580 kb carryi
 
 $$\frac{S}{V} = \frac{3}{r}.$$
 
+> [!tip] In plain words
+> When the surface is divided by the volume, almost everything cancels and only the radius is left, at the bottom. A sphere of radius 1 has a ratio of 3; a sphere of radius 3 has a ratio of 1.
+
 For any shape of linear size $L$, $S \propto L^2$ and $V \propto L^3$, so $S/V \propto 1/L$: doubling a cell's size halves the membrane available per unit of cytoplasm.
 
 **From concentration to copy number.** A molar concentration $c$ (mol L⁻¹) in a volume $V$ (L) contains on average
@@ -148,9 +151,15 @@ $$\lambda = c\,V\,N_A$$
 
 molecules, with $N_A = 6.022 \times 10^{23}$ mol⁻¹ (Avogadro constant) and $1\ \mu\mathrm{m}^3 = 10^{-15}$ L. For $V = 1\ \mu\mathrm{m}^3$ and $c = 1$ nM, $\lambda \approx 0.6$.
 
+> [!tip] In plain words
+> Concentration times volume gives an amount in moles. Avogadro's number converts moles into single molecules, the way multiplying dozens by 12 gives eggs. The result is an average, so it need not be a whole number.
+
 **Counting noise.** If each of many molecules is independently present in a given cell, the count $K$ is approximately Poisson with mean $\lambda$:
 
 $$P(K = k) = \frac{e^{-\lambda}\lambda^k}{k!}, \qquad P(K = 0) = e^{-\lambda}, \qquad \mathrm{CV} = \frac{\sqrt{\mathrm{Var}(K)}}{\mathbb{E}[K]} = \frac{1}{\sqrt{\lambda}}.$$
+
+> [!tip] In plain words
+> First, the chance of finding exactly $k$ molecules when the average is $\lambda$; next, the chance of finding none. Last, the typical spread compared with the average: around 100 molecules the count wobbles by about 10 %, around 4 by about 50 %.
 
 A species with $\lambda = 0.6$ is absent from $e^{-0.6} \approx 55\%$ of cells; with $\lambda = 60$, the coefficient of variation (CV) is about 13%.
 

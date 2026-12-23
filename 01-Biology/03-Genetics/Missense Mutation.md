@@ -147,6 +147,9 @@ Let $g : \mathcal{C} \to \mathcal{A} \cup \{*\}$ be the genetic code on the 64 c
 
 $$g(c) \ne *, \qquad g(c') \ne *, \qquad g(c') \ne g(c).$$
 
+> [!tip] In plain words
+> Three conditions at once: the old codon codes for an amino acid, the new codon does too, and the two amino acids differ. The first two leave out stops, the last leaves out silent changes.
+
 - **Neighbourhood**: $N(c) = \{c' : d_H(c, c') = 1\}$, with $d_H$ the Hamming distance; $|N(c)| = 9$.
 - **Reachable amino acids**: $R(a) = \{g(c') : c \in g^{-1}(a),\ c' \in N(c)\} \setminus \{a, *\}$; for example $R(\text{Glu}) = \{\text{Lys, Gln, Ala, Gly, Val, Asp}\}$.
 - **Classes**: $\kappa : \mathcal{A} \to \{\text{nonpolar, polar, acidic, basic}\}$; a change $a \to b$ is conservative if $\kappa(a) = \kappa(b)$.
@@ -155,6 +158,9 @@ $$g(c) \ne *, \qquad g(c') \ne *, \qquad g(c') \ne g(c).$$
 $$s(a, b) = \operatorname{round}\left(2 \log_2 \frac{q_{ab}}{p_a\, p_b}\right),$$
 
 positive when the pair is aligned more often than chance.[^henikoff]
+
+> [!tip] In plain words
+> Compare how often two amino acids face each other in real alignments with what chance would give. The base-2 logarithm counts doublings; it is then multiplied by 2 and rounded. Twice as often as chance scores $+2$, half as often $-2$.
 
 ## Computational representation
 

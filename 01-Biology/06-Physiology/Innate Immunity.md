@@ -146,6 +146,11 @@ a [[Linear Differential Equation]] with solution, for $r = a - d \neq 0$,
 
 $$x(t) = x_0 e^{rt} + \frac{s}{r}\left(e^{rt} - 1\right).$$
 
+> [!tip] In plain words
+> Each convertase creates new ones at rate $a$ and is destroyed at rate $d$, while a slow trickle $s$ adds a few anyway. When creation beats destruction, the number snowballs. When destruction beats creation, it stays in check.
+>
+> Two groups are added: the descendants of the convertases present at the start, and those of the convertases that arrived through the trickle $s$. Both grow when $r$ is positive. When $r$ is negative, the first group fades away and the second levels off.
+
 - On a **microbe** (no regulators, $d < a$): $r > 0$, positive feedback, and $x$ grows exponentially ([[Exponential Growth]], [[Feedback Loop]]).
 - On a **host cell** ($d > a$): $r < 0$, and $x \to s/(d - a)$, a small steady state.
 - The switch is the sign of $a - d$: self and non-self are distinguished not by recognition but by the presence of regulators.

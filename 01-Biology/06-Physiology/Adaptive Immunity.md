@@ -140,6 +140,9 @@ Clonal expansion multiplies a few $n_i$, which leaves $S$ unchanged but lowers $
 
 $$P(K = 0) = e^{-N\varphi}.$$
 
+> [!tip] In plain words
+> The chance that the sample holds no specific cell at all. $N\varphi$ is the number expected. When 1 is expected, the sample still has none about 37 % of the time; when 3 are expected, about 5 % of the time.
+
 **Expansion.** A selected clone doubling every $\tau$ grows as $n_i(t) = n_i(0)\, 2^{t/\tau}$ ([[Immune System#Mathematical representation]]); memory raises $n_i(0)$.
 
 ## Computational representation

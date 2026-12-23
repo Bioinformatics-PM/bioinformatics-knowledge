@@ -113,8 +113,15 @@ flowchart TD
 **Input functions.** For a regulator at concentration $x$, with maximal rate $\beta$, half-effect concentration $K$ and Hill coefficient $n$:[^mit8591]
 $$f_{\text{act}}(x) = \beta \frac{x^n}{K^n + x^n}, \qquad f_{\text{rep}}(x) = \frac{\beta}{1 + (x/K)^n}.$$
 
+> [!tip] In plain words
+> As the regulator increases, the activator curve climbs from 0 toward $\beta$, and the repressor curve falls from $\beta$ toward 0. Both pass through half of $\beta$ when $x = K$. A larger $n$ makes the change sharper.
+
 **Regulated expression.** Extending the model of [[Gene Expression]], with mRNA $m$, protein $p$, translation rate $k_p$ and degradation rate constants $\delta_m, \delta_p$:
 $$\frac{dm}{dt} = f(x) - \delta_m m, \qquad \frac{dp}{dt} = k_p m - \delta_p p, \qquad p^* = \frac{f(x)\, k_p}{\delta_m\, \delta_p}.$$
+
+> [!tip] In plain words
+> The regulator sets the mRNA production through $f(x)$; the rest of the chain is unchanged. At steady state, multiply the two production rates and divide by the two loss rates. Doubling mRNA production doubles the protein; doubling a loss rate halves it.
+
 Taking logarithms, $\log_2 p^* = \log_2 f(x) + \log_2 k_p - \log_2 \delta_m - \log_2 \delta_p$: fold changes at different levels **multiply**, and their $\log_2$ contributions add (Exercise 4). Since mRNA half-life is $\ln 2/\delta_m$, doubling it acts on $p^*$ exactly like doubling transcription.
 
 **Response time.** For $dy/dt = k - \delta y$ with $y(0) = 0$, $y(t) = \frac{k}{\delta}(1 - e^{-\delta t})$, so $y$ reaches half its steady state at $t_{1/2} = \ln 2/\delta$, whatever $k$.

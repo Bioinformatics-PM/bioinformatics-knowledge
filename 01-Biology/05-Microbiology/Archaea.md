@@ -108,6 +108,9 @@ $$s_T(d, e) = \frac{1}{|T|} \sum_{i \in T} \mathbf{1}[x_{d,i} = x_{e,i}],$$
 
 where $\mathbf{1}[\cdot]$ is 1 when the condition holds and 0 otherwise. With $T$ = cell-plan traits, archaea match bacteria; with $T$ = information-machinery traits, they match eukaryotes. The similarity depends on $T$, which is why phylogeny uses aligned sequences of genes shared by all organisms instead of hand-picked characters ([[Phylogenetic Tree]]).
 
+> [!tip] In plain words
+> Go through the traits one by one, score 1 when the two domains agree and 0 when they do not, then take the average. Agreeing on 3 traits out of 4 gives 0.75.
+
 ## Computational representation
 
 ```python

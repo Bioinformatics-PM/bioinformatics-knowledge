@@ -62,9 +62,15 @@ A large "continent" with allele frequency $P$ sends migrants to an island. Each 
 
 $$p_{t+1} = (1 - m)\,p_t + m\,P.$$
 
+> [!tip] In plain words
+> The new island frequency is a blend: mostly the old one, plus a share $m$ of the continent's. With 10 % migrants, an island at 0.2 and a continent at 0.7, it becomes 0.18 + 0.07 = 0.25.
+
 Subtracting $P$ from both sides, the gap shrinks by the factor $1 - m$ every generation:
 
 $$p_t - P = (1 - m)^t\,(p_0 - P).$$
+
+> [!tip] In plain words
+> Follow the gap between island and continent. Each generation keeps a share $1 - m$ of it, so after $t$ generations the gap has been multiplied by that share $t$ times. With $m = 0.1$, about 35 % of it is left after 10 generations.
 
 The island converges geometrically to the continent's frequency, whatever its starting value. The gap halves every $\ln 2 / [-\ln(1 - m)] \approx 0.69/m$ generations: 13.5 generations for $m = 0.05$, 34.3 for $m = 0.02$.
 
@@ -83,6 +89,9 @@ Now add drift. Many populations ("demes") of $N$ diploids each receive a fractio
 $$F_{ST} \approx \frac{1}{1 + 4Nm},$$
 
 where $F_{ST}$ is the fraction of the genetic variance that lies between demes ([[Fixation Index]]). The formula depends on $N$ and $m$ only through their product $Nm$, the **number of migrants per generation**: a large deme drifts slowly, so a lower migration rate keeps it similar to the others.[^hartl]
+
+> [!tip] In plain words
+> The more migrants, the more alike the demes. With one migrant per generation ($Nm = 1$), about 20 % of the genetic variance lies between demes; with ten, about 2 %; with none, all of it in the end.
 
 | $Nm$ | 0.1 | 0.5 | 1 | 5 | 10 |
 |---|---:|---:|---:|---:|---:|
@@ -114,6 +123,8 @@ Because it homogenizes, gene flow also opposes [[Speciation]]: once it stops, se
 - **Island model with drift.** Let $F_t$ be the probability that two genes drawn from the same deme are identical by descent, migrants coming from an infinite pool and never identical to residents. Both genes must be non-migrants, probability $(1 - m)^2$, and then come from the same parental gene ($1/2N$) or from two parental genes already identical ($F_t$):[^hartl]
 $$F_{t+1} = (1 - m)^2\left[\frac{1}{2N} + \left(1 - \frac{1}{2N}\right)F_t\right], \qquad \hat F = \frac{(1 - m)^2}{2N - (2N - 1)(1 - m)^2} \approx \frac{1}{1 + 4Nm}$$
 for small $m$ and large $N$ (expand $(1 - m)^2 \approx 1 - 2m$ in the denominator). At equilibrium, the variance of allele frequency among demes is $F_{ST}\,\bar p\bar q$.
+  > [!tip] In plain words
+  > Two genes are copies of one ancestral gene if neither is a migrant (the squared factor) and they share a parent gene, or have two parent genes already identical. The second formula is the level that no longer changes with time.
 
 ## Computational representation
 

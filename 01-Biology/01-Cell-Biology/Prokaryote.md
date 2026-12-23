@@ -113,11 +113,17 @@ $$T = \frac{L}{2v},$$
 
 and a locus at position $x$ is reached after $t(x) = \delta(x)/v$, where $\delta(x) = \min\big(|x - o| \bmod L,\; L - |x - o| \bmod L\big)$ is its distance from the origin along the circle. The last locus copied, the terminus, lies opposite the origin, at distance $L/2$.
 
+> [!tip] In plain words
+> The two forks share the work, so each one copies half of the circle. Half the length divided by the speed gives the time: 4,000,000 bases at 1,000 bases per second and per fork take 2,000 seconds.
+
 **Copies per chromosome from read depth.** If read depth is proportional to copy number, a replicon with mean depth $\bar d_p$ is present in
 
 $$c_p \approx \frac{\bar d_p}{\bar d_{\mathrm{chr}}}$$
 
 copies per chromosome copy, $\bar d_{\mathrm{chr}}$ being the chromosome's mean depth (the same reasoning as for mtDNA in [[Mitochondrion#Mathematical representation]]).
+
+> [!tip] In plain words
+> Compare how deeply the plasmid is read with how deeply the chromosome is read. A depth of 300 against 60 means about 5 copies of the plasmid for each copy of the chromosome.
 
 **Gene density** is $\rho = N_{\mathrm{genes}}/L$; for *E. coli*, $\rho = 4288 / 4639.221\ \mathrm{kb} \approx 0.92$ genes per kb.[^blattner]
 

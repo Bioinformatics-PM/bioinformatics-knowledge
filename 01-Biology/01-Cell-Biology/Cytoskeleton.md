@@ -125,13 +125,24 @@ $$c_{ss} = \frac{k^{+}_{\mathrm{off}} + k^{-}_{\mathrm{off}}}{k^{+}_{\mathrm{on}
 
 a weighted average of the two critical concentrations, so it lies between them. If $c_c^{+} < c_c^{-}$, at $c_{ss}$ the plus end grows exactly as fast as the minus end shrinks: treadmilling.
 
+> [!tip] In plain words
+> Subunits arrive more often when more of them float around, but they leave at a fixed pace. The growth of the end is arrivals minus departures: with 10 arrivals and 4 departures per second, it gains 6 subunits per second.
+>
+> The free concentration at which the whole filament keeps its length: departures from both ends, divided by both association constants added together. The end that captures subunits faster weighs more, so the result lies closer to its own critical concentration.
+
 **Dynamic instability.** Model a microtubule end as a two-state process ([[Continuous-Time Markov Chain]]): growing at speed $v_g$ or shrinking at speed $v_s$, switching to shrinkage at the catastrophe rate $f_c$ and back at the rescue rate $f_r$. In the long run the end grows a fraction $p_g = f_r/(f_c + f_r)$ of the time, so its mean velocity is
 
 $$V = p_g\,v_g - (1 - p_g)\,v_s = \frac{v_g f_r - v_s f_c}{f_c + f_r}.$$
 
+> [!tip] In plain words
+> Average the two speeds, each weighted by the share of time spent in that state, with shrinking counted as negative. Growing at speed 2 for three quarters of the time and shrinking at speed 4 for the rest gives 1.5 minus 1, so 0.5.
+
 For $V > 0$ microtubules grow without bound; for $V < 0$ their lengths stay bounded, and changing $f_c$ or $f_r$ moves the system between the two regimes. Without rescue, a growth phase lasts an exponential time of mean $1/f_c$ ([[Exponential Distribution]]), so a microtubule growing toward a target at distance $x$ reaches it with probability
 
 $$P(\text{reach } x) = e^{-f_c x / v_g}.$$
+
+> [!tip] In plain words
+> The chance of covering the distance without a single catastrophe on the way. The trip lasts $x / v_g$, and each extra second keeps the same share of the survivors. If 50 % cover a certain distance, 25 % cover twice that distance.
 
 **Diffusion versus motors.** A particle with diffusion coefficient $D$ needs about $t_D = x^2/(2D)$ to travel a distance $x$ in one dimension ([[Diffusion]]); a motor at speed $v$ needs $t_M = x/v$. The ratio $t_D/t_M = xv/(2D)$ exceeds 1 beyond $x^* = 2D/v$.
 

@@ -83,6 +83,9 @@ Each generation, $2N\mu$ new mutations arise at a site ($\mu$ per copy per gener
 
 $$k = 2N\mu \times u.$$
 
+> [!tip] In plain words
+> The number of mutations that appear each generation, times the chance that each one ends up taking over. If 100 appear per generation and 1 in 1,000 succeeds, one replaces the others every 10 generations on average.
+
 For a **neutral** mutation, $u = 1/2N$ and $k = \mu$: the substitution rate equals the mutation rate, whatever the population size.[^kimura] (The derivation is Exercise 6 of [[Genetic Drift]].) Selection changes $u$, hence $k$. With Kimura's fixation probability ([[Fixation Probability]]), $k/\mu$ depends on the scaled selection coefficient $S = 4Ns$:[^hartl]
 
 | $S = 4Ns$ | −40 | −4 | −1 | 0 | +1 | +4 | +40 |
@@ -100,6 +103,9 @@ Rates differ among genes and among sites within a gene: the more a change disrup
 Two species that diverged $t$ generations ago are separated by two lineages, each accumulating substitutions at rate $k$, so the expected number of substitutions per site between them is $d = 2kt$ ([[Molecular Clock]]). The proportion $p$ of differing sites underestimates $d$: a site hit twice counts once, and a site that changed back counts zero. Under the [[Jukes-Cantor Model]], where every base changes to each of the other three at the same rate,[^yang]
 
 $$p = \tfrac34\left(1 - e^{-4d/3}\right) \quad\Longleftrightarrow\quad d = -\tfrac34\ln\!\left(1 - \tfrac43 p\right).$$
+
+> [!tip] In plain words
+> The first form says that visible differences level off at 75 %, however long the lineages evolve: by then, letters match only by luck. The second recovers the number of changes behind them: 30 % of differences stands for about 0.38 changes per site.
 
 ![[jukes-cantor-saturation.svg]]
 

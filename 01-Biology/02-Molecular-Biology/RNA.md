@@ -107,6 +107,8 @@ flowchart TD
 - **Base-pair maximization** (the [[Nussinov Algorithm|Nussinov]] recurrence). Let $N(i, j)$ be the maximum number of pairs in $r_i \dots r_j$, with $N(i, j) = 0$ when $j - i \le m$. Then
 $$N(i,j) = \max\Big\{ N(i+1, j),\; N(i, j-1),\; N(i+1, j-1) + \delta(i,j),\; \max_{i < k < j} \big[N(i,k) + N(k+1,j)\big] \Big\}$$
 where $\delta(i,j) = 1$ if $r_i r_j \in \mathcal{P}$ and $-\infty$ otherwise. It runs in $O(n^3)$ time and $O(n^2)$ memory.
+  > [!tip] In plain words
+  > The best folding of a stretch is built from the best foldings of shorter ones. Four options: leave the first base unpaired, leave the last unpaired, pair the two together, or cut the stretch in two. Keep the option with the most pairs.
 
 ## Computational representation
 

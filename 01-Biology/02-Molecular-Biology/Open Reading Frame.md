@@ -118,6 +118,9 @@ $$E_L \approx 2n \cdot \frac{1}{64} \left(\frac{61}{64}\right)^{L-1},$$
 
 since there are about $2n$ codon positions in six frames ([[Reading Frame#Mathematical representation]]). For $n = 10^6$ and $L = 100$: $E \approx 270$, and a simulation finds 264 (Exercise 5). Scaled to the 4,639,221-bp *E. coli* K-12 chromosome, whose 1997 annotation listed 4,288 protein-coding genes, random sequence of the same length would already produce about 900 ORFs of 100 codons or more (longest per stop), about 1,250 counting nested ones.[^blattner] Length alone cannot separate genes from chance, especially in GC-rich genomes where stops are rarer ([[Genetic Code#Exercises]]); gene finders add codon composition and other evidence ([[Gene Finding]]).
 
+> [!tip] In plain words
+> There are about $2n$ places to start, 1 in 64 is an ATG, and each further codon avoids a stop with chance 61/64. Asking for one more codon removes about 5 % of the chance ORFs, so long ones become rare.
+
 **Short real ORFs.** The converse error is as real: any length threshold discards genuine short proteins, and short ORFs such as upstream ORFs in 5' UTRs lie in the path of scanning ribosomes ([[Messenger RNA#Deeper (L2)]]). Telling them apart from chance ORFs needs evidence beyond the sequence: conservation between species, or peptides detected by mass spectrometry ([[Comparative Genomics]], [[Proteogenomics]]).
 
 **Premature stops.** A nonsense variant creates a stop inside an ORF and shortens it; in eukaryotes the resulting mRNA may be degraded before much truncated protein is made ([[Nonsense-Mediated Decay]], [[Nonsense Mutation]]).[^alberts] Recomputing the ORF of a variant transcript is the first step of predicting such an effect ([[Variant Effect Prediction]]).

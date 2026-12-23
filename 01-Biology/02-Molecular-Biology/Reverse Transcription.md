@@ -125,6 +125,10 @@ An oligo(dT)-primed enzyme must travel from the poly(A) tail to the 5' end; if i
 
 Let $\Sigma_R = \{A, C, G, U\}$, $\Sigma_D = \{A, C, G, T\}$, $\upsilon$ the map replacing T by U, and $\operatorname{rc}$ the reverse complement over $\Sigma_D$ ([[Reverse Complement]]). For an RNA $r \in \Sigma_R^n$, the cDNA strands are
 $$c_1 = \operatorname{rc}(\upsilon^{-1}(r)), \qquad c_2 = \operatorname{rc}(c_1) = \upsilon^{-1}(r).$$
+
+> [!tip] In plain words
+> The first cDNA strand is the RNA read backward, each letter swapped for its partner, in DNA letters. Doing the same to that strand gives the second one, which is the original sequence again with T in place of U.
+
 With $t$ the template strand of a gene and $\tau(t) = \upsilon(\operatorname{rc}(t))$ its transcript ([[Transcription#Mathematical representation]]), $c_1 = \operatorname{rc}(\operatorname{rc}(t)) = t$: reverse transcription returns the template strand (of the exons only, after splicing).
 
 **Drop-off.** Suppose that before adding each nucleotide the enzyme detaches with probability $p$, independently. Starting at the 3' end of an RNA of length $L$, the probability of copying at least $d$ nucleotides is $(1 - p)^d \approx e^{-pd}$, so the coverage at distance $d$ from the 3' end is proportional to $(1-p)^d$, the fraction of full-length first strands is $(1 - p)^L$, and the coverage ratio between the 5' and 3' ends is $(1 - p)^{L-1}$.

@@ -100,6 +100,8 @@ Band detection on lane profiles, a standard curve from the ladder, and conversio
 - **Local interpolation** uses only the two ladder bands that bracket $d$, $d_j \le d \le d_{j+1}$:
 $$\log_{10} \hat{L} = \log_{10} L_j + \frac{d - d_j}{d_{j+1} - d_j}\left(\log_{10} L_{j+1} - \log_{10} L_j\right),$$
 which follows the curvature of the real relation.
+  > [!tip] In plain words
+  > See how far along the band lies between its two ladder neighbors, and move the same fraction of the way between the logarithms of their sizes. Halfway between 1,000 and 4,000 bp gives 2,000, not 2,500, because the scale is logarithmic.
 - **Precision.** An error $\delta d$ on a distance gives $\delta(\log_{10} \hat{L}) = \delta d / |b|$, a relative size error of $10^{\delta d/|b|} - 1$. A longer run spreads the bands (larger $|b|$) and sizes more precisely.
 
 ## Computational representation

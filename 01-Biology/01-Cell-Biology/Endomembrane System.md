@@ -118,11 +118,17 @@ Cells also take material in: endocytic vesicles form from the plasma membrane an
 
 $$\frac{dX_1}{dt} = -k_1 X_1, \qquad \frac{dX_j}{dt} = k_{j-1} X_{j-1} - k_j X_j \quad (j \ge 2).$$
 
+> [!tip] In plain words
+> Each compartment is a leaking bucket that drips into the next. The first one only drains, in proportion to what it holds. Every other one gains what the previous bucket loses, and drains at its own rate.
+
 The solution (Bateman's formula) is
 
 $$X_j(t) = \Big(\prod_{i=1}^{j-1} k_i\Big) \sum_{i=1}^{j} \frac{e^{-k_i t}}{\prod_{m \le j,\, m \ne i} (k_m - k_i)},$$
 
 and the secreted fraction is $1 - \sum_j X_j(t)$. For the Golgi, $X_2(t) = \frac{k_1}{k_2 - k_1}\left(e^{-k_1 t} - e^{-k_2 t}\right)$, which peaks at $t^* = \frac{\ln(k_2/k_1)}{k_2 - k_1}$ (set $dX_2/dt = 0$). This is the same mathematics as a chain of radioactive decays or a one-way [[Markov Chain]].
+
+> [!tip] In plain words
+> The amount in compartment $j$ is a mix of fading exponentials, one for each compartment up to $j$: Σ adds them up, Π multiplies rates together. The one with the slowest rate fades last, so it sets the pace at the end.
 
 **Sequence rules as patterns.** The glycosylation site is the regular expression `N[^P][ST]` ([[Regular Expression]]); KDEL is a suffix test.
 

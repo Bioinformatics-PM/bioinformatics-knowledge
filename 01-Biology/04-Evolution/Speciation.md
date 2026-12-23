@@ -100,6 +100,9 @@ $$P(\text{hybrid fully compatible}) = (1 - p)^{k_1 k_2} \approx e^{-p\,k_1 k_2},
 
 which decays like $e^{-pK^2/4}$ for $K$ substitutions split evenly: isolation accelerates as divergence accumulates.
 
+> [!tip] In plain words
+> The hybrid works only if every pair gets along, so multiply the chance that one pair is fine by itself, once per pair. Doubling the changes in both lineages makes four times more pairs, so trouble snowballs.
+
 ## Computational representation
 
 ```python

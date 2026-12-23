@@ -116,15 +116,24 @@ Mixed with bacteria and spread on a plate, each infectious phage starts rounds o
 
 $$T = \frac{n}{V \cdot 10^{-d}} \ \text{PFU/mL}.$$
 
+> [!tip] In plain words
+> Divide the number of plaques by the volume of original stock that really landed on the plate. With 50 plaques from 0.1 mL of a million-fold dilution, the stock holds 500 million plaque-forming phages per mL.
+
 If phages are spread at random, $n$ is approximately Poisson-distributed, so its relative standard error is about $1/\sqrt{n}$ ([[Poisson Distribution]]): count the plate with the most plaques that can still be told apart.
 
 **Phage-bacteria dynamics (a mass-action model).** Bacteria $B$ (cells/mL) grow at rate $r$; phages $P$ (PFU/mL) adsorb at rate $k B P$, each adsorption kills a cell and, after lysis, yields $\beta$ phages (burst size); free phages decay at rate $m$:
 
 $$\frac{dB}{dt} = rB - kBP, \qquad \frac{dP}{dt} = (\beta - 1)\,kBP - mP.$$
 
+> [!tip] In plain words
+> Bacteria multiply, and are lost when phages adsorb to them, which happens in proportion to both numbers. Each infection uses up one phage and releases $\beta$, a net gain of $\beta - 1$, while free phages also decay on their own.
+
 The phage population grows only if $(\beta - 1)kB > m$, that is above the threshold host density
 
 $$B_{\text{th}} = \frac{m}{(\beta - 1)k}.$$
+
+> [!tip] In plain words
+> The density of bacteria at which phages gained by infection exactly replace the phages that decay. Below it, phages dwindle because they meet too few hosts. A larger burst size or faster adsorption lowers the threshold.
 
 At the coexistence equilibrium, $B^* = B_{\text{th}}$ and $P^* = r/k$. The model ignores the latent period, lysogeny and resistance.
 

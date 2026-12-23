@@ -132,11 +132,17 @@ The TC system classifies first by mechanism and energy source, then by family, a
 - **Carrier-mediated uptake**, initial rate with no solute inside yet:
 $$J = \frac{J_{\max}\, C}{K_m + C},$$
 with $C$ the outside concentration, $J_{\max}$ the rate when every carrier is occupied, and $K_m$ the concentration giving $J_{\max}/2$.[^alberts11] For $C \ll K_m$, $J \approx (J_{\max}/K_m)\,C$ mimics diffusion; for $C \gg K_m$, $J \to J_{\max}$.
+  > [!tip] In plain words
+  > Carriers work like turnstiles. With a small crowd, twice as many people means nearly twice as many entries. With a large crowd, every turnstile is busy and the flow levels off. At $C = 3K_m$, uptake already runs at 75 % of its maximum.
 - **Electrochemical free energy.** Moving 1 mol of a solute of charge $z$ from outside to inside changes the free energy by
 $$\Delta G_{\mathrm{in}} = RT \ln\frac{C_{\mathrm{in}}}{C_{\mathrm{out}}} + zFV_m,$$
 with $R$ the gas constant, $T$ the absolute temperature, $F$ the Faraday constant and $V_m = \phi_{\mathrm{in}} - \phi_{\mathrm{out}}$ the membrane potential.[^berg] Passive entry is possible only while $\Delta G_{\mathrm{in}} < 0$; setting $\Delta G_{\mathrm{in}} = 0$ gives the [[Nernst Equation]]. Moving the same solute out costs $\Delta G_{\mathrm{out}} = -\Delta G_{\mathrm{in}}$.
+  > [!tip] In plain words
+  > Two pushes add up. The first term comes from the concentrations: it is negative, so favorable, when the inside is less concentrated. The second comes from the voltage: it is favorable to a positive ion when the inside is negative.
 - **Coupling.** A transport cycle runs forward if the sum of the free-energy changes of its steps is negative. For a symporter carrying $n$ Na⁺ and one uncharged solute $S$ inward:
 $$RT\ln\frac{[S]_{\mathrm{in}}}{[S]_{\mathrm{out}}} + n\,\Delta G^{\mathrm{Na}}_{\mathrm{in}} \le 0 \;\Longrightarrow\; \frac{[S]_{\mathrm{in}}}{[S]_{\mathrm{out}}} \le \exp\!\left(\frac{-n\,\Delta G^{\mathrm{Na}}_{\mathrm{in}}}{RT}\right).$$
+  > [!tip] In plain words
+  > Sodium flowing in releases energy, and that energy pays for dragging $S$ uphill. The right side is the steepest concentration ratio that $n$ sodium ions can pay for. Doubling $n$ squares this limit: a ratio of 10 becomes 100.
 - **Pump.** The Na⁺-K⁺ cycle is possible if $3\,\Delta G^{\mathrm{Na}}_{\mathrm{out}} + 2\,\Delta G^{\mathrm{K}}_{\mathrm{in}} + \Delta G_{\mathrm{ATP}} < 0$.
 
 ## Computational representation

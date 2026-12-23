@@ -121,6 +121,8 @@ A named allele of a gene, such as a "wild type" versus a "mutant" allele, is a w
 - A locus $\ell$ is a position (or interval) $(c, p)$ on chromosome $c$. Its allele set is $\mathcal{A}_\ell = \{a_0, a_1, \dots, a_m\}$, with $a_0$ the reference sequence at $\ell$ and $a_1, \dots, a_m$ the alternative sequences, in the order of the `ALT` field; alleles are referred to by their index $i \in \{0, \dots, m\}$.
 - **Applying an allele.** For a reference sequence $s$ and an allele $a_i$ at 1-based position $p$ replacing $a_0$, the resulting chromosome sequence is
 $$s^{(i)} = s[1..p-1]\; a_i \; s[p + |a_0| .. |s|].$$
+  > [!tip] In plain words
+  > Keep everything before the variant, write the new allele, then continue right after the old one. The bars give the length of the replaced piece, so the right number of letters is skipped. ACGT with its G replaced by TT becomes ACTTT.
 - **Equivalence.** Two records $(p, a_0, a_i)$ and $(p', a_0', a_j')$ describe the same allele if and only if they produce the same sequence: $s^{(i)} = s'^{(j)}$. Normalization chooses the representative with the smallest $p$ and shortest alleles in each equivalence class.
 - **Allele counts.** In a sample of $N$ individuals of ploidy $k$ there are $kN$ allele copies at a locus; the count $n_i$ of allele $a_i$ satisfies $\sum_i n_i = kN$, and $n_i / kN$ is its sample frequency ([[Allele Frequency]]).
 

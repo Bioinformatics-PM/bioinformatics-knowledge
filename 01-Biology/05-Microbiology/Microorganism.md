@@ -88,8 +88,12 @@ Each rung is about ten times the previous one: a typical virus (about 100 nm) is
 - **Volume ratio.** Two objects of the same shape scale as $V \propto L^3$, so
 $$\frac{V_1}{V_2} = \left(\frac{L_1}{L_2}\right)^3 .$$
 A factor 10 in length gives $10^3$ in volume.
+  > [!tip] In plain words
+  > Volume grows with the cube of the length, because length, width and height all grow together. An object twice as long, with the same shape, has 2 × 2 × 2 = 8 times the volume.
 - **Reads and genome copies.** If organism $i$ contributes $c_i$ genome copies of length $G_i$, its expected share of reads is $r_i = \dfrac{c_i G_i}{\sum_j c_j G_j}$; inverting, the share of genome copies is
 $$\frac{c_i}{\sum_j c_j} = \frac{r_i / G_i}{\sum_j r_j / G_j}.$$
+  > [!tip] In plain words
+  > A larger genome gives more reads per copy. So divide each read share by the genome size, then rescale so that the results add up to 1. Equal reads from genomes of 2 and 8 million bases mean 80 % and 20 % of the copies.
 
 ## Computational representation
 

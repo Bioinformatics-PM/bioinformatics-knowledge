@@ -141,15 +141,24 @@ Genome-scale trees of life are built from genes present in nearly all genomes an
 
 $$\rho_{XY} = \frac{f_{XY}}{f_X\, f_Y}, \qquad X, Y \in \{A, C, G, T\}.$$
 
+> [!tip] In plain words
+> How often two letters stand side by side, compared with what their separate frequencies predict. A value of 1 means "as often as expected", 2 "twice as often", 0.5 "half as often".
+
 Here we compare a window $w$ with the whole genome $g$ by the mean absolute difference of the 16 values,
 
 $$\delta(w, g) = \frac{1}{16} \sum_{X,Y} \left| \rho_{XY}(w) - \rho_{XY}(g) \right|,$$
 
 and flag windows whose $\delta$ exceeds what the genome's own windows show. A segment can keep $f_G + f_C$ equal to the host's while its $\rho$ values differ: GC content is a projection that loses this information.
 
+> [!tip] In plain words
+> For each of the 16 letter pairs, take the gap between window and genome, ignoring its sign (that is what the bars do), then average the gaps. Zero means the window has exactly the habits of the genome; a large value marks an unusual stretch.
+
 **Spread of a conjugative plasmid (a mass-action model).** In a population of constant size $N$, let $D$ cells carry the plasmid and $N - D$ not. Transfer happens at rate $\gamma$ per donor-recipient pair, and segregation loss at rate $\lambda$ per carrier:
 
 $$\frac{dD}{dt} = \gamma D (N - D) - \lambda D \quad\Longrightarrow\quad \frac{dp}{dt} = \gamma N p (1 - p) - \lambda p, \quad p = D/N.$$
+
+> [!tip] In plain words
+> Carriers increase when one of them meets a plasmid-free cell, and decrease when some lose the plasmid. The second form says the same with shares of the population. Transfer is fastest when half of the cells are carriers, because mixed meetings are then most frequent.
 
 The plasmid-free state $p = 0$ is unstable when $\gamma N > \lambda$, and carriers then settle at $p^* = 1 - \lambda / (\gamma N)$: in this model, infectious transfer alone can maintain a plasmid that brings no benefit, provided the population is dense enough.
 

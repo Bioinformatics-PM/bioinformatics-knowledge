@@ -111,9 +111,15 @@ flowchart TD
 $$M_{ij} = \sum_{x, y} f_{ij}(x, y) \log_2 \frac{f_{ij}(x, y)}{f_i(x)\, f_j(y)}$$
 is 0 when the columns vary independently and at most 2 bits for four bases. A conserved column has zero entropy and gives $M_{ij} = 0$ even if it is paired: covariation needs variation.[^durbin]
 
+> [!tip] In plain words
+> For each pair of letters, compare how often they appear together with what chance would give. Take the logarithm of that ratio, weight it by the pair's frequency, and add up. The total is large when knowing one column helps predict the other.
+
 **Chance ORFs.** In a random sequence with uniform bases, a codon is ATG with probability $1/64$ and a stop with probability $3/64$. The expected number of ATG-initiated ORFs of at least $k$ codons on one strand of a transcript of length $L$ is approximately
 $$E_k \approx L \cdot \frac{1}{64} \cdot \left(\frac{61}{64}\right)^{k-1},$$
 ignoring edges and nested ATGs in the same frame.
+
+> [!tip] In plain words
+> Start from about $L$ possible starting points. Keep the 1 in 64 that are ATG, then the share whose next $k - 1$ codons contain no stop. Multiplying the three gives the number expected by luck alone.
 
 **Chance seed matches.** A specific 7-nt word occurs at a given position with probability $4^{-7} = 1/16{,}384$, so a 3' UTR of length $U$ contains on average $U/16{,}384$ chance matches.
 

@@ -127,8 +127,16 @@ Ribosomes bound to the endoplasmic reticulum are the same as free ones: whether 
 
 **Sedimentation.** With $M$ the molar mass, $\bar{v}$ the partial specific volume, $\rho$ the solvent density, $N_A$ Avogadro's number and $f$ the frictional coefficient, $s = M(1 - \bar{v}\rho)/(N_A f)$.[^berg] For a compact sphere of radius $r$ in a solvent of viscosity $\eta$, Stokes' law gives $f = 6\pi\eta r$, and $r \propto M^{1/3}$ at constant density, so
 $$s = c\,M^{2/3} \quad\Longrightarrow\quad M \propto s^{3/2}.$$
+
+> [!tip] In plain words
+> A heavier ball sediments faster, but less than in proportion, because a bigger ball also meets more friction. Read backward: at the same density, a ball that sediments 4 times faster is 8 times heavier.
+
 If two subunits combine into a sphere of the same density, masses add, and
 $$s_{12} = \left(s_1^{3/2} + s_2^{3/2}\right)^{2/3}.$$
+
+> [!tip] In plain words
+> Sedimentation values do not add, masses do. So turn each value into a mass (power 3/2), add the two, and turn the total back (power 2/3). Two equal halves of 10S would give about 16S, not 20S.
+
 This gives about 64S for 30S + 50S and about 80S for 40S + 60S (code below): sedimentation values are not additive, and the gap between 64S and the observed 70S measures how far the real particle is from this idealized sphere.
 
 **Footprint mapping.** Let a CDS start at mRNA position $s_0$ (0-based) and let $\delta$ be the P-site offset. A footprint whose 5' end is at $x$ has its P-site nucleotide at $p = x + \delta - s_0$ relative to the start codon. It is in frame if $p \equiv 0 \pmod 3$, and then the P-site codon index is $k = p/3$; the A site holds codon $k+1$ and the E site codon $k-1$.

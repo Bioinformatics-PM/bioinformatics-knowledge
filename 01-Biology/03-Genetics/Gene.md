@@ -149,6 +149,9 @@ $$U = \bigcup_{j=1}^{m} \bigcup_{[a, b] \in t_j} [a, b],$$
 
 and its span is $[\min U, \max U]$. For a coding transcript, the CDS is a subset $C \subseteq$ exonic positions with $|C| \equiv 0 \pmod 3$; the phase of the $i$-th CDS segment is $\phi_i = (3 - (\sum_{j<i} \ell_j) \bmod 3) \bmod 3$, where $\ell_j$ is the length of segment $j$.
 
+> [!tip] In plain words
+> The sign ∪ means "put together". Lay all exons of all transcripts on one line and color every base covered at least once. A base shared by several transcripts is counted once.
+
 ## Computational representation
 
 - A gene is a small object graph: gene → transcripts → exons and CDS segments, each an interval with strand. [[bio-core]] models it this way.

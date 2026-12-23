@@ -112,17 +112,26 @@ $$H(c) = -\sum_{x \in \Sigma \cup \{-\}} f_x \log_2 f_x, \qquad f_x = \frac{\#\{
 
 with $H = 0$ for an invariant column and $H = \log_2 5 \approx 2.32$ bits at most. Variable regions are maximal runs of columns whose local mean entropy exceeds a threshold; conserved regions are the complement, and primers are designed there.
 
+> [!tip] In plain words
+> Entropy measures how mixed the column is. A column with a single letter scores 0; half A and half G scores 1 bit; more letters, more evenly spread, score higher. The minus sign is there because logarithms of fractions are negative.
+
 **Pairwise identity** of two aligned sequences $a, b$ of aligned length $L$ is
 
 $$\mathrm{id}(a, b) = \frac{100}{|P|}\sum_{i \in P} \mathbf{1}[a_i = b_i], \qquad P \subseteq \{1, \dots, L\},$$
 
 where $P$ is the set of columns counted. The choice of $P$ is a convention and changes the number: ignoring columns with a gap gives a higher identity than counting gaps as mismatches (Worked example). Reported identities are comparable only under the same convention.
 
+> [!tip] In plain words
+> Go through the counted columns, score 1 when the two letters match and 0 when they do not, add up, and turn the total into a percentage. With 45 matches in 50 columns, the identity is 90 %.
+
 **From identity to distance.** Identity is not additive along a tree: multiple substitutions at the same site hide each other. With $p = 1 - \mathrm{id}/100$ the observed difference per site, the Jukes-Cantor correction gives the expected number of substitutions per site
 
 $$d = -\tfrac{3}{4}\ln\!\left(1 - \tfrac{4}{3}p\right),$$
 
 which is close to $p$ for small $p$ (99 % identity: $p = 0.010$, $d = 0.0101$) and inflates it as sequences diverge (90 % identity: $p = 0.10$, $d = 0.107$). Distances, not raw identities, go into a [[Phylogenetic Tree]].
+
+> [!tip] In plain words
+> The logarithm adds back the changes hidden by later changes at the same site. The more the sequences differ, the more is hidden: a difference of 50 % stands for about 0.82 changes per site. From 75 % on, the correction no longer has an answer.
 
 ## Computational representation
 

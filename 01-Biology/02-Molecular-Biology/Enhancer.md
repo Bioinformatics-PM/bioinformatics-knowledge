@@ -99,13 +99,22 @@ Activators bound at the enhancer recruit coactivators and the **Mediator** compl
 $$d = \sigma\,(c - g),$$
 negative upstream and positive downstream, consistent with the relative coordinates of [[Promoter#Mathematical representation]].
 
+> [!tip] In plain words
+> Subtract the gene's start from the enhancer's center, and flip the sign if the gene is on the minus strand. For a minus-strand gene starting at 1,000 and an enhancer at 1,500, $d$ is $-500$: the enhancer is upstream.
+
 **Contact probability.** Model the chromatin between two sites separated by $s$ base pairs as a polymer and let $P(s)$ be the probability that the two sites touch. For an ideal chain ([[Random Walk]]) of $N \propto s$ segments of length $b$, the end-to-end vector $\mathbf{R}$ is approximately Gaussian,
 $$p(\mathbf{R}) = \left(\frac{3}{2\pi N b^2}\right)^{3/2} \exp\!\left(-\frac{3\,|\mathbf{R}|^2}{2 N b^2}\right),$$
 so the probability that $\mathbf{R}$ falls in a small contact volume $v$ around $\mathbf{0}$ is $P(s) \approx v\,(3/2\pi N b^2)^{3/2} \propto s^{-3/2}$. In general $P(s) \propto s^{-\alpha}$, a power law that decays slowly: going from 10 kb to 100 kb costs a factor $10^{\alpha}$, not an exponential. Hi-C maps measure $P(s)$ directly; Lieberman-Aiden and colleagues interpreted theirs with a fractal globule model rather than an equilibrium globule.[^lieberman] For two sites on **different** molecules, the contact probability does not depend on $s$ at all but on the concentration of the other molecule, which is why an enhancer acts in cis.
 
+> [!tip] In plain words
+> A map of where the far end of a random chain may lie: a bell in three dimensions, densest right at the start of the chain. A longer chain makes the bell wider and lower, so the two ends meet less often.
+
 **Combinatorial logic (toy).** With activator level $a(x)$ and repressor levels $r_1(x), r_2(x)$ at position $x$ in a tissue, a threshold model of an enhancer's output is
 $$\mathrm{on}(x) = [a(x) \ge \theta_a] \wedge [r_1(x) < \theta_1] \wedge [r_2(x) < \theta_2],$$
 where $[\cdot]$ is 1 if the condition holds and the $\theta$ are thresholds. Real enhancers are graded ([[Hill Function]]), but the Boolean form captures how repressors carve a pattern out of a broad activator domain.
+
+> [!tip] In plain words
+> The sign ∧ means "and". The enhancer is on only where all three conditions hold at once: enough activator, little of the first repressor, little of the second. A single failed condition keeps it off.
 
 ## Computational representation
 

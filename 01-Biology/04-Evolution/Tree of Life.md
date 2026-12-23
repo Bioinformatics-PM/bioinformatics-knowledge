@@ -85,6 +85,9 @@ $$T(n) = \prod_{m=2}^{n-1} (2m - 1) = 1 \cdot 3 \cdot 5 \cdots (2n - 3) = (2n - 
 
 rooted binary trees on $n$ labelled leaves.
 
+> [!tip] In plain words
+> Add the leaves one at a time and multiply the number of places where each can go: 3 for the third leaf, 5 for the fourth, 7 for the fifth. Five leaves already make 105 trees. The last sign is shorthand for this product.
+
 ## Computational representation
 
 Trees are stored as nested structures or parent pointers and exchanged as [[Newick Format]] strings: `(A,(B,C));` reads "A is sister to the clade of B and C".

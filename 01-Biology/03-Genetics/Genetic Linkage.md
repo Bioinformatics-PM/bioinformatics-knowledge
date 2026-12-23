@@ -111,6 +111,9 @@ Measured frequencies stop adding up over long intervals because double crossover
 
 $$r = \tfrac12\left(1 - e^{-2d}\right), \qquad d = -\tfrac12 \ln(1 - 2r).$$
 
+> [!tip] In plain words
+> Distances add up along the chromosome, but $r$ bends and levels off at 1/2. The second form straightens it out again: a measured recombination of 40 % stands for about 80 centimorgans, not 40.
+
 ![[map-function-haldane.svg]]
 
 For small $d$, $r \approx d$; as $d$ grows, $r$ tends to 1/2. Interference spaces crossovers more evenly, which moves real data from Haldane's curve toward the line $r = d$. In the three-point example ($c = 0.40$), Haldane applied to $r_{AB} = 0.194$ gives 24.6 cM, more than the 20.2 cM obtained by adding the intervals, because it assumes more hidden double crossovers than occurred. Choose the map function to match the organism's interference, or add short intervals.
@@ -125,6 +128,9 @@ the base-10 logarithm of how much more probable the data are under linkage at $\
 
 - **Phase known** (the parent's haplotypes are known, for example from the grandparents): with $k$ recombinants among $n$ informative meioses, $L(\theta) = \theta^k (1 - \theta)^{n-k}$. Ten meioses without a recombinant give $Z(0) = 10 \log_{10} 2 = 3.01$.
 - **Phase unknown**: average over the two possible phases, $L(\theta) = \frac12\left[\theta^k(1-\theta)^{n-k} + \theta^{n-k}(1-\theta)^k\right]$, which costs up to $\log_{10} 2 \approx 0.30$ LOD units per family.
+
+> [!tip] In plain words
+> How many times more probable are the family data if the loci are linked at $\theta$ than if they are not linked? The logarithm counts powers of ten: a score of 2 means 100 times more probable, $-1$ means 10 times less.
 
 The threshold is far stricter than $p < 0.05$ because most marker positions are not linked to the disease locus: a declared linkage should be probably true, not just unlikely under the null (Exercise 6, [[Multiple Testing Correction]]).
 

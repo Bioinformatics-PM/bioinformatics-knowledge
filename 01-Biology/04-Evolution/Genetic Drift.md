@@ -108,6 +108,8 @@ Selection pushes allele frequencies in one direction; drift adds noise of varian
 - **Divergence of replicates.** $E[p_t] = p_0$ and $E[p_t^2] = E[p_t] - E[p_tq_t] = p_0 - \lambda^t p_0q_0$, so
 $$\operatorname{Var}(p_t) = p_0q_0\left(1 - \lambda^t\right) \xrightarrow[t \to \infty]{} p_0q_0,$$
 the variance of a Bernoulli($p_0$) variable: in the limit, a fraction $p_0$ of populations is fixed and $q_0$ has lost the allele.
+  > [!tip] In plain words
+  > Start many populations at the same frequency and let chance act. They drift apart, fast at first, then more slowly, until each has fixed or lost the allele. $\lambda^t$ is the part of the way still to go, and it shrinks toward 0.
 - **Fixation.** $p_t$ is a bounded martingale absorbed at 0 or 1, so $p_0 = E[p_\infty] = P(\text{fixation})$.
 - **Coalescence.** $P(T_2 > t) = \lambda^t$ and $E[T_2] = 2N$ generations.
 

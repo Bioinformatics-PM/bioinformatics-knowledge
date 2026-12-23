@@ -134,9 +134,13 @@ Mismatch repair must know which strand is new; residual errors become permanent 
 - **Meselson-Stahl.** Start from fully heavy DNA and grow $g \ge 1$ generations in light medium. Under semi-conservative replication the fractions of molecules are
 $$f_{\text{heavy}}(g) = 0, \qquad f_{\text{hybrid}}(g) = \frac{2}{2^g} = 2^{1-g}, \qquad f_{\text{light}}(g) = 1 - 2^{1-g},$$
 because the 2 original strands always sit in 2 distinct molecules out of $2^g$. Conservative replication predicts $f_{\text{heavy}} = 2^{-g}$, $f_{\text{light}} = 1 - 2^{-g}$; dispersive replication predicts a single band with heavy-isotope fraction $2^{-g}$.
+  > [!tip] In plain words
+  > The original heavy strands never disappear, but the molecules around them double at each generation. The two hybrids become a smaller and smaller share: all molecules after 1 generation, 1/2 after 2, 1/4 after 3. The rest is light.
 - **Replication errors.** Let $\mu$ be the per-nucleotide error probability, errors independent, and $L$ the number of nucleotides copied. The number of errors $E$ follows
 $$E \sim \mathrm{Binomial}(L, \mu) \approx \mathrm{Poisson}(\lambda = L\mu), \qquad P(E = 0) = (1-\mu)^L \approx e^{-L\mu},$$
 the approximation being excellent when $\mu$ is small and $L$ large ([[Binomial Distribution]]).
+  > [!tip] In plain words
+  > Each copied nucleotide is a tiny lottery with chance $\mu$ of an error, so $L\mu$ errors are expected. For a flawless copy, multiply the chance of one correct letter by itself $L$ times: about 37 % when one error is expected.
 - **PCR growth.** With $N_0$ template molecules and efficiency $\varepsilon \in [0, 1]$ per cycle, after $n$ cycles $N_n = N_0 (1 + \varepsilon)^n$. Ideal doubling for 30 cycles gives $2^{30} = 1{,}073{,}741{,}824$ copies per molecule; at $\varepsilon = 0.9$, $1.9^{30} \approx 2.3 \times 10^8$.
 - **Okazaki fragments.** Each fork makes one lagging strand, and across the genome the lagging strands cover one strand-equivalent, so a genome of length $L$ needs about $L / \ell$ fragments of mean length $\ell$.
 

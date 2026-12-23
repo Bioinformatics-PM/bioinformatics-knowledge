@@ -159,8 +159,12 @@ A genome FASTA stores one record per chromosome or other sequence: a header line
 - **Genome size from k-mers.** Each read of length $\ell$ contains $\ell - k + 1$ k-mers, so the expected depth of a k-mer present once in the genome is $c_k = c\,(\ell - k + 1)/\ell$. If $K$ is the total number of k-mers counted in all reads,
 $$\hat{G} = \frac{K}{c_k},$$
 with $c_k$ read as the peak of the k-mer depth histogram ([[K-mer Spectrum]]).
+  > [!tip] In plain words
+  > Every place in the genome shows up about $c_k$ times among the k-mers of the reads. So the total number of k-mers, divided by that depth, gives the number of places. With 300 million k-mers at depth 30, the genome has about 10 million bases.
 - **FASTA byte offset.** If a record's first base is at byte $o$, with $b$ bases per line and $w$ bytes per line ($w = b + 1$ with `\n` line endings), the 0-based base $i$ is at byte
 $$\mathrm{off}(i) = o + \left\lfloor i / b \right\rfloor w + (i \bmod b).$$
+  > [!tip] In plain words
+  > Skip the complete lines before the base (the half brackets mean "round down"), then walk along its own line (mod is the remainder). With 60 bases and 61 bytes per line, base 130 comes after 2 full lines: 122 bytes, plus 10, added to $o$.
 
 ## Computational representation
 

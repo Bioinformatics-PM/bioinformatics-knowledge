@@ -111,10 +111,18 @@ A tumour's somatic mutations mix the footprints of every process that acted on i
 
 **Fidelity layers.** If the polymerase misincorporates with probability $\varepsilon_0$ per nucleotide and correction layer $i$ leaves a fraction $1/f_i$ of the remaining errors, the error rate per nucleotide per replication is
 $$\mu = \frac{\varepsilon_0}{\prod_i f_i}.$$
+
+> [!tip] In plain words
+> Start from the raw error rate of the polymerase and divide by the strength of each correction layer in turn. The effects multiply: two filters that each let 1 error in 10 through together let 1 in 100 through.
+
 With $\varepsilon_0 \approx 10^{-5}$ and $f_{\text{proofreading}} \approx f_{\text{MMR}} \approx 100$,[^alberts] $\mu \approx 10^{-9}$; losing MMR multiplies $\mu$ by $f_{\text{MMR}}$ (Exercise 4).
 
 **Lesions to mutations.** Let lesions of type $k$ arise $\lambda_k$ times per genome per cell cycle, be repaired before replication with probability $r_k$, and, if unrepaired, produce a mutation with probability $p_k$. Then
 $$\mathbb{E}[M] = \sum_k \lambda_k\,(1 - r_k)\,p_k .$$
+
+> [!tip] In plain words
+> For each kind of lesion, multiply how many appear, the share that escapes repair, and the share of those that become mutations. Then add up all kinds. With 1,000 lesions, 99 % repaired and half of the rest mutating, 5 mutations are expected.
+
 A pathway defect sets $r_k \approx 0$ for its lesion class, multiplying that term by $1/(1 - r_k)$: large precisely because healthy repair has $r_k$ close to 1.
 
 **Strand choice.** If MMR picked the strand to correct at random, a mismatch would be fixed as a mutation with probability $1/2$. With probability $d$ of picking the new strand, the error is removed with probability $d$: the strand signal is what makes $d \approx 1$.
@@ -122,6 +130,9 @@ A pathway defect sets $r_k \approx 0$ for its lesion class, multiplying that ter
 **Classes and signatures.** Writing the mutated base pair from its pyrimidine $b \in \{C, T\}$, with $b' \ne b$, gives $2 \times 3 = 6$ substitution types, and with the 5' and 3' neighbours $6 \times 4 \times 4 = 96$ classes, those of single-base-substitution signatures;[^alexandrov] a tumour's catalogue is $\mathbf{m} \in \mathbb{N}^{96}$. With $K$ signatures $\mathbf{s}_k \in \mathbb{R}_{\ge 0}^{96}$, $\sum_c s_{kc} = 1$, and exposures $e_k \ge 0$ (mutations contributed by process $k$):
 $$\mathbf{m} \approx S\mathbf{e} = \sum_{k=1}^{K} e_k \mathbf{s}_k, \qquad \hat{\mathbf{e}} = \arg\min_{\mathbf{e} \ge 0} \lVert \mathbf{m} - S\mathbf{e} \rVert_2^2,$$
 and the fit is scored by the cosine similarity $\cos(\mathbf{m}, S\hat{\mathbf{e}}) = \mathbf{m} \cdot S\hat{\mathbf{e}} \,/\, (\lVert \mathbf{m} \rVert\, \lVert S\hat{\mathbf{e}} \rVert)$. For $N$ tumours, $M \approx SE$ with $M \in \mathbb{N}^{96 \times N}$ and $E \ge 0$: a non-negative matrix factorization.
+
+> [!tip] In plain words
+> A tumor's profile is read as a recipe: so much of signature 1, so much of signature 2, all added together. The second part searches for the amounts, never negative, that leave the smallest total squared gap between the mix and the real profile.
 
 ## Computational representation
 

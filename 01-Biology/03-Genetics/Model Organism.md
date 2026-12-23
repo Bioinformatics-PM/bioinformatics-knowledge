@@ -120,6 +120,9 @@ $$\hat A(h) = \bigcup_{s \in S} A_s(o_s(h)), \qquad \mathrm{support}(t, h) = \bi
 
 and the **coverage** of a gene set is the fraction of $h$ with $\hat A(h) \ne \varnothing$. Requiring $\mathrm{support} \ge k$ trades coverage for reliability.
 
+> [!tip] In plain words
+> Collect every function known for the matching gene in each model species and put them all together (that is ∪). The support of a function is the number of species that report it: found in three species, it has a support of 3.
+
 ## Computational representation
 
 Orthology tables and annotation files are joined on gene identifiers; the join is a dictionary lookup per species.
